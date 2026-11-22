@@ -55,6 +55,10 @@ def ts(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
+def norm_w(w):
+    return "".join(c for c in w.lower() if c.isalpha())
+
+
 def build_ass(words, segments, keywords, path):
     """Wörtliche Untertitel auf der neuen Zeitachse, max. 2 Zeilen, ruhiges Ein-/Ausblenden."""
     # Wörter in behaltenen Bereichen auf Ausgabezeit abbilden
@@ -66,10 +70,12 @@ def build_ass(words, segments, keywords, path):
             out.append({**w, "ts": max(0, w["s"] - s) + offset, "te": min(e, w["e"]) - s + offset})
         offset += e - s
     kw = {round(float(k), 1): v for k, v in (keywords or {}).items()}
+    if out:  # Clip beginnt mit Satzanfang → erstes Wort groß (Schreibweise, nicht Inhalt)
+        out[0] = {**out[0], "w": out[0]["w"][:1].upper() + out[0]["w"][1:]}
 
     events = []
-    maxchars = 30  # pro Zeile bei 1080 px Breite, Schriftgröße 64
-    lines, cur, blk = [], [], []   # fertige Zeilen, aktuelle Zeile, Wörter des Blocks
+    maxchars = 30  # pro Zeile bei 1080 px Breite, Schriftgröße 68 (≈ 83 % Bildbreite)
+    CONJ = {"und", "oder", "aber", "dass", "weil", "denn", "sondern", "wenn", "als", "ob"}
 
     def length(ws):
         return sum(len(x["w"]) + 1 for x in ws) - 1 if ws else 0
@@ -80,26 +86,58 @@ def build_ass(words, segments, keywords, path):
             return f"{{\\c{DARKRED}}}{w['w']}{{\\c{OFFWHITE}}}"
         return w["w"]
 
-    def flush():
-        allw = lines + ([cur] if cur else [])
-        if allw:
-            text = "\\N".join(" ".join(styled(w) for w in ln) for ln in allw)
-            start, end = blk[0]["ts"], blk[-1]["te"] + 0.15
-            events.append(f"Dialogue: 0,{ts(start)},{ts(end)},C,,0,0,0,,{{\\fad(180,120)}}{text}")
-        lines.clear(); cur.clear(); blk.clear()
-
+    # 1) Sinneinheiten: Umbruch nach Satzzeichen, vor Konjunktionen, bei Sprechpausen
+    phrases, cur = [], []
     for i, w in enumerate(out):
-        if cur and length(cur + [w]) > maxchars:
-            if len(lines) == 1:      # dritte Zeile wäre nötig → neuer Block
-                flush()
-            else:
-                lines.append(cur.copy()); cur.clear()
-        cur.append(w); blk.append(w)
+        if cur and norm_w(w["w"]) in CONJ:
+            phrases.append(cur); cur = []
+        cur.append(w)
         gap = out[i + 1]["ts"] - w["te"] if i + 1 < len(out) else 9
-        phrase_end = w["w"].endswith((",", ";", ":", "–")) and length(blk) >= 22
-        if w["w"].endswith((".", "?", "!")) or gap > 0.6 or phrase_end:
-            flush()
-    flush()
+        if w["w"].endswith((".", "?", "!", ",", ";", ":", "–")) or gap > 0.6:
+            phrases.append(cur); cur = []
+    if cur:
+        phrases.append(cur)
+
+    def layout(ws, bounds):
+        """Beste Aufteilung auf 1–2 Zeilen; bevorzugt Sinngrenzen, sonst ausgeglichen."""
+        if length(ws) <= maxchars:
+            return [ws]
+        best = None
+        for k in range(1, len(ws)):
+            l1, l2 = length(ws[:k]), length(ws[k:])
+            if l1 > maxchars or l2 > maxchars:
+                continue
+            cost = max(l1, l2) - (8 if k in bounds else 0)
+            if best is None or cost < best[0]:
+                best = (cost, k)
+        return None if best is None else [ws[:best[1]], ws[best[1]:]]
+
+    # 2) Sinneinheiten zu Blöcken (max. 2 Zeilen) packen; Satzende/Pause beendet den Block
+    blocks, blk, bounds = [], [], set()
+    for ph in phrases:
+        if blk and length(blk) <= maxchars and layout(blk + ph, bounds | {len(blk)}) is not None:
+            bounds.add(len(blk)); blk += ph
+        else:
+            if blk:
+                blocks.append((blk, bounds))
+            blk, bounds = [], set()
+            for w in ph:  # überlange Einheit wortweise teilen
+                if blk and layout(blk + [w], bounds) is None:
+                    blocks.append((blk, bounds)); blk, bounds = [], set()
+                blk.append(w)
+        last = blk[-1]
+        nxt = out.index(last) + 1
+        gap = out[nxt]["ts"] - last["te"] if nxt < len(out) else 9
+        if last["w"].endswith((".", "?", "!")) or gap > 0.6:
+            blocks.append((blk, bounds)); blk, bounds = [], set()
+    if blk:
+        blocks.append((blk, bounds))
+
+    for ws, bd in blocks:
+        lines = layout(ws, bd)
+        text = "\\N".join(" ".join(styled(w) for w in ln) for ln in lines)
+        start, end = ws[0]["ts"], ws[-1]["te"] + 0.15
+        events.append(f"Dialogue: 0,{ts(start)},{ts(end)},C,,0,0,0,,{{\\fad(180,120)}}{text}")
     # keine Überlappung: jeder Block endet spätestens, wenn der nächste beginnt
     for k in range(len(events) - 1):
         cur_e, nxt = events[k].split(","), events[k + 1].split(",")
@@ -114,8 +152,8 @@ def build_ass(words, segments, keywords, path):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: C,{FONT_NAME},64,{OFFWHITE},{OFFWHITE},&H60000000,&H78000000,"
-        f"0,0,0,0,100,100,0.5,0,1,1.2,2,2,90,90,{margin_v},1", "",
+        f"Style: C,{FONT_NAME},68,{OFFWHITE},{OFFWHITE},&H50000000,&H60000000,"
+        f"0,0,0,0,100,100,0.5,0,1,1.4,2.5,2,90,90,{margin_v},1", "",
         "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
         *events]), encoding="utf-8")
     return len(events)
@@ -196,7 +234,22 @@ def main():
             row = row.replace("\\", "").replace("'", "\u2019").replace(":", "\\:").replace("%", "\\%")
             vf += (f",drawtext=fontfile={FONT_FILE}:text='{row}':fontsize=60:fontcolor=0xF2EDE4:"
                    f"shadowcolor=black@0.55:shadowx=2:shadowy=2:x=(w-text_w)/2:y={y0 + j * lh}")
-        run(["ffmpeg", "-y", "-v", "error", "-ss", str(cover["time"] - t0), "-i", str(inp),
+        # schärfstes Bild im Umkreis von ±0,7 s (vermeidet Bewegungsunschärfe beim Gehen)
+        import cv2
+        cap = cv2.VideoCapture(str(inp))
+        fps_in = cap.get(cv2.CAP_PROP_FPS) or 30
+        c0 = max(0.0, cover["time"] - t0 - 0.7)
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(c0 * fps_in))
+        best_t, best_v = cover["time"] - t0, -1
+        for k in range(int(1.4 * fps_in)):
+            ok, fr = cap.read()
+            if not ok:
+                break
+            v = cv2.Laplacian(cv2.cvtColor(cv2.resize(fr, (360, 640)), cv2.COLOR_BGR2GRAY), cv2.CV_64F).var()
+            if v > best_v:
+                best_v, best_t = v, c0 + k / fps_in
+        print(f"  Titelbild: schärfstes Bild bei {best_t + t0:.2f}s (Quelle)")
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{best_t:.3f}", "-i", str(inp),
              "-frames:v", "1", "-vf", vf, "-q:v", "2", str(base / f"{stem}_titelbild.jpg")])
         print(f"  → {base / (stem + '_titelbild.jpg')}")
 

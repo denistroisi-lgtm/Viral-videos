@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Schritt 1: Transkript mit Zeitstempeln (Wortebene) – Grundlage für Clip-Vorschläge.
 
-  python3 tools/transcribe.py work/<name>/source.mp4 [--lang de] [--model small]
+  python3 tools/transcribe.py work/<name>/source.mp4 [--lang de] [--model large-v3-turbo]
 
 Schreibt neben die Arbeitskopie:
   transcript.json – alle Wörter mit Start/Ende (für Schnitt und Untertitel)
@@ -34,7 +34,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("video", type=Path)
     p.add_argument("--lang", default="de")
-    p.add_argument("--model", default="small")
+    p.add_argument("--model", default="large-v3-turbo")
     a = p.parse_args()
 
     from faster_whisper import WhisperModel

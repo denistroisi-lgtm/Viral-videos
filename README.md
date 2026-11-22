@@ -1,16 +1,17 @@
-# Viral-videos
+# Viral-videos – Reel-Schnitt für Denis Troisi
 
-Rohmaterial → Instagram-Reels (1080×1920, 30 fps, H.264/AAC, −14 LUFS).
+Ablauf (jede Stufe erst nach Freigabe):
 
-```bash
-# Rohclips aus per Link freigegebenem Drive laden (Datei-IDs):
-python3 tools/fetch_drive.py raw/ <file_id> <file_id> ...
-# Rohclips nach raw/ legen (nicht im Git), dann:
-python3 tools/make_reels.py raw/ out/ --length 20 --hook "Warte bis zum Ende" --watermark "@deinaccount" --captions
-```
+1. **Rohmaterial holen** – nur Kopien, Originale bleiben unberührt:
+   `python3 tools/fetch_drive.py work/<name>/ <drive_file_id>` (Datei per Link freigegeben)
+2. **Transkript**: `python3 tools/transcribe.py work/<name>/<datei>` → `transcript.md` + `transcript.json`
+3. **Clip-Vorschläge** als Tabelle (Start/Ende, erster/letzter Satz, Länge, Kernaussage, Leitlinie, Kontextrisiko) → Freigabe
+4. **Rohschnitt**: `clip.json` anlegen, `python3 tools/render.py work/<name>/clip01.json --stage rough` → Freigabe
+5. **Final** (Untertitel, Farbe, Ton, Titelbild): `... --stage final`
 
-Optionen: `--crop` (Center-Crop statt Blur-Hintergrund), `--lang de`, `--hook-secs 2.5`, `--preset medium`.
-Pro Clip entstehen `out/<name>_reel.mp4` und ein Cover `out/<name>_reel.jpg`.
+Technik: 1080×1920, 30 fps, H.264 + AAC Stereo, −14 LUFS, max. 3 Minuten.
+Untertitel: wörtlich, max. 2 Zeilen, Off-White (#F2EDE4) mit dezentem Schatten, ruhiges Ein-/Ausblenden,
+max. ein Schlüsselwort pro Satz in tiefem Rot, unten ≥ 350 px Safe Zone.
+Look: natürlich, warm, Sättigung leicht reduziert. Kein Hook-Text, kein CTA, keine Musik ohne Freigabe.
 
-Cloud-Umgebung: `setup.sh` installiert ffmpeg + faster-whisper. Netzwerk: huggingface.co (Whisper-Modell),
-drive.usercontent.google.com (Rohvideos per Drive-Freigabelink).
+Arbeitsordner `work/`, `raw/`, `out/` sind nicht im Git.

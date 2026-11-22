@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Schritt 2 + 3: Rendert einen freigegebenen Clip aus einer Schnittliste (clip.json).
+
+  python3 tools/render.py work/<name>/clip01.json --stage rough   # Rohschnitt zur Freigabe
+  python3 tools/render.py work/<name>/clip01.json --stage final   # nach Freigabe: Untertitel, Farbe, Ton
+
+clip.json (alles, was hineinkommt, ist von dir freigegeben):
+{
+  "source": "source.mp4",                 # Arbeitskopie, relativ zur JSON-Datei
+  "segments": [[12.40, 31.85], [32.30, 58.10]],   # behaltene Bereiche (Lücken = entfernte Füllwörter)
+  "reframe": {"mode": "crop", "x": 0.5},  # crop: Bildausschnitt (x = 0 links … 1 rechts) | pad: ganzes Bild, ruhiger Rand
+  "captions": true,
+  "keywords": {"12.9": "Logos"},          # max. 1 Schlüsselwort pro Satz: Wort-Startzeit → Wort (dunkelrot)
+  "cover": {"time": 20.0, "text": "wörtliches Zitat"},  # Quellzeit des Standbilds; optional, nur freigegeben
+  "music": null                           # Standard: keine Musik
+}
+Kein Hook-Text, kein CTA, keine Effekte – es gibt dafür absichtlich keine Option.
+"""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+W, H, FPS = 1080, 1920, 30
+FONT_NAME = "DejaVu Sans"
+FONT_FILE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+OFFWHITE = "&H00E4EDF2&"   # #F2EDE4 (ASS: BGR)
+DARKRED = "&H002B2A9E&"    # #9E2A2B (tiefes Rot, auf dunklem Bild noch lesbar)
+SAFE_TOP, SAFE_BOTTOM = 250, 350
+# warm, erdig, Sättigung leicht zurück – für das ganze Bild, keine Retusche
+GRADE = "eq=saturation=0.90:contrast=1.02:gamma=1.0,colorbalance=rs=0.03:gs=0.01:bs=-0.03:rm=0.02:bm=-0.02"
+
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode:
+        sys.exit(r.stderr.decode()[-1500:])
+    return r
+
+
+def reframe_filter(rf):
+    if rf.get("mode", "crop") == "pad":
+        # ganzes Bild, ruhiger erdiger Rand statt Blur-Effekt
+        return (f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
+                f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x1c1915,setsar=1")
+    x = float(rf.get("x", 0.5))
+    return (f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+            f"crop={W}:{H}:(iw-{W})*{x}:(ih-{H})/2,setsar=1")
+
+
+def ts(t):
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def build_ass(words, segments, keywords, path):
+    """Wörtliche Untertitel auf der neuen Zeitachse, max. 2 Zeilen, ruhiges Ein-/Ausblenden."""
+    # Wörter in behaltenen Bereichen auf Ausgabezeit abbilden
+    out, offset = [], 0.0
+    for s, e in segments:
+        for w in words:
+            if w["filler"] or w["s"] < s - 0.05 or w["e"] > e + 0.05:
+                continue
+            out.append({**w, "ts": max(0, w["s"] - s) + offset, "te": min(e, w["e"]) - s + offset})
+        offset += e - s
+    kw = {round(float(k), 1): v for k, v in (keywords or {}).items()}
+
+    events = []
+    maxchars = 30  # pro Zeile bei 1080 px Breite, Schriftgröße 64
+    lines, cur, blk = [], [], []   # fertige Zeilen, aktuelle Zeile, Wörter des Blocks
+
+    def length(ws):
+        return sum(len(x["w"]) + 1 for x in ws) - 1 if ws else 0
+
+    def styled(w):
+        k = kw.get(round(w["s"], 1))
+        if k and k.strip(".,!?") in w["w"]:
+            return f"{{\\c{DARKRED}}}{w['w']}{{\\c{OFFWHITE}}}"
+        return w["w"]
+
+    def flush():
+        allw = lines + ([cur] if cur else [])
+        if allw:
+            text = "\\N".join(" ".join(styled(w) for w in ln) for ln in allw)
+            start, end = blk[0]["ts"], blk[-1]["te"] + 0.15
+            events.append(f"Dialogue: 0,{ts(start)},{ts(end)},C,,0,0,0,,{{\\fad(180,120)}}{text}")
+        lines.clear(); cur.clear(); blk.clear()
+
+    for i, w in enumerate(out):
+        if cur and length(cur + [w]) > maxchars:
+            if len(lines) == 1:      # dritte Zeile wäre nötig → neuer Block
+                flush()
+            else:
+                lines.append(cur.copy()); cur.clear()
+        cur.append(w); blk.append(w)
+        gap = out[i + 1]["ts"] - w["te"] if i + 1 < len(out) else 9
+        phrase_end = w["w"].endswith((",", ";", ":", "–")) and length(blk) >= 22
+        if w["w"].endswith((".", "?", "!")) or gap > 0.6 or phrase_end:
+            flush()
+    flush()
+    # keine Überlappung: jeder Block endet spätestens, wenn der nächste beginnt
+    for k in range(len(events) - 1):
+        cur_e, nxt = events[k].split(","), events[k + 1].split(",")
+        if cur_e[2] > nxt[1]:
+            cur_e[2] = nxt[1]
+            events[k] = ",".join(cur_e)
+
+    margin_v = SAFE_BOTTOM + 120
+    path.write_text("\n".join([
+        "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+        "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        f"Style: C,{FONT_NAME},64,{OFFWHITE},{OFFWHITE},&H60000000,&H78000000,"
+        f"0,0,0,0,100,100,0.5,0,1,1.2,2,2,90,90,{margin_v},1", "",
+        "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+        *events]), encoding="utf-8")
+    return len(events)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("spec", type=Path)
+    p.add_argument("--stage", choices=["rough", "final"], required=True)
+    a = p.parse_args()
+
+    spec = json.loads(a.spec.read_text(encoding="utf-8"))
+    base = a.spec.parent
+    src = base / spec["source"]
+    segs = spec["segments"]
+    total = sum(e - s for s, e in segs)
+    if total > 180:
+        sys.exit(f"Clip wäre {total:.0f}s lang – über 3 Minuten schlägt Instagram ihn Nicht-Followern nicht vor.")
+    if spec.get("music"):
+        sys.exit("Musik ist gesetzt – bitte erst ausdrücklich freigeben und dann einbauen (noch nicht implementiert).")
+
+    # Segmente schneiden und verbinden (kurze Audio-Blenden gegen Knackser an Schnittstellen)
+    parts = []
+    for i, (s, e) in enumerate(segs):
+        d = e - s
+        parts.append(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];"
+                     f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,"
+                     f"afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.03)}:d=0.03[a{i}]")
+    fc = ";".join(parts) + ";" + "".join(f"[v{i}][a{i}]" for i in range(len(segs))) + \
+        f"concat=n={len(segs)}:v=1:a=1[vc][ac];[vc]{reframe_filter(spec.get('reframe', {}))},fps={FPS}"
+
+    stem = a.spec.stem
+    if a.stage == "rough":
+        out = base / f"{stem}_rohschnitt.mp4"
+        fc += "[vo];[ac]anull[ao]"
+        enc = ["-preset", "veryfast", "-crf", "23"]
+    else:
+        out = base / f"{stem}_final.mp4"
+        fc += f",{GRADE}"
+        if spec.get("captions"):
+            words = json.loads((src.parent / "transcript.json").read_text(encoding="utf-8"))
+            ass = base / f"{stem}.ass"
+            n = build_ass(words, segs, spec.get("keywords"), ass)
+            fc += f",ass='{ass}'"
+            print(f"  {n} Untertitel-Blöcke")
+        fc += "[vo];[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[ao]"
+        enc = ["-preset", "slow", "-crf", "18", "-profile:v", "high", "-maxrate", "12M", "-bufsize", "24M"]
+
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", fc,
+         "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", *enc, "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)])
+    print(f"  → {out} ({total:.1f}s)")
+
+    cover = spec.get("cover")
+    if a.stage == "final" and cover:
+        # sauberes Standbild aus der Quelle (Quellzeit), ohne Untertitel; Text = wörtliches Zitat
+        import textwrap
+        rows = textwrap.wrap(cover.get("text", ""), 24)
+        vf = f"{reframe_filter(spec.get('reframe', {}))},{GRADE}"
+        lh = 78
+        y0 = (H - lh * len(rows)) // 2
+        for j, row in enumerate(rows):
+            row = row.replace("\\", "").replace("'", "\u2019").replace(":", "\\:").replace("%", "\\%")
+            vf += (f",drawtext=fontfile={FONT_FILE}:text='{row}':fontsize=60:fontcolor=0xF2EDE4:"
+                   f"shadowcolor=black@0.55:shadowx=2:shadowy=2:x=(w-text_w)/2:y={y0 + j * lh}")
+        run(["ffmpeg", "-y", "-v", "error", "-ss", str(cover["time"]), "-i", str(src),
+             "-frames:v", "1", "-vf", vf, "-q:v", "2", str(base / f"{stem}_titelbild.jpg")])
+        print(f"  → {base / (stem + '_titelbild.jpg')}")
+
+
+if __name__ == "__main__":
+    main()

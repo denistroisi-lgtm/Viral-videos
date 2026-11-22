@@ -1,5 +1,6 @@
 raw/
 out/
+work/
 *.wav
 *.ass
 __pycache__/

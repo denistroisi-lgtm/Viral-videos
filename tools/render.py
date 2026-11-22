@@ -40,6 +40,8 @@ def run(cmd):
 
 
 def reframe_filter(rf):
+    if rf.get("mode") == "track":  # bereits per track_face.py auf 1080×1920 gebracht
+        return f"scale={W}:{H},setsar=1"
     if rf.get("mode", "crop") == "pad":
         # ganzes Bild, ruhiger erdiger Rand statt Blur-Effekt
         return (f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
@@ -135,9 +137,24 @@ def main():
     if spec.get("music"):
         sys.exit("Musik ist gesetzt – bitte erst ausdrücklich freigeben und dann einbauen (noch nicht implementiert).")
 
+    # Kopf-Nachführung: Zwischendatei (nur Ausschnitt verschoben), Zeiten darauf umrechnen
+    rf = spec.get("reframe", {})
+    inp, isegs, t0 = src, segs, 0.0
+    if rf.get("mode") == "track":
+        t0, t1 = min(x[0] for x in segs), max(x[1] for x in segs)
+        inp = base / f"{a.spec.stem}_track.mp4"
+        key = json.dumps([str(src), t0, t1, rf.get("zoom", 1.0), rf.get("smooth", 1.2)])
+        keyf = inp.with_suffix(".key")
+        if not inp.exists() or not keyf.exists() or keyf.read_text() != key:
+            subprocess.run([sys.executable, str(Path(__file__).with_name("track_face.py")), str(src),
+                            str(t0), str(t1), str(inp), "--zoom", str(rf.get("zoom", 1.0)),
+                            "--smooth", str(rf.get("smooth", 1.2))], check=True)
+            keyf.write_text(key)
+        isegs = [[x[0] - t0, x[1] - t0] for x in segs]
+
     # Segmente schneiden und verbinden (kurze Audio-Blenden gegen Knackser an Schnittstellen)
     parts = []
-    for i, (s, e) in enumerate(segs):
+    for i, (s, e) in enumerate(isegs):
         d = e - s
         parts.append(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];"
                      f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,"
@@ -162,7 +179,7 @@ def main():
         fc += "[vo];[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[ao]"
         enc = ["-preset", "slow", "-crf", "18", "-profile:v", "high", "-maxrate", "12M", "-bufsize", "24M"]
 
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", fc,
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(inp), "-filter_complex", fc,
          "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", *enc, "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)])
     print(f"  → {out} ({total:.1f}s)")
@@ -179,7 +196,7 @@ def main():
             row = row.replace("\\", "").replace("'", "\u2019").replace(":", "\\:").replace("%", "\\%")
             vf += (f",drawtext=fontfile={FONT_FILE}:text='{row}':fontsize=60:fontcolor=0xF2EDE4:"
                    f"shadowcolor=black@0.55:shadowx=2:shadowy=2:x=(w-text_w)/2:y={y0 + j * lh}")
-        run(["ffmpeg", "-y", "-v", "error", "-ss", str(cover["time"]), "-i", str(src),
+        run(["ffmpeg", "-y", "-v", "error", "-ss", str(cover["time"] - t0), "-i", str(inp),
              "-frames:v", "1", "-vf", vf, "-q:v", "2", str(base / f"{stem}_titelbild.jpg")])
         print(f"  → {base / (stem + '_titelbild.jpg')}")
 

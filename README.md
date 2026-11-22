@@ -9,6 +9,8 @@ Ablauf (jede Stufe erst nach Freigabe):
 4. **Rohschnitt**: `clip.json` anlegen, `python3 tools/render.py work/<name>/clip01.json --stage rough` → Freigabe
 5. **Final** (Untertitel, Farbe, Ton, Titelbild): `... --stage final`
 
+Kopf-Nachführung: in clip.json `"reframe": {"mode": "track", "zoom": 1.0, "smooth": 1.2}` – verschiebt nur den Ausschnitt (YuNet-Gesichtserkennung, stark geglättet), keine Retusche.
+
 Technik: 1080×1920, 30 fps, H.264 + AAC Stereo, −14 LUFS, max. 3 Minuten.
 Untertitel: wörtlich, max. 2 Zeilen, Off-White (#F2EDE4) mit dezentem Schatten, ruhiges Ein-/Ausblenden,
 max. ein Schlüsselwort pro Satz in tiefem Rot, unten ≥ 350 px Safe Zone.

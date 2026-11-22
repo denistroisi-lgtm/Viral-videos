@@ -94,12 +94,16 @@ def transcribe_ass(path, start, length, lang, ass_path):
     except Exception as e:  # Paket fehlt oder Modell-Download blockiert
         print(f"  ! Untertitel übersprungen: {e.__class__.__name__}: {str(e)[:120]}", file=sys.stderr)
         return False
-    wav = ass_path.with_suffix(".wav")
-    run(["ffmpeg", "-y", "-v", "error", "-ss", str(start), "-t", str(length), "-i", str(path),
-         "-ac", "1", "-ar", "16000", str(wav)])
-    segs, _ = model.transcribe(str(wav), language=lang, word_timestamps=True, vad_filter=True)
-    words = [w for s in segs for w in (s.words or [])]
-    wav.unlink(missing_ok=True)
+    # Audio selbst per ffmpeg dekodieren (unabhängig von PyAV-Versionen)
+    pcm = run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(length), "-i", str(path),
+               "-ac", "1", "-ar", "16000", "-f", "s16le", "-"]).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+    try:
+        segs, _ = model.transcribe(audio, language=lang, word_timestamps=True, vad_filter=True)
+        words = [w for s in segs for w in (s.words or [])]
+    except Exception as e:
+        print(f"  ! Untertitel fehlgeschlagen: {e.__class__.__name__}: {str(e)[:120]}", file=sys.stderr)
+        return False
 
     def ts(t):
         return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
@@ -107,10 +111,12 @@ def transcribe_ass(path, start, length, lang, ass_path):
     lines = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "",
         "[V4+ Styles]",
-        "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, "
-        "BorderStyle, Outline, Shadow, Alignment, MarginV",
-        "Style: W,DejaVu Sans,96,&H00FFFFFF,&H00000000,&H80000000,1,1,7,3,5,0", "",
-        "[Events]", "Format: Layer, Start, End, Style, Text",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+        "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        "Style: W,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
+        "-1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1", "",
+        "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     # 2-3 Wörter pro Einblendung, aktuelles Wort gelb
     chunk = []
@@ -122,7 +128,7 @@ def transcribe_ass(path, start, length, lang, ass_path):
                     ("{\\c&H00F0FF&\\fscx110\\fscy110}" if k == j else "{\\c&HFFFFFF&\\fscx100\\fscy100}")
                     + c.word.strip().upper() for k, c in enumerate(chunk))
                 end = chunk[j + 1].start if j + 1 < len(chunk) else cur.end
-                lines.append(f"Dialogue: 0,{ts(cur.start)},{ts(end)},W,{txt}")
+                lines.append(f"Dialogue: 0,{ts(cur.start)},{ts(end)},W,,0,0,0,,{txt}")
             chunk = []
     ass_path.write_text("\n".join(lines), encoding="utf-8")
     return bool(words)

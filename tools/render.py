@@ -23,8 +23,9 @@ import sys
 from pathlib import Path
 
 W, H, FPS = 1080, 1920, 30
-FONT_NAME = "DejaVu Sans"
-FONT_FILE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONT_NAME = "Inter Medium"   # Variante 3: Versalien, weiter Buchstabenabstand, weicher Schatten
+FONT_FILE = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+FONT_SIZE, LETTER_SPACING = 58, 4
 OFFWHITE = "&H00E4EDF2&"   # #F2EDE4 (ASS: BGR)
 DARKRED = "&H002B2A9E&"    # #9E2A2B (tiefes Rot, auf dunklem Bild noch lesbar)
 SAFE_TOP, SAFE_BOTTOM = 250, 350
@@ -74,8 +75,10 @@ def build_ass(words, segments, keywords, path):
         out[0] = {**out[0], "w": out[0]["w"][:1].upper() + out[0]["w"][1:]}
 
     events = []
-    maxchars = 30  # pro Zeile bei 1080 px Breite, Schriftgröße 68 (≈ 83 % Bildbreite)
+    maxchars = 24  # Versalien, Größe 58, Abstand 4 → ≈ 82 % Bildbreite
     CONJ = {"und", "oder", "aber", "dass", "weil", "denn", "sondern", "wenn", "als", "ob"}
+    PREP = {"hinter", "in", "im", "aus", "mit", "von", "vom", "zu", "zum", "zur", "über", "unter",
+            "vor", "nach", "bei", "durch", "für", "gegen", "ohne", "um", "auf", "an", "am"}
 
     def length(ws):
         return sum(len(x["w"]) + 1 for x in ws) - 1 if ws else 0
@@ -83,8 +86,8 @@ def build_ass(words, segments, keywords, path):
     def styled(w):
         k = kw.get(round(w["s"], 1))
         if k and k.strip(".,!?") in w["w"]:
-            return f"{{\\c{DARKRED}}}{w['w']}{{\\c{OFFWHITE}}}"
-        return w["w"]
+            return f"{{\\c{DARKRED}}}{w['w'].upper()}{{\\c{OFFWHITE}}}"
+        return w["w"].upper()
 
     # 1) Sinneinheiten: Umbruch nach Satzzeichen, vor Konjunktionen, bei Sprechpausen
     phrases, cur = [], []
@@ -121,10 +124,13 @@ def build_ass(words, segments, keywords, path):
             if blk:
                 blocks.append((blk, bounds))
             blk, bounds = [], set()
-            for w in ph:  # überlange Einheit wortweise teilen
-                if blk and layout(blk + [w], bounds) is None:
-                    blocks.append((blk, bounds)); blk, bounds = [], set()
-                blk.append(w)
+            rest = ph
+            while layout(rest, set()) is None:  # überlange Einheit teilen, bevorzugt vor Präpositionen
+                fit = max(k for k in range(1, len(rest)) if layout(rest[:k], set()) is not None)
+                soft = [k for k in range(2, fit + 1) if norm_w(rest[k]["w"]) in PREP | CONJ]
+                k = soft[-1] if soft and soft[-1] >= fit - 3 else fit
+                blocks.append((rest[:k], set())); rest = rest[k:]
+            blk, bounds = rest, set()
         last = blk[-1]
         nxt = out.index(last) + 1
         gap = out[nxt]["ts"] - last["te"] if nxt < len(out) else 9
@@ -137,10 +143,13 @@ def build_ass(words, segments, keywords, path):
         lines = layout(ws, bd)
         text = "\\N".join(" ".join(styled(w) for w in ln) for ln in lines)
         start, end = ws[0]["ts"], ws[-1]["te"] + 0.15
-        events.append(f"Dialogue: 0,{ts(start)},{ts(end)},C,,0,0,0,,{{\\fad(180,120)}}{text}")
+        plain = "\\N".join(" ".join(w["w"].upper() for w in ln) for ln in lines)
+        # Ebene 0: weicher, unscharfer Schatten; Ebene 1: Schrift in Off-White
+        events.append(f"Dialogue: 0,{ts(start)},{ts(end)},S,,0,0,0,,{{\\fad(180,120)\\blur16}}{plain}")
+        events.append(f"Dialogue: 1,{ts(start)},{ts(end)},C,,0,0,0,,{{\\fad(180,120)}}{text}")
     # keine Überlappung: jeder Block endet spätestens, wenn der nächste beginnt
-    for k in range(len(events) - 1):
-        cur_e, nxt = events[k].split(","), events[k + 1].split(",")
+    for k in range(len(events) - 2):  # je Block 2 Ebenen → mit dem nächsten Block vergleichen
+        cur_e, nxt = events[k].split(","), events[k + 2].split(",")
         if cur_e[2] > nxt[1]:
             cur_e[2] = nxt[1]
             events[k] = ",".join(cur_e)
@@ -152,8 +161,10 @@ def build_ass(words, segments, keywords, path):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: C,{FONT_NAME},68,{OFFWHITE},{OFFWHITE},&H50000000,&H60000000,"
-        f"0,0,0,0,100,100,0.5,0,1,1.4,2.5,2,90,90,{margin_v},1", "",
+        f"Style: C,{FONT_NAME},{FONT_SIZE},{OFFWHITE},{OFFWHITE},&H00000000,&H00000000,"
+        f"0,0,0,0,100,100,{LETTER_SPACING},0,1,0,0,2,100,100,{margin_v},1",
+        f"Style: S,{FONT_NAME},{FONT_SIZE},&H50000000,&H50000000,&H50000000,&H00000000,"
+        f"0,0,0,0,100,100,{LETTER_SPACING},0,1,0,0,2,100,100,{margin_v},1", "",
         "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
         *events]), encoding="utf-8")
     return len(events)

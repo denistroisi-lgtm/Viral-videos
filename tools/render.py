@@ -7,14 +7,16 @@
 clip.json (alles, was hineinkommt, ist von dir freigegeben):
 {
   "source": "source.mp4",                 # Arbeitskopie, relativ zur JSON-Datei
-  "segments": [[12.40, 31.85], [32.30, 58.10]],   # behaltene Bereiche (Lücken = entfernte Füllwörter)
+  "segments": [[12.40, 31.85, 1.0], [32.30, 58.10, 1.06]],  # behaltene Bereiche [+ Punch-in-Faktor] (aus plan_clip.py)
+  "headline": "wörtliches Zitat",         # optional, nur freigegeben: Schlagzeile oben während des ganzen Clips
+  "corrections": {"43": "Leid"},          # optional: Wortindex → geprüfter Wortlaut (Erkennungsfehler)
   "reframe": {"mode": "crop", "x": 0.5},  # crop: Bildausschnitt (x = 0 links … 1 rechts) | pad: ganzes Bild, ruhiger Rand
   "captions": true,
   "keywords": {"12.9": "Logos"},          # max. 1 Schlüsselwort pro Satz: Wort-Startzeit → Wort (dunkelrot)
   "cover": {"time": 20.0, "text": "wörtliches Zitat"},  # Quellzeit des Standbilds; optional, nur freigegeben
   "music": null                           # Standard: keine Musik
 }
-Kein Hook-Text, kein CTA, keine Effekte – es gibt dafür absichtlich keine Option.
+Kein Köder-Text, kein CTA, keine Effekte. Schlagzeile und Titelbild-Text nur als wörtliches Zitat.
 """
 import argparse
 import json
@@ -26,6 +28,7 @@ W, H, FPS = 1080, 1920, 30
 FONT_NAME = "Inter Medium"   # Variante 3: Versalien, weiter Buchstabenabstand, weicher Schatten
 FONT_FILE = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
 FONT_SIZE, LETTER_SPACING = 58, 4
+HEAD_FONT, HEAD_SIZE, HEAD_SPACING = "Inter SemiBold", 64, 3
 OFFWHITE = "&H00E4EDF2&"   # #F2EDE4 (ASS: BGR)
 DARKRED = "&H002B2A9E&"    # #9E2A2B (tiefes Rot, auf dunklem Bild noch lesbar)
 SAFE_TOP, SAFE_BOTTOM = 250, 350
@@ -60,11 +63,11 @@ def norm_w(w):
     return "".join(c for c in w.lower() if c.isalpha())
 
 
-def build_ass(words, segments, keywords, path):
+def build_ass(words, segments, keywords, path, headline="", total=0.0, captions=True):
     """Wörtliche Untertitel auf der neuen Zeitachse, max. 2 Zeilen, ruhiges Ein-/Ausblenden."""
     # Wörter in behaltenen Bereichen auf Ausgabezeit abbilden
     out, offset = [], 0.0
-    for s, e in segments:
+    for s, e in (segments if captions else []):
         for w in words:
             if w["filler"] or w["s"] < s - 0.05 or w["e"] > e + 0.05:
                 continue
@@ -154,6 +157,13 @@ def build_ass(words, segments, keywords, path):
             cur_e[2] = nxt[1]
             events[k] = ",".join(cur_e)
 
+    if headline:  # Schlagzeile oben, ganzer Clip, ruhig eingeblendet
+        import textwrap
+        rows = textwrap.wrap(headline.upper(), 20)
+        htxt = "\\N".join(rows)
+        events.append(f"Dialogue: 2,{ts(0)},{ts(total)},HS,,0,0,0,,{{\\fad(300,0)\\blur18}}{htxt}")
+        events.append(f"Dialogue: 3,{ts(0)},{ts(total)},H,,0,0,0,,{{\\fad(300,0)}}{htxt}")
+
     margin_v = SAFE_BOTTOM + 120
     path.write_text("\n".join([
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
@@ -164,7 +174,11 @@ def build_ass(words, segments, keywords, path):
         f"Style: C,{FONT_NAME},{FONT_SIZE},{OFFWHITE},{OFFWHITE},&H00000000,&H00000000,"
         f"0,0,0,0,100,100,{LETTER_SPACING},0,1,0,0,2,100,100,{margin_v},1",
         f"Style: S,{FONT_NAME},{FONT_SIZE},&H50000000,&H50000000,&H50000000,&H00000000,"
-        f"0,0,0,0,100,100,{LETTER_SPACING},0,1,0,0,2,100,100,{margin_v},1", "",
+        f"0,0,0,0,100,100,{LETTER_SPACING},0,1,0,0,2,100,100,{margin_v},1",
+        f"Style: H,{HEAD_FONT},{HEAD_SIZE},{OFFWHITE},{OFFWHITE},&H00000000,&H00000000,"
+        f"0,0,0,0,100,100,{HEAD_SPACING},0,1,0,0,8,100,100,{SAFE_TOP + 40},1",
+        f"Style: HS,{HEAD_FONT},{HEAD_SIZE},&H40000000,&H40000000,&H40000000,&H00000000,"
+        f"0,0,0,0,100,100,{HEAD_SPACING},0,1,0,0,8,100,100,{SAFE_TOP + 40},1", "",
         "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
         *events]), encoding="utf-8")
     return len(events)
@@ -179,7 +193,8 @@ def main():
     spec = json.loads(a.spec.read_text(encoding="utf-8"))
     base = a.spec.parent
     src = base / spec["source"]
-    segs = spec["segments"]
+    zooms = [x[2] if len(x) > 2 else 1.0 for x in spec["segments"]]
+    segs = [[x[0], x[1]] for x in spec["segments"]]
     total = sum(e - s for s, e in segs)
     if total > 180:
         sys.exit(f"Clip wäre {total:.0f}s lang – über 3 Minuten schlägt Instagram ihn Nicht-Followern nicht vor.")
@@ -205,11 +220,13 @@ def main():
     parts = []
     for i, (s, e) in enumerate(isegs):
         d = e - s
-        parts.append(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];"
+        z = zooms[i]
+        punch = (f",crop=iw/{z}:ih/{z}:(iw-ow)/2:(ih-oh)*0.35,scale={W}:{H}" if z > 1.001 else "")
+        parts.append(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS,{reframe_filter(rf)}{punch}[v{i}];"
                      f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,"
                      f"afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.03)}:d=0.03[a{i}]")
     fc = ";".join(parts) + ";" + "".join(f"[v{i}][a{i}]" for i in range(len(segs))) + \
-        f"concat=n={len(segs)}:v=1:a=1[vc][ac];[vc]{reframe_filter(spec.get('reframe', {}))},fps={FPS}"
+        f"concat=n={len(segs)}:v=1:a=1[vc][ac];[vc]fps={FPS}"
 
     stem = a.spec.stem
     if a.stage == "rough":
@@ -219,10 +236,14 @@ def main():
     else:
         out = base / f"{stem}_final.mp4"
         fc += f",{GRADE}"
-        if spec.get("captions"):
+        if spec.get("captions") or spec.get("headline"):
             words = json.loads((src.parent / "transcript.json").read_text(encoding="utf-8"))
+            for k, v in (spec.get("corrections") or {}).items():  # geprüfte Korrekturen
+                words[int(k)]["w"] = v
+                words[int(k)]["filler"] = v == ""
             ass = base / f"{stem}.ass"
-            n = build_ass(words, segs, spec.get("keywords"), ass)
+            n = build_ass(words, segs, spec.get("keywords"), ass, spec.get("headline", ""), total,
+                          bool(spec.get("captions")))
             fc += f",ass='{ass}'"
             print(f"  {n} Untertitel-Blöcke")
         fc += "[vo];[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[ao]"
@@ -237,14 +258,14 @@ def main():
     if a.stage == "final" and cover:
         # sauberes Standbild aus der Quelle (Quellzeit), ohne Untertitel; Text = wörtliches Zitat
         import textwrap
-        rows = textwrap.wrap(cover.get("text", ""), 24)
+        rows = textwrap.wrap(cover.get("text", "").upper(), 20)
         vf = f"{reframe_filter(spec.get('reframe', {}))},{GRADE}"
         lh = 78
         y0 = (H - lh * len(rows)) // 2
         for j, row in enumerate(rows):
             row = row.replace("\\", "").replace("'", "\u2019").replace(":", "\\:").replace("%", "\\%")
-            vf += (f",drawtext=fontfile={FONT_FILE}:text='{row}':fontsize=60:fontcolor=0xF2EDE4:"
-                   f"shadowcolor=black@0.55:shadowx=2:shadowy=2:x=(w-text_w)/2:y={y0 + j * lh}")
+            vf += (f",drawtext=font='{HEAD_FONT}':text='{row}':fontsize=64:fontcolor=0xF2EDE4:"
+                   f"shadowcolor=black@0.5:shadowx=0:shadowy=3:x=(w-text_w)/2:y={y0 + j * lh}")
         # schärfstes Bild im Umkreis von ±0,7 s (vermeidet Bewegungsunschärfe beim Gehen)
         import cv2
         cap = cv2.VideoCapture(str(inp))

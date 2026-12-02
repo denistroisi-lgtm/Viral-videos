@@ -55,6 +55,25 @@ def reframe_filter(rf):
             f"crop={W}:{H}:(iw-{W})*{x}:(ih-{H})/2,setsar=1")
 
 
+def gradient_png(path):
+    """Sanfter dunkler Verlauf oben/unten (keine Box): macht Schrift auf heller Haut/Kleidung lesbar."""
+    if path.exists():
+        return path
+    import numpy as np
+    from PIL import Image
+    y = np.arange(H, dtype=np.float32)
+
+    def smooth(t):
+        t = np.clip(t, 0, 1)
+        return t * t * (3 - 2 * t)
+    alpha = 0.55 * smooth((760 - y) / 760) + 0.50 * smooth((y - 1150) / (H - 1150))
+    img = np.zeros((H, W, 4), np.uint8)
+    img[..., :3] = (18, 14, 10)  # warmes Fast-Schwarz statt kaltem Grau
+    img[..., 3] = (alpha[:, None] * 255).astype(np.uint8)
+    Image.fromarray(img, "RGBA").save(path)
+    return path
+
+
 def ts(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
@@ -66,13 +85,21 @@ def norm_w(w):
 def build_ass(words, segments, keywords, path, headline="", total=0.0, captions=True):
     """Wörtliche Untertitel auf der neuen Zeitachse, max. 2 Zeilen, ruhiges Ein-/Ausblenden."""
     # Wörter in behaltenen Bereichen auf Ausgabezeit abbilden
-    out, offset = [], 0.0
-    for s, e in (segments if captions else []):
-        for w in words:
-            if w["filler"] or w["s"] < s - 0.05 or w["e"] > e + 0.05:
-                continue
-            out.append({**w, "ts": max(0, w["s"] - s) + offset, "te": min(e, w["e"]) - s + offset})
-        offset += e - s
+    # Jedes Wort genau einmal: dem Abschnitt mit der größten Überlappung zuordnen (Whisper dehnt
+    # Wortgrenzen manchmal über Pausen – sonst fielen Wörter an Schnittstellen aus den Untertiteln)
+    out, offsets, acc = [], [], 0.0
+    for s, e in segments:
+        offsets.append(acc); acc += e - s
+    for w in (words if captions else []):
+        if w["filler"] or not w["w"]:
+            continue
+        ov = [min(e, w["e"]) - max(s, w["s"]) for s, e in segments]
+        k = max(range(len(segments)), key=lambda i: ov[i]) if segments else -1
+        if k < 0 or ov[k] <= 0:
+            continue
+        s, e = segments[k]
+        out.append({**w, "ts": max(w["s"], s) - s + offsets[k], "te": min(w["e"], e) - s + offsets[k]})
+    out.sort(key=lambda x: x["ts"])
     kw = {round(float(k), 1): v for k, v in (keywords or {}).items()}
     if out:  # Clip beginnt mit Satzanfang → erstes Wort groß (Schreibweise, nicht Inhalt)
         out[0] = {**out[0], "w": out[0]["w"][:1].upper() + out[0]["w"][1:]}
@@ -221,7 +248,7 @@ def main():
     for i, (s, e) in enumerate(isegs):
         d = e - s
         z = zooms[i]
-        punch = (f",crop=iw/{z}:ih/{z}:(iw-ow)/2:(ih-oh)*0.35,scale={W}:{H}" if z > 1.001 else "")
+        punch = (f",crop=iw/{z}:ih/{z}:(iw-ow)/2:(ih-oh)*0.35,scale={W}:{H}" if z > 1.001 else "") + ",setsar=1"
         parts.append(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS,{reframe_filter(rf)}{punch}[v{i}];"
                      f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,"
                      f"afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.03)}:d=0.03[a{i}]")
@@ -235,7 +262,7 @@ def main():
         enc = ["-preset", "veryfast", "-crf", "23"]
     else:
         out = base / f"{stem}_final.mp4"
-        fc += f",{GRADE}"
+        fc += f",{GRADE}[graded];[1:v]format=rgba[grad];[graded][grad]overlay=0:0:format=auto:shortest=1"
         if spec.get("captions") or spec.get("headline"):
             words = json.loads((src.parent / "transcript.json").read_text(encoding="utf-8"))
             for k, v in (spec.get("corrections") or {}).items():  # geprüfte Korrekturen
@@ -249,9 +276,23 @@ def main():
         fc += "[vo];[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[ao]"
         enc = ["-preset", "slow", "-crf", "18", "-profile:v", "high", "-maxrate", "12M", "-bufsize", "24M"]
 
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(inp), "-filter_complex", fc,
+    grad_in = ["-loop", "1", "-i", str(gradient_png(base / "verlauf.png"))] if a.stage == "final" else []
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(inp), *grad_in, "-shortest", "-filter_complex", fc,
          "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", *enc, "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)])
+    if a.stage == "final":  # 2. Durchgang: exakt auf −14 LUFS, Spitzen begrenzt (≈ −1,5 dBTP)
+        import re
+        m = subprocess.run(["ffmpeg", "-v", "info", "-i", str(out), "-af", "ebur128", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", m)[-1])
+        gain = -14.0 - lufs
+        if abs(gain) > 0.3:
+            tmp = out.with_suffix(".tmp.mp4")
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-c:v", "copy",
+                 "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false",
+                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(tmp)])
+            tmp.replace(out)
+            print(f"  Lautheit {lufs:.1f} → −14 LUFS ({gain:+.1f} dB)")
     print(f"  → {out} ({total:.1f}s)")
 
     cover = spec.get("cover")
@@ -259,9 +300,10 @@ def main():
         # sauberes Standbild aus der Quelle (Quellzeit), ohne Untertitel; Text = wörtliches Zitat
         import textwrap
         rows = textwrap.wrap(cover.get("text", "").upper(), 20)
-        vf = f"{reframe_filter(spec.get('reframe', {}))},{GRADE}"
-        lh = 78
-        y0 = (H - lh * len(rows)) // 2
+        vf = (f"movie='{gradient_png(base / 'verlauf.png')}',format=rgba[grad];"
+              f"[in]{reframe_filter(spec.get('reframe', {}))},{GRADE}[g0];[g0][grad]overlay=0:0")
+        lh = 82
+        y0 = SAFE_TOP + 40
         for j, row in enumerate(rows):
             row = row.replace("\\", "").replace("'", "\u2019").replace(":", "\\:").replace("%", "\\%")
             vf += (f",drawtext=font='{HEAD_FONT}':text='{row}':fontsize=64:fontcolor=0xF2EDE4:"

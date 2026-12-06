@@ -96,7 +96,7 @@ def main():
     cfr = a.out + ".cfr.mov"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a.start), "-to", str(a.end), "-i", a.src,
                     "-map", "0:v:0", "-map", "0:a:0", "-vf", "fps=30", "-c:v", "libx264", "-preset",
-                    "veryfast", "-crf", "10", "-c:a", "copy", cfr], check=True)
+                    "ultrafast", "-crf", "14", "-c:a", "copy", cfr], check=True)
     a.src, a.end, a.start = cfr, a.end - a.start, 0.0
     cap = cv2.VideoCapture(a.src)
     fps = 30.0

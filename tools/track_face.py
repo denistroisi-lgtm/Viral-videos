@@ -9,6 +9,7 @@ Die Bahn wird stark geglättet (kein Zucken, kein Zoom-Gewitter); der Zoom ist k
 Wird von render.py für reframe.mode = "track" aufgerufen.
 """
 import argparse
+import os
 import subprocess
 
 import cv2
@@ -89,8 +90,16 @@ def main():
     p.add_argument("--smooth", type=float, default=1.2, help="Glättung in Sekunden (größer = ruhiger)")
     a = p.parse_args()
 
+    # iPhone nimmt bei wenig Licht mit variabler Bildrate auf (ausgelassene Bilder). OpenCV zählt
+    # nur Bilder, nicht Zeitstempel → Bild läuft dem Ton davon. Deshalb zuerst zeitgenau auf
+    # konstante 30 fps bringen (Arbeitskopie, nahezu verlustfrei), dann ab 0 weiterarbeiten.
+    cfr = a.out + ".cfr.mov"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a.start), "-to", str(a.end), "-i", a.src,
+                    "-map", "0:v:0", "-map", "0:a:0", "-vf", "fps=30", "-c:v", "libx264", "-preset",
+                    "veryfast", "-crf", "10", "-c:a", "copy", cfr], check=True)
+    a.src, a.end, a.start = cfr, a.end - a.start, 0.0
     cap = cv2.VideoCapture(a.src)
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    fps = 30.0
     sw, sh = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     f0, f1 = int(round(a.start * fps)), int(round(a.end * fps))
     n = f1 - f0
@@ -131,6 +140,7 @@ def main():
                                        borderMode=cv2.BORDER_REPLICATE).tobytes())
     enc.stdin.close()
     enc.wait()
+    os.remove(cfr)
     print(f"  → {a.out}")
 
 

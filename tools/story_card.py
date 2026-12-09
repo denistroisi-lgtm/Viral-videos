@@ -24,10 +24,10 @@ def emoji(t, h=64):
     return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
 
 
-def main(photo, out, spec):
+def main(photo, out, spec, fixed_y0=None):
     lines = json.load(open(spec, encoding="utf-8"))
     y_end = TOP + sum(76 if ln else 34 for ln in lines)
-    y0 = max(700, int(y_end + 40))
+    y0 = int(fixed_y0) if fixed_y0 else max(700, int(y_end + 40))
     img = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
     img = img.resize((W, int(img.height * W / img.width)), Image.LANCZOS)
     img = ImageEnhance.Color(img).enhance(0.92)
@@ -64,4 +64,4 @@ def main(photo, out, spec):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])  # optional 4.: feste Foto-Position (für Slideshows)

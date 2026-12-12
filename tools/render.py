@@ -14,7 +14,9 @@ clip.json (alles, was hineinkommt, ist von dir freigegeben):
   "captions": true,
   "keywords": {"12.9": "Logos"},          # max. 1 Schlüsselwort pro Satz: Wort-Startzeit → Wort (dunkelrot)
   "cover": {"time": 20.0, "text": "wörtliches Zitat"},  # Quellzeit des Standbilds; optional, nur freigegeben
-  "music": null                           # Standard: keine Musik
+  "music": null                           # Standard: keine Musik. Nur freigegeben:
+                                          # {"file": "pad.wav", "gain_db": -22} (z. B. aus make_pad.py),
+                                          # liegt leise unter der Stimme und weicht ihr aus (Ducking)
 }
 Kein Köder-Text, kein CTA, keine Effekte. Schlagzeile und Titelbild-Text nur als wörtliches Zitat.
 """
@@ -225,8 +227,9 @@ def main():
     total = sum(e - s for s, e in segs)
     if total > 180:
         sys.exit(f"Clip wäre {total:.0f}s lang – über 3 Minuten schlägt Instagram ihn Nicht-Followern nicht vor.")
-    if spec.get("music"):
-        sys.exit("Musik ist gesetzt – bitte erst ausdrücklich freigeben und dann einbauen (noch nicht implementiert).")
+    music = spec.get("music")
+    if music and not (base / music["file"]).exists():
+        sys.exit(f"Musikdatei fehlt: {base / music['file']}")
 
     # Kopf-Nachführung: Zwischendatei (nur Ausschnitt verschoben), Zeiten darauf umrechnen
     rf = spec.get("reframe", {})
@@ -273,10 +276,22 @@ def main():
                           bool(spec.get("captions")))
             fc += f",ass='{ass}'"
             print(f"  {n} Untertitel-Blöcke")
-        fc += "[vo];[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[ao]"
+        fc += "[vo];"
+        if music:  # Stimme bleibt vorn: Musik leise, bei Sprache zusätzlich abgesenkt
+            mi = 2
+            fc += (f"[ac]aformat=channel_layouts=stereo,asplit[voice][sc];"
+                   f"[{mi}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{total},"
+                   f"volume={music.get('gain_db', -22)}dB[mus];"
+                   f"[mus][sc]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=600[duck];"
+                   f"[voice][duck]amix=inputs=2:duration=first:normalize=0[ac2];[ac2]")
+        else:
+            fc += "[ac]"
+        fc += "loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[ao]"
         enc = ["-preset", "slow", "-crf", "18", "-profile:v", "high", "-maxrate", "12M", "-bufsize", "24M"]
 
     grad_in = ["-loop", "1", "-i", str(gradient_png(base / "verlauf.png"))] if a.stage == "final" else []
+    if music and a.stage == "final":
+        grad_in += ["-i", str(base / music["file"])]
     run(["ffmpeg", "-y", "-v", "error", "-i", str(inp), *grad_in, "-shortest", "-filter_complex", fc,
          "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", *enc, "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)])

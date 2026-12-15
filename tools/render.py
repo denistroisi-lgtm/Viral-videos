@@ -13,6 +13,7 @@ clip.json (alles, was hineinkommt, ist von dir freigegeben):
   "reframe": {"mode": "crop", "x": 0.5},  # crop: Bildausschnitt (x = 0 links … 1 rechts) | pad: ganzes Bild, ruhiger Rand
   "captions": true,
   "keywords": {"12.9": "Logos"},          # max. 1 Schlüsselwort pro Satz: Wort-Startzeit → Wort (dunkelrot)
+  "keyword_color": "#E35D52",             # optional: hellere Farbe für Schlüsselwörter (Standard #9E2A2B)
   "cover": {"time": 20.0, "text": "wörtliches Zitat"},  # Quellzeit des Standbilds; optional, nur freigegeben
   "music": null                           # Standard: keine Musik. Nur freigegeben:
                                           # {"file": "pad.wav", "gain_db": -22} (z. B. aus make_pad.py),
@@ -84,7 +85,13 @@ def norm_w(w):
     return "".join(c for c in w.lower() if c.isalpha())
 
 
-def build_ass(words, segments, keywords, path, headline="", total=0.0, captions=True):
+def ass_color(hexcol):
+    """#RRGGBB → ASS-Farbe &H00BBGGRR&"""
+    h = hexcol.lstrip("#")
+    return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}&".upper()
+
+
+def build_ass(words, segments, keywords, path, headline="", total=0.0, captions=True, kwcolor=DARKRED):
     """Wörtliche Untertitel auf der neuen Zeitachse, max. 2 Zeilen, ruhiges Ein-/Ausblenden."""
     # Wörter in behaltenen Bereichen auf Ausgabezeit abbilden
     # Jedes Wort genau einmal: dem Abschnitt mit der größten Überlappung zuordnen (Whisper dehnt
@@ -118,7 +125,7 @@ def build_ass(words, segments, keywords, path, headline="", total=0.0, captions=
     def styled(w):
         k = kw.get(round(w["s"], 1))
         if k and k.strip(".,!?") in w["w"]:
-            return f"{{\\c{DARKRED}}}{w['w'].upper()}{{\\c{OFFWHITE}}}"
+            return f"{{\\c{kwcolor}}}{w['w'].upper()}{{\\c{OFFWHITE}}}"
         return w["w"].upper()
 
     # 1) Sinneinheiten: Umbruch nach Satzzeichen, vor Konjunktionen, bei Sprechpausen
@@ -273,7 +280,8 @@ def main():
                 words[int(k)]["filler"] = v == ""
             ass = base / f"{stem}.ass"
             n = build_ass(words, segs, spec.get("keywords"), ass, spec.get("headline", ""), total,
-                          bool(spec.get("captions")))
+                          bool(spec.get("captions")),
+                          ass_color(spec["keyword_color"]) if spec.get("keyword_color") else DARKRED)
             fc += f",ass='{ass}'"
             print(f"  {n} Untertitel-Blöcke")
         fc += "[vo];"

@@ -301,7 +301,7 @@ const tbl=(head,rows)=>`<div class="tablewrap"><table><tr>${head.map(x=>`<th>${x
 
 /* ---------------- Speicher ---------------- */
 const KEY="purplesync-sternenlehre-v1";
-const DEF={v:2,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null};
+const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null};
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
 let STORE_OK=true;try{localStorage.setItem("__ps","1");localStorage.removeItem("__ps")}catch(e){STORE_OK=false}
@@ -892,7 +892,9 @@ const VIEWS={
   const mp=drawMap();app.append(mp.el);
   app.append(h("div",{class:"center",style:"margin:6px 0 10px"},h("button",{class:"btn small ghost",onclick:()=>runPrologOnly()},"✶ Hermes’ Worte noch einmal hören")));
   requestAnimationFrame(mp.focus);
-  if(!S.prolog)setTimeout(()=>welcome(),300);
+  if(!S.prolog&&!window.__welcomed){window.__welcomed=true;setTimeout(()=>welcome(),300)}
+  else if(!window.__resumed&&S.resume){window.__resumed=true;setTimeout(resumeOffer,300)}
+  window.__resumed=true;
  },
  wissen(st){app.append(h("button",{class:"btn small ghost",onclick:()=>go("home")},"← Zur Karte"));app.append(h("div",{class:"panel",html:WISSEN[st.id]}))},
  karten(st){karten(st)},
@@ -910,7 +912,8 @@ function stationSheet(st){
  const close=()=>ov.remove();
  const p=h("div",{class:"panel"},
   h("div",{class:"row",style:"flex-wrap:nowrap"},h("div",{style:"flex:0 0 96px",html:wesen(st.host)}),h("div",null,h("div",{class:"tag"},"Station "+st.nr),h("h2",{style:"margin:.2em 0"},c.portal),h("div",{class:"muted"},st.t+(lit?" · leuchtet ✦":"")))),
-  h("button",{class:"btn gold wide",onclick:()=>{close();enterStation(st)}},lit?"✦ Noch einmal erleben":"✦ Portal betreten"),
+  S.resume&&S.resume.sid===st.id?h("button",{class:"btn gold wide",onclick:()=>{close();enterStation(st,S.resume)}},"✦ Weiter, wo du warst"):null,
+  h("button",{class:"btn "+(S.resume&&S.resume.sid===st.id?"":"gold ")+"wide",onclick:()=>{close();if(S.resume&&S.resume.sid===st.id){S.resume=null;save()}enterStation(st)}},S.resume&&S.resume.sid===st.id?"Von vorn beginnen":lit?"✦ Noch einmal erleben":"✦ Portal betreten"),
   lit?h("button",{class:"btn wide",onclick:()=>{close();startRun(st)}},"⚡ Herausforderung · Tempo & Rekord"+(S.best[st.id]?" ("+S.best[st.id]+")":"")):null,
   h("button",{class:"btn wide ghost",onclick:()=>{close();go("karten",st)}},"Karteikarten"),
   h("button",{class:"btn wide ghost",onclick:()=>{close();go("wissen",st)}},"Wissen nachlesen"),
@@ -967,7 +970,7 @@ function fortschritt(){
  const s=h("div",{class:"panel"});
  s.append(h("h3",null,"Einstellungen"));
  s.append(h("div",{class:"row"},h("button",{class:"btn small",onclick:()=>{S.music=!S.music;save();if(!S.music)MUS.stop();go("prog")}},S.music?"♪ Musik an":"♪ Musik aus"),h("button",{class:"btn small",onclick:()=>{S.sound=!S.sound;save();go("prog")}},S.sound?"Klänge an":"Klänge aus")));
- s.append(h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn small ghost",onclick:()=>{S.test=!S.test;save();go("prog")}},S.test?"Testmodus an (alle Portale offen)":"Testmodus aus"),h("span",{class:"muted",style:"font-size:.8em"},"nur im Prototyp")));
+ if(S.test||/test/.test(location.hash))s.append(h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn small ghost",onclick:()=>{S.test=!S.test;save();go("prog")}},S.test?"Testmodus an (alle Portale offen)":"Testmodus aus"),h("span",{class:"muted",style:"font-size:.8em"},"nur im Prototyp")));
  s.append(h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn small ghost",style:"border-color:var(--bad)",onclick:async()=>{if(await ask("Wirklich den gesamten Lernstand löschen?","Löschen")){S=Object.assign({},DEF);save();go("prog")}}},"Lernstand zurücksetzen")));
  app.append(s)}
 
@@ -987,12 +990,12 @@ function dots(n,got,ritual){const d=$("#sdots");d.innerHTML="";for(let i=0;i<n;i
 function typeText(el,text){if(el._skip)el._skip(true);return new Promise(res=>{el.textContent="";let i=0,done=false;const me=SCN;const fin=quiet=>{if(done)return;done=true;clearInterval(t);if(!quiet)el.textContent=text;el._skip=null;res()};const t=setInterval(()=>{if(!me||!me.alive){clearInterval(t);return}i++;el.textContent=text.slice(0,i);if(i%4===0)sfx.page();if(i>=text.length)fin()},26);el._skip=fin})}
 function tapOnce(el){return new Promise(r=>{const f=()=>{el.removeEventListener("click",f);r()};el.addEventListener("click",f)})}
 
-async function talk(host,steps){
+async function talk(host,steps,onStep){
  const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();setHost(host);SB.className="sbody talk";SB.innerHTML="";
  const hb=h("div",{class:"hostbig",html:wesen(host)}),panel=h("div",{class:"spanel"}),opts=h("div",{class:"dopts"});
  const dt=h("div",{class:"dtext"}),nx=h("div",{class:"dnext"},"weiter ▸");const dlg=h("div",{class:"dlg"},h("div",{class:"dname"},HOSTS[host].n),dt,nx);
  SB.append(hb,panel,opts,dlg);
- for(const st of steps){chk();
+ for(const [idx,st] of steps.entries()){chk();if(onStep)onStep(idx);
   SB.classList.toggle("asking",!!st.ask);
   if(st.panel&&!st.ask){panel.innerHTML=PANEL[st.panel](st.hl);panel.classList.add("show");SB.classList.add("haspanel")}else{panel.classList.remove("show");SB.classList.remove("haspanel")}
   opts.innerHTML="";hb.classList.add("speaking");
@@ -1010,11 +1013,11 @@ async function talk(host,steps){
   await tapOnce(dlg);sfx.tap()}
  opts.innerHTML=""}
 
-async function trials(st,n=6){
+async function trials(st,n=6,got0=0){
  const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();const host=st.host;setHost(host);SB.className="sbody";SB.innerHTML="";
  const av=h("div",{class:"av",html:wesen(host)}),bub=h("div",{class:"bubble"}),stage=h("div",{class:"tstage"});
  SB.append(h("div",{class:"trow"},av,bub),stage);
- let got=0,last=null;dots(n,0,false);
+ let got=got0,last=null;dots(n,got,false);
  const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr);
  while(got<n){chk();
   let src=st.id;if(prev.length&&Math.random()<.25)src=pick(prev).id;
@@ -1023,7 +1026,7 @@ async function trials(st,n=6){
   const res=await new Promise(r=>{let done=false;const cl=[];const api={win(){if(done)return;done=true;r(true)},lose(w){if(done)return;done=true;r(w||g.why)}};
    me.cleanup=()=>cl.forEach(f=>f());me.cur={g,api};MINI[g.type](g,api,stage,f=>cl.push(f),12,true)});
   if(me.cleanup){me.cleanup();me.cleanup=null}chk();
-  if(res===true){got++;S.dust+=10;save();dots(n,got,false);sfx.ok();mood(av,"happy",1400);bub.className="bubble soft";bub.textContent=pick(PRAISE);await wait(1300)}
+  if(res===true){got++;S.dust+=10;if(S.resume&&S.resume.sid===st.id)S.resume.got=got;save();dots(n,got,false);sfx.ok();mood(av,"happy",1400);bub.className="bubble soft";bub.textContent=pick(PRAISE);await wait(1300)}
   else{sfx.bad();mood(av,"think",0);bub.className="bubble soft";bub.textContent=pick(SOFT);
    const fb=h("div",{class:"tfb"},h("div",{class:"why"},res),h("button",{class:"btn gold"},"Verstanden ▸"));stage.append(fb);await tapOnce(fb.querySelector("button"));mood(av,null)}}
  stage.innerHTML=""}
@@ -1054,18 +1057,26 @@ async function lightUp(st){
  sfx.win();MUS.swell();await wait(2600);chk();
  await talk(st.host,st.outro)}
 
-async function enterStation(st){
+async function enterStation(st,res){
  try{
   openScene(st.host,HOSTS[st.host].portal);
+  const R0=res&&res.sid===st.id?res:null;
+  const setR=o=>{S.resume=Object.assign({sid:st.id},o);save()};
   if(st.nr===1&&!S.prolog){$("#stitle").textContent="Prolog";await talk("hermes",PROLOG);S.prolog=true;save();$("#stitle").textContent=HOSTS[st.host].portal}
-  dots(6,0,false);
-  await talk(st.host,[...st.intro,...st.lesson]);
-  S.read[st.id]=true;save();
-  await trials(st,6);
-  await ritual(st);
+  const phase=R0?R0.phase:"talk";
+  if(phase==="talk"){const steps=[...st.intro,...st.lesson],i0=R0?Math.max(0,Math.min((R0.i||0)-1,steps.length-1)):0;dots(6,0,false);
+   await talk(st.host,steps.slice(i0),i=>setR({phase:"talk",i:i0+i}));S.read[st.id]=true;save()}
+  if(phase!=="ritual"){const g0=phase==="trials"?(R0.got||0):0;setR({phase:"trials",got:g0});await trials(st,6,g0)}
+  setR({phase:"ritual"});await ritual(st);
+  S.resume=null;save();
   await lightUp(st);
   closeScene();
  }catch(e){if(e!==ABORT)throw e}}
+const resumeText=r=>r.phase==="talk"?"mitten im Gespräch":r.phase==="trials"?`bei den Prüfungen (${r.got||0} von 6 geschafft)`:"beim Ritual";
+function resumeOffer(){const r=S.resume,st=r&&STB[r.sid];if(!st||!playable(st)||!unlocked(st))return;const c=HOSTS[st.host];
+ const ov=h("div",{class:"modal mid"},h("div",{class:"panel center"},h("div",{style:"width:120px;margin:0 auto",html:wesen(st.host)}),h("h2",null,"Willkommen zurück"),h("p",null,`Du warst im ${c.portal} – ${resumeText(r)}.`),
+  h("div",{class:"row",style:"justify-content:center;margin-top:12px"},h("button",{class:"btn ghost",onclick:()=>ov.remove()},"Zur Karte"),h("button",{class:"btn gold",onclick:()=>{ov.remove();enterStation(st,S.resume)}},"✦ Weiter"))));
+ document.body.append(ov)}
 async function runPrologOnly(first){try{openScene("hermes","Prolog");await talk("hermes",first?PROLOG:PROLOG.slice(0,5));S.prolog=true;save();if(first){SCN.alive=false;SC.classList.remove("on");document.body.style.overflow="";SB.innerHTML="";SCN=null;enterStation(STATIONEN[0])}else closeScene()}catch(e){if(e!==ABORT)throw e}}
 
 /* =====================================================================

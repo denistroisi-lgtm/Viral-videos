@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0912">
+<title>PurpleSync Sternenlehre</title>
+<meta name="claude:search" content="Ein Lernspiel zur Astrologie im PurpleSync-Stil: Reise durch Themenfelder von Alpha bis Omega mit Wissen, Karteikarten, Bibliothek und Blitzspielen. Viele kurze Mini-Spiele (Tippen, Wischen, Rad drehen, Sternbild verbinden), vier Leben, steigendes Tempo und ein Boss am Ende jeder Stufe. Dunkler Sternenhimmel in Lila und Gold.">
+<style>
+/* Schrift: Cormorant Garamond (SIL Open Font License 1.1), eingebettet für Offline-Nutzung */
+@font-face{font-family:"CG";font-style:normal;font-weight:300 700;src:url(data:font/woff2;base64,{{FONT_REG}}) format("woff2")}
+@font-face{font-family:"CG";font-style:italic;font-weight:400;src:url(data:font/woff2;base64,{{FONT_IT}}) format("woff2")}
+:root{--gold:#c9a95c;--gold2:#e6cf8f;--lila:#8a72bf;--lila2:#654e98;--bg:#0d0912;--panel:rgba(20,13,30,.78);--txt:#ece6f3;--dim:rgba(236,230,243,.6);--ok:#86d6a6;--bad:#e4889a;
+--sym:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{color:var(--txt);font-family:"CG",Georgia,serif;font-size:19px;line-height:1.45;
+background:radial-gradient(ellipse at 50% 15%,#21163a 0%,#130c1e 50%,var(--bg) 100%) fixed;overflow-x:hidden;font-variant-numeric:lining-nums}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.sym{font-family:var(--sym);font-variant-emoji:text;font-weight:400}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px 96px;min-height:100%}
+header.top{text-align:center;padding:22px 0 4px}
+header.top img{width:270px;max-width:78%;display:block;margin:0 auto}
+header.top .ttl{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:.78em;margin-top:6px}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:.6em 0 .35em}
+h1{font-size:1.75em}h2{font-size:1.4em;color:var(--gold2)}h3{font-size:1.15em;color:var(--gold2)}
+p{margin:.45em 0}
+a{color:var(--gold2)}
+.panel{background:var(--panel);border:1px solid rgba(201,169,92,.28);border-radius:14px;padding:18px 18px;margin:14px 0;backdrop-filter:blur(5px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:inherit;font-size:.95em;color:var(--txt);background:rgba(138,114,191,.18);border:1px solid var(--gold);border-radius:999px;padding:.6em 1.3em;cursor:pointer;letter-spacing:.06em;text-decoration:none;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn.gold{background:linear-gradient(180deg,#d9bd76,#b8954a);color:#1a1022;font-weight:600;border-color:#f0dca0}
+.btn.ghost{background:transparent;border-color:rgba(236,230,243,.3)}
+.btn.small{font-size:.82em;padding:.45em 1em}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.muted{color:var(--dim)}
+.tag{display:inline-block;font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,92,.45);border-radius:999px;padding:.1em .7em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:.5em 0}
+th,td{text-align:left;padding:.35em .4em;border-bottom:1px solid rgba(236,230,243,.12);vertical-align:top}
+th{color:var(--gold);font-weight:600;font-size:.85em;letter-spacing:.05em}
+.tablewrap{overflow-x:auto}
+blockquote{margin:.6em 0;padding:.5em .9em;border-left:3px solid var(--gold);background:rgba(201,169,92,.08);border-radius:0 8px 8px 0}
+details{border-bottom:1px solid rgba(236,230,243,.12);padding:.3em 0}
+details summary{cursor:pointer;font-weight:600;color:var(--gold2);padding:.4em 0;list-style:none}
+details summary::before{content:"✦ ";color:var(--gold)}
+details[open] summary::before{content:"✧ "}
+
+/* Navigation unten */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(13,9,18,.97),rgba(13,9,18,.85));border-top:1px solid rgba(201,169,92,.25)}
+nav.bottom button{flex:1;max-width:170px;font:inherit;font-size:.8em;background:none;border:0;color:var(--dim);padding:6px 4px;border-radius:10px;cursor:pointer;letter-spacing:.06em}
+nav.bottom button b{display:block;font-size:1.35em;font-weight:400;line-height:1.1;color:var(--gold)}
+nav.bottom button.on{color:var(--txt);background:rgba(138,114,191,.18)}
+
+/* Reise-Karte */
+.journey{position:relative;margin:10px 0 0;padding:6px 0 0}
+.endmark{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:1.9em;justify-content:center;margin:4px 0}
+.endmark span{font-size:.38em;letter-spacing:.25em;text-transform:uppercase;color:var(--dim)}
+.path{position:relative;padding-left:0}
+.feld{position:relative;display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid rgba(201,169,92,.28);border-radius:16px;padding:14px 16px;margin:12px 0;cursor:pointer;transition:transform .15s}
+.feld:active{transform:scale(.98)}
+.feld .ico{flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.7em;background:radial-gradient(circle at 35% 30%,#9d86d6,#4b3778);box-shadow:0 0 18px rgba(138,114,191,.55);color:#fff}
+.feld.bald{opacity:.5;cursor:default}
+.feld.bald .ico{background:radial-gradient(circle at 35% 30%,#5a4d70,#2a2238);box-shadow:none}
+.feld .t{font-weight:600;font-size:1.12em}
+.feld .s{color:var(--dim);font-size:.85em}
+.bar{height:6px;border-radius:9px;background:rgba(236,230,243,.12);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lila),var(--gold));border-radius:9px}
+.connector{width:2px;height:16px;margin:-12px auto -12px;background:linear-gradient(var(--gold),transparent);opacity:.5}
+
+/* Stufen */
+.stufe{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin:10px 0;background:var(--panel);border:1px solid rgba(201,169,92,.25);cursor:pointer}
+.stufe .nr{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:1px solid var(--gold);color:var(--gold)}
+.stufe.done .nr{background:var(--gold);color:#1a1022}
+.stufe.locked{opacity:.45;cursor:default}
+.stufe .t{font-weight:600}
+.stufe .s{font-size:.82em;color:var(--dim)}
+.modes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.mode{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(138,114,191,.14);border:1px solid rgba(201,169,92,.35);cursor:pointer;font:inherit;color:inherit;text-align:left}
+.mode .mi{font-size:1.6em;width:42px;text-align:center;color:var(--gold)}
+.mode .mt{font-weight:600;font-size:1.08em}
+.mode .ms{font-size:.82em;color:var(--dim)}
+.mode.play{background:linear-gradient(135deg,rgba(201,169,92,.28),rgba(138,114,191,.25));border-color:var(--gold2)}
+.check{color:var(--ok);margin-left:auto;font-size:1.2em}
+
+/* Karteikarten */
+.cardwrap{perspective:1000px;margin:16px auto;max-width:420px}
+.fcard{position:relative;height:210px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.fcard.flip{transform:rotateY(180deg)}
+.fcard .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--gold);background:radial-gradient(circle at 50% 0%,#2c1f45,#150e21)}
+.fcard .back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 100%,#3a2a5c,#150e21)}
+.fcard .big{font-size:1.45em;font-weight:600}
+.fcard .hint{position:absolute;bottom:10px;font-size:.72em;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.boxes{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.boxes div{flex:1;max-width:120px;text-align:center;border:1px solid rgba(201,169,92,.35);border-radius:10px;padding:6px 4px;font-size:.8em}
+.boxes b{display:block;font-size:1.4em;color:var(--gold)}
+
+/* ===== Spiel ===== */
+#play{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,#2a1a48 0%,#130c1e 60%,#0a0710 100%);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#play.on{display:flex}
+.hud{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 6px;font-size:.95em}
+.lives{font-family:var(--sym);font-size:1.35em;letter-spacing:.12em;color:var(--gold)}
+.lives .lost{color:rgba(236,230,243,.18)}
+.dust{color:var(--gold2)}
+.hud .x{background:none;border:0;color:var(--dim);font:inherit;font-size:1.3em;cursor:pointer;padding:0 4px}
+.prompt{text-align:center;font-size:1.25em;font-weight:600;padding:2px 16px 4px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;flex:1;margin:0 10px;overflow:hidden}
+.timer{height:10px;margin:8px 16px calc(14px + env(safe-area-inset-bottom));border-radius:9px;background:rgba(236,230,243,.1);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f1d98f,var(--gold),#e08a5a);transform-origin:left;border-radius:9px}
+.inter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:3}
+.inter .verb{font-size:2.6em;font-weight:700;color:var(--gold2);letter-spacing:.04em;text-shadow:0 0 22px rgba(230,207,143,.45);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.inter .sub{font-size:1.2em;margin-top:8px;max-width:420px}
+.inter .num{font-size:.85em;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.inter .fast{font-size:2.1em;font-weight:700;color:#f3a26b;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.fb{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(10,7,16,.55);animation:fadein .15s}
+.fb .mark{font-size:4.2em;line-height:1;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.fb.ok .mark{color:var(--ok)}.fb.bad .mark{color:var(--bad)}
+.fb .why{margin-top:10px;font-size:1.1em;max-width:420px}
+@keyframes fadein{from{opacity:0}}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+
+/* Mini-Spiel-Elemente */
+.bub{position:absolute;min-width:86px;padding:.55em .9em;border-radius:999px;border:1px solid var(--gold);background:radial-gradient(circle at 35% 30%,rgba(157,134,214,.55),rgba(60,42,98,.85));color:var(--txt);font:inherit;font-size:1.05em;text-align:center;cursor:pointer;box-shadow:0 0 14px rgba(138,114,191,.45);animation:float 3s ease-in-out infinite;touch-action:none}
+.bub .sym{display:block;font-size:1.5em;line-height:1.1}
+@keyframes float{50%{transform:translateY(-8px)}}
+.bub.hit{background:radial-gradient(circle,#c9f2d6,#3f8c62);border-color:#c9f2d6}
+.bub.miss{background:radial-gradient(circle,#ffd0d8,#9a3d50)}
+.choices{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:10px}
+.choice{width:100%;max-width:420px;padding:.8em 1em;border-radius:14px;border:1px solid var(--gold);background:rgba(138,114,191,.2);color:var(--txt);font:inherit;font-size:1.05em;cursor:pointer}
+.choice.hit{background:rgba(134,214,166,.35);border-color:var(--ok)}
+.choice.miss{background:rgba(228,136,154,.35);border-color:var(--bad)}
+.statement{font-size:1.35em;font-weight:600;text-align:center;max-width:440px;padding:18px;border-radius:16px;border:1px solid rgba(201,169,92,.5);background:rgba(20,13,30,.8);animation:pop .35s}
+.tfbtns{display:flex;gap:18px;margin-top:22px}
+.tfbtns button{width:110px;height:110px;border-radius:50%;font-size:2.6em;border:2px solid;cursor:pointer;background:rgba(20,13,30,.8)}
+.tfbtns .t{color:var(--ok);border-color:var(--ok)}.tfbtns .f{color:var(--bad);border-color:var(--bad)}
+.scratch{position:relative;max-width:440px;width:100%;min-height:150px;border-radius:16px;overflow:hidden;border:1px solid var(--gold)}
+.scratch .statement{border:0;border-radius:0;min-height:150px;display:flex;align-items:center;justify-content:center;animation:none;max-width:none}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.faller{position:absolute;top:0;font:inherit;padding:.45em .8em;border-radius:12px;border:1px solid var(--gold);background:rgba(60,42,98,.92);font-size:1em;color:var(--txt);white-space:nowrap;cursor:pointer;touch-action:none}
+.faller .sym{font-size:1.3em}
+.faller.hit{background:#3f8c62;transition:opacity .3s,transform .3s;opacity:0;transform:scale(1.6)}
+.swipezone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.swcard{width:200px;min-height:150px;border-radius:18px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 0%,#3a2a5c,#160f24);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:1.25em;font-weight:600;touch-action:none;cursor:grab;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.swcard .sym{font-size:1.9em;font-weight:400}
+.swlab{position:absolute;font:inherit;padding:.5em .9em;border-radius:10px;border:1px dashed var(--gold);color:var(--gold2);font-size:.95em;background:rgba(20,13,30,.75);cursor:pointer;max-width:42%;text-align:center}
+.swlab.left{left:6px;bottom:10px}
+.swlab.right{right:6px;bottom:10px}
+.swlab.up{top:6px;left:50%;transform:translateX(-50%)}
+.wheel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.wheel svg{width:min(92vw,58vh,430px);height:auto;touch-action:none;overflow:visible}
+.wheel text{fill:var(--txt);font-family:var(--sym);dominant-baseline:central;text-anchor:middle;pointer-events:none}
+.wheel .lbl{font-family:"CG",Georgia,serif;font-size:7.5px;fill:var(--dim)}
+.pairs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:center;padding:6px}
+.pairs button{padding:.65em .5em;border-radius:12px;border:1px solid var(--gold);background:rgba(138,114,191,.2);color:var(--txt);font:inherit;font-size:.98em;cursor:pointer;min-height:58px}
+.pairs button.sel{background:rgba(201,169,92,.35);border-color:var(--gold2);box-shadow:0 0 14px rgba(230,207,143,.4)}
+.pairs button.gone{opacity:.15;pointer-events:none;border-color:var(--ok)}
+.order{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center;padding:10px}
+.order button{width:92px;height:92px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 35% 30%,rgba(157,134,214,.6),rgba(60,42,98,.9));color:var(--txt);font:inherit;font-size:.9em;cursor:pointer;position:relative}
+.order button .sym{display:block;font-size:1.8em;line-height:1.1}
+.order button.done{background:radial-gradient(circle,#c9f2d6,#3f8c62);opacity:.55}
+.order button i{position:absolute;top:-6px;right:-4px;font-style:normal;background:var(--gold);color:#1a1022;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:700;font-size:.85em}
+/* Boss */
+.boss{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:4px 6px}
+.boss .bhead{display:flex;align-items:center;gap:12px;width:100%;max-width:460px}
+.boss .sigil{width:64px;height:64px;flex:0 0 64px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boss .bname{font-weight:700;color:var(--gold2);font-size:1.15em}
+.boss .hp{height:12px;border-radius:9px;background:rgba(228,136,154,.2);overflow:hidden;margin-top:4px;border:1px solid rgba(228,136,154,.5)}
+.boss .hp i{display:block;height:100%;background:linear-gradient(90deg,#e4889a,#f3a26b);transition:width .4s}
+.boss .bq{margin:12px 0 4px;text-align:center;font-size:1.2em;font-weight:600;max-width:460px}
+.boss .bsent{margin:6px 0;text-align:center;font-size:1.15em;max-width:460px}
+.boss .bsent mark{background:rgba(201,169,92,.35);color:var(--txt);border-radius:6px;padding:0 .25em}
+.boss .bbody{position:relative;flex:1;width:100%}
+.endscreen{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(10,7,16,.95);animation:fadein .3s}
+.endscreen h2{font-size:2em;margin:.2em 0}
+.endscreen .row{justify-content:center;margin-top:18px}
+.burst{font-size:3.4em;color:var(--gold2);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size:13px;background:rgba(0,0,0,.35);color:var(--txt);border:1px solid rgba(201,169,92,.4);border-radius:10px;padding:8px}
+.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(10,7,16,.72);padding:20px;animation:fadein .15s}
+.modal .panel{max-width:380px;width:100%}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2a1d40;border:1px solid var(--gold);padding:.55em 1.1em;border-radius:999px;z-index:30;font-size:.92em;animation:fadein .2s}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="app"></div>
+<nav class="bottom" id="nav">
+  <button data-v="home"><b class="sym">✧</b>Reise</button>
+  <button data-v="bib"><b class="sym">☰</b>Bibliothek</button>
+  <button data-v="prog"><b class="sym">✦</b>Fortschritt</button>
+</nav>
+<div id="play">
+  <div class="hud"><span class="lives" id="lives"></span><span id="cnt" class="muted"></span><span class="dust" id="dust"></span><button class="x" id="quit" aria-label="Beenden">✕</button></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="stage" id="stage"></div>
+  <div class="timer"><i id="tbar"></i></div>
+</div>
+<script>
+"use strict";
+/* =====================================================================
+   PurpleSync Sternenlehre – Prototyp (Themenfeld Astrologie, Stufe 1–3)
+   Inhalte ausschließlich aus dem Auftrag, Abschnitt 5 (+ freigegebene
+   Stichworte 7.1). Tropischer Tierkreis, chaldäisches Prinzip.
+   ===================================================================== */
+const LOGO="data:image/png;base64,{{LOGO}}";
+const VS="︎";
+const $=(s,r=document)=>r.querySelector(s);
+function h(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,k)=>shuffle(a).slice(0,k);
+const symSpan=s=>h("span",{class:"sym"},s+VS);
+
+/* ---------------- Daten (Abschnitt 5) ---------------- */
+const ZEICHEN=[
+ {n:"Widder",s:"♈",el:"Feuer",q:"kardinal",p:"m",stil:"direkt, schnell"},
+ {n:"Stier",s:"♉",el:"Erde",q:"fix",p:"w",stil:"beständig, sinnlich"},
+ {n:"Zwillinge",s:"♊",el:"Luft",q:"veränderlich",p:"m",stil:"neugierig, vielseitig"},
+ {n:"Krebs",s:"♋",el:"Wasser",q:"kardinal",p:"w",stil:"fürsorglich, schützend"},
+ {n:"Löwe",s:"♌",el:"Feuer",q:"fix",p:"m",stil:"strahlend, selbstbewusst"},
+ {n:"Jungfrau",s:"♍",el:"Erde",q:"veränderlich",p:"w",stil:"genau, ordnend"},
+ {n:"Waage",s:"♎",el:"Luft",q:"kardinal",p:"m",stil:"abwägend, ausgleichend"},
+ {n:"Skorpion",s:"♏",el:"Wasser",q:"fix",p:"w",stil:"intensiv, tiefgehend"},
+ {n:"Schütze",s:"♐",el:"Feuer",q:"veränderlich",p:"m",stil:"weitblickend, begeisterungsfähig"},
+ {n:"Steinbock",s:"♑",el:"Erde",q:"kardinal",p:"w",stil:"diszipliniert, zielstrebig"},
+ {n:"Wassermann",s:"♒",el:"Luft",q:"fix",p:"m",stil:"eigenständig, unkonventionell"},
+ {n:"Fische",s:"♓",el:"Wasser",q:"veränderlich",p:"w",stil:"einfühlsam, verträumt"}];
+const Z=Object.fromEntries(ZEICHEN.map((z,i)=>[z.n,Object.assign(z,{i})]));
+const ELEMENTE=["Feuer","Erde","Luft","Wasser"];
+const QUAL={kardinal:{lang:"Kardinal (Anfang)",adj:"kardinale",pl:"kardinalen"},fix:{lang:"Fix (Halten)",adj:"fixe",pl:"fixen"},"veränderlich":{lang:"Veränderlich (Übergang)",adj:"veränderliche",pl:"veränderlichen"}};
+const POL={m:"männlich/aktiv",w:"weiblich/empfangend"};
+// Chaldäische Reihe: langsamster -> schnellster
+const PLANETEN=[
+ {n:"Saturn",s:"♄",bed:"Struktur, Grenze",dom:["Steinbock","Wassermann"],erh:"Waage"},
+ {n:"Jupiter",s:"♃",bed:"Wachstum, Sinn",dom:["Schütze","Fische"],erh:"Krebs"},
+ {n:"Mars",s:"♂",bed:"Tatkraft, Antrieb, Durchsetzung",dom:["Widder","Skorpion"],erh:"Steinbock"},
+ {n:"Sonne",s:"☉",bed:"Wille, Wesenskern",dom:["Löwe"],erh:"Widder"},
+ {n:"Venus",s:"♀",bed:"Liebe, Beziehung, Werte",dom:["Stier","Waage"],erh:"Fische"},
+ {n:"Merkur",s:"☿",bed:"Denken, Sprache",dom:["Zwillinge","Jungfrau"],erh:"Jungfrau"},
+ {n:"Mond",s:"☽",bed:"Gefühl, Bedürfnis",dom:["Krebs"],erh:"Stier"}];
+const P=Object.fromEntries(PLANETEN.map((p,i)=>[p.n,Object.assign(p,{ci:i})]));
+const opp=n=>ZEICHEN[(Z[n].i+6)%12].n;
+PLANETEN.forEach(p=>{p.exil=p.dom.map(opp);p.fall=opp(p.erh)});
+const herrscher=zn=>PLANETEN.find(p=>p.dom.includes(zn));
+const BAUSTEINE=[
+ {k:"Planet",frage:"was wirkt",detail:"Kraft/Funktion",bild:"der Schauspieler"},
+ {k:"Sternzeichen",frage:"wie es wirkt",detail:"Stil",bild:"das Kostüm"},
+ {k:"Haus",frage:"wo es wirkt",detail:"Lebensbereich",bild:"die Bühne"},
+ {k:"Aspekt",frage:"wie Planeten zueinander stehen",detail:"Winkel",bild:"der Dialog zwischen den Schauspielern"}];
+const HAEUSER=["Selbst, Auftreten","Besitz, Werte","Kommunikation, Geschwister, nahes Umfeld","Herkunft, Zuhause, Familie","Kreativität, Kinder, Freude, Spiel","Arbeit, Alltag","Partnerschaft","Gemeinsame Ressourcen, Wandlung","Weltbild, Reisen, höhere Bildung","Beruf, Öffentlichkeit","Freunde, Gruppen","Verborgenes, Rückzug"];
+const ASPEKTE=[["Konjunktion","0°","Verschmelzung"],["Sextil","60°","Chance"],["Quadrat","90°","Spannung"],["Trigon","120°","Fluss"],["Opposition","180°","Polarität"]];
+const zl=z=>z.s+VS+" "+z.n;           // "♈ Widder"
+const pl=p=>p.s+VS+" "+p.n;
+
+/* ---------------- Speicher ---------------- */
+const KEY="purplesync-sternenlehre-v1";
+const DEF={v:1,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,test:false,runs:0};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const enc=o=>"PS1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>{t=t.trim();if(!t.startsWith("PS1:"))throw 0;return JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))))};
+
+/* ---------------- Ton (eigene, einfache Klänge) ---------------- */
+let AC;
+function tone(fs,dur=.09,type="sine",vol=.12){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;fs.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur*1.8);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur*2);t+=dur})}catch(e){}}
+const sfx={ok:()=>tone([660,990]),bad:()=>tone([220,160],.14,"triangle",.16),tap:()=>tone([880],.04,"sine",.06),up:()=>tone([523,659,784,1047],.08),boss:()=>tone([196,233,196,147],.16,"sawtooth",.07),win:()=>tone([523,659,784,1047,1319],.1),over:()=>tone([392,330,262,196],.18,"triangle",.14)};
+
+/* ---------------- Sternenhimmel ---------------- */
+(function sky(){const c=$("#sky"),x=c.getContext("2d");let st=[],W,H;function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;st=Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.3+.3)*devicePixelRatio,p:Math.random()*6.28,s:.4+Math.random()*1.2}))}rs();addEventListener("resize",rs);
+function f(t){x.clearRect(0,0,W,H);for(const s of st){const a=.25+.6*(.5+.5*Math.sin(s.p+t*.001*s.s));x.globalAlpha=a;x.fillStyle=s.r>1.4*devicePixelRatio?"#e6cf8f":"#ece6f3";x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}if(!document.hidden)requestAnimationFrame(f);else setTimeout(()=>requestAnimationFrame(f),500)}requestAnimationFrame(f)})();
+
+/* =====================================================================
+   INHALT DER STUFEN
+   ===================================================================== */
+const tbl=(head,rows)=>`<div class="tablewrap"><table><tr>${head.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const sy=s=>`<span class="sym">${s}${VS}</span>`;
+
+const WISSEN={
+s1:`<h2>Die vier Bausteine</h2>
+<p>Jede Aussage in einem Horoskop setzt sich aus vier Bausteinen zusammen. Stell dir ein Theater vor:</p>
+${tbl(["Baustein","zeigt","Bild"],[
+ ["<b>Planet</b>","<i>was</i> wirkt (Kraft/Funktion)","der Schauspieler"],
+ ["<b>Sternzeichen</b>","<i>wie</i> es wirkt (Stil)","das Kostüm"],
+ ["<b>Haus</b>","<i>wo</i> es wirkt (Lebensbereich)","die Bühne"],
+ ["<b>Aspekt</b>","<i>wie Planeten zueinander stehen</i> (Winkel)","der Dialog zwischen den Schauspielern"]])}
+<blockquote>Merke: Schauspieler (Planet) im Kostüm (Zeichen) auf der Bühne (Haus) im Dialog (Aspekt).</blockquote>`,
+s2:`<h2>Tierkreiszeichen</h2>
+<p>Es gibt <b>12 Zeichen zu je 30°</b>. Sie sind gleich große Abschnitte der <b>Ekliptik</b> (scheinbare Sonnenbahn).</p>
+<p><b>Tropisch:</b> Die Einteilung beginnt am <b>Frühlingspunkt (0° Widder)</b>. Deshalb stimmen die Zeichen nicht mehr genau mit den sichtbaren Sternbildern überein.</p>
+<h3>Elemente</h3>
+${tbl(["Element","Zeichen"],ELEMENTE.map(e=>[`<b>${e}</b>`,ZEICHEN.filter(z=>z.el===e).map(z=>sy(z.s)+" "+z.n).join(", ")]))}
+<h3>Polarität</h3>
+<p>Feuer und Luft gelten als <b>männlich/aktiv</b>, Erde und Wasser als <b>weiblich/empfangend</b>.</p>
+<h3>Qualitäten (Modalitäten)</h3>
+${tbl(["Qualität","Zeichen"],Object.keys(QUAL).map(q=>[`<b>${QUAL[q].lang}</b>`,ZEICHEN.filter(z=>z.q===q).map(z=>sy(z.s)+" "+z.n).join(", ")]))}
+<h3>Stil der Zeichen (Stichworte)</h3>
+${tbl(["Zeichen","Stil"],ZEICHEN.map(z=>[sy(z.s)+" "+z.n,z.stil]))}`,
+s3:`<h2>Die sieben Planeten (chaldäisch)</h2>
+<p>Die <b>Chaldäische Reihe</b> vom langsamsten zum schnellsten Wandelstern:</p>
+<blockquote><b>${PLANETEN.map(p=>sy(p.s)+" "+p.n).join(" – ")}</b></blockquote>
+<p>Sonne und Mond zählen astrologisch zu den Planeten, weil früher alle „Wandelsterne“ so hießen.</p>
+${tbl(["Planet","Bedeutung","Domizil (Herrschaft)"],["Sonne","Mond","Merkur","Venus","Mars","Jupiter","Saturn"].map(n=>[sy(P[n].s)+" <b>"+n+"</b>",P[n].bed,P[n].dom.join(", ")]))}`};
+
+/* ---- Aussagen für Wahr/Falsch und Rubbeln ---- */
+function stmtS1(){const b=pick(BAUSTEINE),attr=pick(["frage","bild","detail"]),truth=Math.random()<.5;
+ let o=b;if(!truth)o=pick(BAUSTEINE.filter(x=>x!==b));const val=o[attr];
+ const text=attr==="frage"?`${b.k} zeigt, ${val}.`:attr==="bild"?`Bild für „${b.k}“: ${val}`:`${b.k} steht für: ${val}`;
+ return {text,truth,why:`${b.k}: ${b.frage} (${b.detail}), Bild: ${b.bild}.`}}
+const FIX2=[["Jedes Zeichen umfasst 30°.",true,"12 Zeichen zu je 30°."],["Es gibt 10 Tierkreiszeichen.",false,"Es sind 12 Zeichen zu je 30°."],["Der tropische Tierkreis beginnt am Frühlingspunkt (0° Widder).",true,"Tropisch: Beginn am Frühlingspunkt."],["Die tropischen Zeichen stimmen genau mit den sichtbaren Sternbildern überein.",false,"Weil die Einteilung am Frühlingspunkt beginnt, stimmen sie nicht mehr genau überein."],["Die Ekliptik ist die scheinbare Sonnenbahn.",true,"Ekliptik = scheinbare Sonnenbahn."],["Erde und Wasser gelten als männlich/aktiv.",false,"Erde und Wasser: weiblich/empfangend. Feuer und Luft: männlich/aktiv."],["Feuer und Luft gelten als männlich/aktiv.",true,"Feuer und Luft: männlich/aktiv."]];
+function stmtS2(){if(Math.random()<.3){const f=pick(FIX2);return {text:f[0],truth:f[1],why:f[2]}}
+ const z=pick(ZEICHEN),kind=pick(["el","q","p","stil"]),truth=Math.random()<.5;
+ if(kind==="el"){const e=truth?z.el:pick(ELEMENTE.filter(x=>x!==z.el));return {text:`${zl(z)} ist ein ${e}zeichen.`,truth,why:`${z.n} gehört zum Element ${z.el}.`}}
+ if(kind==="q"){const q=truth?z.q:pick(Object.keys(QUAL).filter(x=>x!==z.q));return {text:`${zl(z)} ist ${q}.`,truth,why:`${z.n}: ${QUAL[z.q].lang}.`}}
+ if(kind==="p"){const p=truth?z.p:(z.p==="m"?"w":"m");return {text:`${zl(z)} gilt als ${POL[p]}.`,truth,why:`${z.n} (${z.el}) gilt als ${POL[z.p]}.`}}
+ const o=truth?z:pick(ZEICHEN.filter(x=>x!==z));return {text:`Stil von ${z.n}: ${o.stil}`,truth,why:`${z.n}: ${z.stil}.`}}
+const FIX3=[["Saturn ist der langsamste Wandelstern der Chaldäischen Reihe.",true,"Die Reihe beginnt beim langsamsten: Saturn."],["Der Mond ist der langsamste Wandelstern.",false,"Der Mond ist der schnellste, Saturn der langsamste."],["Sonne und Mond zählen astrologisch zu den Planeten.",true,"Früher hießen alle Wandelsterne so."],["Die Chaldäische Reihe beginnt mit dem Mond.",false,"Sie beginnt mit Saturn (langsamster) und endet mit dem Mond (schnellster)."]];
+function stmtS3(){if(Math.random()<.3){const f=pick(FIX3);return {text:f[0],truth:f[1],why:f[2]}}
+ const p=pick(PLANETEN),truth=Math.random()<.5;
+ if(Math.random()<.5){const o=truth?p:pick(PLANETEN.filter(x=>x!==p));return {text:`${pl(p)} steht für „${o.bed}“.`,truth,why:`${p.n}: ${p.bed}.`}}
+ const z=truth?pick(p.dom):pick(ZEICHEN.filter(x=>!p.dom.includes(x.n))).n;return {text:`${pl(p)} herrscht über ${z}.`,truth,why:`Domizil von ${p.n}: ${p.dom.join(" und ")}.`}}
+
+/* ---- Mini-Spiel-Fabriken pro Stufe ---- */
+const tapOpts=(arr,correct,lab)=>shuffle(arr).map(x=>({label:lab?lab(x):x,ok:x===correct}));
+const G={ // jede Funktion liefert eine Mini-Spiel-Beschreibung
+ s1:[
+  ()=>{const b=pick(BAUSTEINE);return {type:"tap",prompt:`Welcher Baustein zeigt, ${b.frage}?`,opts:tapOpts(BAUSTEINE,b,x=>x.k),why:`${b.k}: ${b.frage}.`}},
+  ()=>{const b=pick(BAUSTEINE);return {type:"tap",prompt:`Bild: ${b.bild}. Welcher Baustein?`,opts:tapOpts(BAUSTEINE,b,x=>x.k),why:`${b.bild[0].toUpperCase()+b.bild.slice(1)} = ${b.k}.`}},
+  ()=>{const b=pick(BAUSTEINE);return {type:"tap",prompt:`Tippe das Bild für: ${b.k}`,opts:tapOpts(BAUSTEINE,b,x=>x.bild),why:`${b.k}: ${b.bild}.`}},
+  ()=>{const bs=sample(BAUSTEINE,3),a=pick(["bild","frage"]);return {type:"pairs",prompt:a==="bild"?"Verbinde Baustein und Bild!":"Verbinde Baustein und Frage!",pairs:bs.map(b=>[b.k,b[a]]),why:bs.map(b=>`${b.k} – ${b[a]}`).join(" · ")}},
+  ()=>({type:"tf",...stmtS1()}),
+  ()=>({type:"scratch",...stmtS1()}),
+  ()=>{const b=pick(BAUSTEINE),others=BAUSTEINE.filter(x=>x!==b).flatMap(x=>[x.frage,x.detail,x.bild]);return {type:"catch",prompt:`Schnapp dir alles zum ${b.k}!`,targets:[b.frage,b.detail,b.bild],others:sample(others,4),why:`${b.k}: ${b.frage} · ${b.detail} · ${b.bild}.`}},
+  ()=>{const [a,b]=sample(BAUSTEINE,2);const cards=sample([[a,"frage"],[a,"bild"],[a,"detail"],[b,"frage"],[b,"bild"],[b,"detail"]],2).map(([x,k])=>({label:x[k],dir:x===a?"left":"right"}));return {type:"swipe",prompt:`${a.k} oder ${b.k}?`,dirs:{left:a.k,right:b.k},cards,why:`${a.k}: ${a.frage}, ${a.bild}. ${b.k}: ${b.frage}, ${b.bild}.`}}],
+ s2:[
+  ()=>{const e=pick(ELEMENTE),z=pick(ZEICHEN.filter(x=>x.el===e)),o=sample(ZEICHEN.filter(x=>x.el!==e),3);return {type:"tap",prompt:`Tippe das ${e}zeichen!`,opts:shuffle([z,...o]).map(x=>({label:x.n,sym:x.s,ok:x===z})),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}},
+  ()=>{const q=pick(Object.keys(QUAL)),z=pick(ZEICHEN.filter(x=>x.q===q)),o=sample(ZEICHEN.filter(x=>x.q!==q),3);return {type:"tap",prompt:`Tippe das ${QUAL[q].adj} Zeichen!`,opts:shuffle([z,...o]).map(x=>({label:x.n,sym:x.s,ok:x===z})),why:`${QUAL[q].lang}: ${ZEICHEN.filter(x=>x.q===q).map(x=>x.n).join(", ")}.`}},
+  ()=>{const z=pick(ZEICHEN),o=sample(ZEICHEN.filter(x=>x!==z),3);return {type:"tap",prompt:`Welches Zeichen ist „${z.stil}“?`,opts:shuffle([z,...o]).map(x=>({label:x.n,sym:x.s,ok:x===z})),why:`${z.n}: ${z.stil}.`}},
+  ()=>pick([
+    {type:"tap",prompt:"Wie viele Grad umfasst ein Zeichen?",opts:shuffle([{label:"30°",ok:true},{label:"12°",ok:false},{label:"45°",ok:false},{label:"60°",ok:false}]),why:"12 Zeichen zu je 30°."},
+    {type:"tap",prompt:"Wo beginnt der tropische Tierkreis?",opts:shuffle([{label:"Frühlingspunkt (0° Widder)",ok:true},{label:"0° Löwe",ok:false},{label:"0° Steinbock",ok:false},{label:"0° Fische",ok:false}]),why:"Tropisch: Beginn am Frühlingspunkt (0° Widder)."},
+    {type:"tap",prompt:"Was ist die Ekliptik?",opts:shuffle([{label:"die scheinbare Sonnenbahn",ok:true},{label:"ein Lebensbereich",ok:false},{label:"der Winkel zwischen Planeten",ok:false},{label:"ein Sternbild",ok:false}]),why:"Ekliptik = scheinbare Sonnenbahn."}]),
+  ()=>{const e=pick(ELEMENTE);return {type:"catch",prompt:`Schnapp dir alle ${e}zeichen!`,targets:ZEICHEN.filter(x=>x.el===e).map(zl),others:sample(ZEICHEN.filter(x=>x.el!==e),4).map(zl),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}},
+  ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Männlich/aktiv oder weiblich/empfangend?",dirs:{left:"männlich/aktiv",right:"weiblich/empfangend"},cards:zs.map(z=>({label:z.n,sym:z.s,dir:z.p==="m"?"left":"right"})),why:"Feuer & Luft: männlich/aktiv · Erde & Wasser: weiblich/empfangend."}},
+  ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Welche Qualität?",dirs:{left:"kardinal",up:"fix",right:"veränderlich"},cards:zs.map(z=>({label:z.n,sym:z.s,dir:{kardinal:"left",fix:"up","veränderlich":"right"}[z.q]})),why:zs.map(z=>`${z.n}: ${z.q}`).join(" · ")}},
+  ()=>{const z=pick(ZEICHEN);return {type:"wheel",prompt:`Dreh das ${QUAL[z.q].adj} ${z.el}zeichen nach oben!`,targets:[z.n],why:`Das ${QUAL[z.q].adj} ${z.el}zeichen ist ${z.n}.`}},
+  ()=>({type:"wheel",prompt:"Dreh den Frühlingspunkt (0° Widder) nach oben!",targets:["Widder"],why:"Der Frühlingspunkt ist 0° Widder."}),
+  ()=>{if(Math.random()<.5){const e=pick(ELEMENTE);return {type:"star",prompt:`Verbinde alle ${e}zeichen!`,targets:ZEICHEN.filter(x=>x.el===e).map(x=>x.n),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}}
+        const q=pick(Object.keys(QUAL));return {type:"star",prompt:`Verbinde alle ${QUAL[q].pl} Zeichen!`,targets:ZEICHEN.filter(x=>x.q===q).map(x=>x.n),why:`${QUAL[q].lang}: ${ZEICHEN.filter(x=>x.q===q).map(x=>x.n).join(", ")}.`}},
+  ()=>{const zs=ELEMENTE.map(e=>pick(ZEICHEN.filter(x=>x.el===e)));const s=sample(zs,3);return {type:"pairs",prompt:"Verbinde Zeichen und Element!",pairs:s.map(z=>[zl(z),z.el]),why:s.map(z=>`${z.n} – ${z.el}`).join(" · ")}},
+  ()=>{const s=sample(ZEICHEN,3);return {type:"pairs",prompt:"Verbinde Zeichen und Stil!",pairs:s.map(z=>[zl(z),z.stil]),why:s.map(z=>`${z.n} – ${z.stil}`).join(" · ")}},
+  ()=>({type:"tf",...stmtS2()}),
+  ()=>({type:"scratch",...stmtS2()})],
+ s3:[
+  ()=>{const p=pick(PLANETEN),o=sample(PLANETEN.filter(x=>x!==p),3);return {type:"tap",prompt:`Wer steht für „${p.bed}“?`,opts:shuffle([p,...o]).map(x=>({label:x.n,sym:x.s,ok:x===p})),why:`${p.n}: ${p.bed}.`}},
+  ()=>{const z=pick(ZEICHEN),p=herrscher(z.n),o=sample(PLANETEN.filter(x=>x!==p),3);return {type:"tap",prompt:`Wer herrscht über ${zl(z)}?`,opts:shuffle([p,...o]).map(x=>({label:x.n,sym:x.s,ok:x===p})),why:`${z.n} ist Domizil von ${p.n}.`}},
+  ()=>{const r=rnd(3);if(r===0)return {type:"tap",prompt:"Wer ist der langsamste Wandelstern?",opts:shuffle(sample(PLANETEN.slice(1),3).concat(PLANETEN[0])).map(x=>({label:x.n,sym:x.s,ok:x.n==="Saturn"})),why:"Saturn: langsamster, Mond: schnellster."};
+        if(r===1)return {type:"tap",prompt:"Wer ist der schnellste Wandelstern?",opts:shuffle(sample(PLANETEN.slice(0,6),3).concat(PLANETEN[6])).map(x=>({label:x.n,sym:x.s,ok:x.n==="Mond"})),why:"Mond: schnellster, Saturn: langsamster."};
+        const i=rnd(6),nx=PLANETEN[i+1],o=sample(PLANETEN.filter(x=>x!==nx&&x!==PLANETEN[i]),3);return {type:"tap",prompt:`Wer folgt in der Chaldäischen Reihe auf ${PLANETEN[i].n}?`,opts:shuffle([nx,...o]).map(x=>({label:x.n,sym:x.s,ok:x===nx})),why:PLANETEN.map(x=>x.n).join(" – ")}},
+  ()=>({type:"tap",prompt:"Warum zählen Sonne und Mond zu den Planeten?",opts:shuffle([{label:"Früher hießen alle Wandelsterne so.",ok:true},{label:"Sie bewegen sich gar nicht.",ok:false},{label:"Sie herrschen über alle Zeichen.",ok:false},{label:"Sie sind Fixsterne.",ok:false}]),why:"Früher hießen alle Wandelsterne „Planeten“."}),
+  ()=>{const k=4+rnd(2),ps=sample(PLANETEN,k).sort((a,b)=>a.ci-b.ci);return {type:"order",prompt:"Tippe in Chaldäischer Reihe: langsam → schnell",items:ps,why:ps.map(x=>x.n).join(" – "),base:7}},
+  ()=>({type:"order",prompt:"Die ganze Chaldäische Reihe!",items:PLANETEN.slice(),why:PLANETEN.map(x=>x.n).join(" – "),base:11}),
+  ()=>{const s=sample(PLANETEN,3);return {type:"pairs",prompt:"Verbinde Planet und Bedeutung!",pairs:s.map(p=>[pl(p),p.bed]),why:s.map(p=>`${p.n} – ${p.bed}`).join(" · ")}},
+  ()=>{const s=sample(PLANETEN,3);return {type:"pairs",prompt:"Verbinde Planet und Domizil!",pairs:s.map(p=>[pl(p),pick(p.dom)]),why:s.map(p=>`${p.n} – ${p.dom.join("/")}`).join(" · ")}},
+  ()=>{const p=pick(PLANETEN);return {type:"wheel",prompt:p.dom.length>1?`Dreh ein Domizil von ${p.n} nach oben!`:`Dreh das Domizil von ${p.n} nach oben!`,targets:p.dom,why:`Domizil von ${p.n}: ${p.dom.join(" und ")}.`}},
+  ()=>{const p=pick(PLANETEN.filter(x=>x.dom.length>1));return {type:"star",prompt:`Verbinde die Domizile von ${p.n}!`,targets:p.dom,why:`Domizil von ${p.n}: ${p.dom.join(" und ")}.`}},
+  ()=>{const p=pick(PLANETEN.filter(x=>x.dom.length>1));return {type:"catch",prompt:`Schnapp dir die Domizile von ${p.n}!`,targets:p.dom.map(n=>zl(Z[n])),others:sample(ZEICHEN.filter(x=>!p.dom.includes(x.n)),4).map(zl),why:`Domizil von ${p.n}: ${p.dom.join(" und ")}.`}},
+  ()=>{const ps=sample(PLANETEN,2);return {type:"swipe",prompt:"Wer herrscht hier?",dirs:{left:pl(ps[0]),right:pl(ps[1])},cards:sample(ps.flatMap(p=>p.dom.map(d=>({label:d,sym:Z[d].s,dir:p===ps[0]?"left":"right"}))),2),why:ps.map(p=>`${p.n}: ${p.dom.join("/")}`).join(" · ")}},
+  ()=>({type:"tf",...stmtS3()}),
+  ()=>({type:"scratch",...stmtS3()})]};
+
+/* ---- Boss-Spiele ---- */
+const BOSS={
+ s1:{name:"Der Regisseur",sub:"Ordne jedes Wort seinem Baustein zu!",time:40,make(){
+   const p=pick(PLANETEN),z=pick(ZEICHEN),hs=1+rnd(12),a=pick(ASPEKTE),p2=pick(PLANETEN.filter(x=>x!==p));
+   const parts=[[p.n,"Planet"],[z.n,"Sternzeichen"],[hs+". Haus","Haus"],[a[0],"Aspekt"]];
+   const art={Konjunktion:"in",Opposition:"in"}[a[0]]||"im";const sent=`${p.n} in ${z.n} im ${hs}. Haus, ${art} ${a[0]} zu ${p2.n}`;
+   const steps=shuffle(parts).map(([w,k])=>({sent,mark:w,q:`„${w}“ ist welcher Baustein?`,opts:shuffle(BAUSTEINE).map(b=>({label:b.k,ok:b.k===k})),why:`${w} = ${k}`}));
+   const b=pick(BAUSTEINE),w=parts.find(x=>x[1]===b.k)[0];
+   steps.push({sent,mark:w,q:`Was zeigt „${w}“ hier?`,opts:shuffle(BAUSTEINE).map(x=>({label:x.frage,ok:x===b})),why:`${b.k}: ${b.frage}`});
+   steps.push({sent,mark:w,q:`Welches Bild passt zu „${w}“?`,opts:shuffle(BAUSTEINE).map(x=>({label:x.bild,ok:x===b})),why:`${b.k}: ${b.bild}`});
+   return steps}},
+ s2:{name:"Die Tierkreis-Sphinx",sub:"Erstelle zwei Steckbriefe!",time:45,make(){
+   return sample(ZEICHEN,2).flatMap(z=>[
+    {sent:zl(z),q:"Welches Element?",opts:ELEMENTE.map(e=>({label:e,ok:e===z.el})),why:`${z.n}: ${z.el}`},
+    {sent:zl(z),q:"Welche Qualität?",opts:Object.keys(QUAL).map(q=>({label:QUAL[q].lang,ok:q===z.q})),why:`${z.n}: ${z.q}`},
+    {sent:zl(z),q:"Welche Polarität?",opts:["m","w"].map(p=>({label:POL[p],ok:p===z.p})),why:`${z.n}: ${POL[z.p]}`},
+    {sent:zl(z),q:"Welcher Stil?",opts:shuffle([z,...sample(ZEICHEN.filter(x=>x!==z),3)]).map(x=>({label:x.stil,ok:x===z})),why:`${z.n}: ${z.stil}`}])}},
+ s3:{name:"Der Hüter der Sphären",sub:"Steig die Chaldäische Leiter hinauf!",time:55,make(){
+   const steps=[{order:true,q:"Tippe die Chaldäische Reihe: langsam → schnell",items:PLANETEN.slice()}];
+   sample(PLANETEN,3).forEach(p=>{
+    const d=pick(p.dom);steps.push({sent:pl(p),q:"Welches Domizil?",opts:shuffle([d,...sample(ZEICHEN.filter(x=>!p.dom.includes(x.n)).map(x=>x.n),3)]).map(x=>({label:x,ok:x===d})),why:`${p.n}: ${p.dom.join(" und ")}`});
+    steps.push({sent:pl(p),q:"Welche Bedeutung?",opts:shuffle([p,...sample(PLANETEN.filter(x=>x!==p),3)]).map(x=>({label:x.bed,ok:x===p})),why:`${p.n}: ${p.bed}`})});
+   return steps}}};
+
+/* ---- Karteikarten ---- */
+const KARTEN={
+ s1:[...BAUSTEINE.map(b=>({id:"s1-"+b.k,f:b.k,b:`${b.frage[0].toUpperCase()+b.frage.slice(1)} (${b.detail})<br><i>Bild: ${b.bild}</i>`})),
+     ...BAUSTEINE.map(b=>({id:"s1-bild-"+b.k,f:`Bild: ${b.bild}`,b:b.k}))],
+ s2:[...ZEICHEN.map(z=>({id:"s2-"+z.n,f:`${sy(z.s)}<br>${z.n}`,b:`${z.el} · ${QUAL[z.q].lang}<br>${POL[z.p]}<br><i>${z.stil}</i>`})),
+     ...ELEMENTE.map(e=>({id:"s2-el-"+e,f:`Element ${e}`,b:ZEICHEN.filter(z=>z.el===e).map(z=>z.n).join(", ")})),
+     ...Object.keys(QUAL).map(q=>({id:"s2-q-"+q,f:QUAL[q].lang,b:ZEICHEN.filter(z=>z.q===q).map(z=>z.n).join(", ")})),
+     {id:"s2-pol",f:"Polarität",b:"Feuer und Luft: männlich/aktiv<br>Erde und Wasser: weiblich/empfangend"},
+     {id:"s2-trop",f:"tropisch",b:"Die Einteilung beginnt am Frühlingspunkt (0° Widder). Deshalb stimmen die Zeichen nicht mehr genau mit den sichtbaren Sternbildern überein."},
+     {id:"s2-ekl",f:"Ekliptik",b:"scheinbare Sonnenbahn"},
+     {id:"s2-30",f:"Wie viele Zeichen, wie viel Grad?",b:"12 Zeichen zu je 30°"}],
+ s3:[...PLANETEN.map(p=>({id:"s3-bed-"+p.n,f:`${sy(p.s)}<br>${p.n}: Bedeutung?`,b:p.bed})),
+     ...PLANETEN.map(p=>({id:"s3-dom-"+p.n,f:`${sy(p.s)}<br>${p.n}: Domizil?`,b:p.dom.join(", ")})),
+     {id:"s3-chal",f:"Chaldäische Reihe",b:"vom langsamsten zum schnellsten Wandelstern:<br>"+PLANETEN.map(p=>p.n).join(" – ")},
+     {id:"s3-sm",f:"Warum zählen Sonne und Mond zu den Planeten?",b:"Weil früher alle „Wandelsterne“ so hießen."}]};
+
+/* ---- Struktur: Themenfelder und Stufen ---- */
+const STUFEN=[
+ {id:"s1",nr:1,t:"Die vier Bausteine",s:"Planet · Zeichen · Haus · Aspekt"},
+ {id:"s2",nr:2,t:"Tierkreiszeichen",s:"Elemente · Polarität · Qualitäten · Stil"},
+ {id:"s3",nr:3,t:"Die sieben Planeten",s:"Chaldäische Reihe · Bedeutung · Domizil"},
+ {id:"s4",nr:4,t:"Würden",s:"Domizil · Exil · Erhöhung · Fall",bald:true},
+ {id:"s5",nr:5,t:"Häuser",s:"Lebensbereiche · Achsen",bald:true},
+ {id:"s6",nr:6,t:"Aspekte",s:"Winkel · Orbis · Rechenweg",bald:true},
+ {id:"s7",nr:7,t:"Horoskop lesen",s:"Grundformel · Reihenfolge",bald:true},
+ {id:"s8",nr:8,t:"Übungen",s:"Lesarten",bald:true}];
+const FELDER=[
+ {id:"astro",t:"Astrologie",s:"Die Grundlagen des Himmels",ico:"♈"},
+ {id:"licht",t:"Lichtlehre",s:"Astro-logia (Logos)",ico:"☉",bald:true},
+ {id:"syn",t:"Syncrota-Rad",s:"Die 18 Ringe",ico:"✺",bald:true},
+ {id:"sab",t:"Sabian-Symbole & Kristalle",s:"360 Grade",ico:"◈",bald:true},
+ {id:"atom",t:"Atomic Language",s:"Wort · Laut · Zahl",ico:"ℵ",bald:true}];
+const playable=st=>!st.bald;
+const unlocked=st=>S.test||st.nr===1||!!S.bossWon["s"+(st.nr-1)];
+
+/* =====================================================================
+   OBERFLÄCHE
+   ===================================================================== */
+const app=$("#app");let view="home";
+function ask(msg,yes){return new Promise(r=>{const close=v=>{ov.remove();r(v)};const ov=h("div",{class:"modal"},h("div",{class:"panel center"},h("p",{style:"font-size:1.1em"},msg),h("div",{class:"row",style:"justify-content:center;margin-top:12px"},h("button",{class:"btn ghost",onclick:()=>close(false)},"Abbrechen"),h("button",{class:"btn gold",onclick:()=>close(true)},yes))));document.body.append(ov)})}
+function toast(t){const e=h("div",{class:"toast"},t);document.body.append(e);setTimeout(()=>e.remove(),2200)}
+function header(){return h("header",{class:"top"},h("img",{src:LOGO,alt:"PurpleSync"}),h("div",{class:"ttl"},"Sternenlehre"))}
+function go(v,arg){view=v;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v!=="bib"&&v!=="prog"&&b.dataset.v==="home")));app.innerHTML="";app.append(header());(VIEWS[v]||VIEWS.home)(arg);scrollTo(0,0)}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+const fortschrittAstro=()=>STUFEN.filter(s=>S.bossWon[s.id]).length;
+
+const VIEWS={
+ home(){
+  app.append(h("p",{class:"center muted",style:"margin-top:4px"},"Deine Reise durch den Kosmos, von α bis Ω."));
+  const next=STUFEN.find(s=>playable(s)&&unlocked(s)&&!S.bossWon[s.id]);
+  app.append(h("div",{class:"center",style:"margin:10px 0 4px"},next?h("button",{class:"btn gold",onclick:()=>go("stufe",next)},"✦ Weiter: Stufe "+next.nr+" · "+next.t):h("button",{class:"btn gold",onclick:()=>go("feld")},"✦ Alle Prototyp-Stufen geschafft – Rekorde jagen")));
+  const j=h("div",{class:"journey"});
+  j.append(h("div",{class:"endmark"},"α",h("span",null,"Anfang")));
+  FELDER.forEach((f,i)=>{if(i)j.append(h("div",{class:"connector"}));
+   const done=f.id==="astro"?fortschrittAstro():0,tot=f.id==="astro"?STUFEN.length:0;
+   j.append(h("div",{class:"feld"+(f.bald?" bald":""),onclick:()=>f.bald?toast("Dieses Themenfeld folgt, sobald die Quellen da sind."):go("feld",f)},
+    h("div",{class:"ico sym"},f.ico+VS),
+    h("div",{style:"flex:1"},h("div",{class:"t"},f.t),h("div",{class:"s"},f.bald?"folgt · "+f.s:f.s),
+      f.bald?null:h("div",{class:"bar"},h("i",{style:`width:${tot?Math.round(done/tot*100):0}%`})))))});
+  j.append(h("div",{class:"connector"}));
+  j.append(h("div",{class:"feld bald"},h("div",{class:"ico"},"…"),h("div",null,h("div",{class:"t"},"Weitere Felder der Prisca Theologia"),h("div",{class:"s"},"folgen"))));
+  j.append(h("div",{class:"endmark"},"Ω",h("span",null,"Vollendung")));
+  app.append(j);
+  app.append(h("p",{class:"center muted",style:"font-size:.85em"},"Sternenstaub gesamt: ",h("b",{style:"color:var(--gold2)"},String(S.dust))," ✦"));
+ },
+ feld(){
+  app.append(h("h1",{class:"center"},"Astrologie"),h("p",{class:"center muted"},"Tropischer Tierkreis · chaldäisches Prinzip"));
+  STUFEN.forEach(st=>{const ok=playable(st)&&unlocked(st);
+   app.append(h("div",{class:"stufe"+(S.bossWon[st.id]?" done":"")+(ok?"":" locked"),onclick:()=>{if(st.bald)toast("Diese Stufe ist im Prototyp noch nicht gebaut.");else if(!ok)toast("Schaffe zuerst den Boss von Stufe "+(st.nr-1)+".");else go("stufe",st)}},
+    h("div",{class:"nr"},S.bossWon[st.id]?"✓":String(st.nr)),
+    h("div",{style:"flex:1"},h("div",{class:"t"},st.t),h("div",{class:"s"},st.bald?"folgt · "+st.s:(!ok?"🔒 gesperrt · ":"")+st.s)),
+    S.best[st.id]?h("div",{class:"muted",style:"font-size:.8em;text-align:right"},"Rekord",h("br"),String(S.best[st.id])):null))});
+ },
+ stufe(st){
+  app.append(h("div",{class:"row",style:"justify-content:space-between"},h("button",{class:"btn small ghost",onclick:()=>go("feld")},"← Astrologie"),h("span",{class:"tag"},"Stufe "+st.nr)));
+  app.append(h("h1",null,st.t),h("p",{class:"muted"},st.s));
+  const m=h("div",{class:"modes"});
+  const mode=(ic,t,s,fn,cls,done)=>h("button",{class:"mode "+(cls||""),onclick:fn},h("span",{class:"mi sym"},ic),h("span",null,h("div",{class:"mt"},t),h("div",{class:"ms"},s)),done?h("span",{class:"check"},"✓"):null);
+  m.append(mode("❶","Wissen","Lies, worum es geht.",()=>go("wissen",st),"",S.read[st.id]));
+  m.append(mode("❷","Blitzspiel","12 Blitzspiele + Boss · 4 Leben",()=>startRun(st),"play",S.bossWon[st.id]));
+  m.append(mode("❸","Karteikarten","Karteikasten: neu · unsicher · gewusst",()=>go("karten",st),""));
+  app.append(m);
+  if(S.best[st.id])app.append(h("p",{class:"center muted"},"Dein Rekord: "+S.best[st.id]+" ✦"));
+ },
+ wissen(st){
+  app.append(h("button",{class:"btn small ghost",onclick:()=>go("stufe",st)},"← Stufe "+st.nr));
+  app.append(h("div",{class:"panel",html:WISSEN[st.id]}));
+  app.append(h("div",{class:"center"},h("button",{class:"btn gold",onclick:()=>{S.read[st.id]=true;save();startRun(st)}},"Gelesen – jetzt spielen ✦")));
+ },
+ karten(st){karten(st)},
+ bib(){bibliothek()},
+ prog(){fortschritt()}};
+
+/* ---------------- Karteikasten ---------------- */
+function karten(st){
+ app.append(h("button",{class:"btn small ghost",onclick:()=>go("stufe",st)},"← Stufe "+st.nr));
+ app.append(h("h1",null,"Karteikarten"),h("p",{class:"muted"},st.t+" · Tippe die Karte zum Umdrehen."));
+ const all=KARTEN[st.id];const box=c=>S.cards[c.id]||1;
+ const boxes=h("div",{class:"boxes"});
+ const drawBoxes=()=>{boxes.innerHTML="";[["neu",1],["unsicher",2],["gewusst",3]].forEach(([l,b])=>boxes.append(h("div",null,h("b",null,String(all.filter(c=>box(c)===b).length)),l)))};
+ drawBoxes();app.append(boxes);
+ let q=shuffle(all.filter(c=>box(c)<3)).concat(shuffle(all.filter(c=>box(c)===3)).filter(()=>Math.random()<1/3));
+ if(!q.length)q=shuffle(all);
+ const again={};const area=h("div");app.append(area);
+ function show(){area.innerHTML="";
+  if(!q.length){area.append(h("div",{class:"panel center"},h("div",{class:"burst"},"✦"),h("h2",null,"Runde geschafft!"),h("p",null,"Karten, die du nicht wusstest, kommen beim nächsten Mal öfter wieder."),h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn",onclick:()=>go("karten",st)},"Noch eine Runde"),h("button",{class:"btn gold",onclick:()=>startRun(st)},"Blitzspiel ✦"))));return}
+  const c=q[0];const card=h("div",{class:"fcard"},h("div",{class:"side front"},h("div",{class:"big",html:c.f}),h("div",{class:"hint"},"antippen")),h("div",{class:"side back"},h("div",{style:"font-size:1.15em",html:c.b})));
+  const btns=h("div",{class:"row",style:"justify-content:center;visibility:hidden;margin-top:6px"},
+   h("button",{class:"btn",style:"border-color:var(--bad)",onclick:()=>{S.cards[c.id]=1;save();q.shift();again[c.id]=(again[c.id]||0)+1;if(again[c.id]<=2)q.splice(Math.min(q.length,3),0,c);drawBoxes();sfx.bad();show()}},"✗ Nicht gewusst"),
+   h("button",{class:"btn",style:"border-color:var(--ok)",onclick:()=>{S.cards[c.id]=Math.min(3,box(c)+1);save();q.shift();drawBoxes();sfx.ok();show()}},"✓ Gewusst"));
+  card.onclick=()=>{card.classList.toggle("flip");btns.style.visibility="visible";sfx.tap()};
+  area.append(h("p",{class:"center muted",style:"font-size:.85em"},"Noch "+q.length+" Karte(n)"),h("div",{class:"cardwrap"},card),btns)}
+ show()}
+
+/* ---------------- Bibliothek ---------------- */
+function bibliothek(){
+ app.append(h("h1",{class:"center"},"Bibliothek"),h("p",{class:"center muted"},"Alles zum Nachschlagen · tropisch · chaldäisch"));
+ const sec=(t,html,open)=>h("details",open?{open:true}:null,h("summary",null,t),h("div",{html}));
+ const p=h("div",{class:"panel"});
+ p.append(sec("Die vier Bausteine",WISSEN.s1.replace(/<h2>.*?<\/h2>/,"")));
+ p.append(sec("Tierkreiszeichen",tbl(["","Zeichen","Element","Qualität","Polarität","Stil","Herrscher"],ZEICHEN.map(z=>[sy(z.s),z.n,z.el,z.q,z.p==="m"?"m/aktiv":"w/empf.",z.stil,herrscher(z.n).n]))+`<p>12 Zeichen zu je 30° · Ekliptik = scheinbare Sonnenbahn · <b>tropisch</b>: Beginn am Frühlingspunkt (0° Widder), deshalb nicht mehr deckungsgleich mit den sichtbaren Sternbildern.</p>`));
+ p.append(sec("Planeten & Würden",`<p>Chaldäische Reihe (langsam → schnell): <b>${PLANETEN.map(x=>x.n).join(" – ")}</b></p>`+tbl(["","Planet","Bedeutung","Domizil","Erhöhung","Exil","Fall"],["Sonne","Mond","Merkur","Venus","Mars","Jupiter","Saturn"].map(n=>{const x=P[n];return [sy(x.s),n,x.bed,x.dom.join(", "),x.erh,x.exil.join(", "),x.fall]}))+
+  `<p><b>Domizil:</b> Der Planet steht im eigenen Zeichen. <b>Exil:</b> im Zeichen gegenüber seinem Domizil. <b>Erhöhung:</b> siehe Tabelle. <b>Fall:</b> im Zeichen gegenüber seiner Erhöhung.</p><blockquote>Besonderheit: <b>Merkur in Jungfrau</b> ist Domizil <i>und</i> Erhöhung zugleich. <b>Merkur in Fische</b> ist Exil <i>und</i> Fall zugleich.</blockquote>`));
+ p.append(sec("Häuser",`<p>12 Häuser = Einteilung des Himmels vom eigenen Standort aus in Lebensbereiche. Sie werden aus <b>Geburtszeit und Geburtsort</b> berechnet, weil sich die Erde dreht. Zwei Menschen, die am selben Tag geboren sind, haben fast dieselben Zeichenstände, aber andere Häuser. Ohne Geburtszeit sind Häuser und Aszendent nicht bestimmbar.</p>`+tbl(["Haus","Lebensbereich"],HAEUSER.map((x,i)=>[(i+1)+".",x]))+`<p><b>Achsen:</b> AC (Aszendent) = Spitze 1. Haus · IC = Spitze 4. Haus · DC = Spitze 7. Haus · MC = Spitze 10. Haus</p>`));
+ p.append(sec("Aspekte",tbl(["Aspekt","Winkel","Bedeutung"],ASPEKTE)+`<p>Trigon und Sextil: Die Kräfte arbeiten zusammen. Quadrat und Opposition: Die Kräfte reiben sich.</p><p><b>Orbis</b> = erlaubte Abweichung vom exakten Winkel, je nach Aspekt und Schule meist etwa 3–8°.</p><p><b>Rechenweg:</b> Zeichen weiterzählen × 30°. Beispiel: 10° Widder bis 10° Löwe = 4 Zeichen = 120° = Trigon. Trigone verbinden meist Zeichen desselben Elements.</p>`));
+ p.append(sec("Horoskop lesen",`<blockquote>[Planet] wirkt [Zeichen-Art] im Bereich [Haus]</blockquote><p>Beispiel: <i>Venus in Stier im 7. Haus</i> bedeutet, dass Liebe und Werte sich beständig und sinnlich zeigen, vor allem in Partnerschaften.</p><ol><li>Big Three: Sonne, Mond, Aszendent</li><li>Chartherrscher: der Herrscher des Aszendenten-Zeichens. Wo steht er nach Zeichen und Haus? (Beispiel: AC Jungfrau → Chartherrscher Merkur)</li><li>Jeden Planeten einzeln mit der Formel lesen</li><li>Aspekte: die engsten zuerst (kleinster Orbis)</li><li>Würden: Steht der Planet stark (Domizil, Erhöhung) oder geschwächt (Exil, Fall)?</li><li>Gesamtbild: Welche Elemente überwiegen? Welche Häuser sind voll und welche leer?</li></ol><p><b>Benötigt:</b> Geburtsdatum, genaue Geburtszeit, Geburtsort.</p>`));
+ p.append(sec("Fachbegriffe",tbl(["Begriff","Erklärung"],[["tropisch","Tierkreis-Einteilung ab dem Frühlingspunkt (0° Widder)"],["Ekliptik","scheinbare Sonnenbahn"],["Chaldäische Reihe","Saturn – Jupiter – Mars – Sonne – Venus – Merkur – Mond (langsam → schnell)"],["Wandelsterne","alter Name aller Planeten, auch Sonne und Mond"],["Domizil","Planet im eigenen Zeichen"],["Exil","Planet im Zeichen gegenüber seinem Domizil"],["Erhöhung","Sonne Widder, Mond Stier, Merkur Jungfrau, Venus Fische, Mars Steinbock, Jupiter Krebs, Saturn Waage"],["Fall","Planet im Zeichen gegenüber seiner Erhöhung"],["Orbis","erlaubte Abweichung vom exakten Winkel, meist etwa 3–8°"],["Chartherrscher","Herrscher des Aszendenten-Zeichens"],["AC / IC / DC / MC","Spitzen des 1. / 4. / 7. / 10. Hauses"]])));
+ p.append(sec("Zusatz: moderne Planeten",`<p><i>Nicht Teil der sieben klassischen (chaldäischen) Planeten. Nur zur Information.</i></p>`+tbl(["","Planet","Zeichenaufenthalt (ca.)"],[["♅","Uranus","7 Jahre"],["♆","Neptun","14 Jahre"],["♇","Pluto","12–31 Jahre"]].map(r=>[sy(r[0]),r[1],r[2]]))+`<p class="muted" style="font-size:.85em">Quelle: Foliensatz „Astro-logia (Logos)“.</p>`));
+ p.append(sec("Syncretisten-Wissen",`<p class="muted">Lichtlehre, Syncrota-Rad, Sabian-Symbole & Kristalle, Atomic Language folgen in den nächsten Schritten.</p>`));
+ app.append(p)}
+
+/* ---------------- Fortschritt ---------------- */
+function fortschritt(){
+ app.append(h("h1",{class:"center"},"Dein Fortschritt"));
+ const p=h("div",{class:"panel"});
+ p.append(h("p",null,"Sternenstaub gesamt: ",h("b",{style:"color:var(--gold2)"},String(S.dust)," ✦")),h("p",null,"Gespielte Runden: "+S.runs));
+ p.append(h("div",{html:tbl(["Stufe","Boss","Rekord","Karten gewusst"],STUFEN.filter(playable).map(st=>[st.nr+". "+st.t,S.bossWon[st.id]?"✓":"–",S.best[st.id]||"–",KARTEN[st.id].filter(c=>S.cards[c.id]===3).length+" / "+KARTEN[st.id].length]))}));
+ app.append(p);
+ const e=h("div",{class:"panel"});
+ e.append(h("h3",null,"Lernstand sichern"),h("p",{class:"muted",style:"font-size:.88em"},"Dein Fortschritt wird in diesem Browser gespeichert. Mit dem Code kannst du ihn auf ein anderes Gerät übertragen oder sichern."));
+ const ta=h("textarea",{placeholder:"Hier erscheint dein Code – oder füge einen Code zum Laden ein."});
+ e.append(ta,h("div",{class:"row",style:"margin-top:8px"},
+  h("button",{class:"btn small",onclick:()=>{ta.value=enc(S);ta.select();const fb=()=>toast("Code erstellt – bitte kopieren");try{navigator.clipboard.writeText(ta.value).then(()=>toast("Code kopiert ✦"),fb)}catch(x){fb()}}},"Code erstellen"),
+  h("button",{class:"btn small",onclick:()=>{try{const o=dec(ta.value);S=Object.assign({},DEF,o);save();toast("Lernstand geladen ✦");go("prog")}catch(x){toast("Dieser Code ist ungültig.")}}},"Code laden")));
+ app.append(e);
+ const s=h("div",{class:"panel"});
+ s.append(h("h3",null,"Einstellungen"));
+ s.append(h("div",{class:"row"},h("button",{class:"btn small",onclick:()=>{S.sound=!S.sound;save();go("prog")}},S.sound?"🔊 Ton an":"🔈 Ton aus")));
+ s.append(h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn small ghost",onclick:()=>{S.test=!S.test;save();go("prog")}},S.test?"Testmodus an (alle Stufen offen)":"Testmodus aus"),h("span",{class:"muted",style:"font-size:.8em"},"nur im Prototyp")));
+ s.append(h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn small ghost",style:"border-color:var(--bad)",onclick:async()=>{if(await ask("Wirklich den gesamten Lernstand löschen?","Löschen")){S=Object.assign({},DEF);save();go("prog")}}},"Lernstand zurücksetzen")));
+ app.append(s)}
+
+/* =====================================================================
+   SPIEL-ENGINE (Blitzspiele)
+   ===================================================================== */
+const play=$("#play"),stage=$("#stage"),promptEl=$("#prompt"),tbar=$("#tbar");
+const GAMES_PER_RUN=12,LIVES=4;
+const VERB={tap:"Tippen!",tf:"Wahr oder falsch?",scratch:"Rubbeln!",catch:"Schnappen!",swipe:"Wischen!",wheel:"Drehen!",star:"Verbinden!",order:"Der Reihe nach!",pairs:"Paare!"};
+const BASE={tap:5,tf:4.5,scratch:7,catch:8,swipe:5.5,wheel:8,star:7,pairs:7.5};
+let R=null,lastStufe=null; // aktuelle Runde
+let timerRAF=0,timeoutFn=null;
+
+function hud(){$("#lives").innerHTML="";for(let i=0;i<LIVES;i++)$("#lives").append(h("span",{class:i<R.lives?"":"lost"},"✦"+VS));$("#dust").textContent=R.dust+" ✦";$("#cnt").textContent=R.boss?"BOSS":(R.n+"/"+GAMES_PER_RUN)}
+function startTimer(sec,onEnd){stopTimer();const t0=performance.now(),d=sec*1000;tbar.style.transform="scaleX(1)";
+ const f=t=>{const k=1-(t-t0)/d;tbar.style.transform=`scaleX(${Math.max(0,k)})`;if(k<=0){stopTimer();onEnd()}else timerRAF=requestAnimationFrame(f)};timerRAF=requestAnimationFrame(f)}
+function stopTimer(){cancelAnimationFrame(timerRAF);timerRAF=0}
+const later=(fn,ms)=>{const id=setTimeout(()=>{if(R&&R.alive)fn()},ms);R.timeouts.push(id)};
+
+function startRun(st){lastStufe=st;
+ R={st,lives:LIVES,n:0,speed:1,dust:0,boss:false,alive:true,timeouts:[],last:null};
+ play.classList.add("on");document.body.style.overflow="hidden";hud();promptEl.textContent="";stage.innerHTML="";
+ const intro=h("div",{class:"inter"},h("div",{class:"num"},"Stufe "+st.nr+" · "+st.t),h("div",{class:"verb"},"Bereit?"),h("div",{class:"sub"},"12 Blitzspiele, dann der Boss. Du hast 4 Leben."),h("button",{class:"btn gold",style:"margin-top:22px",onclick:()=>{sfx.up();nextGame()}},"Los geht’s ✦"));
+ stage.append(intro)}
+function endRun(){if(!R)return;R.alive=false;R.timeouts.forEach(clearTimeout);stopTimer();if(R.cleanup)R.cleanup();R=null;play.classList.remove("on");document.body.style.overflow="";go(lastStufe?"stufe":"home",lastStufe)}
+$("#quit").onclick=async()=>{if(await ask("Runde beenden? Dein Sternenstaub dieser Runde bleibt erhalten.","Beenden")){bank(false);endRun()}};
+function bank(won){if(!R||R.banked)return;R.banked=true;S.dust+=R.dust;S.runs++;if(R.dust>(S.best[R.st.id]||0))S.best[R.st.id]=R.dust;if(won)S.bossWon[R.st.id]=true;save()}
+
+function genGame(){const st=R.st;let pool=G[st.id].map(f=>[st.id,f]);
+ // Ineinandergreifen: frühere Stufen mischen sich mit ein
+ const prev=STUFEN.filter(s=>playable(s)&&s.nr<st.nr);if(prev.length&&Math.random()<.25){const ps=pick(prev);pool=G[ps.id].map(f=>[ps.id,f])}
+ let g;for(let k=0;k<8;k++){g=pick(pool)[1]();if(g.type!==R.last)break}R.last=g.type;return g}
+
+function nextGame(){if(!R.alive)return;
+ if(R.n>=GAMES_PER_RUN){return bossIntro()}
+ const speedUp=R.n>0&&R.n%5===0;R.n++;if(speedUp)R.speed=+(R.speed+.2).toFixed(2);hud();
+ const g=genGame();stage.innerHTML="";promptEl.textContent="";tbar.style.transform="scaleX(1)";
+ const inter=h("div",{class:"inter"},h("div",{class:"num"},"Spiel "+R.n),speedUp?h("div",{class:"fast"},"Schneller! »"):null,h("div",{class:"verb"},VERB[g.type]),h("div",{class:"sub"},g.prompt||""));
+ stage.append(inter);if(speedUp)sfx.up();
+ later(()=>runGame(g),speedUp?1600:Math.max(800,1300/R.speed))}
+
+function runGame(g){stage.innerHTML="";promptEl.textContent=g.prompt||"";
+ let done=false;
+ const api={win(){if(done)return;done=true;stopTimer();cleanup();const gain=Math.round(10*R.speed);R.dust+=gain;hud();sfx.ok();feedback(true,"+"+gain+" ✦",nextGame)},
+  lose(why){if(done)return;done=true;stopTimer();cleanup();R.lives--;hud();sfx.bad();stage.classList.add("shake");setTimeout(()=>stage.classList.remove("shake"),400);
+   feedback(false,why||g.why,()=>{if(R.lives<=0)gameOver();else nextGame()})}};
+ let cleanups=[];const cleanup=()=>{cleanups.forEach(f=>f());cleanups=[];R.cleanup=null};R.cleanup=cleanup;
+ const dur=(g.type==="order"?g.base:BASE[g.type])/R.speed;
+ MINI[g.type](g,api,stage,fn=>cleanups.push(fn),dur);
+ startTimer(dur,()=>api.lose(g.why))}
+
+function feedback(ok,text,then){const fb=h("div",{class:"fb "+(ok?"ok":"bad")},h("div",{class:"mark"},ok?"✓":"✗"),h("div",{class:"why"},ok?text:h("span",null,h("span",{class:"muted"},"Richtig wäre: "),text)));stage.append(fb);later(then,ok?650:2100)}
+
+function gameOver(){bank(false);sfx.over();stage.innerHTML="";promptEl.textContent="";
+ stage.append(h("div",{class:"endscreen"},h("div",{class:"burst",style:"color:var(--bad)"},"☾"),h("h2",null,"Keine Leben mehr"),h("p",null,"Du hast "+R.dust+" Sternenstaub gesammelt."),h("p",{class:"muted"},"Tipp: Lies das Wissen oder übe mit den Karteikarten, dann versuch es noch einmal."),
+  h("div",{class:"row"},h("button",{class:"btn",onclick:()=>{const st=R.st;lastStufe=st;endRun();go("stufe",st)}},"Zur Stufe"),h("button",{class:"btn gold",onclick:()=>{const st=R.st;R.alive=false;R.timeouts.forEach(clearTimeout);startRun(st)}},"Nochmal ✦"))))}
+
+/* ---------------- Boss ---------------- */
+function sigil(){return `<svg class="sigil" viewBox="-50 -50 100 100"><circle r="46" fill="none" stroke="#c9a95c" stroke-width="1.5"/><circle r="38" fill="none" stroke="#8a72bf" stroke-width="1"/>${[0,1,2,3,4,5,6].map(i=>{const a=i*2*Math.PI/7-Math.PI/2,b=(i+3)*2*Math.PI/7-Math.PI/2;return `<line x1="${38*Math.cos(a)}" y1="${38*Math.sin(a)}" x2="${38*Math.cos(b)}" y2="${38*Math.sin(b)}" stroke="#e6cf8f" stroke-width="1.2"/>`}).join("")}<circle r="7" fill="#c9a95c"/></svg>`}
+function bossIntro(){R.boss=true;hud();const B=BOSS[R.st.id];stage.innerHTML="";promptEl.textContent="";tbar.style.transform="scaleX(1)";sfx.boss();
+ stage.append(h("div",{class:"inter"},h("div",{html:sigil().replace('class="sigil"','class="sigil" style="width:120px;height:120px;animation:spin 6s linear infinite"')}),h("div",{class:"num",style:"margin-top:12px"},"Boss"),h("div",{class:"verb"},B.name),h("div",{class:"sub"},B.sub),h("div",{class:"sub muted",style:"font-size:.95em"},"Jeder Fehler kostet ein Leben. Läuft die Zeit ab, beginnt der Boss von vorn.")));
+ later(runBoss,2600)}
+function runBoss(){const B=BOSS[R.st.id],steps=B.make();R.bossSteps=steps;let i=0,done=false;
+ stage.innerHTML="";promptEl.textContent=B.sub;
+ const hpI=h("i",{style:"width:100%"});
+ const wrap=h("div",{class:"boss"},h("div",{class:"bhead",html:sigil()},),h("div",{class:"bq"}),h("div",{class:"bsent"}),h("div",{class:"bbody"}));
+ const head=wrap.querySelector(".bhead");head.append(h("div",{style:"flex:1"},h("div",{class:"bname"},B.name),h("div",{class:"hp"},hpI)));
+ stage.append(wrap);
+ const bq=wrap.querySelector(".bq"),bs=wrap.querySelector(".bsent"),body=wrap.querySelector(".bbody");
+ const finish=()=>{done=true;stopTimer();R.dust+=50+R.lives*10;hud();bank(true);sfx.win();
+  const nxt=STUFEN.find(s=>s.nr===R.st.nr+1);
+  stage.append(h("div",{class:"endscreen"},h("div",{class:"burst"},"✦ ✦ ✦"),h("h2",null,"Boss besiegt!"),h("p",null,"Stufe "+R.st.nr+" geschafft · "+R.dust+" Sternenstaub"),nxt&&playable(nxt)?h("p",{style:"color:var(--gold2)"},"Stufe "+nxt.nr+" · "+nxt.t+" ist jetzt frei!"):h("p",{class:"muted"},nxt?"Die nächste Stufe folgt im nächsten Bauschritt.":""),
+   h("div",{class:"row"},h("button",{class:"btn",onclick:()=>{const st=R.st;lastStufe=st;endRun();go("feld")}},"Zur Übersicht"),nxt&&playable(nxt)?h("button",{class:"btn gold",onclick:()=>{R.alive=false;R.timeouts.forEach(clearTimeout);startRun(nxt)}},"Weiter: Stufe "+nxt.nr+" ✦"):null)))};
+ const hit=()=>{R.lives--;hud();sfx.bad();stage.classList.add("shake");setTimeout(()=>stage.classList.remove("shake"),400);if(R.lives<=0){done=true;stopTimer();later(gameOver,700);return true}return false};
+ function show(){if(done)return;hpI.style.width=Math.round((1-i/steps.length)*100)+"%";if(i>=steps.length)return finish();
+  const s=steps[i];bq.textContent=s.q;body.innerHTML="";
+  bs.innerHTML="";if(s.sent){if(s.mark){const k=s.sent.indexOf(s.mark);bs.append(s.sent.slice(0,k),h("mark",null,s.mark),s.sent.slice(k+s.mark.length))}else bs.textContent=s.sent}
+  if(s.order){orderUI(body,s.items,()=>{R.dust+=5;hud();sfx.ok();i++;show()},()=>hit(),true);return}
+  const c=h("div",{class:"choices"});s.opts.forEach(o=>c.append(h("button",{class:"choice",onclick:ev=>{if(done)return;if(o.ok){ev.currentTarget.classList.add("hit");R.dust+=5;hud();sfx.ok();i++;setTimeout(show,350)}else{ev.currentTarget.classList.add("miss");ev.currentTarget.disabled=true;if(!hit())toast("Richtig: "+s.why)}}},o.label)));body.append(c)}
+ show();
+ startTimer(B.time,()=>{if(done)return;done=true;if(hit())return;stage.append(h("div",{class:"fb bad"},h("div",{class:"mark"},"⌛"),h("div",{class:"why"},"Zeit abgelaufen – der Boss beginnt von vorn.")));later(runBoss,1800)})}
+
+/* ---------------- Mini-Spiele ---------------- */
+function rectOf(el){return el.getBoundingClientRect()}
+function orderUI(box,items,onDone,onWrong,bossMode){
+ const cont=h("div",{class:"order"});let k=0;const sorted=items.slice().sort((a,b)=>a.ci-b.ci);
+ shuffle(items).forEach(p=>{const b=h("button",null,symSpan(p.s),p.n);b.onclick=()=>{if(b.classList.contains("done"))return;
+   if(p===sorted[k]){k++;b.classList.add("done");b.append(h("i",null,String(k)));sfx.tap();if(k===sorted.length)setTimeout(onDone,250)}
+   else{b.animate([{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"none"}],{duration:250});if(bossMode){onWrong()}else onWrong()}};cont.append(b)});
+ box.append(cont)}
+
+const MINI={
+ tap(g,api,box){const W=box.clientWidth,H=box.clientHeight;const n=g.opts.length;
+  // Positionen ohne Überlappung (Raster mit Zufall)
+  const cols=2,rows=Math.ceil(n/cols);const cells=shuffle([...Array(cols*rows).keys()]).slice(0,n);
+  const long=g.opts.some(o=>o.label.length>18);
+  if(long){const c=h("div",{class:"choices"});g.opts.forEach(o=>c.append(h("button",{class:"choice",onclick:e=>{e.currentTarget.classList.add(o.ok?"hit":"miss");o.ok?api.win():api.lose(g.why)}},o.label)));box.append(c);return}
+  g.opts.forEach((o,i)=>{const cell=cells[i],cx=cell%cols,cy=Math.floor(cell/cols);
+   const b=h("button",{class:"bub",style:`animation-delay:-${Math.random()*3}s`},o.sym?symSpan(o.sym):null,o.label);
+   b.onpointerdown=e=>{e.preventDefault();b.classList.add(o.ok?"hit":"miss");o.ok?api.win():api.lose(g.why)};
+   box.append(b);const bw=b.offsetWidth,bh=b.offsetHeight;
+   const x=(cx+.5)*W/cols-bw/2+(Math.random()-.5)*Math.max(0,W/cols-bw-10)*.6,y=(cy+.5)*H/rows-bh/2+(Math.random()-.5)*Math.max(0,H/rows-bh-10)*.6;
+   b.style.left=Math.max(4,Math.min(W-bw-4,x))+"px";b.style.top=Math.max(4,Math.min(H-bh-4,y))+"px"})},
+ tf(g,api,box){const c=h("div",{class:"choices"});c.append(h("div",{class:"statement"},g.text),h("div",{class:"tfbtns"},h("button",{class:"t",onclick:()=>g.truth?api.win():api.lose(g.why)},"✓"),h("button",{class:"f",onclick:()=>!g.truth?api.win():api.lose(g.why)},"✗")));box.append(c)},
+ scratch(g,api,box){const sc=h("div",{class:"scratch"},h("div",{class:"statement"},g.text));const cv=h("canvas");sc.append(cv);
+  const c=h("div",{class:"choices"},sc,h("div",{class:"tfbtns"},h("button",{class:"t",onclick:()=>g.truth?api.win():api.lose(g.why)},"✓"),h("button",{class:"f",onclick:()=>!g.truth?api.win():api.lose(g.why)},"✗")));box.append(c);
+  const r=sc.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const x=cv.getContext("2d");x.scale(d,d);
+  const gr=x.createLinearGradient(0,0,r.width,r.height);gr.addColorStop(0,"#b8954a");gr.addColorStop(.5,"#e6cf8f");gr.addColorStop(1,"#9a7a3a");x.fillStyle=gr;x.fillRect(0,0,r.width,r.height);
+  x.fillStyle="rgba(26,16,34,.55)";x.font="600 22px CG, Georgia, serif";x.textAlign="center";x.fillText("✦ Rubbel mich frei ✦",r.width/2,r.height/2+7);
+  x.globalCompositeOperation="destination-out";let down=false;
+  const rub=e=>{const b=cv.getBoundingClientRect();x.beginPath();x.arc(e.clientX-b.left,e.clientY-b.top,24,0,6.29);x.fill()};
+  cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);rub(e)};cv.onpointermove=e=>{if(down)rub(e)};cv.onpointerup=()=>down=false},
+ catch(g,api,box,onClean,dur){const W=box.clientWidth,H=box.clientHeight;
+  const items=shuffle(g.targets.map(t=>({t,ok:true})).concat(g.others.map(t=>({t,ok:false}))));
+  let need=g.targets.length,raf,t0=performance.now();const gap=(dur*1000*.6)/items.length,fall=dur*1000*.3;
+  const live=[];
+  items.forEach((it,i)=>{const e=h("button",{class:"faller"},it.t);e.style.visibility="hidden";box.append(e);
+   const w=e.offsetWidth;it.x=4+Math.random()*Math.max(1,W-w-8);it.start=i*gap;it.el=e;
+   e.onpointerdown=ev=>{ev.preventDefault();if(it.gone)return;it.gone=true;if(it.ok){e.classList.add("hit");sfx.tap();if(--need===0)api.win()}else{e.style.background="#9a3d50";api.lose(g.why)}};live.push(it)});
+  const f=t=>{const el=t-t0;for(const it of live){if(it.gone&&!it.ok)continue;const k=(el-it.start)/fall;if(k<0)continue;
+    if(!it.gone){it.el.style.visibility="visible";it.el.style.transform=`translate(${it.x}px,${k*(H+10)-40}px)`;if(k>=1){it.gone=true;it.el.remove();if(it.ok)return api.lose("Verpasst! "+g.why)}}}
+   raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);onClean(()=>cancelAnimationFrame(raf))},
+ swipe(g,api,box){const z=h("div",{class:"swipezone"});box.append(z);let idx=0;
+  Object.entries(g.dirs).forEach(([d,l])=>z.append(h("div",{class:"swlab "+d,onclick:()=>decide(d)},(d==="left"?"← ":d==="up"?"↑ ":"")+l+(d==="right"?" →":""))));
+  let card;
+  function decide(d){const c=g.cards[idx];if(!c)return;const ok=c.dir===d;
+   const tx=d==="left"?-400:d==="right"?400:0,ty=d==="up"?-400:0;card.style.transition="transform .25s";card.style.transform=`translate(${tx}px,${ty}px) rotate(${tx/20}deg)`;
+   if(!ok)return api.lose(`${c.label}: ${g.dirs[c.dir]}. `+g.why);sfx.tap();idx++;setTimeout(()=>{if(idx>=g.cards.length)api.win();else mk()},220)}
+  function mk(){if(card)card.remove();const c=g.cards[idx];card=h("div",{class:"swcard"},c.sym?symSpan(c.sym):null,c.label);z.append(card);
+   let sx,sy,dx=0,dy=0,drag=false;
+   card.onpointerdown=e=>{drag=true;sx=e.clientX;sy=e.clientY;card.setPointerCapture(e.pointerId);card.style.transition="none"};
+   card.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;card.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`};
+   card.onpointerup=()=>{drag=false;let d=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))d=dx<0?"left":"right";else if(dy<-60&&g.dirs.up)d="up";
+    if(d&&g.dirs[d])decide(d);else{card.style.transition="transform .2s";card.style.transform="none"}dx=dy=0}}
+  mk()},
+ wheel(g,api,box){const wrap=h("div",{class:"wheel"});box.append(wrap);
+  // Zeichen gegen den Uhrzeigersinn, Widder links (wie im Horoskop)
+  let rot=30*rnd(12);const R1=92,R0=62;
+  let svg=`<svg viewBox="-110 -118 220 228"><polygon points="0,-112 -7,-100 7,-100" fill="#e6cf8f"/><g id="wg"><circle r="${R1+8}" fill="rgba(60,42,98,.55)" stroke="#c9a95c" stroke-width="1.2"/><circle r="${R0-14}" fill="rgba(13,9,18,.7)" stroke="#8a72bf"/>`;
+  for(let i=0;i<12;i++){const a=(180-30*i-15)*Math.PI/180;svg+=`<line x1="${(R0-14)*Math.cos(a)}" y1="${(R0-14)*Math.sin(a)}" x2="${(R1+8)*Math.cos(a)}" y2="${(R1+8)*Math.sin(a)}" stroke="rgba(201,169,92,.35)"/>`}
+  ZEICHEN.forEach((z,i)=>{const a=(180-30*i)*Math.PI/180;svg+=`<g class="zs" data-i="${i}" transform="translate(${(R0+12)*Math.cos(a)},${(R0+12)*Math.sin(a)})"><g class="up"><text font-size="17" y="-5">${z.s}${VS}</text><text class="lbl" y="11">${z.n}</text></g></g>`});
+  while(g.targets.includes(ZEICHEN[(((rot-90)/30)%12+12)%12].n))rot=30*rnd(12);
+  svg+=`</g></svg>`;wrap.innerHTML=svg;const s=wrap.querySelector("svg"),wg=s.querySelector("#wg"),ups=[...s.querySelectorAll(".up")];
+  const draw=()=>{wg.setAttribute("transform",`rotate(${rot})`);ups.forEach(u=>u.setAttribute("transform",`rotate(${-rot})`))};draw();
+  const topIdx=()=>(((Math.round((rot-90)/30))%12)+12)%12;
+  const check=()=>{if(g.targets.includes(ZEICHEN[topIdx()].n))setTimeout(api.win,180)};
+  const animTo=target=>{const st=rot,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/220);rot=st+(target-st)*(1-(1-k)*(1-k));draw();if(k<1)requestAnimationFrame(f);else check()};requestAnimationFrame(f)};
+  const ang=e=>{const b=s.getBoundingClientRect();return Math.atan2(e.clientY-(b.top+b.height*118/228),e.clientX-(b.left+b.width/2))*180/Math.PI};
+  let a0,r0,moved=0,down=false;
+  s.onpointerdown=e=>{down=true;s.setPointerCapture(e.pointerId);a0=ang(e);r0=rot;moved=0};
+  s.onpointermove=e=>{if(!down)return;let d=ang(e)-a0;if(d>180)d-=360;if(d<-180)d+=360;moved=Math.max(moved,Math.abs(d));rot=r0+d;draw()};
+  s.onpointerup=e=>{if(!down)return;down=false;
+   if(moved<4){const el=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest(".zs")).find(Boolean);
+    if(el){const i=+el.dataset.i;let t=90+30*i;while(t-rot>180)t-=360;while(t-rot<-180)t+=360;return animTo(t)}}
+   animTo(Math.round(rot/30)*30)}},
+ star(g,api,box){const wrap=h("div",{class:"wheel"});box.append(wrap);const R1=90;
+  let svg=`<svg viewBox="-110 -110 220 220"><circle r="${R1+14}" fill="rgba(20,13,30,.5)" stroke="rgba(201,169,92,.35)"/><polyline id="ln" fill="none" stroke="#e6cf8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #e6cf8f)"/>`;
+  const pos=ZEICHEN.map((z,i)=>{const a=(180-30*i)*Math.PI/180;return [R1*Math.cos(a)*.9,R1*Math.sin(a)*.9]});
+  ZEICHEN.forEach((z,i)=>{svg+=`<g class="st" data-i="${i}" transform="translate(${pos[i][0]},${pos[i][1]})" style="cursor:pointer"><circle r="13" fill="rgba(60,42,98,.9)" stroke="#c9a95c"/><text font-size="13" y="0">${z.s}${VS}</text><text class="lbl" y="20" style="font-size:6.3px">${z.n}</text></g>`});
+  svg+=`</svg>`;wrap.innerHTML=svg;const ln=wrap.querySelector("#ln");const pts=[];const got=new Set();
+  wrap.querySelectorAll(".st").forEach(gEl=>gEl.addEventListener("pointerdown",e=>{e.preventDefault();const i=+gEl.dataset.i,z=ZEICHEN[i];if(got.has(z.n))return;
+   if(!g.targets.includes(z.n)){gEl.querySelector("circle").setAttribute("fill","#9a3d50");return api.lose(g.why)}
+   got.add(z.n);gEl.querySelector("circle").setAttribute("fill","#3f8c62");pts.push(pos[i]);if(got.size===g.targets.length&&pts.length>2)pts.push(pts[0]);ln.setAttribute("points",pts.map(p=>p.join(",")).join(" "));sfx.tap();
+   if(got.size===g.targets.length)setTimeout(api.win,250)}))},
+ order(g,api,box){orderUI(box,g.items,api.win,()=>api.lose(g.why),false)},
+ pairs(g,api,box){const c=h("div",{class:"pairs"});box.append(c);let sel=null,left=g.pairs.length;
+  const L=shuffle(g.pairs.map((p,i)=>({t:p[0],i,side:0}))),Rr=shuffle(g.pairs.map((p,i)=>({t:p[1],i,side:1})));
+  const btn={};for(let k=0;k<g.pairs.length;k++){[L[k],Rr[k]].forEach(o=>{const b=h("button",null,o.t);btn[o.side+"-"+o.i]=b;
+    b.onclick=()=>{if(sel&&sel.o.side===o.side){sel.b.classList.remove("sel");sel=null}
+     if(!sel){sel={o,b};b.classList.add("sel");sfx.tap();return}
+     if(sel.o.i===o.i){sel.b.classList.remove("sel");sel.b.classList.add("gone");b.classList.add("gone");sel=null;sfx.tap();if(--left===0)api.win()}
+     else{b.classList.add("sel");api.lose(g.why)}};c.append(b)})}}};
+
+/* ---------------- Start ---------------- */
+window.PS_DEBUG={G,BOSS,MINI,runGame:g=>runGame(g),nextGame:()=>nextGame(),bossIntro:()=>bossIntro(),get R(){return R}};
+go("home");
+</script>
+</body>
+</html>

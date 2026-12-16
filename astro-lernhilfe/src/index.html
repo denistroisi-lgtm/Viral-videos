@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0912">
 <title>PurpleSync Sternenlehre</title>
-<meta name="claude:search" content="Ein Lernspiel zur Astrologie im PurpleSync-Stil: Hermes Trismegistos führt dich über eine Sternenkarte zu erloschenen Lichtportalen, die du Station für Station wieder entzündest. Die sieben Planetengötter erklären im Dialog, danach folgen Mini-Spiele ohne Zeitdruck, ein Ritual und eine freiwillige Herausforderung mit Tempo. Acht Stationen von den Bausteinen bis zum Horoskop-Lesen. Dunkler Sternenhimmel in Lila und Gold, orientalisch-meditative Musik.">
+<meta name="claude:search" content="Ein Lernspiel zur Astrologie im PurpleSync-Stil: Hermes Trismegistos führt dich über eine Sternenkarte zu erloschenen Lichtportalen, die du Station für Station wieder entzündest. Die sieben Planetengötter erklären im Dialog, danach folgen Mini-Spiele ohne Zeitdruck, ein Ritual und eine freiwillige Herausforderung mit Tempo. Acht Stationen von den Bausteinen bis zum Horoskop-Lesen, danach das Themenfeld Lichtlehre mit fünf Stationen bis zu den hermetischen Gesetzen. Dunkler Sternenhimmel in Lila und Gold, orientalisch-meditative Musik.">
 <style>
 /* Schrift: Cormorant Garamond (SIL Open Font License 1.1), eingebettet für Offline-Nutzung */
 @font-face{font-family:"CG";font-style:normal;font-weight:300 700;src:url(data:font/woff2;base64,{{FONT_REG}}) format("woff2")}
@@ -815,7 +815,7 @@ const STATIONEN=[
    {reveal:FREI8[0]},{reveal:FREI8[1]},{reveal:FREI8[2]},
    {say:"Gut. Nun folgen die Prüfungen – aus allem, was du gelernt hast."}],
   ritualIntro:"Zum Schluss die Smaragdtafel: sechs Fragen. Beantworte sie, und das letzte Tor leuchtet.",
-  outro:[{say:"Alle Lichtportale leuchten wieder. Du verstehst nun die Sprache des Himmels."},{say:"Doch die Reise geht weiter: Das Sternentor der Lichtlehre öffnet sich bald. Bis dahin – übe, lies und spüre."}]}];
+  outro:[{say:"Alle Lichtportale leuchten wieder. Du verstehst nun die Sprache des Himmels."},{say:"Doch die Reise geht weiter: Das Sternentor der Lichtlehre hat sich geöffnet. Dahinter erwartet dich die Sonne."}]}];
 
 const STB=Object.fromEntries(STATIONEN.map(s=>[s.id,s]));
 const PANEL={
@@ -838,6 +838,253 @@ Object.assign(PANEL,{
  rechnen:()=>`<div class="center" style="font-size:1.05em">10° ${sy("♈")} Widder → 10° ${sy("♌")} Löwe<br><b>4 Zeichen × 30° = 120° = Trigon</b><div class="muted" style="font-size:.85em;margin-top:4px">Widder und Löwe: beide Feuer</div></div>`,
  formel:()=>`<blockquote style="margin:0 0 6px">[Planet] wirkt [Zeichen-Art] im Bereich [Haus]</blockquote><div class="center"><i>Venus in Stier im 7. Haus</i><br>Liebe und Werte zeigen sich beständig und sinnlich, vor allem in Partnerschaften.</div>`,
  reihenfolge:()=>`<ol style="margin:0;padding-left:1.3em">${LESEN.map(x=>`<li>${x.n}</li>`).join("")}</ol>`});
+/* =====================================================================
+   THEMENFELD LICHTLEHRE
+   Quelle: Foliensatz „Astro-logia (Logos) – Die Lichtlehre“ (Modul 1),
+   mit den freigegebenen Korrekturen C1–C7 und der Folienfassung der hermetischen Gesetze.
+   Weggelassen: Präzession (C4) und der Physikteil der Folie „Zeitqualität“ (C5).
+   ===================================================================== */
+const AUF=[{n:"Saturn",t:"2,5 Jahre"},{n:"Jupiter",t:"1 Jahr"},{n:"Mars",t:"1,5 Monate",u:1},{n:"Sonne",t:"1 Monat"},{n:"Venus",t:"23 Tage bis 2 Monate",u:1},{n:"Merkur",t:"15–60 Tage",x:"bei starker Rückläufigkeit länger"},{n:"Mond",t:"2,5 Tage"}]
+ .map((a,ci)=>Object.assign(a,{ci,s:P[a.n].s}));
+const AUFN=Object.fromEntries(AUF.map(a=>[a.n,a]));
+const AUF_MOD=[["♅","Uranus","7 Jahre"],["♆","Neptun","14 Jahre"],["♇","Pluto","12–31 Jahre"]];
+const aufTxt=a=>(a.u?"üblich ":"")+"ca. "+a.t;
+const ENGEL=[["Raphael","Merkur"],["Tzadkiel","Jupiter"]];
+const HUETER=["Ägypter","Babylonier","Chinesen","Inder","Griechen","Hellenisten","Araber","Byzantiner","die Renaissance"];
+const GKURZ=["Resonanz","Ursache und Wirkung","Geistigkeit","Rhythmus","Bewegung","Geschlechter","Polarität"];
+const GESETZE=GKURZ.map(g=>(g==="Rhythmus"?"Gesetz des ":"Gesetz der ")+g);
+const GDECOY=["Ekliptik","Wanderer","Sektoren","Sphären","Äquators","Heptagramme"];
+const gDecoy=d=>(d==="Äquators"?"Gesetz des ":"Gesetz der ")+d;
+const EL2=[{e:"Feuer",k:"elektrisch",q:"heiß und trocken",z:"Sommer",sa:"gelbe Galle"},{e:"Luft",k:"elektrisch",q:"heiß und feucht",z:"Frühling",sa:"Blut"},{e:"Wasser",k:"magnetisch",q:"kalt und feucht",z:"Winter",sa:"Schleim (Phlegma)"},{e:"Erde",k:"magnetisch",q:"kalt und trocken",z:"Herbst",sa:"schwarze Galle"}];
+const ELK=Object.fromEntries(EL2.map(x=>[x.e,x]));
+const BEGRIFFE=[["Chronos","die quantitative Zeit"],["Kairos","die qualitative Zeit"],["Ekliptik","die scheinbare Sonnenbahn"],["Äquator","der Kreis senkrecht zur Rotationsachse eines Planeten"],["Äquinoktium","die Tag-und-Nacht-Gleiche"],["Solstitium","die Sonnenwende"]];
+const SATZ_FORM="Wenn die Form ihre Frequenz lebt, kann das Licht aus verschiedenen Dimensionen fließen.";
+const SATZ_NOTE="Wir verstehen, dass das Ordnungssysteme wiederkehrender typischer Erfahrungen des Menschen sind – gemessen an Zeitqualitäten oder Sektoren, bestätigt durch hermetische Disziplin.";
+const SATZ_SPH="Da Licht so feinstofflich ist, dass es dimensional verkehrt, ist es unabdingbar, in mehreren Sphären zu denken, wenn man die Lichtlehre lebt und lehrt.";
+const optsOf=(ok,wrong)=>shuffle([{label:ok,ok:true},...wrong.map(l=>({label:l,ok:false}))]);
+const elZ=k=>ZEICHEN.filter(z=>ELK[z.el].k===k);
+const fixStmt=(arr,rate,fn)=>()=>{if(Math.random()<rate||!fn){const f=pick(arr);return {text:f[0],truth:f[1],why:f[2]||f[0]}}return fn()};
+
+const FIX9=[["Astron und astra bedeuten Stern.",true],["Logos bedeutet Stern.",false,"Logos: sammeln, Lehre. Astron/astra: Stern."],["Die Planeten sind auch als die „Wanderer“ bekannt.",true],["Die Fixsterne sind die „Wanderer“.",false,"Die „Wanderer“ sind die Planeten."],["Die Chaldäische Reihe heißt auch Heptagramm-Reihenfolge.",true],["Die Chaldäische Reihe umfasst zwölf Regenten.",false,"Sie umfasst die sieben Regenten: Saturn – Jupiter – Mars – Sonne – Venus – Merkur – Mond."],["Die Überlieferung kennt Hermes Trismegistos auch als Thoth, Enoch oder Idris.",true],["Astro-logia (Logos) heißt auch die Lichtlehre.",true],["Die Chaldäische Reihe beginnt mit dem Mond.",false,"Sie beginnt mit Saturn und endet mit dem Mond."]];
+const stmtS9=fixStmt(FIX9,1);
+const FIX10=[["Die Assyrer und Sumerer nannten die Planeten auch „Lichtportale“.",true],["Raphael wird Merkur zugeordnet.",true],["Tzadkiel wird Merkur zugeordnet.",false,"Tzadkiel: Jupiter · Raphael: Merkur."],["Raphael wird Jupiter zugeordnet.",false,"Raphael: Merkur · Tzadkiel: Jupiter."]];
+const stmtS10=fixStmt(FIX10,.35,()=>{const a=pick(AUF),truth=Math.random()<.5,o=truth?a:pick(AUF.filter(x=>x!==a));return {text:`${a.n} bleibt ${aufTxt(o)} in einem Zeichen.`,truth,why:`${a.n}: ${aufTxt(a)}.`}});
+const FIX11=[["Kairos ist die quantitative Zeit.",false,"Kairos: qualitative Zeit · Chronos: quantitative Zeit."],["Chronos ist die quantitative Zeit.",true],["Der Äquator ist die Rotationsachse eines Planeten.",false,"Der Äquator ist der Kreis senkrecht zur Rotationsachse."],["Solstitium heißt Sonnenwende – sol bedeutet Sonne.",true],["Chronos und Kairos sind griechische Wörter.",true]];
+const stmtS11=fixStmt(FIX11,.35,()=>{const b=pick(BEGRIFFE),truth=Math.random()<.5,o=truth?b:pick(BEGRIFFE.filter(x=>x!==b));return {text:`${b[0]}: ${o[1]}`,truth,why:`${b[0]}: ${b[1]}.`}});
+const FIX12=[["Elektrisch und magnetisch meinen nicht das menschliche Geschlecht.",true],["Wer viele Wasser- und Erdzeichen hat, ist weiblicher.",false,"Nein – magnetisch hat nichts mit dem menschlichen Geschlecht zu tun."],["Feuer und Luft sind magnetisch.",false,"Feuer und Luft: elektrisch · Wasser und Erde: magnetisch."],["In der Mitte der Elemente steht der Äther: Er ist Geist.",true]];
+const stmtS12=fixStmt(FIX12,.3,()=>{const x=pick(EL2),k=pick(["k","q","z","sa"]),truth=Math.random()<.5,o=truth?x:pick(EL2.filter(y=>y[k]!==x[k]));const lab={k:"ist",q:"ist",z:"gehört zur Jahreszeit",sa:"gehört zum Saft"}[k];return {text:`${x.e} ${lab} ${o[k]}.`,truth,why:`${x.e}: ${x.k} · ${x.q} · ${x.z} · ${x.sa}.`}});
+const stmtS13=()=>{if(Math.random()<.25)return {text:SATZ_FORM.replace("das Licht","die Zeit"),truth:false,why:SATZ_FORM};const truth=Math.random()<.55;return truth?{text:`Das ${pick(GESETZE)} gehört zu den hermetischen Gesetzen der Lichtlehre.`,truth,why:"Die sieben Gesetze: "+GKURZ.join(", ")+"."}:{text:`Das ${gDecoy(pick(GDECOY))} gehört zu den hermetischen Gesetzen der Lichtlehre.`,truth,why:"Die sieben Gesetze: "+GKURZ.join(", ")+"."}};
+const ORD10=["Saturn","Jupiter","Mars","Sonne","Mond"];
+
+Object.assign(G,{
+ s9:[
+  ()=>({type:"tap",prompt:"Was bedeuten astron und astra?",opts:optsOf("Stern",["Licht","Lehre","Zeit"]),why:"Astron/astra (griechisch/lateinisch) = Stern."}),
+  ()=>({type:"tap",prompt:"Was bedeutet Logos?",opts:optsOf("sammeln, Lehre",["Stern","Zeit","Geist"]),why:"Logos: sammeln, Lehre."}),
+  ()=>({type:"tap",prompt:"Wie heißt Astro-logia (Logos) auch?",opts:optsOf("die Lichtlehre",["die Zeitlehre","die Zahlenlehre","die Elementlehre"]),why:"Astro-logia (Logos) – die Lichtlehre."}),
+  ()=>({type:"tap",prompt:"Unter welchen Namen kennt die Überlieferung Hermes Trismegistos auch?",opts:optsOf("Thoth, Enoch, Idris",["Raphael, Tzadkiel","Chronos, Kairos","Saturn, Jupiter, Mars"]),why:"Hermes Trismegistos – Thoth / Enoch / Idris."}),
+  ()=>({type:"tap",prompt:"Wen nennt man auch die „Wanderer“?",opts:optsOf("die Planeten",["die Fixsterne","die Tierkreiszeichen","die Häuser"]),why:"Die „Wanderer“ sind die Planeten."}),
+  ()=>({type:"tap",prompt:"Wie heißt die Chaldäische Reihe auch?",opts:optsOf("Heptagramm-Reihenfolge",["Pentagramm-Reihenfolge","Tierkreis-Reihenfolge","Häuser-Reihenfolge"]),why:"Chaldäische Reihe = Heptagramm-Reihenfolge."}),
+  ()=>({type:"tap",prompt:"Wie viele Regenten umfasst die Chaldäische Reihe?",opts:optsOf("7",["5","9","12"]),why:"Die sieben Regenten unseres Sonnensystems."}),
+  ()=>({type:"tap",prompt:"Wo finden sich der Überlieferung nach schon Stundenherrscher?",opts:optsOf("im ägyptischen Totenbuch und im Ischtar-Mythos",["erst in der Neuzeit","erst im 20. Jahrhundert","nur in der Renaissance"]),why:"Überlieferung: frühe Antike, ägyptisches Totenbuch, mesopotamischer Ischtar-Mythos."}),
+  ()=>({type:"order",prompt:"Die sieben Regenten in Heptagramm-Reihenfolge!",items:PLANETEN.slice(),why:PLANETEN.map(x=>x.n).join(" – "),base:15}),
+  ()=>({type:"pairs",prompt:"Verbinde Wort und Bedeutung!",pairs:[["astron / astra","Stern"],["Logos","sammeln, Lehre"],["Astro-logia","Lichtlehre"]],why:"astron/astra = Stern · Logos = sammeln, Lehre · Astro-logia = Lichtlehre"}),
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS9()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS9()})],
+ s10:[
+  ()=>{const a=pick(AUF);return {type:"tap",prompt:`Wie lange bleibt ${a.n} etwa in einem Zeichen?`,opts:shuffle([a,...sample(AUF.filter(x=>x!==a),3)]).map(x=>({label:x.t,ok:x===a})),why:`${a.n}: ${aufTxt(a)}.`}},
+  ()=>{const a=pick(AUF);return {type:"tap",prompt:`Wer bleibt ${aufTxt(a)} in einem Zeichen?`,opts:pOpts(P[a.n]),why:`${a.n}: ${aufTxt(a)}.`}},
+  ()=>{const it=sample(ORD10,4).map(n=>AUFN[n]);return {type:"order",prompt:"Wer bleibt am längsten in einem Zeichen? Tippe von lang nach kurz!",items:it,why:it.slice().sort((a,b)=>a.ci-b.ci).map(a=>`${a.n} (${a.t})`).join(" – "),base:10}},
+  ()=>{const s=sample(AUF,3);return {type:"pairs",prompt:"Verbinde Planet und Zeichenaufenthalt!",pairs:s.map(a=>[pl(P[a.n]),a.t]),why:s.map(a=>`${a.n} – ${a.t}`).join(" · ")}},
+  ()=>{const e=pick(ENGEL);return {type:"tap",prompt:`Welchem Planeten wird der Erzengel ${e[0]} zugeordnet?`,opts:pOpts(P[e[1]]),why:"Raphael – Merkur · Tzadkiel – Jupiter."}},
+  ()=>{const e=pick(ENGEL);return {type:"tap",prompt:`Welcher Erzengel wird ${e[1]} zugeordnet?`,opts:ENGEL.map(x=>({label:x[0],ok:x===e})),why:"Raphael – Merkur · Tzadkiel – Jupiter."}},
+  ()=>({type:"pairs",prompt:"Verbinde Erzengel und Planet!",pairs:ENGEL.map(e=>[e[0],pl(P[e[1]])]),why:"Raphael – Merkur · Tzadkiel – Jupiter."}),
+  ()=>({type:"tap",prompt:"Wie nannten die Assyrer und Sumerer die Planeten auch?",opts:optsOf("Lichtportale",["Fixsterne","Häuser","Sektoren"]),why:"Die Assyrer und Sumerer nannten die Planeten auch „Lichtportale“."}),
+  ()=>{const s=sample(AUF,2);return {type:"swipe",prompt:"Kürzer als ein Jahr – oder ein Jahr und länger? Wisch!",dirs:{left:"unter 1 Jahr",right:"1 Jahr und länger"},cards:s.map(a=>({label:a.n,sym:a.s,dir:a.ci<2?"right":"left"})),why:"Saturn (ca. 2,5 Jahre) und Jupiter (ca. 1 Jahr) bleiben am längsten. Alle anderen Wandelsterne kürzer."}},
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS10()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS10()})],
+ s11:[
+  ()=>{const b=pick(BEGRIFFE);return {type:"tap",prompt:`Was ist ${b[0]}?`,opts:shuffle([b,...sample(BEGRIFFE.filter(x=>x!==b),3)]).map(x=>({label:x[1],ok:x===b})),why:`${b[0]}: ${b[1]}.`}},
+  ()=>{const b=pick(BEGRIFFE);return {type:"tap",prompt:`Wie heißt ${b[1]}?`,opts:shuffle([b,...sample(BEGRIFFE.filter(x=>x!==b),3)]).map(x=>({label:x[0],ok:x===b})),why:`${b[0]}: ${b[1]}.`}},
+  ()=>{const s=sample(BEGRIFFE,3);return {type:"pairs",prompt:"Verbinde Begriff und Bedeutung!",pairs:s.map(b=>[b[0],b[1]]),why:s.map(b=>`${b[0]} – ${b[1]}`).join(" · ")}},
+  ()=>({type:"swipe",prompt:"Chronos oder Kairos? Wisch!",dirs:{left:"Chronos",right:"Kairos"},cards:shuffle([{label:"quantitative Zeit",dir:"left"},{label:"qualitative Zeit",dir:"right"}]),why:"Chronos: quantitative Zeit · Kairos: qualitative Zeit."}),
+  ()=>({type:"catch",prompt:"Fang die beiden griechischen Wörter für Zeit!",targets:["Chronos","Kairos"],others:["Ekliptik","Äquator","Logos","Heptagramm"],why:"Chronos (quantitativ) und Kairos (qualitativ)."}),
+  ()=>({type:"tap",prompt:"Was bedeutet „sol“ in Solstitium?",opts:optsOf("Sonne",["Stern","Zeit","Licht"]),why:"Solstitium: Sonnenwende – sol = Sonne."}),
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS11()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS11()})],
+ s12:[
+  ()=>{const x=pick(EL2);return {type:"tap",prompt:`Ist ${x.e} elektrisch oder magnetisch?`,opts:["elektrisch","magnetisch"].map(k=>({label:k,ok:k===x.k})),why:"Feuer und Luft: elektrisch · Wasser und Erde: magnetisch."}},
+  ()=>{const x=pick(EL2);return {type:"tap",prompt:`Welches Element ist ${x.q}?`,opts:shuffle(EL2).map(y=>({label:y.e,ok:y===x})),why:EL2.map(y=>`${y.e}: ${y.q}`).join(" · ")}},
+  ()=>{const x=pick(EL2);return {type:"tap",prompt:`Welche Qualitäten hat ${x.e}?`,opts:shuffle(EL2).map(y=>({label:y.q,ok:y===x})),why:`${x.e}: ${x.q}.`}},
+  ()=>{const x=pick(EL2),k=pick(["z","sa"]);return {type:"tap",prompt:k==="z"?`Welche Jahreszeit gehört zu ${x.e}?`:`Welcher Saft gehört zu ${x.e}?`,opts:shuffle(EL2).map(y=>({label:y[k],ok:y===x})),why:EL2.map(y=>`${y.e} – ${y[k]}`).join(" · ")}},
+  ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Elektrisch oder magnetisch? Wisch!",dirs:{left:"elektrisch",right:"magnetisch"},cards:zs.map(z=>({label:z.n,sym:z.s,dir:ELK[z.el].k==="elektrisch"?"left":"right"})),why:"Feuer und Luft: elektrisch · Wasser und Erde: magnetisch."}},
+  ()=>{const k=pick(["elektrisch","magnetisch"]),o=k==="elektrisch"?"magnetisch":"elektrisch";return {type:"catch",prompt:`Fang die ${k}en Zeichen!`,targets:sample(elZ(k),3).map(zl),others:sample(elZ(o),3).map(zl),why:`${k}: ${elZ(k).map(z=>z.n).join(", ")}.`}},
+  ()=>{const k=pick(["elektrisch","magnetisch"]);return {type:"wheel",prompt:`Dreh ein ${k}es Zeichen nach oben!`,targets:elZ(k).map(z=>z.n),why:k==="elektrisch"?"Elektrisch: Feuer und Luft.":"Magnetisch: Wasser und Erde."}},
+  ()=>{const k=pick(["q","z","sa"]),s=sample(EL2,3);return {type:"pairs",prompt:{q:"Verbinde Element und Qualitäten!",z:"Verbinde Element und Jahreszeit!",sa:"Verbinde Element und Saft!"}[k],pairs:s.map(x=>[x.e,x[k]]),why:s.map(x=>`${x.e} – ${x[k]}`).join(" · ")}},
+  ()=>({type:"tap",prompt:"Was steht in der Mitte der vier Elemente?",opts:optsOf("der Äther – er ist Geist",["das Feuer","die Ekliptik","der Kairos"]),why:"In der Mitte steht der Äther: Er ist Geist."}),
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS12()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS12()})],
+ s13:[
+  ()=>({type:"tap",prompt:"Welches ist ein hermetisches Gesetz der Lichtlehre?",opts:optsOf(pick(GESETZE),sample(GDECOY,3).map(gDecoy)),why:"Die sieben Gesetze: "+GKURZ.join(", ")+"."}),
+  ()=>{const i=rnd(7),art=GESETZE[i].slice(0,11);return {type:"tap",prompt:`Welches Wort fehlt? „${art}…“`,opts:optsOf(GKURZ[i],sample(GDECOY.filter(d=>d!=="Äquators"),3)),why:GESETZE[i]+"."}},
+  ()=>({type:"tap",prompt:"Wie viele hermetische Gesetze nennt die Lichtlehre?",opts:optsOf("7",["3","5","12"]),why:"Sieben: "+GKURZ.join(", ")+"."}),
+  ()=>({type:"tap",prompt:"Vervollständige: Gesetz der Ursache und …",opts:optsOf("Wirkung",["Zeit","Form","Frequenz"]),why:"Gesetz der Ursache und Wirkung."}),
+  ()=>({type:"catch",prompt:"Fang die hermetischen Gesetze!",targets:sample(GKURZ,3),others:sample(GDECOY.filter(d=>d!=="Äquators"),3),why:"Die sieben Gesetze: "+GKURZ.join(", ")+"."}),
+  ()=>({type:"tap",prompt:"Wenn die Form ihre Frequenz lebt, kann … aus verschiedenen Dimensionen fließen.",opts:optsOf("das Licht",["die Zeit","der Logos","die Ekliptik"]),why:SATZ_FORM}),
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS13()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS13()}),
+  ...[0,1,2,3,4,5].map(()=>()=>pick(G[pick(["s9","s10","s11","s12"])])())]});
+
+const rStep=(sent,q,ok,wrong,why)=>({sent,q,opts:optsOf(ok,wrong),why:why||ok});
+Object.assign(RITUAL,{
+ s9:{name:"Das Wort der Sonne",make(){return [
+   rStep("astron / astra","Was bedeutet das?","Stern",["Licht","Lehre"],"astron/astra = Stern"),
+   rStep("Logos","Was bedeutet das?","sammeln, Lehre",["Stern","Zeit"],"Logos = sammeln, Lehre"),
+   rStep("Astro-logia (Logos)","Wie heißt sie auch?","die Lichtlehre",["die Zeitlehre","die Elementlehre"],"Astro-logia (Logos) – die Lichtlehre"),
+   rStep("Hermes Trismegistos","Wie nennt ihn die Überlieferung auch?","Thoth, Enoch, Idris",["Raphael, Tzadkiel","Chronos, Kairos"],"Thoth / Enoch / Idris"),
+   rStep("die „Wanderer“","Wer ist gemeint?","die Planeten",["die Fixsterne","die Häuser"],"Die „Wanderer“ sind die Planeten."),
+   {order:true,q:"Die sieben Regenten – in Heptagramm-Reihenfolge",items:PLANETEN.slice(),hint:"Nicht ganz – die Reihe beginnt bei Saturn und endet beim Mond."}]}},
+ s10:{name:"Jupiters Lichtwaage",make(){const it=sample(ORD10,4).map(n=>AUFN[n]);
+   return [{order:true,q:"Wer bleibt am längsten in einem Zeichen? Von lang nach kurz",items:it,hint:"Nicht ganz – beginne mit dem, der am längsten bleibt."},
+    ...sample(AUF,3).map(a=>({sent:pl(P[a.n]),q:"Wie lange bleibt er etwa in einem Zeichen?",opts:shuffle([a,...sample(AUF.filter(x=>x!==a),2)]).map(x=>({label:x.t,ok:x===a})),why:`${a.n}: ${aufTxt(a)}`})),
+    ...shuffle(ENGEL).map(e=>({sent:e[0],q:"Welchem Planeten wird er zugeordnet?",opts:pOpts(P[e[1]]),why:"Raphael – Merkur · Tzadkiel – Jupiter"}))]}},
+ s11:{name:"Saturns Stundenglas",make(){return shuffle(BEGRIFFE).map(b=>({sent:b[0],q:"Was bedeutet das?",opts:shuffle([b,...sample(BEGRIFFE.filter(x=>x!==b),2)]).map(x=>({label:x[1],ok:x===b})),why:`${b[0]}: ${b[1]}`}))}},
+ s12:{name:"Der Elementkreis der Venus",make(){return sample(EL2,2).flatMap(x=>[
+   {sent:x.e,q:"Elektrisch oder magnetisch?",opts:["elektrisch","magnetisch"].map(k=>({label:k,ok:k===x.k})),why:"Feuer und Luft: elektrisch · Wasser und Erde: magnetisch"},
+   {sent:x.e,q:"Welche Qualitäten?",opts:shuffle(EL2).map(y=>({label:y.q,ok:y===x})),why:`${x.e}: ${x.q}`},
+   {sent:x.e,q:"Welche Jahreszeit?",opts:shuffle(EL2).map(y=>({label:y.z,ok:y===x})),why:`${x.e}: ${x.z}`},
+   {sent:x.e,q:"Welcher Saft?",opts:shuffle(EL2).map(y=>({label:y.sa,ok:y===x})),why:`${x.e}: ${x.sa}`}])}},
+ s13:{name:"Das Siegel des Hermes",make(){const st=sample([...Array(7).keys()],3).map(i=>({sent:GESETZE[i].slice(0,11)+"…",q:"Welches Wort fehlt?",opts:optsOf(GKURZ[i],sample(GDECOY.filter(d=>d!=="Äquators"),2)),why:GESETZE[i]}));
+   st.push(rStep(null,"Wie viele hermetische Gesetze nennt die Lichtlehre?","7",["5","12"],"Sieben Gesetze"));
+   st.push(rStep("Wenn die Form ihre Frequenz lebt, kann … aus verschiedenen Dimensionen fließen.","Was fehlt?","das Licht",["die Zeit","der Logos"],SATZ_FORM));
+   ["s9","s10","s11","s12"].forEach(id=>st.push(pick(RITUAL[id].make().filter(s=>!s.order))));return st}}});
+
+Object.assign(KARTEN,{
+ s9:[{id:"s9-astron",f:"astron / astra",b:"griechisch / lateinisch: Stern"},{id:"s9-logos",f:"Logos",b:"sammeln, Lehre"},{id:"s9-al",f:"Astro-logia (Logos)",b:"die Lichtlehre"},
+     {id:"s9-hermes",f:"Hermes Trismegistos",b:"Thoth / Enoch / Idris – laut Überlieferung der Erste, der hermetisches Wissen offenbart hat"},
+     {id:"s9-wand",f:"die „Wanderer“",b:"die Planeten"},{id:"s9-hept",f:"Heptagramm-Reihenfolge",b:"die Chaldäische Reihe – die sieben Regenten:<br>"+PLANETEN.map(p=>p.n).join(" – ")},
+     {id:"s9-hueter",f:"Wer hütete die Chaldäische Reihe?",b:"laut Lichtlehre: "+und(HUETER.join(", "))},
+     {id:"s9-stunden",f:"Stundenherrscher",b:"laut Überlieferung schon in der frühen Antike: im ägyptischen Totenbuch und im mesopotamischen Ischtar-Mythos"}],
+ s10:[...AUF.map(a=>({id:"s10-"+a.n,f:`${sy(a.s)}<br>${a.n}: Zeichenaufenthalt?`,b:aufTxt(a)+(a.x?`<br><i>${a.x}</i>`:"")})),
+     {id:"s10-mod",f:"Zeichenaufenthalt der modernen Planeten",b:AUF_MOD.map(r=>`${sy(r[0])} ${r[1]}: ca. ${r[2]}`).join("<br>")},
+     {id:"s10-engel",f:"Erzengel",b:"Raphael – Merkur<br>Tzadkiel – Jupiter"},
+     {id:"s10-portal",f:"Wie nannten die Assyrer und Sumerer die Planeten?",b:"Lichtportale"},
+     {id:"s10-sph",f:"Warum in mehreren Sphären denken?",b:SATZ_SPH}],
+ s11:[...BEGRIFFE.map(b=>({id:"s11-"+b[0],f:b[0],b:b[1][0].toUpperCase()+b[1].slice(1)})),
+     {id:"s11-ekl2",f:"Ekliptik – wie sieht die Lichtlehre sie?",b:"als geometrisch festgelegten Pfad, gemessen an Zeitqualität oder Sektoren, die sie durchläuft"}],
+ s12:[{id:"s12-ke",f:"Elektrisch / magnetisch",b:"elektrisch: Feuer und Luft<br>magnetisch: Wasser und Erde"},
+     {id:"s12-gesch",f:"Meint elektrisch/magnetisch das menschliche Geschlecht?",b:"Nein. Wer viele Wasser- und Erdzeichen hat, ist nicht weiblicher – und elektrische Zeichen haben nichts mit männlichem Verhalten zu tun."},
+     ...EL2.map(x=>({id:"s12-"+x.e,f:"Element "+x.e,b:`${x.k} · ${x.q}<br>${x.z} · ${x.sa}`})),
+     {id:"s12-aether",f:"Was steht in der Mitte der Elemente?",b:"der Äther – er ist Geist"}],
+ s13:[{id:"s13-alle",f:"Die sieben hermetischen Gesetze",b:GESETZE.join("<br>")},
+     {id:"s13-form",f:"Wenn die Form ihre Frequenz lebt …",b:"… kann das Licht aus verschiedenen Dimensionen fließen."},
+     {id:"s13-note",f:"Secret Note",b:SATZ_NOTE}]});
+
+Object.assign(WISSEN,{
+ s9:`<h2>Astro-logia · Herkunft</h2><p><b>astron / astra</b> (griechisch / lateinisch) = Stern · <b>Logos</b> = sammeln, Lehre</p><blockquote>Astro-logia (Logos) – die Lichtlehre</blockquote>
+<h3>Historik & Kosmologie</h3><p><b>Hermes Trismegistos</b> – Thoth / Enoch / Idris – war laut Überlieferung der Erste, der hermetisches Wissen offenbart hat.</p><p>Die <b>Planeten</b> sind auch bekannt als die „Wanderer“.</p>
+<p>Die <b>Chaldäische Reihe</b>, auch <b>Heptagramm-Reihenfolge</b> genannt, umfasst die sieben Regenten unseres Sonnensystems:</p><blockquote><b>${PLANETEN.map(p=>sy(p.s)+" "+p.n).join(" – ")}</b></blockquote>
+<p>Gehütet wurde sie laut Lichtlehre von ${und(HUETER.join(", "))}.</p><p><b>Stundenherrscher</b> gab es der Überlieferung nach schon in der frühen Antike: im ägyptischen Totenbuch und im mesopotamischen Ischtar-Mythos.</p>`,
+ s10:`<h2>Warum hat Licht eine Identität?</h2><p>Die Assyrer und Sumerer nannten die Planeten auch <b>„Lichtportale“</b>.</p><h3>Zeichenaufenthalt</h3>${tbl(["","Planet","bleibt in einem Zeichen"],AUF.map(a=>[sy(a.s),a.n,aufTxt(a)+(a.x?` <i>(${a.x})</i>`:"")]))}
+<p class="muted" style="font-size:.88em">Zusatz – moderne Planeten: ${AUF_MOD.map(r=>`${r[1]} ca. ${r[2]}`).join(" · ")}</p>
+<h3>Erzengel</h3><p>Theologisch finden die Planeten auch eine Zuordnung zu Erzengeln: <b>Raphael – Merkur</b>, <b>Tzadkiel – Jupiter</b>.</p><blockquote>${SATZ_SPH}</blockquote>`,
+ s11:`<h2>Zeitqualität</h2>${tbl(["Begriff","Bedeutung"],BEGRIFFE.slice(0,2).map(b=>["<b>"+b[0]+"</b>",b[1]+" (griechisch)"]))}
+<h3>Systeme & Astrometrie</h3>${tbl(["Begriff","Bedeutung"],BEGRIFFE.slice(2).map(b=>["<b>"+b[0]+"</b>",b[1]]))}
+<p>Die Lichtlehre sieht die Ekliptik als <b>geometrisch festgelegten Pfad</b>, gemessen an Zeitqualität oder Sektoren, die sie durchläuft.</p><p>Äquinoktium (engl. <i>equinox</i>) · Solstitium (engl. <i>solstice</i>, von <i>sol</i> = Sonne).</p>`,
+ s12:`<h2>Geschlechter & Elemente</h2><p><b>Elektrisch</b> sind Feuer und Luft, <b>magnetisch</b> sind Wasser und Erde.</p><p>Das Magnetische entspricht der femininen Energieform, das Elektrische der maskulinen. Das bedeutet <b>nicht</b>, dass Menschen mit stärkeren Wasser- und Erdzeichen weiblicher sind. Und elektrische Zeichen haben nichts mit pro-aktiver männlicher Energie zu tun, wie wir sie von Menschen kennen.</p>
+${tbl(["Element","","Qualitäten","Jahreszeit","Saft"],EL2.map(x=>["<b>"+x.e+"</b>",x.k,x.q,x.z,x.sa]))}<p>In der Mitte steht der <b>Äther</b>: Er ist Geist.</p>
+<p>Physik erklärt uns die Natur als Wissenschaft. Weil wir Astro-logos vertreten, schließen wir die Naturwissenschaft in Verbindung mit der Naturphilosophie ein. Die Eigenschaften der Elemente in Korrelation zu den Geschlechtern ergeben eine Synergie zwischen den Charakteren und Energiequalitäten.</p>`,
+ s13:`<h2>Hermetische Gesetze</h2><ol>${GESETZE.map(g=>`<li>${g}</li>`).join("")}</ol><blockquote>${SATZ_FORM}</blockquote><h3>Secret Note</h3><blockquote>${SATZ_NOTE}</blockquote>`});
+
+const HEPT=["Sonne","Mond","Mars","Merkur","Jupiter","Venus","Saturn"];
+Object.assign(PANEL,{
+ wort:()=>`<div class="center" style="font-size:1.05em"><b>astron / astra</b> = Stern<br><b>Logos</b> = sammeln, Lehre<div style="margin-top:6px;color:#e6cf8f">Astro-logia (Logos) – die Lichtlehre</div></div>`,
+ heptagramm:()=>{const pt=n=>{const i=HEPT.indexOf(n),a=-Math.PI/2+i*2*Math.PI/7;return [80*Math.cos(a),80*Math.sin(a)]};
+  const line=PLANETEN.map(p=>pt(p.n).map(v=>v.toFixed(1)).join(",")).join(" ");
+  return `<div class="center"><svg viewBox="-100 -96 200 192" style="width:min(220px,60vw)"><circle r="80" fill="none" stroke="rgba(201,169,92,.45)"/><polygon points="${line}" fill="none" stroke="#e6cf8f" stroke-width="1.6"/>${HEPT.map(n=>{const [x,y]=pt(n),k=1;return `<g transform="translate(${x*k},${y*k})"><circle r="11" fill="#1d1430" stroke="#c9a95c"/><text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#fff" style="font-family:var(--sym)">${P[n].s}${VS}</text></g>`}).join("")}</svg><div class="muted" style="font-size:.82em">Die Linien folgen der Chaldäischen Reihe: ${PLANETEN.map(p=>p.n).join(" – ")}</div></div>`},
+ hueter:()=>`<div class="center">${HUETER.map(x=>`<span style="display:inline-block;margin:3px 4px;padding:3px 9px;border:1px solid rgba(201,169,92,.4);border-radius:999px">${x}</span>`).join("")}</div>`,
+ aufenthalt:()=>tbl(["Planet","Zeichenaufenthalt"],AUF.map(a=>[sy(a.s)+" "+a.n,aufTxt(a)]).concat(AUF_MOD.map(r=>[`<span class="muted">${sy(r[0])} ${r[1]}</span>`,`<span class="muted">ca. ${r[2]}</span>`]))),
+ engel:()=>tbl(["Erzengel","Planet"],ENGEL.map(e=>["<b>"+e[0]+"</b>",sy(P[e[1]].s)+" "+e[1]])),
+ zeit:()=>tbl(["griechisch","Zeit"],[["<b>Chronos</b>","quantitativ"],["<b>Kairos</b>","qualitativ"]]),
+ himmel:()=>tbl(["Begriff","Bedeutung"],BEGRIFFE.slice(2).map(b=>["<b>"+b[0]+"</b>",b[1]])),
+ elmag:()=>tbl(["","Elemente"],[["<b>elektrisch</b>","Feuer, Luft"],["<b>magnetisch</b>","Wasser, Erde"]])+`<div class="muted center" style="font-size:.82em">nicht das menschliche Geschlecht</div>`,
+ elemq:()=>tbl(["Element","Qualitäten","Jahreszeit","Saft"],EL2.map(x=>["<b>"+x.e+"</b>",x.q,x.z,x.sa]))+`<div class="center" style="font-size:.9em;margin-top:4px">Mitte: <b>Äther</b> – Geist</div>`,
+ gesetze:hl=>`<ol style="margin:0;padding-left:1.4em">${GESETZE.map((g,i)=>`<li style="${Array.isArray(hl)&&hl.includes(i)?"color:#e6cf8f;font-weight:600":""}">${g}</li>`).join("")}</ol>`});
+
+STATIONEN.push(
+ {id:"s9",nr:9,dn:1,feld:"licht",host:"sonne",portal:"Lichttor der Sonne",t:"Astro-logia · Herkunft",
+  intro:[{say:"Willkommen hinter dem Sternentor. Hier beginnt die Lichtlehre."},{say:"Ich bin die Sonne. Und die Lichtlehre beginnt mit einem Wort."}],
+  lesson:[
+   {say:"Astron und astra – griechisch und lateinisch – bedeuten Stern.",panel:"wort"},
+   {say:"Logos heißt sammeln, Lehre. Zusammen ergibt das Astro-logia: die Lichtlehre.",panel:"wort"},
+   {ask:{q:"Was bedeuten astron und astra?",opts:[["Stern",1],["Licht",0],["Lehre",0],["Zeit",0]],why:"Astron/astra = Stern."}},
+   {say:"Die Überlieferung erzählt: Hermes Trismegistos – auch Thoth, Enoch oder Idris genannt – war der Erste, der hermetisches Wissen offenbart hat."},
+   {say:"Die Planeten sind auch bekannt als die „Wanderer“."},
+   {say:"Die Chaldäische Reihe heißt auch Heptagramm-Reihenfolge. Sie umfasst die sieben Regenten unseres Sonnensystems.",panel:"heptagramm"},
+   {ask:{q:"Wie heißt die Chaldäische Reihe auch?",opts:[["Heptagramm-Reihenfolge",1],["Pentagramm-Reihenfolge",0],["Tierkreis-Reihenfolge",0],["Häuser-Reihenfolge",0]],why:"Chaldäische Reihe = Heptagramm-Reihenfolge."}},
+   {say:"Gehütet wurde sie – so lehrt es die Lichtlehre – von Ägyptern, Babyloniern, Chinesen, Indern, Griechen, Hellenisten, Arabern, Byzantinern und in der Renaissance.",panel:"hueter"},
+   {say:"Auch die Stundenherrscher reichen der Überlieferung nach weit zurück: in die frühe Antike, ins ägyptische Totenbuch und in den mesopotamischen Ischtar-Mythos."},
+   {say:"Jetzt du. Ganz in Ruhe – mein Licht wartet."}],
+  ritualIntro:"Mein Rätsel: Sammle, was du gelernt hast – das Wort, die Überlieferung und die Reihe der sieben Regenten.",
+  outro:[{say:"Spürst du es? Mein Lichttor leuchtet."},{say:"Jupiter erwartet dich. Er zeigt dir, warum Licht eine Identität hat."}]},
+ {id:"s10",nr:10,dn:2,feld:"licht",host:"jupiter",portal:"Lichttor des Jupiter",t:"Licht-Identität",
+  intro:[{say:"Willkommen. Ich bin Jupiter."},{say:"Warum hat Licht eine Identität? Lass uns gemeinsam hinsehen."}],
+  lesson:[
+   {say:"Die Assyrer und Sumerer nannten die Planeten auch „Lichtportale“."},
+   {say:"Jeder Wandelstern bleibt unterschiedlich lange in einem Zeichen: sein Zeichenaufenthalt.",panel:"aufenthalt"},
+   {say:"Der Mond nur etwa 2,5 Tage. Die Sonne etwa einen Monat. Saturn etwa 2,5 Jahre.",panel:"aufenthalt"},
+   {ask:{q:"Wie lange bleibt der Mond etwa in einem Zeichen?",opts:[["2,5 Tage",1],["1 Monat",0],["1 Jahr",0],["2,5 Jahre",0]],why:"Der Mond: ca. 2,5 Tage."}},
+   {say:"Merkur bleibt etwa 15 bis 60 Tage – bei starker Rückläufigkeit länger. Venus üblich 23 Tage bis 2 Monate. Mars üblich etwa anderthalb Monate. Und ich etwa ein Jahr.",panel:"aufenthalt"},
+   {say:"Die Lichtlehre nennt auch die modernen Planeten: Uranus etwa 7, Neptun etwa 14, Pluto 12 bis 31 Jahre.",panel:"aufenthalt"},
+   {ask:{q:"Wer bleibt etwa ein Jahr in einem Zeichen?",opts:[["Jupiter",1],["Saturn",0],["Sonne",0],["Mars",0]],why:"Jupiter: ca. 1 Jahr."}},
+   {say:"Theologisch finden die Planeten auch eine Zuordnung zu Erzengeln: Raphael zu Merkur, Tzadkiel zu mir, Jupiter.",panel:"engel"},
+   {ask:{q:"Welchem Planeten wird Raphael zugeordnet?",opts:[["Merkur",1],["Jupiter",0],["Saturn",0],["Mond",0]],why:"Raphael – Merkur."}},
+   {say:SATZ_SPH},
+   {say:"Nun zeig mir, was du weißt."}],
+  ritualIntro:"Meine Lichtwaage: Ordne die Wandelsterne nach ihrem Zeichenaufenthalt – und nenne die Engel.",
+  outro:[{say:"Mein Lichttor strahlt. Danke dir."},{say:"Saturn erwartet dich. Er spricht über die Zeit."}]},
+ {id:"s11",nr:11,dn:3,feld:"licht",host:"saturn",portal:"Lichttor des Saturn",t:"Zeitqualität",
+  intro:[{say:"Da bist du wieder. Ich bin Saturn."},{say:"Diesmal spreche ich über die Zeit – und über den Himmel, durch den sie läuft."}],
+  lesson:[
+   {say:"Die Griechen kannten zwei Wörter für Zeit. Chronos ist die quantitative Zeit.",panel:"zeit"},
+   {say:"Kairos ist die qualitative Zeit.",panel:"zeit"},
+   {ask:{q:"Wie heißt die qualitative Zeit?",opts:[["Kairos",1],["Chronos",0],["Logos",0],["Äther",0]],why:"Kairos: qualitative Zeit · Chronos: quantitative Zeit."}},
+   {say:"Die Ekliptik kennst du: die scheinbare Sonnenbahn. Die Lichtlehre sieht in ihr einen geometrisch festgelegten Pfad – gemessen an Zeitqualität oder Sektoren, die sie durchläuft.",panel:"himmel"},
+   {say:"Der Äquator ist der Kreis senkrecht zur Rotationsachse eines Planeten.",panel:"himmel"},
+   {say:"Äquinoktium – englisch equinox – ist die Tag-und-Nacht-Gleiche. Solstitium – solstice – ist die Sonnenwende. Sol heißt Sonne.",panel:"himmel"},
+   {ask:{q:"Was ist das Äquinoktium?",opts:[["die Tag-und-Nacht-Gleiche",1],["die Sonnenwende",0],["die scheinbare Sonnenbahn",0],["die quantitative Zeit",0]],why:"Äquinoktium: Tag-und-Nacht-Gleiche."}},
+   {say:"Zeit lässt sich nicht drängen. Zeig mir, was du weißt."}],
+  ritualIntro:"Mein Stundenglas: Gib jedem Begriff seine Bedeutung.",
+  outro:[{say:"…Gut. Mein Lichttor leuchtet."},{say:"Venus erwartet dich. Sie zeigt dir die Elemente – auf eine neue Weise."}]},
+ {id:"s12",nr:12,dn:4,feld:"licht",host:"venus",portal:"Lichttor der Venus",t:"Geschlechter & Elemente",
+  intro:[{say:"Wie schön, dich zu sehen. Ich bin Venus."},{say:"Die vier Elemente kennst du schon. Die Lichtlehre sieht sie noch genauer an."}],
+  lesson:[
+   {say:"Feuer und Luft sind elektrisch. Wasser und Erde sind magnetisch.",panel:"elmag"},
+   {say:"Das Magnetische entspricht der femininen Energieform, das Elektrische der maskulinen.",panel:"elmag"},
+   {say:"Wichtig: Das meint nicht das menschliche Geschlecht. Wer viele Wasser- und Erdzeichen hat, ist nicht weiblicher – und elektrische Zeichen haben nichts mit männlichem Verhalten zu tun, wie wir es von Menschen kennen.",panel:"elmag"},
+   {ask:{q:"Welche Elemente sind elektrisch?",opts:[["Feuer und Luft",1],["Wasser und Erde",0],["Feuer und Erde",0],["Luft und Wasser",0]],why:"Elektrisch: Feuer und Luft · magnetisch: Wasser und Erde."}},
+   {say:"Jedes Element hat seine Qualitäten: Feuer ist heiß und trocken, Luft heiß und feucht, Wasser kalt und feucht, Erde kalt und trocken.",panel:"elemq"},
+   {ask:{q:"Welches Element ist kalt und feucht?",opts:[["Wasser",1],["Erde",0],["Luft",0],["Feuer",0]],why:"Wasser: kalt und feucht."}},
+   {say:"Dazu gehören Jahreszeiten und Säfte: Luft – Frühling und Blut. Feuer – Sommer und gelbe Galle. Erde – Herbst und schwarze Galle. Wasser – Winter und Schleim.",panel:"elemq"},
+   {say:"Und in der Mitte steht der Äther. Er ist Geist.",panel:"elemq"},
+   {say:"Physik erklärt uns die Natur als Wissenschaft. Astro-logos schließt deshalb die Naturwissenschaft in Verbindung mit der Naturphilosophie ein."},
+   {say:"Die Eigenschaften der Elemente in Korrelation zu den Geschlechtern ergeben eine Synergie zwischen den Charakteren und Energiequalitäten."},
+   {say:"Nun du – mit Gefühl."}],
+  ritualIntro:"Mein Elementkreis: Erstelle die Steckbriefe zweier Elemente.",
+  outro:[{say:"Wie schön es leuchtet."},{say:"Nun fehlt nur noch das Sternentor des Hermes. Dort warten die hermetischen Gesetze."}]},
+ {id:"s13",nr:13,dn:5,feld:"licht",host:"hermes",portal:"Sternentor des Hermes",t:"Hermetische Gesetze",
+  intro:[{say:"Willkommen am Sternentor. Hier schließt sich der Kreis der Lichtlehre."},{say:"Hör gut zu – und nimm dir Zeit."}],
+  lesson:[
+   {say:"Die Lichtlehre kennt sieben hermetische Gesetze.",panel:"gesetze"},
+   {say:"Das Gesetz der Resonanz. Das Gesetz der Ursache und Wirkung. Das Gesetz der Geistigkeit.",panel:"gesetze",hl:[0,1,2]},
+   {say:"Das Gesetz des Rhythmus. Das Gesetz der Bewegung. Das Gesetz der Geschlechter. Und das Gesetz der Polarität.",panel:"gesetze",hl:[3,4,5,6]},
+   {ask:{q:"Wie viele hermetische Gesetze nennt die Lichtlehre?",opts:[["7",1],["5",0],["12",0],["3",0]],why:"Sieben Gesetze."}},
+   {say:"Dazu ein Satz zum Mitnehmen: "+SATZ_FORM},
+   {ask:{q:"Welches gehört zu den hermetischen Gesetzen?",opts:[["Gesetz der Polarität",1],["Gesetz der Ekliptik",0],["Gesetz der Wanderer",0],["Gesetz der Sektoren",0]],why:"Gesetz der Polarität – eines der sieben."}},
+   {say:"Und zum Schluss eine geheime Notiz: "+SATZ_NOTE},
+   {say:"Nun folgt die letzte Prüfung der Lichtlehre – aus allem, was du gelernt hast."}],
+  ritualIntro:"Zum Schluss mein Siegel: Vervollständige die Gesetze – und zeig, was die Lichtlehre dich gelehrt hat.",
+  outro:[{say:"Das Sternentor leuchtet. Du hast die Lichtlehre durchschritten."},{say:"Weitere Felder der Prisca Theologia öffnen sich bald. Bis dahin – übe, lies und spüre."}]});
+STATIONEN.forEach(s=>STB[s.id]=s);
 const PRAISE=["Wunderbar!","Genau so!","Richtig – spürst du, wie das Licht wächst?","Sehr schön!","Ja! Das Portal wird heller.","Du hast es."];
 const SOFT=["Nicht ganz – schau:","Fast! Merk dir:","Kein Problem, so ist es:"];
 
@@ -846,29 +1093,35 @@ const SOFT=["Nicht ganz – schau:","Fast! Merk dir:","Kein Problem, so ist es:"
    ===================================================================== */
 const app=$("#app");let view="home";
 const playable=st=>!st.bald;
+const PN=st=>st.portal||HOSTS[st.host].portal;
+const FELD=st=>st.feld||"astro";
 const unlocked=st=>S.test||st.nr===1||!!S.bossWon["s"+(st.nr-1)];
 function toast(t){const e=h("div",{class:"toast"},t);document.body.append(e);setTimeout(()=>e.remove(),2400)}
 function ask(msg,yes){return new Promise(r=>{const close=v=>{ov.remove();r(v)};const ov=h("div",{class:"modal mid"},h("div",{class:"panel center"},h("p",{style:"font-size:1.1em"},msg),h("div",{class:"row",style:"justify-content:center;margin-top:12px"},h("button",{class:"btn ghost",onclick:()=>close(false)},"Abbrechen"),h("button",{class:"btn gold",onclick:()=>close(true)},yes))));document.body.append(ov)})}
 function header(){return h("header",{class:"top"},h("img",{src:LOGO,alt:"PurpleSync"}),h("div",{class:"ttl"},"Sternenlehre"))}
 function go(v,arg){view=v;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v!=="bib"&&v!=="prog"&&b.dataset.v==="home")));app.innerHTML="";app.append(header());(VIEWS[v]||VIEWS.home)(arg);if(v!=="home")scrollTo(0,0)}
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
-const FELDER=[{t:"Astrologie",ico:"♈"},{t:"Lichtlehre",ico:"☉",bald:true},{t:"Syncrota-Rad",ico:"✺",bald:true},{t:"Sabian & Kristalle",ico:"◈",bald:true},{t:"Atomic Language",ico:"ℵ",bald:true}];
+const FELDER=[{t:"Astrologie",ico:"♈",go:".node[data-id=\"s1\"]"},{t:"Lichtlehre",ico:"☉",go:".gate"},{t:"Syncrota-Rad",ico:"✺",bald:true},{t:"Sabian & Kristalle",ico:"◈",bald:true},{t:"Atomic Language",ico:"ℵ",bald:true}];
 
 function drawMap(){
- const W=360,GAP=150,nodes=[{k:"alpha"},...STATIONEN.map(s=>({k:"st",s})),{k:"gate",t:"Lichtlehre"},{k:"more"},{k:"omega"}];
+ const W=360,GAP=150,nodes=[{k:"alpha"}];
+ STATIONEN.forEach(s=>{if(FELD(s)==="licht"&&!nodes.some(n=>n.k==="gate"))nodes.push({k:"gate"});nodes.push({k:"st",s})});
+ nodes.push({k:"more"},{k:"omega"});
  const H=nodes.length*GAP+40;nodes.forEach((n,i)=>{n.y=H-70-i*GAP;n.x=i===0||i===nodes.length-1?180:180+92*Math.sin(i*1.25)});
  // Catmull-Rom -> Bezier
  const seg=[];for(let i=0;i<nodes.length-1;i++){const p0=nodes[Math.max(0,i-1)],p1=nodes[i],p2=nodes[i+1],p3=nodes[Math.min(nodes.length-1,i+2)];seg.push(`C${p1.x+(p2.x-p0.x)/6},${p1.y+(p2.y-p0.y)/6} ${p2.x-(p3.x-p1.x)/6},${p2.y-(p3.y-p1.y)/6} ${p2.x},${p2.y}`)}
  const pathTo=k=>`M${nodes[0].x},${nodes[0].y} `+seg.slice(0,k).join(" ");
- let litIdx=0;STATIONEN.forEach((s,i)=>{if(S.bossWon[s.id])litIdx=i+1});
- const curIdx=STATIONEN.findIndex(s=>playable(s)&&unlocked(s)&&!S.bossWon[s.id]);
- let svg=`<svg viewBox="0 -20 ${W} ${H+20}"><defs>${Object.entries(HOSTS).map(([k,c])=>`<radialGradient id="pg-${k}" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${c.aura}"/><stop offset="1" stop-color="${c.base}"/></radialGradient><radialGradient id="gl-${k}"><stop offset="0" stop-color="${c.aura}" stop-opacity=".7"/><stop offset="1" stop-color="${c.aura}" stop-opacity="0"/></radialGradient>`).join("")}</defs>
+ const gateOpen=!!S.bossWon.s8;
+ const isLit=n=>n.k==="st"?!!S.bossWon[n.s.id]:n.k==="gate"?gateOpen:false;
+ let litIdx=0;for(let i=1;i<nodes.length&&isLit(nodes[i]);i++)litIdx=i;
+ const cur=STATIONEN.find(s=>playable(s)&&unlocked(s)&&!S.bossWon[s.id])||STATIONEN.filter(s=>S.bossWon[s.id]).pop()||STATIONEN[0];
+ let svg=`<svg viewBox="0 -20 ${W} ${H+20}"><defs>${Object.entries(HOSTS).map(([k,c])=>`<radialGradient id="pg-${k}" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${c.aura}"/><stop offset="1" stop-color="${c.base}"/></radialGradient><radialGradient id="gl-${k}"><stop offset="0" stop-color="${c.aura}" stop-opacity=".7"/><stop offset="1" stop-color="${c.aura}" stop-opacity="0"/></radialGradient>`).join("")}<radialGradient id="gl-gate"><stop offset="0" stop-color="#c3b3ea" stop-opacity=".55"/><stop offset="1" stop-color="#c3b3ea" stop-opacity="0"/></radialGradient></defs>
  <path d="${pathTo(seg.length)}" fill="none" stroke="rgba(236,230,243,.22)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
  <path id="lit" class="litpath" d="${pathTo(litIdx)}" fill="none" stroke="#e6cf8f" stroke-width="4" stroke-linecap="round"/>`;
  nodes.forEach((n,i)=>{const {x,y}=n;
   if(n.k==="alpha")svg+=`<g transform="translate(${x},${y})"><circle r="22" fill="rgba(201,169,92,.2)" stroke="#c9a95c"/><text class="lbl" y="1" font-size="24" dominant-baseline="central" fill="#e6cf8f">α</text><text class="lbl sub" y="40" font-size="13">Anfang deiner Reise</text></g>`;
   else if(n.k==="omega")svg+=`<g transform="translate(${x},${y})" opacity=".55"><circle r="22" fill="rgba(201,169,92,.1)" stroke="#c9a95c" stroke-dasharray="3 4"/><text class="lbl" y="1" font-size="24" dominant-baseline="central" fill="#e6cf8f">Ω</text><text class="lbl sub" y="40" font-size="13">Vollendung</text></g>`;
-  else if(n.k==="gate")svg+=`<g transform="translate(${x},${y})" opacity=".5"><circle r="40" fill="rgba(138,114,191,.15)" stroke="#8a72bf" stroke-dasharray="4 5"/><text class="glyph" font-size="26" fill="#c3b3ea">☉${VS}</text><text class="lbl" y="58" font-size="14">Sternentor: Lichtlehre</text><text class="lbl sub" y="74" font-size="12">verhüllt · folgt</text></g>`;
+  else if(n.k==="gate")svg+=`<g class="gate" transform="translate(${x},${y})" ${gateOpen||S.test?"":'opacity=".5"'} style="cursor:pointer">${gateOpen?`<circle r="62" fill="url(#gl-gate)"/>`:""}<circle r="40" fill="rgba(138,114,191,${gateOpen?.3:.15})" stroke="${gateOpen?"#e6cf8f":"#8a72bf"}" ${gateOpen?'stroke-width="2.5"':'stroke-dasharray="4 5"'}/><text class="glyph" font-size="26" fill="${gateOpen?"#fff":"#c3b3ea"}">☉${VS}</text><text class="lbl" y="58" font-size="14">Sternentor: Lichtlehre</text><text class="lbl sub" y="74" font-size="12">${gateOpen?"geöffnet ✦":"öffnet sich nach Station 8"}</text></g>`;
   else if(n.k==="more")svg+=`<g transform="translate(${x},${y})" opacity=".45"><circle r="30" fill="none" stroke="#8a72bf" stroke-dasharray="3 6"/><text class="lbl" y="2" font-size="22" dominant-baseline="central">…</text><text class="lbl sub" y="50" font-size="12">Weitere Felder der</text><text class="lbl sub" y="65" font-size="12">Prisca Theologia folgen</text></g>`;
   else{const s=n.s,c=HOSTS[s.host],lit=!!S.bossWon[s.id],avail=playable(s)&&unlocked(s)&&!lit,veiled=!lit&&!avail;
    svg+=`<g class="node" data-id="${s.id}" transform="translate(${x},${y})" ${veiled?'opacity=".45"':""}>
@@ -877,18 +1130,21 @@ function drawMap(){
    <circle r="38" fill="none" stroke="${lit?"#e6cf8f":avail?c.aura:"rgba(236,230,243,.25)"}" stroke-width="${lit?3:2}" ${veiled?'stroke-dasharray="4 5"':""}/>
    <circle r="32" fill="${lit?`url(#pg-${s.host})`:"#150f22"}"/>
    <text class="glyph" font-size="28" fill="${lit?"#fff":avail?c.light:"rgba(236,230,243,.35)"}">${c.s}${VS}</text>
-   <text class="lbl" y="58" font-size="15" font-weight="600">${s.nr}. ${c.portal}</text>
+   <text class="lbl" y="58" font-size="15" font-weight="600">${s.dn||s.nr}. ${PN(s)}</text>
    <text class="lbl sub" y="75" font-size="12.5">${s.t}${s.bald?" · verhüllt":lit?" · leuchtet ✦":""}</text></g>`}});
  svg+=`</svg>`;
  const m=h("div",{class:"map",html:svg});
  m.querySelectorAll(".node").forEach(g=>g.addEventListener("click",()=>stationSheet(STB[g.dataset.id])));
+ const gt=m.querySelector(".gate");if(gt)gt.addEventListener("click",()=>toast(gateOpen||S.test?"Das Sternentor ist offen. Die Lichtlehre beginnt bei der Sonne.":"Das Sternentor der Lichtlehre öffnet sich nach der Meisterprüfung (Station 8)."));
  // Aufleucht-Animation des Weges
- if(S.justLit){const lp=m.querySelector("#lit");requestAnimationFrame(()=>{const L=lp.getTotalLength();const tmp=document.createElementNS("http://www.w3.org/2000/svg","path");tmp.setAttribute("d",pathTo(Math.max(0,litIdx-1)));m.querySelector("svg").append(tmp);const L0=tmp.getTotalLength();tmp.remove();lp.style.strokeDasharray=L;lp.style.strokeDashoffset=L-L0;lp.getBoundingClientRect();lp.style.transition="stroke-dashoffset 2.2s ease-in-out";lp.style.strokeDashoffset=0});S.justLit=null;save()}
- return {el:m,focus:()=>{const id=(STATIONEN[curIdx]||STATIONEN[Math.max(0,litIdx-1)]).id;const g=m.querySelector(`.node[data-id="${id}"]`);if(g){const r=g.getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:"instant"})}}}}
+ if(S.justLit){const lp=m.querySelector("#lit"),jl=nodes.findIndex(n=>n.k==="st"&&n.s.id===S.justLit);requestAnimationFrame(()=>{const L=lp.getTotalLength();const tmp=document.createElementNS("http://www.w3.org/2000/svg","path");tmp.setAttribute("d",pathTo(Math.max(0,Math.min(litIdx,jl)-1)));m.querySelector("svg").append(tmp);const L0=tmp.getTotalLength();tmp.remove();lp.style.strokeDasharray=L;lp.style.strokeDashoffset=L-L0;lp.getBoundingClientRect();lp.style.transition="stroke-dashoffset 2.2s ease-in-out";lp.style.strokeDashoffset=0});S.justLit=null;save()}
+ return {el:m,focus:()=>{const g=m.querySelector(`.node[data-id="${cur.id}"]`);if(g){const r=g.getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:"instant"})}}}}
+function jumpTo(f){const g=document.querySelector(".map "+f.go);if(g){const r=g.getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.4,behavior:"smooth"})}
+ if(f.t==="Lichtlehre"&&!S.bossWon.s8&&!S.test)toast("Das Sternentor der Lichtlehre öffnet sich nach der Meisterprüfung (Station 8).")}
 
 const VIEWS={
  home(){
-  app.append(h("div",{class:"felder"},FELDER.map(f=>h("button",{class:f.bald?"bald":"",onclick:()=>f.bald?toast("„"+f.t+"“ folgt, sobald die Quellen da sind."):null},h("span",{class:"i sym"},f.ico+VS),f.t+(f.bald?" · folgt":"")))));
+  app.append(h("div",{class:"felder"},FELDER.map(f=>h("button",{class:f.bald?"bald":"",onclick:()=>f.bald?toast("„"+f.t+"“ folgt, sobald die Quellen da sind."):jumpTo(f)},h("span",{class:"i sym"},f.ico+VS),f.t+(f.bald?" · folgt":"")))));
   const mp=drawMap();app.append(mp.el);
   app.append(h("div",{class:"center",style:"margin:6px 0 10px"},h("button",{class:"btn small ghost",onclick:()=>runPrologOnly()},"✶ Hermes’ Worte noch einmal hören")));
   requestAnimationFrame(mp.focus);
@@ -906,12 +1162,12 @@ function welcome(){const ov=h("div",{class:"modal mid"},h("div",{class:"panel ce
 
 function stationSheet(st){
  const c=HOSTS[st.host];
- if(st.bald)return toast(`${c.portal} ist noch verhüllt. Es öffnet sich bald.`);
- if(!unlocked(st))return toast("Entzünde zuerst das vorige Portal.");
+ if(st.bald)return toast(`${PN(st)} ist noch verhüllt. Es öffnet sich bald.`);
+ if(!unlocked(st))return toast(st.nr===9?"Das Sternentor der Lichtlehre öffnet sich nach der Meisterprüfung (Station 8).":"Entzünde zuerst das vorige Portal.");
  const lit=!!S.bossWon[st.id];
  const close=()=>ov.remove();
  const p=h("div",{class:"panel"},
-  h("div",{class:"row",style:"flex-wrap:nowrap"},h("div",{style:"flex:0 0 96px",html:wesen(st.host)}),h("div",null,h("div",{class:"tag"},"Station "+st.nr),h("h2",{style:"margin:.2em 0"},c.portal),h("div",{class:"muted"},st.t+(lit?" · leuchtet ✦":"")))),
+  h("div",{class:"row",style:"flex-wrap:nowrap"},h("div",{style:"flex:0 0 96px",html:wesen(st.host)}),h("div",null,h("div",{class:"tag"},(FELD(st)==="licht"?"Lichtlehre":"Astrologie")+" · Station "+(st.dn||st.nr)),h("h2",{style:"margin:.2em 0"},PN(st)),h("div",{class:"muted"},st.t+(lit?" · leuchtet ✦":"")))),
   S.resume&&S.resume.sid===st.id?h("button",{class:"btn gold wide",onclick:()=>{close();enterStation(st,S.resume)}},"✦ Weiter, wo du warst"):null,
   h("button",{class:"btn "+(S.resume&&S.resume.sid===st.id?"":"gold ")+"wide",onclick:()=>{close();if(S.resume&&S.resume.sid===st.id){S.resume=null;save()}enterStation(st)}},S.resume&&S.resume.sid===st.id?"Von vorn beginnen":lit?"✦ Noch einmal erleben":"✦ Portal betreten"),
   lit?h("button",{class:"btn wide",onclick:()=>{close();startRun(st)}},"⚡ Herausforderung · Tempo & Rekord"+(S.best[st.id]?" ("+S.best[st.id]+")":"")):null,
@@ -922,7 +1178,7 @@ function stationSheet(st){
 
 function karten(st){
  app.append(h("button",{class:"btn small ghost",onclick:()=>go("home")},"← Zur Karte"));
- app.append(h("h1",null,"Karteikarten"),h("p",{class:"muted"},HOSTS[st.host].portal+" · "+st.t+". Tippe die Karte zum Umdrehen."));
+ app.append(h("h1",null,"Karteikarten"),h("p",{class:"muted"},PN(st)+" · "+st.t+". Tippe die Karte zum Umdrehen."));
  const all=KARTEN[st.id];const box=c=>S.cards[c.id]||1;
  const boxes=h("div",{class:"boxes"});
  const drawBoxes=()=>{boxes.innerHTML="";[["neu",1],["unsicher",2],["gewusst",3]].forEach(([l,b])=>boxes.append(h("div",null,h("b",null,String(all.filter(c=>box(c)===b).length)),l)))};
@@ -951,14 +1207,15 @@ function bibliothek(){
  p.append(sec("Horoskop lesen",`<blockquote>[Planet] wirkt [Zeichen-Art] im Bereich [Haus]</blockquote><p>Beispiel: <i>Venus in Stier im 7. Haus</i> bedeutet, dass Liebe und Werte sich beständig und sinnlich zeigen, vor allem in Partnerschaften.</p><ol><li>Big Three: Sonne, Mond, Aszendent</li><li>Chartherrscher: der Herrscher des Aszendenten-Zeichens. Wo steht er nach Zeichen und Haus? (Beispiel: AC Jungfrau → Chartherrscher Merkur)</li><li>Jeden Planeten einzeln mit der Formel lesen</li><li>Aspekte: die engsten zuerst (kleinster Orbis)</li><li>Würden: Steht der Planet stark (Domizil, Erhöhung) oder geschwächt (Exil, Fall)?</li><li>Gesamtbild: Welche Elemente überwiegen? Welche Häuser sind voll und welche leer?</li></ol><p><b>Benötigt:</b> Geburtsdatum, genaue Geburtszeit, Geburtsort.</p>`));
  p.append(sec("Fachbegriffe",tbl(["Begriff","Erklärung"],[["tropisch","Tierkreis-Einteilung ab dem Frühlingspunkt (0° Widder)"],["Ekliptik","scheinbare Sonnenbahn"],["Chaldäische Reihe","Saturn – Jupiter – Mars – Sonne – Venus – Merkur – Mond (langsam → schnell)"],["Wandelsterne","alter Name aller Planeten, auch Sonne und Mond"],["Domizil","Planet im eigenen Zeichen"],["Exil","Planet im Zeichen gegenüber seinem Domizil"],["Erhöhung","Sonne Widder, Mond Stier, Merkur Jungfrau, Venus Fische, Mars Steinbock, Jupiter Krebs, Saturn Waage"],["Fall","Planet im Zeichen gegenüber seiner Erhöhung"],["Orbis","erlaubte Abweichung vom exakten Winkel, meist etwa 3–8°"],["Chartherrscher","Herrscher des Aszendenten-Zeichens"],["AC / IC / DC / MC","Spitzen des 1. / 4. / 7. / 10. Hauses"]])));
  p.append(sec("Zusatz: moderne Planeten",`<p><i>Nicht Teil der sieben klassischen (chaldäischen) Planeten. Nur zur Information.</i></p>`+tbl(["","Planet","Zeichenaufenthalt (ca.)"],[["♅","Uranus","7 Jahre"],["♆","Neptun","14 Jahre"],["♇","Pluto","12–31 Jahre"]].map(r=>[sy(r[0]),r[1],r[2]]))+`<p class="muted" style="font-size:.85em">Quelle: Foliensatz „Astro-logia (Logos)“.</p>`));
- p.append(sec("Syncretisten-Wissen",`<p class="muted">Lichtlehre, Syncrota-Rad, Sabian-Symbole & Kristalle, Atomic Language folgen in den nächsten Schritten.</p>`));
+ p.append(sec("Lichtlehre",["s9","s10","s11","s12","s13"].map(id=>WISSEN[id].replace(/<h2>(.*?)<\/h2>/,"<h3 style='color:var(--gold2)'>$1</h3>")).join("")+`<p class="muted" style="font-size:.85em">Quelle: Foliensatz „Astro-logia (Logos) – Die Lichtlehre“.</p>`));
+ p.append(sec("Syncretisten-Wissen",`<p class="muted">Syncrota-Rad, Sabian-Symbole & Kristalle und Atomic Language folgen, sobald die Quellen da sind.</p>`));
  app.append(p)}
 
 function fortschritt(){
  app.append(h("h1",{class:"center"},"Dein Fortschritt"));
  const p=h("div",{class:"panel"});
  p.append(h("p",null,"Sternenstaub gesamt: ",h("b",{style:"color:var(--gold2)"},String(S.dust)," ✦")));
- p.append(h("div",{html:tbl(["Portal","Status","Rekord","Karten gewusst"],STATIONEN.filter(playable).map(st=>[st.nr+". "+HOSTS[st.host].k+" · "+st.t,S.bossWon[st.id]?"leuchtet ✦":"dunkel",S.best[st.id]||"–",KARTEN[st.id].filter(c=>S.cards[c.id]===3).length+" / "+KARTEN[st.id].length]))}));
+ p.append(h("div",{html:tbl(["Portal","Status","Rekord","Karten gewusst"],STATIONEN.filter(playable).map(st=>[(FELD(st)==="licht"?"Lichtlehre ":"")+(st.dn||st.nr)+". "+HOSTS[st.host].k+" · "+st.t,S.bossWon[st.id]?"leuchtet ✦":"dunkel",S.best[st.id]||"–",KARTEN[st.id].filter(c=>S.cards[c.id]===3).length+" / "+KARTEN[st.id].length]))}));
  app.append(p);
  const e=h("div",{class:"panel"});
  e.append(h("h3",null,"Lernstand sichern"),STORE_OK?h("p",{class:"muted",style:"font-size:.88em"},"✓ Dein Fortschritt wird automatisch auf diesem Gerät gespeichert – nur für dich. Mit dem Code kannst du ihn auf ein anderes Gerät übertragen oder sichern."):h("p",{style:"font-size:.9em;color:var(--bad)"},"Hier kann der Browser nicht dauerhaft speichern (z. B. privates Fenster). Sichere deinen Stand mit dem Code, bevor du die Seite schließt."));
@@ -1018,7 +1275,7 @@ async function trials(st,n=6,got0=0){
  const av=h("div",{class:"av",html:wesen(host)}),bub=h("div",{class:"bubble"}),stage=h("div",{class:"tstage"});
  SB.append(h("div",{class:"trow"},av,bub),stage);
  let got=got0,last=null;dots(n,got,false);
- const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr);
+ const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr&&FELD(s)===FELD(st));
  while(got<n){chk();
   let src=st.id;if(prev.length&&Math.random()<.25)src=pick(prev).id;
   let g;for(let k=0;k<8;k++){g=pick(G[src])();if(g.type!==last)break}last=g.type;
@@ -1052,17 +1309,17 @@ async function lightUp(st){
  const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();const c=HOSTS[st.host];SB.className="sbody";SB.innerHTML="";
  S.bossWon[st.id]=true;S.dust+=50;S.justLit=st.id;save();dots(6,6,true);
  const hb=h("div",{class:"hostbig",style:"margin-top:8vh",html:wesen(st.host,"happy")});
- SB.append(hb,h("div",{class:"littitle"},c.portal+" leuchtet!"),h("div",{class:"muted center"},"+50 Sternenstaub ✦"));
+ SB.append(hb,h("div",{class:"littitle"},PN(st)+" leuchtet!"),h("div",{class:"muted center"},"+50 Sternenstaub ✦"));
  for(let k=0;k<4;k++)setTimeout(()=>SB.append(h("div",{class:"burst",style:`border-color:${k%2?c.aura:"#e6cf8f"}`})),k*350);
  sfx.win();MUS.swell();await wait(2600);chk();
  await talk(st.host,st.outro)}
 
 async function enterStation(st,res){
  try{
-  openScene(st.host,HOSTS[st.host].portal);
+  openScene(st.host,PN(st));
   const R0=res&&res.sid===st.id?res:null;
   const setR=o=>{S.resume=Object.assign({sid:st.id},o);save()};
-  if(st.nr===1&&!S.prolog){$("#stitle").textContent="Prolog";await talk("hermes",PROLOG);S.prolog=true;save();$("#stitle").textContent=HOSTS[st.host].portal}
+  if(st.nr===1&&!S.prolog){$("#stitle").textContent="Prolog";await talk("hermes",PROLOG);S.prolog=true;save();$("#stitle").textContent=PN(st)}
   const phase=R0?R0.phase:"talk";
   if(phase==="talk"){const steps=[...st.intro,...st.lesson],i0=R0?Math.max(0,Math.min((R0.i||0)-1,steps.length-1)):0;dots(6,0,false);
    await talk(st.host,steps.slice(i0),i=>setR({phase:"talk",i:i0+i}));S.read[st.id]=true;save()}
@@ -1074,7 +1331,7 @@ async function enterStation(st,res){
  }catch(e){if(e!==ABORT)throw e}}
 const resumeText=r=>r.phase==="talk"?"mitten im Gespräch":r.phase==="trials"?`bei den Prüfungen (${r.got||0} von 6 geschafft)`:"beim Ritual";
 function resumeOffer(){const r=S.resume,st=r&&STB[r.sid];if(!st||!playable(st)||!unlocked(st))return;const c=HOSTS[st.host];
- const ov=h("div",{class:"modal mid"},h("div",{class:"panel center"},h("div",{style:"width:120px;margin:0 auto",html:wesen(st.host)}),h("h2",null,"Willkommen zurück"),h("p",null,`Du warst im ${c.portal} – ${resumeText(r)}.`),
+ const ov=h("div",{class:"modal mid"},h("div",{class:"panel center"},h("div",{style:"width:120px;margin:0 auto",html:wesen(st.host)}),h("h2",null,"Willkommen zurück"),h("p",null,`Du warst im ${PN(st)} – ${resumeText(r)}.`),
   h("div",{class:"row",style:"justify-content:center;margin-top:12px"},h("button",{class:"btn ghost",onclick:()=>ov.remove()},"Zur Karte"),h("button",{class:"btn gold",onclick:()=>{ov.remove();enterStation(st,S.resume)}},"✦ Weiter"))));
  document.body.append(ov)}
 async function runPrologOnly(first){try{openScene("hermes","Prolog");await talk("hermes",first?PROLOG:PROLOG.slice(0,5));S.prolog=true;save();if(first){SCN.alive=false;SC.classList.remove("on");document.body.style.overflow="";SB.innerHTML="";SCN=null;enterStation(STATIONEN[0])}else closeScene()}catch(e){if(e!==ABORT)throw e}}
@@ -1094,11 +1351,11 @@ const later=(fn,ms)=>{const id=setTimeout(()=>{if(R&&R.alive)fn()},ms);R.timeout
 function startRun(st){
  R={st,lives:LIVES,n:0,speed:1,dust:0,boss:false,alive:true,timeouts:[],last:null};MUS.start();MUS.to(HOSTS[st.host].root);
  play.classList.add("on");document.body.style.overflow="hidden";hud();promptEl.textContent="";stage.innerHTML="";
- stage.append(h("div",{class:"inter"},h("div",{style:"width:130px",html:wesen(st.host)}),h("div",{class:"num"},"Herausforderung · "+HOSTS[st.host].portal),h("div",{class:"verb"},"Bereit?"),h("div",{class:"sub"},"10 Spiele mit Zeitbalken, dann das Ritual. 4 Leben. Ganz freiwillig – für deinen Rekord."),h("button",{class:"btn gold",style:"margin-top:22px",onclick:()=>{sfx.up();nextGame()}},"Los geht’s ✦")))}
+ stage.append(h("div",{class:"inter"},h("div",{style:"width:130px",html:wesen(st.host)}),h("div",{class:"num"},"Herausforderung · "+PN(st)),h("div",{class:"verb"},"Bereit?"),h("div",{class:"sub"},"10 Spiele mit Zeitbalken, dann das Ritual. 4 Leben. Ganz freiwillig – für deinen Rekord."),h("button",{class:"btn gold",style:"margin-top:22px",onclick:()=>{sfx.up();nextGame()}},"Los geht’s ✦")))}
 function endRun(){if(!R)return;R.alive=false;R.timeouts.forEach(clearTimeout);stopTimer();if(R.cleanup)R.cleanup();R=null;play.classList.remove("on");document.body.style.overflow="";go("home")}
 $("#quit").onclick=async()=>{if(await ask("Herausforderung beenden? Dein Sternenstaub dieser Runde bleibt erhalten.","Beenden")){bank();endRun()}};
 function bank(){if(!R||R.banked)return;R.banked=true;S.dust+=R.dust;S.runs++;if(R.dust>(S.best[R.st.id]||0))S.best[R.st.id]=R.dust;save()}
-function genGame(){const st=R.st;let src=st.id;const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr);if(prev.length&&Math.random()<.25)src=pick(prev).id;let g;for(let k=0;k<8;k++){g=pick(G[src])();if(g.type!==R.last)break}R.last=g.type;return g}
+function genGame(){const st=R.st;let src=st.id;const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr&&FELD(s)===FELD(st));if(prev.length&&Math.random()<.25)src=pick(prev).id;let g;for(let k=0;k<8;k++){g=pick(G[src])();if(g.type!==R.last)break}R.last=g.type;return g}
 function nextGame(){if(!R.alive)return;if(R.n>=GAMES_PER_RUN)return bossIntro();
  const speedUp=R.n>0&&R.n%5===0;R.n++;if(speedUp)R.speed=+(R.speed+.12).toFixed(2);hud();
  const g=genGame();stage.innerHTML="";promptEl.textContent="";tbar.style.transform="scaleX(1)";

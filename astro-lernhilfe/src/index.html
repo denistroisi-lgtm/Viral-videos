@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0912">
 <title>PurpleSync Sternenlehre</title>
-<meta name="claude:search" content="Ein Lernspiel zur Astrologie im PurpleSync-Stil: Hermes Trismegistos führt dich über eine Sternenkarte zu erloschenen Lichtportalen, die du Station für Station wieder entzündest. Die sieben Planetengötter erklären im Dialog, danach folgen Mini-Spiele ohne Zeitdruck, ein Ritual und eine freiwillige Herausforderung mit Tempo. Acht Stationen von den Bausteinen bis zum Horoskop-Lesen, danach das Themenfeld Lichtlehre mit fünf Stationen bis zu den hermetischen Gesetzen. Dunkler Sternenhimmel in Lila und Gold, orientalisch-meditative Musik.">
+<meta name="claude:search" content="Ein Lernspiel zur Astrologie im PurpleSync-Stil: Hermes Trismegistos führt dich über eine Sternenkarte zu erloschenen Lichtportalen, die du Station für Station wieder entzündest. Die sieben Planetengötter erklären im Dialog, danach folgen Mini-Spiele ohne Zeitdruck, ein Ritual und eine freiwillige Herausforderung mit Tempo. Acht Stationen von den Bausteinen bis zum Horoskop-Lesen, danach die Themenfelder Lichtlehre (bis zu den hermetischen Gesetzen), Syncrota-Rad (Dekane, Triplizitäten, Terme, Dodekatemorien, Körperzonen und Salze) und Sabian & Kristalle (Steine, Metalle, die 360 Grade und Namenszahlen). Dunkler Sternenhimmel in Lila und Gold, orientalisch-meditative Musik.">
 <style>
 /* Schrift: Cormorant Garamond (SIL Open Font License 1.1), eingebettet für Offline-Nutzung */
 @font-face{font-family:"CG";font-style:normal;font-weight:300 700;src:url(data:font/woff2;base64,{{FONT_REG}}) format("woff2")}
@@ -1083,8 +1083,422 @@ STATIONEN.push(
    {say:"Und zum Schluss eine geheime Notiz: "+SATZ_NOTE},
    {say:"Nun folgt die letzte Prüfung der Lichtlehre – aus allem, was du gelernt hast."}],
   ritualIntro:"Zum Schluss mein Siegel: Vervollständige die Gesetze – und zeig, was die Lichtlehre dich gelehrt hat.",
-  outro:[{say:"Das Sternentor leuchtet. Du hast die Lichtlehre durchschritten."},{say:"Weitere Felder der Prisca Theologia öffnen sich bald. Bis dahin – übe, lies und spüre."}]});
+  outro:[{say:"Das Sternentor leuchtet. Du hast die Lichtlehre durchschritten."},{say:"Und schon öffnet sich das nächste Tor: das Syncrota-Rad. Merkur erwartet dich dort – mit 18 Ringen voller Entsprechungen."}]});
 STATIONEN.forEach(s=>STB[s.id]=s);
+
+/* =====================================================================
+   THEMENFELD SYNCROTA-RAD
+   Quellen (Drive › Wissen › Astrologie), in eigenen Worten:
+   – S. Bonacci: The Syncrota Wheel – Correspondence Manual (Aufbau und Sinn der Ringe)
+   – J. Ridder-Patrick: A Handbook of Medical Astrology (überlieferte Tabellen:
+     Ptolemäus' Würden, Dekane, Triplizitäten, Terme des Widders, Körperzonen, Salze nach Carey & Perry)
+   Keine Heilversprechen, keine Diagnose.
+   ===================================================================== */
+const RINGE=["Krankheitsgrade","Ägyptische Terme","Ptolemäische Terme","Männliche & weibliche Grade","Dodekatemorien","Helle, dunkle, rauchige & leere Grade","Dekane (Gesichter)","Triplizität: Tagherrscher","Triplizität: Nachtherrscher","Tiefe Grade","Grade chronischer Krankheit & Azemene","Grade zunehmenden Glücks","Planetenherrscher","Erhöhungen","Exil","Fall","Mineralsalze","Körperzonen"];
+const dekan=(zi,d)=>PLANETEN[(2+zi*3+d)%7];
+const DEKNR=["1. Dekan (0°–10°)","2. Dekan (10°–20°)","3. Dekan (20°–30°)"];
+const TRIP={Feuer:["Sonne","Jupiter"],Luft:["Saturn","Merkur"],Erde:["Venus","Mond"],Wasser:["Mars","Mars"]};
+const TERM_WIDDER=[["Jupiter",0,6],["Venus",6,14],["Merkur",14,21],["Mars",21,26],["Saturn",26,30]];
+const termW=d=>TERM_WIDDER.find(t=>d>=t[1]&&d<t[2]);
+const dode=(zi,deg)=>ZEICHEN[(zi+Math.floor(deg/2.5))%12];
+const dDeg=()=>pick([1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29]);
+const GRADQ=[["helle Grade","klarer, sichtbarer Ausdruck"],["dunkle Grade","verdunkelter, erschwerter Ausdruck"],["rauchige Grade","gemischter, unklarer Ausdruck – zwischen hell und dunkel"],["leere Grade","geschwächter Ausdruck mit wenig Kraft"],["männliche & weibliche Grade","verstärken den aktiven oder empfangenden Ausdruck"],["Grade zunehmenden Glücks","Wachstum und Zunahme"]];
+const KOERPER={Widder:"Kopf",Stier:"Nacken und Hals",Zwillinge:"Schultern, Arme, Hände, Lunge",Krebs:"Brust und Magen","Löwe":"Herz und Wirbelsäule",Jungfrau:"Dünndarm",Waage:"Nieren",Skorpion:"Geschlechtsorgane und Blase","Schütze":"Gesäß, Hüften, Oberschenkel",Steinbock:"Knie",Wassermann:"Unterschenkel und Knöchel",Fische:"Füße"};
+const SALZ={Widder:"Kalium phosphoricum",Stier:"Natrium sulfuricum",Zwillinge:"Kalium chloratum",Krebs:"Calcium fluoratum","Löwe":"Magnesium phosphoricum",Jungfrau:"Kalium sulfuricum",Waage:"Natrium phosphoricum",Skorpion:"Calcium sulfuricum","Schütze":"Silicea",Steinbock:"Calcium phosphoricum",Wassermann:"Natrium chloratum",Fische:"Ferrum phosphoricum"};
+const HINWEIS_K="Nur Zuordnungen des Systems – keine Diagnose, kein Heilversprechen. Bei Beschwerden hilft eine Ärztin, ein Arzt oder eine Heilpraktikerin.";
+const zOpt=(c,k)=>shuffle([c,...sample(ZEICHEN.filter(x=>x!==c),3)]).map(x=>({label:k?k(x):x.n,sym:k?null:x.s,ok:x===c}));
+
+const FIX14=[["Das Syncrota-Rad hat 18 Ringe.",true],["Das Syncrota-Rad hat 12 Ringe.",false,"Es hat 18 Ringe."],["Die Sonne ist auf 19° Widder erhöht.",true],["Helle Grade zeigen einen verdunkelten Ausdruck.",false,"Helle Grade: klarer Ausdruck · dunkle Grade: verdunkelter Ausdruck."],["Rauchige Grade liegen zwischen hell und dunkel.",true],["Leere Grade verstärken einen Planeten.",false,"Leere Grade schwächen: wenig Kraft im Ausdruck."],["Der Leitsatz des Rades lautet: Wie oben, so unten.",true],["Das Rad beginnt im Himmel und vollendet sich im Körper.",true]];
+const stmtS14=fixStmt(FIX14,1);
+const stmtS15=()=>{const z=pick(ZEICHEN),d=rnd(3),p=dekan(z.i,d),truth=Math.random()<.5,o=truth?p:pick(PLANETEN.filter(x=>x!==p));return {text:`Den ${DEKNR[d]} von ${z.n} beherrscht ${o.n}.`,truth,why:`${z.n}: ${[0,1,2].map(k=>dekan(z.i,k).n).join(" – ")}.`}};
+const FIX16=[["Sonne und Mond haben keine Terme.",true],["Der Mond hat eigene Terme.",false,"Nur Merkur, Venus, Mars, Jupiter und Saturn haben Terme."],["Bei Ptolemäus herrscht Mars Tag und Nacht über die Wasserzeichen.",true],["Am Tag herrscht Jupiter über die Feuerzeichen.",false,"Feuer: am Tag die Sonne, in der Nacht Jupiter."],["Es gibt ägyptische und ptolemäische Terme.",true],["17° Widder liegt in einem Merkur-Term.",true]];
+const stmtS16=fixStmt(FIX16,.4,()=>{const e=pick(ELEMENTE),tn=rnd(2),p=TRIP[e][tn],truth=Math.random()<.5,o=truth?p:pick(PLANETEN.filter(x=>x.n!==p)).n;return {text:`${tn?"In der Nacht":"Am Tag"} herrscht ${o} über die ${e}zeichen.`,truth,why:`${e}: Tag ${TRIP[e][0]}, Nacht ${TRIP[e][1]}.`}});
+const stmtS17=()=>{if(Math.random()<.3){const f=pick([["Ein Dodekatemorion umfasst 2,5°.",true],["Ein Dodekatemorion umfasst 10°.",false,"2,5° – zwölf Teile pro Zeichen. 10° sind ein Dekan."],["Der erste Teil eines Zeichens gehört dem Zeichen selbst.",true],["15° Widder liegt im Dodekatemorion der Waage.",true]]);return {text:f[0],truth:f[1],why:f[2]||f[0]}}
+ const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d),truth=Math.random()<.5,o=truth?r:pick(ZEICHEN.filter(x=>x!==r));return {text:`${d}° ${z.n} liegt im Dodekatemorion ${o.n}.`,truth,why:`${d} : 2,5 = ${Math.floor(d/2.5)} volle Teile → ${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}};
+const stmtS18=()=>{if(Math.random()<.25){const f=pick([["Die Körperzonen beginnen beim Widder mit dem Kopf und enden bei den Fischen mit den Füßen.",true],["Diese Zuordnungen ersetzen eine ärztliche Diagnose.",false,HINWEIS_K]]);return {text:f[0],truth:f[1],why:f[2]||f[0]}}
+ const z=pick(ZEICHEN),k=Math.random()<.5?KOERPER:SALZ,truth=Math.random()<.5,o=truth?z:pick(ZEICHEN.filter(x=>x!==z));return {text:`${z.n}: ${k[o.n]}`,truth,why:`${z.n}: ${KOERPER[z.n]} · ${SALZ[z.n]}.`}};
+
+Object.assign(G,{
+ s14:[
+  ()=>({type:"tap",prompt:"Wie viele Ringe hat das Syncrota-Rad?",opts:optsOf("18",["7","12","36"]),why:"18 Ringe – vom Himmel bis in den Körper."}),
+  ()=>({type:"tap",prompt:"Welches hermetische Prinzip trägt das Syncrota-Rad?",opts:optsOf("Wie oben, so unten",["Alles fließt","Teile und herrsche","Ursache ohne Wirkung"]),why:"Entsprechung: Wie oben, so unten."}),
+  ()=>({type:"tap",prompt:"Auf welchem Grad ist die Sonne erhöht?",opts:optsOf("19° Widder",["19° Löwe","1° Widder","15° Waage"]),why:"Die Sonne ist auf 19° Widder erhöht."}),
+  ()=>{const g=pick(GRADQ);return {type:"tap",prompt:`Was zeigen ${g[0]}?`,opts:shuffle([g,...sample(GRADQ.filter(x=>x!==g),3)]).map(x=>({label:x[1],ok:x===g})),why:`${g[0]}: ${g[1]}.`}},
+  ()=>{const s=sample(GRADQ.slice(0,4),3);return {type:"pairs",prompt:"Verbinde Grad und Bedeutung!",pairs:s.map(g=>[g[0],g[1]]),why:s.map(g=>`${g[0]} – ${g[1]}`).join(" · ")}},
+  ()=>({type:"tap",prompt:"Welcher Ring bildet den Abschluss des Rades?",opts:optsOf("Körperzonen",["Krankheitsgrade","Dekane","Planetenherrscher"]),why:"Das Rad beginnt im Himmel und vollendet sich im Körper: Ring 18, die Körperzonen."}),
+  ()=>({type:"catch",prompt:"Fang die vier Ringe der Würden!",targets:["Planetenherrscher","Erhöhungen","Exil","Fall"],others:["Dekane","Mineralsalze","Dodekatemorien"],why:"Ringe 13–16: Planetenherrscher, Erhöhungen, Exil, Fall."}),
+  ()=>{const s=sample(PLANETEN,3);return {type:"pairs",prompt:"Ring der Erhöhungen: Verbinde Planet und Zeichen!",pairs:s.map(p=>[pl(p),p.erh]),why:s.map(p=>`${p.n} – ${p.erh}`).join(" · ")}},
+  ()=>({type:"swipe",prompt:"Hell oder dunkel? Wisch!",dirs:{left:"heller Grad",right:"dunkler Grad"},cards:shuffle([{label:"klarer, sichtbarer Ausdruck",dir:"left"},{label:"verdunkelter, erschwerter Ausdruck",dir:"right"}]),why:"Hell: klar und sichtbar · dunkel: verdunkelt und erschwert."}),
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS14()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS14()})],
+ s15:[
+  ()=>{const z=pick(ZEICHEN),d=rnd(3),p=dekan(z.i,d);return {type:"tap",prompt:`Wer beherrscht den ${DEKNR[d]} von ${z.n}?`,opts:pOpts(p),why:`${z.n}: ${[0,1,2].map(k=>dekan(z.i,k).n).join(" – ")} (Chaldäische Reihe, weitergezählt ab Mars bei 0° Widder).`}},
+  ()=>{const z=pick(ZEICHEN),g=1+rnd(29),d=Math.floor(g/10),p=dekan(z.i,d);return {type:"tap",prompt:`${g}° ${z.n} – welcher Planet herrscht über diesen Dekan?`,opts:pOpts(p),why:`${g}° liegt im ${DEKNR[d]}: ${p.n}.`}},
+  ()=>{const g=1+rnd(29);const d=Math.floor(g/10);return {type:"tap",prompt:`In welchem Dekan liegt ${g}° eines Zeichens?`,opts:DEKNR.map((x,i)=>({label:x,ok:i===d})),why:`${g}°: ${DEKNR[d]}.`}},
+  ()=>{const z=pick(ZEICHEN),it=[0,1,2].map(d=>({n:dekan(z.i,d).n,s:dekan(z.i,d).s,ci:d}));return {type:"order",prompt:`Die drei Dekan-Herrscher von ${z.n} – der Reihe nach!`,items:it,why:`${z.n}: ${it.map(x=>x.n).join(" – ")}.`,base:9}},
+  ()=>({type:"tap",prompt:"Mit welchem Planeten beginnen die Dekane bei 0° Widder?",opts:pOpts(P.Mars),why:"0°–10° Widder: Mars. Dann folgt die Chaldäische Reihe."}),
+  ()=>({type:"tap",prompt:"Wie viele Grad umfasst ein Dekan?",opts:optsOf("10°",["2,5°","15°","30°"]),why:"Drei Dekane zu je 10° pro Zeichen."}),
+  ()=>({type:"tap",prompt:"Wie viele Dekane hat der ganze Tierkreis?",opts:optsOf("36",["12","24","72"]),why:"12 Zeichen × 3 Dekane = 36."}),
+  ()=>{const z=pick(ZEICHEN),d=rnd(3);const p=dekan(z.i,d);const s=sample(PLANETEN.filter(x=>x!==p),1)[0],L=Math.random()<.5;return {type:"swipe",prompt:`Wisch die Karte zum Herrscher des Dekans!`,dirs:{left:pl(L?p:s),right:pl(L?s:p)},cards:[{label:`${DEKNR[d].split(" (")[0]} ${z.n}`,sym:z.s,dir:L?"left":"right"}],why:`${DEKNR[d]} ${z.n}: ${p.n}.`}},
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS15()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS15()})],
+ s16:[
+  ()=>{const e=pick(["Feuer","Luft","Erde"]),tn=rnd(2),p=P[TRIP[e][tn]];return {type:"tap",prompt:`Wer herrscht ${tn?"in der Nacht":"am Tag"} über die ${e}zeichen?`,opts:pOpts(p,[TRIP[e][1-tn]]),why:`${e}: Tag ${TRIP[e][0]}, Nacht ${TRIP[e][1]}.`}},
+  ()=>({type:"tap",prompt:"Wer herrscht bei Ptolemäus über die Wasserzeichen – am Tag wie in der Nacht?",opts:pOpts(P.Mars),why:"Wasser: Mars, Tag und Nacht."}),
+  ()=>{const s=sample(["Feuer","Luft","Erde"],3);return {type:"pairs",prompt:"Triplizität: Verbinde Element und Tagherrscher!",pairs:s.map(e=>[e,pl(P[TRIP[e][0]])]),why:s.map(e=>`${e} – ${TRIP[e][0]}`).join(" · ")}},
+  ()=>{const s=sample(["Feuer","Luft","Erde"],3);return {type:"pairs",prompt:"Triplizität: Verbinde Element und Nachtherrscher!",pairs:s.map(e=>[e,pl(P[TRIP[e][1]])]),why:s.map(e=>`${e} – ${TRIP[e][1]}`).join(" · ")}},
+  ()=>({type:"tap",prompt:"Welche zwei Planeten haben keine Terme?",opts:optsOf("Sonne und Mond",["Merkur und Venus","Mars und Saturn","Jupiter und Venus"]),why:"Terme haben nur Merkur, Venus, Mars, Jupiter und Saturn."}),
+  ()=>({type:"catch",prompt:"Fang die Planeten, die Terme besitzen!",targets:["Merkur","Venus","Mars","Jupiter","Saturn"],others:["Sonne","Mond"],why:"Terme: Merkur, Venus, Mars, Jupiter, Saturn. Sonne und Mond haben keine."}),
+  ()=>{const d=rnd(30),t=termW(d);return {type:"tap",prompt:`${d}° Widder – in wessen Term (nach Ptolemäus)?`,opts:pOpts(P[t[0]],["Sonne","Mond"].filter(x=>x!==t[0])),why:"Widder nach Ptolemäus: "+TERM_WIDDER.map(x=>`${x[0]} ${x[1]}°–${x[2]}°`).join(" · ")}},
+  ()=>({type:"order",prompt:"Die Terme des Widders nach Ptolemäus – von 0° an!",items:TERM_WIDDER.map((t,ci)=>({n:t[0],s:P[t[0]].s,ci})),why:TERM_WIDDER.map(x=>`${x[0]} bis ${x[2]}°`).join(" – "),base:12}),
+  ()=>({type:"tap",prompt:"Welche zwei Systeme von Termen kennt das Rad?",opts:optsOf("ägyptische und ptolemäische",["chaldäische und indische","griechische und römische","tropische und siderische"]),why:"Ring 2: ägyptische Terme · Ring 3: ptolemäische Terme."}),
+  ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Tagherrscher Sonne oder Venus? Wisch!",dirs:{left:pl(P.Sonne)+" (Feuer)",right:pl(P.Venus)+" (Erde)"},cards:sample(ZEICHEN.filter(z=>z.el==="Feuer"||z.el==="Erde"),2).map(z=>({label:z.n,sym:z.s,dir:z.el==="Feuer"?"left":"right"})),why:"Feuer: am Tag die Sonne · Erde: am Tag Venus."}},
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS16()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS16()})],
+ s17:[
+  ()=>{const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d);return {type:"tap",prompt:`${d}° ${z.n} – in welchem Dodekatemorion?`,opts:zOpt(r),why:`${d} : 2,5 = ${Math.floor(d/2.5)} volle Teile → ${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}},
+  ()=>{const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d);return {type:"wheel",prompt:`Dreh das Dodekatemorion von ${d}° ${z.n} nach oben!`,targets:[r.n],why:`${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}},
+  ()=>({type:"tap",prompt:"Wie groß ist ein Dodekatemorion?",opts:optsOf("2,5°",["10°","5°","30°"]),why:"30° : 12 = 2,5°."}),
+  ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Wem gehört der erste Teil (0°–2,5°) von ${z.n}?`,opts:zOpt(z),why:"Der erste Teil gehört immer dem Zeichen selbst."}},
+  ()=>({type:"tap",prompt:"Welches Zeichen klingt bei 15° Widder mit?",opts:zOpt(Z.Waage),why:"15 : 2,5 = 6 → 7. Teil ab Widder: Waage."}),
+  ()=>{const d=dDeg(),k=Math.floor(d/2.5)+1;return {type:"tap",prompt:`Der wievielte Teil eines Zeichens ist ${d}°?`,opts:shuffle([k,...sample([...Array(12).keys()].map(x=>x+1).filter(x=>x!==k),3)]).map(x=>({label:x+". Teil",ok:x===k})),why:`${d} : 2,5 = ${Math.floor(d/2.5)} volle Teile → ${k}. Teil.`}},
+  ()=>{const z=pick(ZEICHEN),ds=sample([1,4,8,12,16,21,27],3);return {type:"pairs",prompt:`Verbinde Grad und Dodekatemorion (${z.n})!`,pairs:ds.map(d=>[`${d}° ${z.n}`,dode(z.i,d).n]),why:ds.map(d=>`${d}° → ${dode(z.i,d).n}`).join(" · ")}},
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS17()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS17()})],
+ s18:[
+  ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Welcher Körperbereich gehört zu ${z.n}?`,opts:zOpt(z,x=>KOERPER[x.n]),why:`${z.n}: ${KOERPER[z.n]}.`}},
+  ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Welches Zeichen gehört zu: ${KOERPER[z.n]}?`,opts:zOpt(z),why:`${KOERPER[z.n]}: ${z.n}.`}},
+  ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Welches Salz ordnen Carey und Perry ${z.n} zu?`,opts:zOpt(z,x=>SALZ[x.n]),why:`${z.n}: ${SALZ[z.n]}.`}},
+  ()=>{const s=sample(ZEICHEN,3);return {type:"pairs",prompt:"Verbinde Zeichen und Körperbereich!",pairs:s.map(z=>[zl(z),KOERPER[z.n]]),why:s.map(z=>`${z.n} – ${KOERPER[z.n]}`).join(" · ")}},
+  ()=>{const s=sample(ZEICHEN,3);return {type:"pairs",prompt:"Verbinde Zeichen und Salz!",pairs:s.map(z=>[zl(z),SALZ[z.n]]),why:s.map(z=>`${z.n} – ${SALZ[z.n]}`).join(" · ")}},
+  ()=>{const k=4+rnd(2),zs=sample(ZEICHEN,k).sort((a,b)=>a.i-b.i);return {type:"order",prompt:"Vom Kopf zu den Füßen: Tippe die Körperbereiche von oben nach unten!",items:zs.map(z=>({n:KOERPER[z.n],ci:z.i})),why:zs.map(z=>`${KOERPER[z.n]} (${z.n})`).join(" – "),base:12}},
+  ()=>{const z=pick(ZEICHEN);return {type:"wheel",prompt:`Dreh das Zeichen nach oben, das zu „${KOERPER[z.n]}“ gehört!`,targets:[z.n],why:`${KOERPER[z.n]}: ${z.n}.`}},
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS18()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS18()})]});
+
+Object.assign(RITUAL,{
+ s14:{name:"Merkurs Ringprobe",make(){const g=sample(GRADQ,3);return [
+   rStep(null,"Wie viele Ringe hat das Syncrota-Rad?","18",["12","36"],"18 Ringe"),
+   rStep(null,"Welcher Leitsatz trägt das Rad?","Wie oben, so unten",["Alles fließt","Teile und herrsche"],"Wie oben, so unten"),
+   rStep("☉ Sonne","Auf welchem Grad ist sie erhöht?","19° Widder",["19° Löwe","1° Widder"],"19° Widder"),
+   ...g.map(x=>({sent:x[0],q:"Was zeigen sie?",opts:shuffle([x,...sample(GRADQ.filter(y=>y!==x),2)]).map(y=>({label:y[1],ok:y===x})),why:`${x[0]}: ${x[1]}`}))]}},
+ s15:{name:"Mars’ Dekanprobe",make(){const zs=sample(ZEICHEN,2);
+   return [...zs.map(z=>{const it=[0,1,2].map(d=>({n:dekan(z.i,d).n,s:dekan(z.i,d).s,ci:d}));return {order:true,q:`Die Dekan-Herrscher von ${z.n} – der Reihe nach`,items:it,hint:"Nicht ganz – zähle die Chaldäische Reihe weiter."}}),
+    ...[0,1,2].map(()=>{const z=pick(ZEICHEN),g=1+rnd(29),d=Math.floor(g/10),p=dekan(z.i,d);return {sent:`${g}° ${z.n}`,q:"Wer herrscht über diesen Dekan?",opts:pOpts(p),why:`${DEKNR[d]}: ${p.n}`}})]}},
+ s16:{name:"Die Wacht der Sonne",make(){const st=["Feuer","Luft","Erde","Wasser"].map(e=>({sent:e,q:"Tag- und Nachtherrscher?",opts:shuffle(["Feuer","Luft","Erde","Wasser"]).map(x=>({label:TRIP[x][0]===TRIP[x][1]?`${TRIP[x][0]} (Tag und Nacht)`:`${TRIP[x][0]} / ${TRIP[x][1]}`,ok:x===e})),why:`${e}: ${TRIP[e].join(" / ")}`}));
+   st.push({order:true,q:"Die Terme des Widders nach Ptolemäus – von 0° an",items:TERM_WIDDER.map((t,ci)=>({n:t[0],s:P[t[0]].s,ci})),hint:"Nicht ganz – Jupiter, Venus, Merkur, Mars, Saturn."});
+   st.push(rStep(null,"Welche Planeten haben keine Terme?","Sonne und Mond",["Merkur und Venus","Mars und Saturn"],"Sonne und Mond"));return st}},
+ s17:{name:"Jupiters Tierkreis im Tierkreis",make(){return [0,1,2,3,4].map(()=>{const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d);return {sent:`${d}° ${z.n}`,q:"In welchem Dodekatemorion?",opts:zOpt(r),why:`${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}`}})}},
+ s18:{name:"Der Leib des Mondes",make(){const zs=sample(ZEICHEN,4);return [
+   ...zs.slice(0,2).map(z=>({sent:zl(z),q:"Welcher Körperbereich?",opts:zOpt(z,x=>KOERPER[x.n]),why:`${z.n}: ${KOERPER[z.n]}`})),
+   ...zs.slice(2).map(z=>({sent:zl(z),q:"Welches Salz (Carey & Perry)?",opts:zOpt(z,x=>SALZ[x.n]),why:`${z.n}: ${SALZ[z.n]}`})),
+   (()=>{const s=sample(ZEICHEN,4).sort((a,b)=>a.i-b.i);return {order:true,q:"Vom Kopf zu den Füßen",items:s.map(z=>({n:KOERPER[z.n],ci:z.i})),hint:"Nicht ganz – beginne oben am Kopf (Widder) und geh nach unten (Fische)."}})()]}}});
+
+Object.assign(KARTEN,{
+ s14:[{id:"s14-was",f:"Syncrota-Rad",b:"18 Ringe von Entsprechungen um den Tierkreis – vom Himmel bis in den Körper.<br><i>Konzept: Santos Bonacci · Handbuch: Sonia Bonacci</i>"},
+     {id:"s14-satz",f:"Leitsatz des Rades",b:"Wie oben, so unten – und: Erkenne dich selbst."},
+     {id:"s14-ringe",f:"Die 18 Ringe",b:RINGE.map((r,i)=>(i+1)+". "+r).join("<br>")},
+     {id:"s14-sonne",f:"Erhöhungsgrad der Sonne",b:"19° Widder"},
+     ...GRADQ.map(g=>({id:"s14-"+g[0],f:g[0],b:g[1]})),
+     {id:"s14-quelle",f:"Woher stammen die Gradqualitäten?",b:"aus der mittelalterlichen Tradition, bewahrt von Guido Bonatti nach Abū Maʿschar und Al-Qabisi"}],
+ s15:[{id:"s15-def",f:"Dekane (Gesichter)",b:"drei Teile zu je 10° pro Zeichen, jeder mit eigenem Herrscher"},
+     {id:"s15-start",f:"Wie zählt man die Dekane?",b:"Ab Mars bei 0° Widder in der Chaldäischen Reihe weiter – durch den ganzen Tierkreis."},
+     ...ZEICHEN.map(z=>({id:"s15-"+z.n,f:`${sy(z.s)}<br>Dekane von ${z.n}?`,b:[0,1,2].map(d=>dekan(z.i,d).n).join(" – ")})),
+     {id:"s15-alt",f:"Woher stammen die Dekane?",b:"aus der ägyptischen Himmelskunde – eine der ältesten Einteilungen"}],
+ s16:[...ELEMENTE.map(e=>({id:"s16-"+e,f:`Triplizität ${e}`,b:TRIP[e][0]===TRIP[e][1]?`${TRIP[e][0]} – Tag und Nacht (Ptolemäus)`:`Tag: ${TRIP[e][0]}<br>Nacht: ${TRIP[e][1]}`})),
+     {id:"s16-term",f:"Terme",b:"ungleich große Abschnitte eines Zeichens, verteilt auf Merkur, Venus, Mars, Jupiter und Saturn. Sonne und Mond haben keine."},
+     {id:"s16-sys",f:"Zwei Systeme der Terme",b:"ägyptische Terme (Ring 2) · ptolemäische Terme (Ring 3)"},
+     {id:"s16-widder",f:"Terme des Widders (Ptolemäus)",b:TERM_WIDDER.map(t=>`${t[0]}: ${t[1]}°–${t[2]}°`).join("<br>")}],
+ s17:[{id:"s17-def",f:"Dodekatemorien",b:"zwölf Teile zu je 2,5° pro Zeichen – der Tierkreis im Tierkreis"},
+     {id:"s17-reg",f:"Wie bestimmt man das Dodekatemorion?",b:"Grad : 2,5 → volle Teile zählen. Der erste Teil gehört dem Zeichen selbst, dann folgen die übrigen Zeichen der Reihe nach."},
+     {id:"s17-bsp",f:"15° Widder",b:"15 : 2,5 = 6 → 7. Teil → Waage"}],
+ s18:[...ZEICHEN.map(z=>({id:"s18-"+z.n,f:`${sy(z.s)}<br>${z.n}: Körper & Salz?`,b:`${KOERPER[z.n]}<br><i>${SALZ[z.n]}</i>`})),
+     {id:"s18-melo",f:"Melothesie",b:"die alte Lehre vom Tierkreismenschen: vom Kopf (Widder) bis zu den Füßen (Fische)"},
+     {id:"s18-hinweis",f:"Was bedeuten diese Zuordnungen?",b:HINWEIS_K}]});
+
+Object.assign(WISSEN,{
+ s14:`<h2>Das Syncrota-Rad</h2><p>Das Syncrota-Rad (Konzept: Santos Bonacci, Handbuch: Sonia Bonacci) legt <b>18 Ringe</b> von Entsprechungen um den Tierkreis. Es beginnt im Himmel und vollendet sich im Körper. Leitsätze: <b>Wie oben, so unten</b> und <b>Erkenne dich selbst</b>.</p><ol>${RINGE.map(r=>`<li>${r}</li>`).join("")}</ol>
+<h3>Würden im Rad (Ringe 13–16)</h3><p>Herrscher, Erhöhung, Exil und Fall kennst du aus dem Portal des Mars. Neu: der genaue Grad. Die Sonne ist auf <b>19° Widder</b> erhöht.</p>
+<h3>Gradqualitäten</h3>${tbl(["Grade","zeigen"],GRADQ.map(g=>["<b>"+g[0]+"</b>",g[1]]))}<p class="muted" style="font-size:.88em">Mittelalterliche Tradition, bewahrt von Guido Bonatti nach Abū Maʿschar und Al-Qabisi.</p>`,
+ s15:`<h2>Dekane (Gesichter)</h2><p>Jedes Zeichen hat drei Dekane zu je 10°. Die Herrscher folgen der Chaldäischen Reihe, beginnend mit <b>Mars bei 0° Widder</b>, fortlaufend durch den ganzen Tierkreis.</p>${tbl(["Zeichen","0°–10°","10°–20°","20°–30°"],ZEICHEN.map(z=>[sy(z.s)+" "+z.n,...[0,1,2].map(d=>dekan(z.i,d).n)]))}<p>Beispiel: 15° Widder liegt im 2. Dekan (Sonne). Zur Tatkraft des Mars kommt der Glanz der Sonne.</p>`,
+ s16:`<h2>Triplizitäten & Terme</h2><h3>Triplizitätsherrscher (nach Ptolemäus)</h3>${tbl(["Element","Tag","Nacht"],ELEMENTE.map(e=>["<b>"+e+"</b>",TRIP[e][0],TRIP[e][1]]))}<p>Sie hüten die ganze Element-Familie – unterhalb des Zeichenherrschers.</p>
+<h3>Terme</h3><p>Ungleich große Abschnitte eines Zeichens, verteilt auf Merkur, Venus, Mars, Jupiter und Saturn. Sonne und Mond haben keine Terme. Es gibt <b>ägyptische</b> und <b>ptolemäische</b> Terme. Stimmen beide überein, wird der Planet betont.</p>${tbl(["Widder (Ptolemäus)","Grad"],TERM_WIDDER.map(t=>[t[0],`${t[1]}°–${t[2]}°`]))}<p>Beispiel: 17° Widder liegt in einem Merkur-Term. Zur Kraft des Mars kommen Denken und Sprache.</p>`,
+ s17:`<h2>Dodekatemorien</h2><p>Jedes Zeichen wird in <b>zwölf Teile zu je 2,5°</b> geteilt. Der erste Teil gehört dem Zeichen selbst, dann folgen die übrigen Zeichen der Reihe nach. So steckt in jedem Zeichen der ganze Tierkreis im Kleinen – wie oben, so unten.</p><blockquote>15° Widder: 15 : 2,5 = 6 volle Teile → 7. Teil → <b>Waage</b></blockquote>`,
+ s18:`<h2>Körperzonen & Mineralsalze</h2><p>Die alte Lehre der <b>Melothesie</b> (der Tierkreismensch) ordnet jedem Zeichen einen Körperbereich zu – vom Kopf bis zu den Füßen. Die Salze nach Schüßler ordneten <b>Carey und Perry</b> den Zeichen zu.</p>${tbl(["Zeichen","Körperbereich","Salz"],ZEICHEN.map(z=>[sy(z.s)+" "+z.n,KOERPER[z.n],SALZ[z.n]]))}<p>Die Überlieferung kennt außerdem Krankheitsgrade und Azemene-Grade (dauerhafte Schwäche).</p><blockquote>${HINWEIS_K}</blockquote>`});
+
+Object.assign(PANEL,{
+ ringe:hl=>`<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(9,auto);column-gap:12px;row-gap:3px;font-size:.8em;line-height:1.25">${RINGE.map((r,i)=>`<div style="display:flex;gap:4px;${Array.isArray(hl)&&hl.includes(i)?"color:#e6cf8f;font-weight:600":""}"><span style="flex:0 0 1.5em;text-align:right;color:var(--dim)">${i+1}.</span><span>${r}</span></div>`).join("")}</div>`,
+ gradq:()=>tbl(["Grade","zeigen"],GRADQ.map(g=>["<b>"+g[0]+"</b>",g[1]])),
+ dekan:()=>tbl(["Zeichen","1.","2.","3."],ZEICHEN.slice(0,4).map(z=>[sy(z.s)+" "+z.n,...[0,1,2].map(d=>sy(dekan(z.i,d).s)+" "+dekan(z.i,d).n)]))+`<div class="muted center" style="font-size:.82em">… und so weiter in der Chaldäischen Reihe</div>`,
+ trip:()=>tbl(["Element","Tag","Nacht"],ELEMENTE.map(e=>["<b>"+e+"</b>",sy(P[TRIP[e][0]].s)+" "+TRIP[e][0],sy(P[TRIP[e][1]].s)+" "+TRIP[e][1]])),
+ terme:()=>tbl(["Widder (Ptolemäus)","Grad"],TERM_WIDDER.map(t=>[sy(P[t[0]].s)+" "+t[0],`${t[1]}°–${t[2]}°`])),
+ dode:()=>`<div class="center" style="font-size:.9em">${sy("♈")} Widder in 12 Teilen à 2,5°</div>`+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;text-align:center;font-size:.72em">${ZEICHEN.map((z,i)=>`<div style="border:1px solid ${i===6?"#e6cf8f":"rgba(201,169,92,.3)"};border-radius:8px;padding:3px 0;${i===6?"background:rgba(201,169,92,.2)":""}">${sy(z.s)}<br>${(i*2.5).toString().replace(".",",")}°</div>`).join("")}</div><div class="muted center" style="font-size:.8em;margin-top:4px">15° Widder → 7. Teil → Waage</div>`,
+ koerper:()=>tbl(["Zeichen","Körperbereich"],ZEICHEN.map(z=>[sy(z.s)+" "+z.n,KOERPER[z.n]])),
+ salze:()=>tbl(["Zeichen","Salz (Carey & Perry)"],ZEICHEN.map(z=>[sy(z.s)+" "+z.n,SALZ[z.n]]))});
+
+STATIONEN.push(
+ {id:"s14",nr:14,dn:1,feld:"syncrota",host:"merkur",portal:"Ring des Merkur",t:"Das Rad der Entsprechungen",
+  intro:[{say:"Willkommen am Syncrota-Rad. Ich bin Merkur – der Vermittler zwischen Himmel und Erde."},{say:"Dieses Rad verbindet, was oben ist, mit dem, was unten ist."}],
+  lesson:[
+   {say:"Das Syncrota-Rad stammt von Santos Bonacci. Sonia Bonacci hat es in einem Handbuch geordnet und erklärt."},
+   {say:"Es legt 18 Ringe um den Tierkreis. Jeder Ring zeigt eine weitere Schicht von Entsprechungen – vom Himmel bis in den Körper.",panel:"ringe"},
+   {say:"Sein Leitsatz ist das hermetische Prinzip der Entsprechung: Wie oben, so unten. Und sein Ziel: Erkenne dich selbst."},
+   {ask:{q:"Wie viele Ringe hat das Syncrota-Rad?",opts:[["18",1],["12",0],["7",0],["36",0]],why:"18 Ringe."}},
+   {say:"Vier Ringe kennst du schon von Mars: Planetenherrscher, Erhöhungen, Exil und Fall.",panel:"ringe",hl:[12,13,14,15]},
+   {say:"Neu ist: Auch der genaue Grad zählt. Die Sonne zum Beispiel ist auf 19° Widder erhöht."},
+   {ask:{q:"Auf welchem Grad ist die Sonne erhöht?",opts:[["19° Widder",1],["19° Löwe",0],["1° Widder",0],["15° Waage",0]],why:"19° Widder."}},
+   {say:"Die mittelalterliche Tradition – bewahrt von Guido Bonatti nach Abū Maʿschar und Al-Qabisi – gibt einzelnen Graden eine eigene Qualität.",panel:"gradq"},
+   {say:"Helle Grade zeigen einen klaren Ausdruck, dunkle einen verdunkelten. Rauchige liegen dazwischen, leere haben wenig Kraft.",panel:"gradq"},
+   {say:"Männliche und weibliche Grade verstärken den aktiven oder empfangenden Ausdruck – noch unterhalb der Polarität des Zeichens. Und Grade zunehmenden Glücks stehen für Wachstum.",panel:"gradq"},
+   {ask:{q:"Was zeigt ein dunkler Grad?",opts:[["verdunkelten, erschwerten Ausdruck",1],["klaren, sichtbaren Ausdruck",0],["Wachstum und Zunahme",0],["den aktiven Ausdruck",0]],why:"Dunkle Grade: verdunkelter, erschwerter Ausdruck."}},
+   {say:"Zeig mir, was du behalten hast."}],
+  ritualIntro:"Meine Ringprobe: das Rad, sein Leitsatz und die Qualität der Grade.",
+  outro:[{say:"Mein Ring leuchtet. Danke dir."},{say:"Mars erwartet dich. Mit ihm beginnen die Dekane."}]},
+ {id:"s15",nr:15,dn:2,feld:"syncrota",host:"mars",portal:"Ring des Mars",t:"Dekane",
+  intro:[{say:"Da bist du wieder. Ich bin Mars."},{say:"Diesmal teilen wir die Zeichen – in Gesichter."}],
+  lesson:[
+   {say:"Jedes Zeichen wird in drei Teile zu je 10 Grad geteilt: die Dekane, auch Gesichter genannt.",panel:"dekan"},
+   {say:"Jeder Dekan hat einen eigenen Herrscher. Er färbt den Ausdruck des Zeichens."},
+   {say:"Die Reihe beginnt bei mir: 0° bis 10° Widder gehört Mars. Dann folgt die Chaldäische Reihe – Sonne, Venus, Merkur, Mond, Saturn, Jupiter – immer weiter, durch den ganzen Tierkreis.",panel:"dekan"},
+   {ask:{q:"Wer herrscht über den 2. Dekan des Widders (10°–20°)?",opts:[["Sonne",1],["Venus",0],["Mars",0],["Jupiter",0]],why:"Mars – Sonne – Venus: der 2. Dekan gehört der Sonne."}},
+   {say:"Ein Beispiel: 15° Widder liegt im 2. Dekan. Zu meiner Tatkraft kommt der Glanz der Sonne."},
+   {say:"Nach dem Widder geht es weiter: Stier beginnt mit Merkur, dann Mond, dann Saturn.",panel:"dekan"},
+   {ask:{q:"Wie viele Grad umfasst ein Dekan?",opts:[["10°",1],["2,5°",0],["15°",0],["30°",0]],why:"Drei Dekane zu je 10°."}},
+   {say:"Die Dekane gehören zu den ältesten Einteilungen des Himmels. Sie stammen aus der ägyptischen Himmelskunde."},
+   {say:"Probier es selbst. Zähle einfach in der Reihe weiter."}],
+  ritualIntro:"Meine Dekanprobe: Zähle die Herrscher weiter – Zeichen für Zeichen.",
+  outro:[{say:"Kraftvoll. Mein Ring brennt."},{say:"Die Sonne erwartet dich. Sie hütet die Elemente – am Tag."}]},
+ {id:"s16",nr:16,dn:3,feld:"syncrota",host:"sonne",portal:"Ring der Sonne",t:"Triplizitäten & Terme",
+  intro:[{say:"Willkommen in meinem Licht."},{say:"Ich zeige dir, wer über die Elemente wacht – bei Tag und bei Nacht."}],
+  lesson:[
+   {say:"Jedes Element hat eigene Herrscher – einen für den Tag, einen für die Nacht. Man nennt sie Triplizitätsherrscher.",panel:"trip"},
+   {say:"Nach Ptolemäus: Feuer – am Tag ich, die Sonne, in der Nacht Jupiter. Luft – am Tag Saturn, in der Nacht Merkur.",panel:"trip"},
+   {say:"Erde – am Tag Venus, in der Nacht der Mond. Und Wasser hat bei Ptolemäus nur einen Herrscher, Tag wie Nacht: Mars.",panel:"trip"},
+   {ask:{q:"Wer herrscht am Tag über die Feuerzeichen?",opts:[["Sonne",1],["Jupiter",0],["Mars",0],["Saturn",0]],why:"Feuer: am Tag die Sonne, in der Nacht Jupiter."}},
+   {say:"Ein Triplizitätsherrscher hütet die ganze Element-Familie – unterhalb des Zeichenherrschers."},
+   {say:"Feiner noch sind die Terme: ungleich große Abschnitte eines Zeichens. Fünf Planeten teilen sie sich – Merkur, Venus, Mars, Jupiter und Saturn. Sonne und Mond haben keine.",panel:"terme"},
+   {say:"Es gibt zwei Systeme: die ägyptischen Terme und die von Ptolemäus überarbeiteten. Stimmen beide überein, wird der Planet betont."},
+   {say:"Im Widder nach Ptolemäus: Jupiter bis 6°, Venus bis 14°, Merkur bis 21°, Mars bis 26°, Saturn bis 30°.",panel:"terme"},
+   {ask:{q:"Welche zwei Planeten haben keine Terme?",opts:[["Sonne und Mond",1],["Merkur und Venus",0],["Mars und Saturn",0],["Jupiter und Venus",0]],why:"Sonne und Mond haben keine Terme."}},
+   {say:"Ein Beispiel: 17° Widder liegt in einem Merkur-Term. Der Widder gehört Mars – doch dieser Grad bekommt Merkurs Denken und Sprache dazu."},
+   {say:"Nun zeig mir dein Licht."}],
+  ritualIntro:"Meine Wacht: Nenne die Hüter der Elemente – und ordne die Terme des Widders.",
+  outro:[{say:"Wie hell es wird. Mein Ring strahlt."},{say:"Jupiter erwartet dich. Er zeigt dir den Tierkreis im Tierkreis."}]},
+ {id:"s17",nr:17,dn:4,feld:"syncrota",host:"jupiter",portal:"Ring des Jupiter",t:"Dodekatemorien",
+  intro:[{say:"Willkommen. Ich bin Jupiter."},{say:"Ich zeige dir etwas Wunderbares: den ganzen Tierkreis – in jedem einzelnen Zeichen."}],
+  lesson:[
+   {say:"Jedes Zeichen wird in zwölf Teile zu je 2,5 Grad geteilt: die Dodekatemorien, auch Zwölftel genannt.",panel:"dode"},
+   {say:"Der erste Teil gehört dem Zeichen selbst. Dann folgen die übrigen Zeichen der Reihe nach.",panel:"dode"},
+   {say:"Ein Beispiel: 15° Widder. 15 geteilt durch 2,5 ergibt 6 volle Teile – wir sind also im siebten Teil. Vom Widder aus gezählt: die Waage.",panel:"dode"},
+   {say:"Unter dem Widder klingt hier also die Waage mit – Ausgleich und Beziehung."},
+   {ask:{q:"Wem gehört der erste Teil (0°–2,5°) des Stiers?",opts:[["Stier",1],["Widder",0],["Zwillinge",0],["Waage",0]],why:"Der erste Teil gehört immer dem Zeichen selbst."}},
+   {say:"So steckt in jedem Zeichen der ganze Tierkreis im Kleinen. Wie oben, so unten – man könnte auch sagen: fraktal."},
+   {ask:{q:"Wie groß ist ein Dodekatemorion?",opts:[["2,5°",1],["10°",0],["5°",0],["30°",0]],why:"30° : 12 = 2,5°."}},
+   {say:"Rechne mit mir – ganz in Ruhe."}],
+  ritualIntro:"Meine Probe: Finde das Zeichen, das unter jedem Grad mitklingt.",
+  outro:[{say:"Großartig. Mein Ring leuchtet."},{say:"Der Mond erwartet dich. Mit ihm endet das Rad – im Körper."}]},
+ {id:"s18",nr:18,dn:5,feld:"syncrota",host:"mond",portal:"Ring des Mondes",t:"Körperzonen & Salze",
+  intro:[{say:"Willkommen in meinem stillen Licht."},{say:"Ich führe dich vom Himmel in den Körper. Hier vollendet sich das Rad."}],
+  lesson:[
+   {say:"Die alte Lehre der Melothesie – der Tierkreismensch – ordnet jedem Zeichen einen Bereich des Körpers zu. Sie beginnt oben und endet unten.",panel:"koerper"},
+   {say:"Widder: der Kopf. Stier: Nacken und Hals. Zwillinge: Schultern, Arme, Hände und Lunge. Krebs: Brust und Magen.",panel:"koerper"},
+   {say:"Löwe: Herz und Wirbelsäule. Jungfrau: der Dünndarm. Waage: die Nieren. Skorpion: Geschlechtsorgane und Blase.",panel:"koerper"},
+   {say:"Schütze: Gesäß, Hüften und Oberschenkel. Steinbock: die Knie. Wassermann: Unterschenkel und Knöchel. Fische: die Füße.",panel:"koerper"},
+   {ask:{q:"Welcher Körperbereich gehört zum Widder?",opts:[["Kopf",1],["Füße",0],["Herz und Wirbelsäule",0],["Knie",0]],why:"Widder: der Kopf."}},
+   {say:"Ein weiterer Ring ordnet jedem Zeichen ein Mineralsalz nach Schüßler zu. Diese Zuordnung stammt von Carey und Perry.",panel:"salze"},
+   {ask:{q:"Welches Salz ordnen Carey und Perry dem Widder zu?",opts:[["Kalium phosphoricum",1],["Ferrum phosphoricum",0],["Silicea",0],["Natrium chloratum",0]],why:"Widder: Kalium phosphoricum."}},
+   {say:"Die Überlieferung kennt außerdem Grade, die sie mit Krankheit oder dauerhafter Schwäche verbindet: die Krankheitsgrade und die Azemene-Grade."},
+   {say:"Wichtig: Das alles sind Zuordnungen eines Systems. Sie stellen keine Diagnose und versprechen keine Heilung. Bei Beschwerden hilft eine Ärztin, ein Arzt oder eine Heilpraktikerin."},
+   {say:"Hier, im Körper, vollendet sich das Rad. Spür nach – und zeig mir, was du weißt."}],
+  ritualIntro:"Zum Schluss: Geh mit mir den Leib entlang – vom Kopf bis zu den Füßen.",
+  outro:[{say:"Das Syncrota-Rad leuchtet. Wie oben, so unten."},{say:"Ein weiteres Sternentor öffnet sich: Sabian & Kristalle. Venus erwartet dich dort."}]});
+STATIONEN.forEach(s=>STB[s.id]=s);
+
+
+/* =====================================================================
+   THEMENFELD SABIAN & KRISTALLE
+   Quelle: M. Costelloe, The Complete Guide to Crystal Astrology (Drive › Wissen › Astrologie),
+   nur das Wissen in eigenen Worten. Keine Symbol-Texte, keine 360er-Liste, keine Heilversprechen.
+   ===================================================================== */
+const WTAG=[["Montag","Perle"],["Dienstag","Granat"],["Mittwoch","Katzenauge"],["Donnerstag","Smaragd"],["Freitag","Topas"],["Samstag","Saphir"],["Sonntag","Rubin"]];
+const METALL={Sonne:"Gold",Mond:"Silber",Merkur:"Quecksilber",Venus:"Kupfer",Mars:"Eisen",Jupiter:"Zinn",Saturn:"Blei"};
+const METALL_MOD=[["Uranus","Uran"],["Neptun","Neptunium"],["Pluto","Plutonium"]];
+const KBSP=[["Schwarzer Obsidian","Widder",1],["Amethyst","Schütze",30],["Silber","Fische",1],["Gneis","Fische",30]];
+const azahl=(zi,g)=>zi*30+g;
+const aufrund=(g,m)=>g+1; // Minuten (1–59) immer aufrunden
+const NUMT="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const nwert=ch=>NUMT.indexOf(ch)%9+1;
+const nsumme=w=>[...w].reduce((a,c)=>a+nwert(c),0);
+const nred=n=>{while(n>9&&n!==11)n=[...String(n)].reduce((a,c)=>a+ +c,0);return n};
+const NWORT=["ACHAT","JADE","ONYX","OPAL","TOPAS","RUBIN","GRANAT","SAPHIR","PERLE","GOLD","SILBER","KUPFER","EISEN","ZINN","BLEI","JASPIS","AMETHYST","CITRIN","MALACHIT"];
+const nweg=w=>`${[...w].map(nwert).join("+")} = ${nsumme(w)}`+(nsumme(w)!==nred(nsumme(w))?` → ${nred(nsumme(w))}`:"");
+const numOpts=(c,pool,lo=1,hi=999,k=3)=>{let ps=[...new Set(pool)].filter(x=>x!==c&&x>=lo&&x<=hi);for(let d=1;ps.length<k;d++){[c+d,c-d].forEach(x=>{if(x>=lo&&x<=hi&&!ps.includes(x)&&ps.length<k)ps.push(x)})}return shuffle([c,...sample(ps,k)]).map(x=>({label:String(x),ok:x===c}))};
+
+const FIX19=[["Es gibt viele verschiedene Geburtsstein-Listen.",true],["Es gibt nur eine einzige, feste Geburtsstein-Liste.",false,"Die Listen unterscheiden sich je nach Tradition, Zeit und Kultur."],["Das Brustschild Hoschen trug zwölf Steine – einen für jeden der zwölf Stämme Israels.",true],["Die moderne Monatsliste der Geburtssteine stammt von 1912.",true],["Der Planet Mars gehört zum Metall Gold.",false,"Mars: Eisen · Sonne: Gold."]];
+const stmtS19=fixStmt(FIX19,.35,()=>{if(Math.random()<.5){const w=pick(WTAG),truth=Math.random()<.5,o=truth?w:pick(WTAG.filter(x=>x!==w));return {text:`Der Stein des ${w[0]}s ist ${o[1]}.`,truth,why:`${w[0]}: ${w[1]}.`}}
+ const p=pick(PLANETEN),truth=Math.random()<.5,o=truth?p:pick(PLANETEN.filter(x=>x!==p));return {text:`${p.n} – ${METALL[o.n]}`,truth,why:`${p.n}: ${METALL[p.n]}.`}});
+const stmtS20=()=>{if(Math.random()<.3){const f=pick([["Der Tierkreis beginnt bei 0°, die Sabian-Symbole beginnen bei 1°.",true],["Bei der Gradzählung rundet man die Minuten ab.",false,"Man rundet immer auf: 12°05′ Widder → Widder 13."],["Fische 30 ist der 360. Grad.",true],["Widder 1 hat die Zahl 0.",false,"Widder 1 hat die Zahl 1."]]);return {text:f[0],truth:f[1],why:f[2]||f[0]}}
+ const z=pick(ZEICHEN),g=1+rnd(30),n=azahl(z.i,g),truth=Math.random()<.5,o=truth?n:n+pick([-30,30,-1,1,10]);const oo=o<1||o>360?n:o;return {text:`${z.n} ${g} hat die astrologische Zahl ${oo}.`,truth:oo===n,why:`${z.i}×30 + ${g} = ${n}.`}};
+const FIX21=[["Für jeden der 360 Grade gibt es ein Sabian-Symbol.",true],["Es gibt zwölf Sabian-Symbole – eines pro Zeichen.",false,"360 – eines für jeden Grad."],["Marc Edmund Jones gab jedem Symbol ein Schlüsselwort.",true],["In der Kristall-Sequenz steht der Grad nach dem Fokus für die Suche (Quest).",true],["In der Kristall-Sequenz steht der Grad vor dem Fokus für die Suche (Quest).",false,"Davor: karmische Bedingung · danach: Suche (Quest)."],["Die Kristall-Astrologie ordnet jedem Grad einen eigenen Kristall zu.",true],["Den eigenen Kristall muss man unbedingt besitzen.",false,"Laut Buch reicht auch ein Bild oder ein Stein in der Natur oder im Museum."]];
+const stmtS21=fixStmt(FIX21,1);
+const stmtS22=()=>{if(Math.random()<.3){const f=pick([["Die Namenszahl hängt von der Schreibweise ab.",true],["Die 11 wird bei der Namenszahl nicht weiter verkürzt.",true],["Namenszahl und astrologische Zahl sind dasselbe.",false,"Namenszahl: aus den Buchstaben (1–11) · astrologische Zahl: aus dem Grad (1–360)."]]);return {text:f[0],truth:f[1],why:f[2]||f[0]}}
+ const w=pick(NWORT),n=nred(nsumme(w)),truth=Math.random()<.5,o=truth?n:pick([1,2,3,4,5,6,7,8,9,11].filter(x=>x!==n));return {text:`Die Namenszahl von ${w} ist ${o}.`,truth,why:`${w}: ${nweg(w)}.`}};
+
+Object.assign(G,{
+ s19:[
+  ()=>{const w=pick(WTAG);return {type:"tap",prompt:`Welcher Stein gehört zum ${w[0]}?`,opts:shuffle([w,...sample(WTAG.filter(x=>x!==w),3)]).map(x=>({label:x[1],ok:x===w})),why:`${w[0]}: ${w[1]}.`}},
+  ()=>{const w=pick(WTAG);return {type:"tap",prompt:`Zu welchem Wochentag gehört ${w[1]==="Perle"?"die Perle":"der "+w[1]}?`,opts:shuffle([w,...sample(WTAG.filter(x=>x!==w),3)]).map(x=>({label:x[0],ok:x===w})),why:`${w[0]}: ${w[1]}.`}},
+  ()=>{const p=pick(PLANETEN);return {type:"tap",prompt:`Welches Metall gehört zu ${p.n}?`,opts:shuffle([p,...sample(PLANETEN.filter(x=>x!==p),3)]).map(x=>({label:METALL[x.n],ok:x===p})),why:`${p.n}: ${METALL[p.n]}.`}},
+  ()=>{const p=pick(PLANETEN);return {type:"tap",prompt:`Zu welchem Planeten gehört ${METALL[p.n]}?`,opts:pOpts(p),why:`${METALL[p.n]}: ${p.n}.`}},
+  ()=>{const s=sample(PLANETEN,3);return {type:"pairs",prompt:"Verbinde Planet und Metall!",pairs:s.map(p=>[pl(p),METALL[p.n]]),why:s.map(p=>`${p.n} – ${METALL[p.n]}`).join(" · ")}},
+  ()=>{const s=sample(WTAG,3);return {type:"pairs",prompt:"Verbinde Wochentag und Stein!",pairs:s.map(w=>[w[0],w[1]]),why:s.map(w=>`${w[0]} – ${w[1]}`).join(" · ")}},
+  ()=>({type:"tap",prompt:"Wie viele Steine trug das Brustschild Hoschen?",opts:optsOf("12",["7","4","360"]),why:"Zwölf – einen für jeden der zwölf Stämme Israels."}),
+  ()=>({type:"tap",prompt:"Seit wann gibt es die moderne Monatsliste der Geburtssteine?",opts:optsOf("1912",["1612","1812","2012"]),why:"Der amerikanische Juwelierverband legte sie 1912 fest."}),
+  ()=>({type:"catch",prompt:"Fang die Planetenmetalle!",targets:sample(Object.values(METALL),3),others:["Perle","Topas","Granat"],why:"Gold, Silber, Quecksilber, Kupfer, Eisen, Zinn, Blei."}),
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS19()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS19()})],
+ s20:[
+  ()=>{const z=pick(ZEICHEN),g=rnd(30),m=1+rnd(59),r=aufrund(g,m);return {type:"tap",prompt:`${g}°${String(m).padStart(2,"0")}′ ${z.n} – welcher Sabian-Grad?`,opts:numOpts(r,[g,r+1,g-1,r+2],1,30).map(o=>({...o,label:z.n+" "+o.label})),why:`Minuten immer aufrunden: ${g}°${String(m).padStart(2,"0")}′ → ${z.n} ${r}.`}},
+  ()=>{const z=pick(ZEICHEN),g=1+rnd(30),n=azahl(z.i,g);return {type:"tap",prompt:`Welche astrologische Zahl hat ${z.n} ${g}?`,opts:numOpts(n,[n-30,n+30,n-1,n+1,n+10,n-10],1,360),why:`${z.n} ist das ${z.i+1}. Zeichen: ${z.i}×30 + ${g} = ${n}.`}},
+  ()=>{const z=pick(ZEICHEN),g=1+rnd(30),n=azahl(z.i,g);return {type:"tap",prompt:`Welcher Grad hat die astrologische Zahl ${n}?`,opts:shuffle([[z,g],[ZEICHEN[(z.i+1)%12],g],[ZEICHEN[(z.i+11)%12],g],[z,g===30?29:g+1]]).map(([a,b])=>({label:`${a.n} ${b}`,ok:a===z&&b===g})),why:`${n} = ${z.i}×30 + ${g} → ${z.n} ${g}.`}},
+  ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Welche Zahl hat ${z.n} 1?`,opts:numOpts(z.i*30+1,[1,31,61,91,121,151,181,211,241,271,301,331]),why:`${z.n} 1 = ${z.i}×30 + 1 = ${z.i*30+1}.`}},
+  ()=>({type:"tap",prompt:"Warum rundet man die Minuten immer auf?",opts:optsOf("Der Tierkreis beginnt bei 0°, die Symbole bei 1°.",["Weil Minuten nicht zählen.","Weil es 365 Tage gibt.","Weil die Sonne rückläufig ist."]),why:"Der Tierkreis beginnt bei 0°, die Sabian-Symbole bei 1° – darum wird immer aufgerundet."}),
+  ()=>{const s=sample(ZEICHEN,3).map(z=>[z,1+rnd(30)]);return {type:"pairs",prompt:"Verbinde Grad und astrologische Zahl!",pairs:s.map(([z,g])=>[`${z.n} ${g}`,String(azahl(z.i,g))]),why:s.map(([z,g])=>`${z.n} ${g} = ${azahl(z.i,g)}`).join(" · ")}},
+  ()=>{const it=sample(ZEICHEN,4).map(z=>{const g=1+rnd(30);return {n:`${z.n} ${g}`,ci:azahl(z.i,g)}});return {type:"order",prompt:"Ordne nach der astrologischen Zahl – von klein nach groß!",items:it,why:it.slice().sort((a,b)=>a.ci-b.ci).map(x=>`${x.n} (${x.ci})`).join(" – "),base:12}},
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS20()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS20()})],
+ s21:[
+  ()=>({type:"tap",prompt:"Wie viele Sabian-Symbole gibt es?",opts:optsOf("360",["12","36","365"]),why:"Eines für jeden der 360 Grade."}),
+  ()=>({type:"tap",prompt:"Wer empfing die Sabian-Symbole?",opts:optsOf("Marc Edmund Jones und Elsie Wheeler",["Ptolemäus und Valens","Carey und Perry","Abū Maʿschar und Al-Qabisi"]),why:"Der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler."}),
+  ()=>({type:"tap",prompt:"Was gab Marc Edmund Jones jedem Symbol?",opts:optsOf("ein Schlüsselwort",["einen Kristall","ein Metall","eine Farbe"]),why:"Jones gab jedem Sabian-Symbol ein Schlüsselwort."}),
+  ()=>({type:"order",prompt:"Die Kristall-Sequenz – der Reihe nach!",items:[{n:"Karmische Bedingung (Grad davor)",ci:0},{n:"Fokus (Sonnengrad)",ci:1},{n:"Suche (Grad danach)",ci:2}],why:"Karmische Bedingung – Fokus – Suche (Quest).",base:9}),
+  ()=>{const k=[["Karmische Bedingung","der Grad vor dem Fokus"],["Fokus","der Grad der Sonne"],["Suche (Quest)","der Grad nach dem Fokus"]];const x=pick(k);return {type:"tap",prompt:`Was ist in der Sequenz „${x[0]}“?`,opts:shuffle(k.concat([["","der Grad des Mondes"]])).map(y=>({label:y[1],ok:y===x})),why:k.map(y=>`${y[0]}: ${y[1]}`).join(" · ")}},
+  ()=>{const b=pick(KBSP);return {type:"tap",prompt:`Welchem Grad ordnet das Buch ${b[0]} zu?`,opts:shuffle([b,...sample(KBSP.filter(x=>x!==b),3)]).map(x=>({label:`${x[1]} ${x[2]}`,ok:x===b})),why:`${b[0]}: ${b[1]} ${b[2]}.`}},
+  ()=>({type:"tap",prompt:"Wie viele Kristalle umfasst die Kristall-Astrologie?",opts:optsOf("360",["12","7","108"]),why:"Einen für jeden Grad: 360."}),
+  ()=>({type:"tap",prompt:"Von wem stammt die Idee der Sequenz davor – Fokus – danach?",opts:optsOf("Lynda Hill",["Marc Edmund Jones","Guido Bonatti","Ptolemäus"]),why:"Lynda Hill entwickelte sie für die Sabian-Symbole."}),
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS21()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS21()})],
+ s22:[
+  ()=>{const ch=pick([...NUMT]);return {type:"tap",prompt:`Welchen Zahlenwert hat der Buchstabe ${ch}?`,opts:numOpts(nwert(ch),[1,2,3,4,5,6,7,8,9]),why:`Die Buchstaben laufen in Neunerreihen: A=1 … I=9, J=1 … R=9, S=1 … Z=8. ${ch} = ${nwert(ch)}.`}},
+  ()=>{const w=pick(NWORT),n=nred(nsumme(w));return {type:"tap",prompt:`Welche Namenszahl hat ${w}?`,opts:numOpts(n,[1,2,3,4,5,6,7,8,9,11]),why:`${w}: ${nweg(w)}.`}},
+  ()=>{const w=pick(NWORT);return {type:"tap",prompt:`Welche Quersumme haben die Buchstaben von ${w}?`,opts:numOpts(nsumme(w),[nsumme(w)-1,nsumme(w)+1,nsumme(w)+9,nsumme(w)-9,nsumme(w)+2].filter(x=>x>0)),why:`${w}: ${[...w].map(nwert).join("+")} = ${nsumme(w)}.`}},
+  ()=>({type:"tap",prompt:"Welche Zahl wird bei der Namenszahl nicht weiter verkürzt?",opts:optsOf("11",["10","12","22"]),why:"Gezählt wird im System 1–11: die 11 bleibt stehen."}),
+  ()=>({type:"tap",prompt:"Amethyst: Namenszahl und astrologische Zahl?",opts:optsOf("3 und 270",["270 und 3","3 und 30","9 und 270"]),why:"AMETHYST = 30 → 3 (Namenszahl) · Schütze 30 = 270 (astrologische Zahl)."}),
+  ()=>{const s=sample(NWORT,3).filter((w,i,a)=>a.findIndex(x=>nred(nsumme(x))===nred(nsumme(w)))===i);if(s.length<2)return {type:"tap",prompt:"Welche Namenszahl hat GOLD?",opts:numOpts(nred(nsumme("GOLD")),[1,2,3,4,5,6,7,8,9,11]),why:"GOLD: "+nweg("GOLD")+"."};return {type:"pairs",prompt:"Verbinde Wort und Namenszahl!",pairs:s.map(w=>[w,String(nred(nsumme(w)))]),why:s.map(w=>`${w} = ${nred(nsumme(w))}`).join(" · ")}},
+  ()=>({type:"tf",prompt:"Stimmt das?",...stmtS22()}),
+  ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS22()}),
+  ...[0,1,2,3].map(()=>()=>pick(G[pick(["s19","s20","s21"])])())]});
+
+Object.assign(RITUAL,{
+ s19:{name:"Die Schatzkammer der Venus",make(){return [
+   ...sample(PLANETEN,3).map(p=>({sent:pl(p),q:"Welches Metall?",opts:shuffle([p,...sample(PLANETEN.filter(x=>x!==p),2)]).map(x=>({label:METALL[x.n],ok:x===p})),why:`${p.n}: ${METALL[p.n]}`})),
+   ...sample(WTAG,3).map(w=>({sent:w[0],q:"Welcher Stein?",opts:shuffle([w,...sample(WTAG.filter(x=>x!==w),2)]).map(x=>({label:x[1],ok:x===w})),why:`${w[0]}: ${w[1]}`})),
+   rStep("Brustschild Hoschen","Wie viele Steine?","12",["7","4"],"Zwölf – einen für jeden Stamm Israels")]}},
+ s20:{name:"Saturns Zahlenkreis",make(){return [0,1,2,3,4].map(k=>{const z=pick(ZEICHEN);
+   if(k<2){const g=rnd(30),m=1+rnd(59),r=g+1;return {sent:`${g}°${String(m).padStart(2,"0")}′ ${z.n}`,q:"Welcher Sabian-Grad?",opts:numOpts(r,[g,r+1],1,30,2).map(o=>({...o,label:z.n+" "+o.label})),why:`immer aufrunden → ${z.n} ${r}`}}
+   const g=1+rnd(30),n=azahl(z.i,g);return {sent:`${z.n} ${g}`,q:"Welche astrologische Zahl?",opts:numOpts(n,[n-30,n+30,n+1,n-1],1,360,2),why:`${z.i}×30 + ${g} = ${n}`}})}},
+ s21:{name:"Der Spiegel des Mondes",make(){return [
+   rStep(null,"Wie viele Sabian-Symbole gibt es?","360",["12","365"],"eines pro Grad"),
+   rStep(null,"Wer empfing sie?","Marc Edmund Jones und Elsie Wheeler",["Carey und Perry","Ptolemäus und Valens"],"Jones und Wheeler"),
+   {order:true,q:"Die Kristall-Sequenz – der Reihe nach",items:[{n:"Karmische Bedingung (Grad davor)",ci:0},{n:"Fokus (Sonnengrad)",ci:1},{n:"Suche (Grad danach)",ci:2}],hint:"Nicht ganz – zuerst der Grad davor, dann der Fokus, dann der Grad danach."},
+   (()=>{const b=pick(KBSP);return {sent:b[0],q:"Welcher Grad laut Buch?",opts:shuffle([b,...sample(KBSP.filter(x=>x!==b),2)]).map(x=>({label:`${x[1]} ${x[2]}`,ok:x===b})),why:`${b[0]}: ${b[1]} ${b[2]}`}})()]}},
+ s22:{name:"Merkurs Namensrätsel",make(){const ws=sample(NWORT,3);return [
+   ...ws.map(w=>({sent:w,q:"Welche Namenszahl?",opts:numOpts(nred(nsumme(w)),[1,2,3,4,5,6,7,8,9,11]),why:`${w}: ${nweg(w)}`})),
+   rStep(null,"Welche Zahl bleibt stehen?","11",["10","22"],"System 1–11"),
+   ...["s19","s20","s21"].map(id=>pick(RITUAL[id].make().filter(s=>!s.order)))]}}});
+
+Object.assign(KARTEN,{
+ s19:[...WTAG.map(w=>({id:"s19-"+w[0],f:`Stein des ${w[0]}s`,b:w[1]})),
+     ...PLANETEN.map(p=>({id:"s19-m-"+p.n,f:`${sy(p.s)}<br>${p.n}: Metall?`,b:METALL[p.n]})),
+     {id:"s19-hoschen",f:"Brustschild Hoschen",b:"zwölf Steine – einen für jeden der zwölf Stämme Israels (Buch Exodus)"},
+     {id:"s19-listen",f:"Geburtsstein-Listen",b:"Es gibt viele – je nach Tradition, Zeit und Kultur. Die moderne Monatsliste legte der amerikanische Juwelierverband 1912 fest."}],
+ s20:[{id:"s20-auf",f:"Wie bestimmt man den Sabian-Grad?",b:"Minuten immer aufrunden: 12°05′ Widder → Widder 13. Der Tierkreis beginnt bei 0°, die Symbole bei 1°."},
+     {id:"s20-zahl",f:"Astrologische Zahl",b:"fortlaufend von 1 (Widder 1) bis 360 (Fische 30)<br><i>(Zeichen-Nr. − 1) × 30 + Grad</i>"},
+     ...ZEICHEN.map(z=>({id:"s20-"+z.n,f:`${sy(z.s)}<br>${z.n} 1 = ?`,b:String(z.i*30+1)}))],
+ s21:[{id:"s21-sab",f:"Sabian-Symbole",b:"360 symbolische Bilder – eines für jeden Grad, empfangen von Marc Edmund Jones und Elsie Wheeler. Jones gab jedem ein Schlüsselwort."},
+     {id:"s21-deut",f:"Wie liest man ein Sabian-Symbol?",b:"Jeder versteht es aus der eigenen Lebenserfahrung – genutzt in der Deutung und als Orakel."},
+     {id:"s21-kris",f:"Kristall-Astrologie",b:"ordnet jedem der 360 Grade einen eigenen Kristall zu (Marina Costelloe)"},
+     {id:"s21-seq",f:"Kristall-Sequenz",b:"Karmische Bedingung (Grad davor) – Fokus (Sonnengrad) – Suche (Grad danach)<br><i>nach Lynda Hill</i>"},
+     ...KBSP.map(b=>({id:"s21-"+b[0],f:b[0],b:`${b[1]} ${b[2]} (Zahl ${azahl(ZEICHEN.findIndex(z=>z.n===b[1]),b[2])})`}))],
+ s22:[{id:"s22-tab",f:"Buchstabenwerte",b:"A J S = 1 · B K T = 2 · C L U = 3 · D M V = 4 · E N W = 5 · F O X = 6 · G P Y = 7 · H Q Z = 8 · I R = 9"},
+     {id:"s22-red",f:"Namenszahl",b:"Buchstabenwerte addieren, dann die Quersumme bilden, bis 1–9 erreicht ist. Die 11 bleibt stehen."},
+     {id:"s22-ame",f:"AMETHYST",b:"1+4+5+2+8+7+1+2 = 30 → 3<br>astrologische Zahl: 270 (Schütze 30)"},
+     {id:"s22-schreib",f:"Warum kann die Namenszahl schwanken?",b:"Sie hängt von Schreibweise und Sprache ab."}]});
+
+Object.assign(WISSEN,{
+ s19:`<h2>Steine & Metalle</h2><p>Geburtssteine gibt es in vielen Traditionen – die Listen unterscheiden sich je nach Zeit und Kultur. Eine der ältesten Überlieferungen ist das <b>Brustschild Hoschen</b> aus dem Buch Exodus: zwölf Steine für die zwölf Stämme Israels. Die moderne Monatsliste legte der amerikanische Juwelierverband <b>1912</b> fest. Listen nach Tierkreiszeichen nennen oft mehrere Steine pro Zeichen.</p>
+<h3>Steine der Wochentage</h3>${tbl(["Tag","Stein"],WTAG)}<h3>Planeten und Metalle</h3>${tbl(["Planet","Metall"],PLANETEN.map(p=>[sy(p.s)+" "+p.n,METALL[p.n]]))}<p class="muted" style="font-size:.88em">Zusatz – moderne Planeten: ${METALL_MOD.map(x=>x.join(": ")).join(" · ")}. Die Planetenmetalle nutzen Alchemie, Homöopathie und Astrologie.</p>`,
+ s20:`<h2>Die 360 Grade</h2><p>Der Tierkreis beginnt bei 0°, die Sabian-Symbole bei 1°. Darum rundet man die Minuten <b>immer auf</b> – egal wie viele: <i>12°05′ Widder → Widder 13</i>.</p><p>Die <b>astrologische Zahl</b> zählt alle Grade fortlaufend: Widder 1 = 1, Stier 1 = 31 … Fische 30 = 360.</p><blockquote>(Zeichen-Nr. − 1) × 30 + Grad</blockquote>${tbl(["Zeichen","1. Grad","30. Grad"],ZEICHEN.map(z=>[sy(z.s)+" "+z.n,z.i*30+1,z.i*30+30]))}`,
+ s21:`<h2>Sabian-Symbole & Kristall-Sequenz</h2><p>Die <b>Sabian-Symbole</b> sind 360 symbolische Bilder – eines für jeden Grad. Empfangen haben sie der Astrologe <b>Marc Edmund Jones</b> und die Hellseherin <b>Elsie Wheeler</b>. Jones gab jedem Symbol ein Schlüsselwort. Jeder liest sein Symbol aus der eigenen Lebenserfahrung; genutzt werden sie in der Deutung und als Orakel.</p>
+<p>Die <b>Kristall-Astrologie</b> (Marina Costelloe) ordnet jedem der 360 Grade einen Kristall zu. Der Grad der Sonne ist der <b>Fokus</b>. Dazu gehören der Grad davor (<b>karmische Bedingung</b>) und der Grad danach (<b>Suche</b>) – eine Sequenz, die Lynda Hill für die Sabian-Symbole entwickelt hat.</p>${tbl(["Beispiel","Grad","Zahl"],KBSP.map(b=>[b[0],`${b[1]} ${b[2]}`,azahl(ZEICHEN.findIndex(z=>z.n===b[1]),b[2])]))}<p class="muted" style="font-size:.88em">Die Symbol-Texte und die vollständige Kristall-Liste stehen im Buch; hier nur Beispiele. Laut Buch muss man den Stein nicht besitzen – ein Bild oder ein Stein in der Natur reicht.</p>`,
+ s22:`<h2>Zahl & Name</h2><p>Die <b>Namenszahl</b> entsteht aus den Buchstaben eines Namens. Jeder Buchstabe hat einen Wert von 1 bis 9:</p>${tbl(["Wert","Buchstaben"],[1,2,3,4,5,6,7,8,9].map(n=>[n,[...NUMT].filter(c=>nwert(c)===n).join(" ")]))}<p>Alle Werte addieren, dann die Quersumme bilden, bis 1–9 erreicht ist. Die <b>11</b> bleibt stehen.</p><blockquote>AMETHYST: 1+4+5+2+8+7+1+2 = 30 → 3</blockquote><p>Die Namenszahl hängt von Schreibweise und Sprache ab. Die <b>astrologische Zahl</b> dagegen kommt aus dem Grad (Amethyst: Schütze 30 = 270).</p>`});
+
+Object.assign(PANEL,{
+ wtag:()=>tbl(["Tag","Stein"],WTAG),
+ metall:()=>tbl(["Planet","Metall"],PLANETEN.map(p=>[sy(p.s)+" "+p.n,METALL[p.n]])),
+ aufrunden:()=>`<div class="center" style="font-size:1.05em">12°05′ ${sy("♈")} Widder<br><b>→ Widder 13</b><div class="muted" style="font-size:.85em;margin-top:4px">Tierkreis ab 0° · Symbole ab 1° · Minuten immer aufrunden</div></div>`,
+ azahl:()=>`<blockquote style="margin:0 0 6px">(Zeichen-Nr. − 1) × 30 + Grad</blockquote><div class="center" style="font-size:.95em">Widder 1 = 1 · Stier 1 = 31 · Zwillinge 21 = 81<br>Fische 30 = 360</div>`,
+ sequenz:()=>`<div style="display:flex;gap:6px;justify-content:center;text-align:center;font-size:.85em">${[["Karmische Bedingung","Grad davor"],["Fokus","Sonnengrad"],["Suche","Grad danach"]].map((x,i)=>`<div style="flex:1;border:1px solid ${i===1?"#e6cf8f":"rgba(201,169,92,.35)"};border-radius:12px;padding:8px 4px;${i===1?"background:rgba(201,169,92,.18)":""}"><b>${x[0]}</b><br><span class="muted">${x[1]}</span></div>`).join("")}</div>`,
+ kbsp:()=>tbl(["Kristall","Grad","Zahl"],KBSP.map(b=>[b[0],`${b[1]} ${b[2]}`,azahl(ZEICHEN.findIndex(z=>z.n===b[1]),b[2])])),
+ nwert:()=>tbl(["Wert","Buchstaben"],[1,2,3,4,5,6,7,8,9].map(n=>["<b>"+n+"</b>",[...NUMT].filter(c=>nwert(c)===n).join(" ")]))});
+
+STATIONEN.push(
+ {id:"s19",nr:19,dn:1,feld:"kristall",host:"venus",portal:"Kristalltor der Venus",t:"Steine & Metalle",
+  intro:[{say:"Willkommen hinter dem Kristalltor. Ich bin Venus."},{say:"Hier geht es um Steine und Metalle – um das, was die Erde aus dem Himmel bewahrt."}],
+  lesson:[
+   {say:"Geburtssteine gibt es in vielen Traditionen. Die Listen unterscheiden sich – je nach Zeit und Kultur."},
+   {say:"Eine der ältesten Überlieferungen ist das Brustschild Hoschen aus dem Buch Exodus: zwölf Steine für die zwölf Stämme Israels."},
+   {ask:{q:"Wie viele Steine trug das Brustschild Hoschen?",opts:[["12",1],["7",0],["4",0],["360",0]],why:"Zwölf – einen für jeden Stamm."}},
+   {say:"Die moderne Monatsliste legte der amerikanische Juwelierverband 1912 fest. Listen nach Tierkreiszeichen nennen oft mehrere Steine pro Zeichen."},
+   {say:"Auch jeder Wochentag hat seinen Stein.",panel:"wtag"},
+   {ask:{q:"Welcher Stein gehört zum Freitag?",opts:[["Topas",1],["Perle",0],["Rubin",0],["Saphir",0]],why:"Freitag: Topas."}},
+   {say:"Und jeder der sieben Planeten hat sein Metall: Sonne Gold, Mond Silber, Merkur Quecksilber, ich Kupfer, Mars Eisen, Jupiter Zinn, Saturn Blei.",panel:"metall"},
+   {ask:{q:"Welches Metall gehört zu Saturn?",opts:[["Blei",1],["Zinn",0],["Eisen",0],["Silber",0]],why:"Saturn: Blei."}},
+   {say:"Diese Planetenmetalle nutzen Alchemie, Homöopathie und Astrologie seit langer Zeit."},
+   {say:"Nun du – mit Gefühl."}],
+  ritualIntro:"Meine Schatzkammer: Ordne Metalle und Steine richtig zu.",
+  outro:[{say:"Wie es funkelt. Mein Tor leuchtet."},{say:"Saturn erwartet dich. Er zählt die Grade – alle 360."}]},
+ {id:"s20",nr:20,dn:2,feld:"kristall",host:"saturn",portal:"Kristalltor des Saturn",t:"Die 360 Grade",
+  intro:[{say:"Da bist du. Ich bin Saturn."},{say:"Ordnung braucht Zahlen. Ich zeige dir, wie man die 360 Grade zählt."}],
+  lesson:[
+   {say:"Der Tierkreis beginnt bei 0°. Die Sabian-Symbole aber beginnen bei 1°.",panel:"aufrunden"},
+   {say:"Darum rundet man die Minuten immer auf – egal wie viele. 12 Grad 5 Minuten Widder wird zu Widder 13.",panel:"aufrunden"},
+   {ask:{q:"Welcher Grad wird aus 12°05′ Widder?",opts:[["Widder 13",1],["Widder 12",0],["Widder 11",0],["Stier 1",0]],why:"Immer aufrunden: Widder 13."}},
+   {say:"Jeder Grad hat außerdem eine fortlaufende Zahl von 1 bis 360: die astrologische Zahl.",panel:"azahl"},
+   {say:"Widder 1 ist 1. Stier 1 ist 31. Fische 30 ist 360. Du rechnest: Zeichen-Nummer minus eins, mal 30, plus Grad.",panel:"azahl"},
+   {ask:{q:"Welche astrologische Zahl hat Zwillinge 21?",opts:[["81",1],["21",0],["51",0],["111",0]],why:"2 × 30 + 21 = 81."}},
+   {say:"Rechne mit mir. Zahlen haben Zeit."}],
+  ritualIntro:"Mein Zahlenkreis: Runde auf – und finde die Zahl jedes Grades.",
+  outro:[{say:"Genau. Mein Tor leuchtet."},{say:"Der Mond erwartet dich. Er zeigt dir die Bilder der Grade."}]},
+ {id:"s21",nr:21,dn:3,feld:"kristall",host:"mond",portal:"Kristalltor des Mondes",t:"Sabian-Symbole & Kristall-Sequenz",
+  intro:[{say:"Willkommen in meinem Licht. Ich bin der Mond."},{say:"Jeder Grad hat ein eigenes Bild. Lass uns hineinschauen."}],
+  lesson:[
+   {say:"Die Sabian-Symbole sind 360 symbolische Bilder – eines für jeden Grad."},
+   {say:"Empfangen haben sie der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler. Jones gab jedem Symbol ein Schlüsselwort."},
+   {ask:{q:"Wie viele Sabian-Symbole gibt es?",opts:[["360",1],["12",0],["36",0],["365",0]],why:"Eines für jeden der 360 Grade."}},
+   {say:"Jeder liest sein Symbol aus der eigenen Lebenserfahrung. Genutzt werden sie in der Deutung und als Orakel."},
+   {say:"Die Kristall-Astrologie von Marina Costelloe ordnet jedem der 360 Grade einen Kristall zu.",panel:"kbsp"},
+   {say:"Ein paar Beispiele aus dem Buch: Schwarzer Obsidian – Widder 1. Amethyst – Schütze 30. Silber – Fische 1. Gneis – Fische 30.",panel:"kbsp"},
+   {say:"Der Grad deiner Sonne ist dein Fokus. Dazu gehören der Grad davor – die karmische Bedingung – und der Grad danach – die Suche.",panel:"sequenz"},
+   {ask:{q:"Wofür steht der Grad nach dem Fokus?",opts:[["die Suche (Quest)",1],["die karmische Bedingung",0],["den Fokus",0],["den Mond",0]],why:"Davor: karmische Bedingung · danach: Suche."}},
+   {say:"Diese Sequenz hat Lynda Hill für die Sabian-Symbole entwickelt. Den Stein muss man übrigens nicht besitzen – ein Bild oder ein Stein in der Natur reicht."},
+   {say:"Nun schau mit mir."}],
+  ritualIntro:"Mein Spiegel: Symbole, Sequenz und ein Kristall.",
+  outro:[{say:"Mein Tor schimmert wieder."},{say:"Merkur erwartet dich zum letzten Rätsel: der Zahl im Namen."}]},
+ {id:"s22",nr:22,dn:4,feld:"kristall",host:"merkur",portal:"Kristalltor des Merkur",t:"Zahl & Name",
+  intro:[{say:"Willkommen zurück. Ich bin Merkur – Denken und Sprache."},{say:"Jedes Wort trägt eine Zahl. Ich zeige dir, wie man sie findet."}],
+  lesson:[
+   {say:"Jeder Buchstabe hat einen Wert von 1 bis 9. A ist 1, B ist 2 … I ist 9. Dann beginnt es von vorn: J ist 1, K ist 2.",panel:"nwert"},
+   {say:"Du addierst alle Werte. Dann bildest du die Quersumme, bis eine Zahl von 1 bis 9 übrig bleibt. Nur die 11 bleibt stehen.",panel:"nwert"},
+   {say:"Ein Beispiel: AMETHYST. 1 plus 4 plus 5 plus 2 plus 8 plus 7 plus 1 plus 2 ergibt 30. Die Quersumme ist 3.",panel:"nwert"},
+   {ask:{q:"Welche Namenszahl hat AMETHYST?",opts:[["3",1],["30",0],["9",0],["270",0]],why:"30 → 3."}},
+   {say:"Die Namenszahl hängt von Schreibweise und Sprache ab. Die astrologische Zahl dagegen kommt aus dem Grad: Amethyst steht auf Schütze 30 – das ist 270."},
+   {ask:{q:"Welche Zahl wird nicht weiter verkürzt?",opts:[["11",1],["10",0],["12",0],["22",0]],why:"Die 11 bleibt stehen."}},
+   {say:"Nun die letzte Prüfung dieses Tores – aus allem, was du hier gelernt hast."}],
+  ritualIntro:"Mein Namensrätsel: Finde die Zahl jedes Wortes – und zeig, was die Kristalle dich gelehrt haben.",
+  outro:[{say:"Alle Kristalltore leuchten."},{say:"Weitere Felder der Prisca Theologia öffnen sich, sobald ihre Quellen bereitliegen. Bis dahin – übe, lies und spüre."}]});
+STATIONEN.forEach(s=>STB[s.id]=s);
+
 const PRAISE=["Wunderbar!","Genau so!","Richtig – spürst du, wie das Licht wächst?","Sehr schön!","Ja! Das Portal wird heller.","Du hast es."];
 const SOFT=["Nicht ganz – schau:","Fast! Merk dir:","Kein Problem, so ist es:"];
 
@@ -1101,18 +1515,21 @@ function ask(msg,yes){return new Promise(r=>{const close=v=>{ov.remove();r(v)};c
 function header(){return h("header",{class:"top"},h("img",{src:LOGO,alt:"PurpleSync"}),h("div",{class:"ttl"},"Sternenlehre"))}
 function go(v,arg){view=v;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v!=="bib"&&v!=="prog"&&b.dataset.v==="home")));app.innerHTML="";app.append(header());(VIEWS[v]||VIEWS.home)(arg);if(v!=="home")scrollTo(0,0)}
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
-const FELDER=[{t:"Astrologie",ico:"♈",go:".node[data-id=\"s1\"]"},{t:"Lichtlehre",ico:"☉",go:".gate"},{t:"Syncrota-Rad",ico:"✺",bald:true},{t:"Sabian & Kristalle",ico:"◈",bald:true},{t:"Atomic Language",ico:"ℵ",bald:true}];
+const FELDNAME={astro:"Astrologie",licht:"Lichtlehre",syncrota:"Syncrota-Rad",kristall:"Sabian & Kristalle"};
+const TORE={licht:{nach:"s8",nachTxt:"der Meisterprüfung (Station 8)",sym:"☉",start:"bei der Sonne"},syncrota:{nach:"s13",nachTxt:"dem Sternentor des Hermes (Lichtlehre 5)",sym:"✺",start:"bei Merkur"},kristall:{nach:"s18",nachTxt:"dem Ring des Mondes (Syncrota-Rad 5)",sym:"◈",start:"bei Venus"}};
+const toreOffen=f=>!!S.bossWon[TORE[f].nach];
+const torTxt=f=>toreOffen(f)||S.test?`Das Tor „${FELDNAME[f]}“ ist offen. Es beginnt ${TORE[f].start}.`:`Das Tor „${FELDNAME[f]}“ öffnet sich nach ${TORE[f].nachTxt}.`;
+const FELDER=[{t:"Astrologie",ico:"♈",go:".node[data-id=\"s1\"]"},{t:"Lichtlehre",ico:"☉",go:'.gate[data-f="licht"]',f:"licht"},{t:"Syncrota-Rad",ico:"✺",go:'.gate[data-f="syncrota"]',f:"syncrota"},{t:"Sabian & Kristalle",ico:"◈",go:'.gate[data-f="kristall"]',f:"kristall"},{t:"Atomic Language",ico:"ℵ",bald:true}];
 
 function drawMap(){
  const W=360,GAP=150,nodes=[{k:"alpha"}];
- STATIONEN.forEach(s=>{if(FELD(s)==="licht"&&!nodes.some(n=>n.k==="gate"))nodes.push({k:"gate"});nodes.push({k:"st",s})});
+ STATIONEN.forEach(s=>{const f=FELD(s);if(TORE[f]&&!nodes.some(n=>n.k==="gate"&&n.f===f))nodes.push({k:"gate",f});nodes.push({k:"st",s})});
  nodes.push({k:"more"},{k:"omega"});
  const H=nodes.length*GAP+40;nodes.forEach((n,i)=>{n.y=H-70-i*GAP;n.x=i===0||i===nodes.length-1?180:180+92*Math.sin(i*1.25)});
  // Catmull-Rom -> Bezier
  const seg=[];for(let i=0;i<nodes.length-1;i++){const p0=nodes[Math.max(0,i-1)],p1=nodes[i],p2=nodes[i+1],p3=nodes[Math.min(nodes.length-1,i+2)];seg.push(`C${p1.x+(p2.x-p0.x)/6},${p1.y+(p2.y-p0.y)/6} ${p2.x-(p3.x-p1.x)/6},${p2.y-(p3.y-p1.y)/6} ${p2.x},${p2.y}`)}
  const pathTo=k=>`M${nodes[0].x},${nodes[0].y} `+seg.slice(0,k).join(" ");
- const gateOpen=!!S.bossWon.s8;
- const isLit=n=>n.k==="st"?!!S.bossWon[n.s.id]:n.k==="gate"?gateOpen:false;
+ const isLit=n=>n.k==="st"?!!S.bossWon[n.s.id]:n.k==="gate"?toreOffen(n.f):false;
  let litIdx=0;for(let i=1;i<nodes.length&&isLit(nodes[i]);i++)litIdx=i;
  const cur=STATIONEN.find(s=>playable(s)&&unlocked(s)&&!S.bossWon[s.id])||STATIONEN.filter(s=>S.bossWon[s.id]).pop()||STATIONEN[0];
  let svg=`<svg viewBox="0 -20 ${W} ${H+20}"><defs>${Object.entries(HOSTS).map(([k,c])=>`<radialGradient id="pg-${k}" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${c.aura}"/><stop offset="1" stop-color="${c.base}"/></radialGradient><radialGradient id="gl-${k}"><stop offset="0" stop-color="${c.aura}" stop-opacity=".7"/><stop offset="1" stop-color="${c.aura}" stop-opacity="0"/></radialGradient>`).join("")}<radialGradient id="gl-gate"><stop offset="0" stop-color="#c3b3ea" stop-opacity=".55"/><stop offset="1" stop-color="#c3b3ea" stop-opacity="0"/></radialGradient></defs>
@@ -1121,7 +1538,7 @@ function drawMap(){
  nodes.forEach((n,i)=>{const {x,y}=n;
   if(n.k==="alpha")svg+=`<g transform="translate(${x},${y})"><circle r="22" fill="rgba(201,169,92,.2)" stroke="#c9a95c"/><text class="lbl" y="1" font-size="24" dominant-baseline="central" fill="#e6cf8f">α</text><text class="lbl sub" y="40" font-size="13">Anfang deiner Reise</text></g>`;
   else if(n.k==="omega")svg+=`<g transform="translate(${x},${y})" opacity=".55"><circle r="22" fill="rgba(201,169,92,.1)" stroke="#c9a95c" stroke-dasharray="3 4"/><text class="lbl" y="1" font-size="24" dominant-baseline="central" fill="#e6cf8f">Ω</text><text class="lbl sub" y="40" font-size="13">Vollendung</text></g>`;
-  else if(n.k==="gate")svg+=`<g class="gate" transform="translate(${x},${y})" ${gateOpen||S.test?"":'opacity=".5"'} style="cursor:pointer">${gateOpen?`<circle r="62" fill="url(#gl-gate)"/>`:""}<circle r="40" fill="rgba(138,114,191,${gateOpen?.3:.15})" stroke="${gateOpen?"#e6cf8f":"#8a72bf"}" ${gateOpen?'stroke-width="2.5"':'stroke-dasharray="4 5"'}/><text class="glyph" font-size="26" fill="${gateOpen?"#fff":"#c3b3ea"}">☉${VS}</text><text class="lbl" y="58" font-size="14">Sternentor: Lichtlehre</text><text class="lbl sub" y="74" font-size="12">${gateOpen?"geöffnet ✦":"öffnet sich nach Station 8"}</text></g>`;
+  else if(n.k==="gate"){const gateOpen=toreOffen(n.f),T=TORE[n.f];svg+=`<g class="gate" data-f="${n.f}" transform="translate(${x},${y})" ${gateOpen||S.test?"":'opacity=".5"'} style="cursor:pointer">${gateOpen?`<circle r="62" fill="url(#gl-gate)"/>`:""}<circle r="40" fill="rgba(138,114,191,${gateOpen?.3:.15})" stroke="${gateOpen?"#e6cf8f":"#8a72bf"}" ${gateOpen?'stroke-width="2.5"':'stroke-dasharray="4 5"'}/><text class="glyph" font-size="26" fill="${gateOpen?"#fff":"#c3b3ea"}">${T.sym}${VS}</text><text class="lbl" y="58" font-size="14">Sternentor: ${FELDNAME[n.f]}</text><text class="lbl sub" y="74" font-size="12">${gateOpen?"geöffnet ✦":"öffnet sich nach Station "+STB[T.nach].nr}</text></g>`}
   else if(n.k==="more")svg+=`<g transform="translate(${x},${y})" opacity=".45"><circle r="30" fill="none" stroke="#8a72bf" stroke-dasharray="3 6"/><text class="lbl" y="2" font-size="22" dominant-baseline="central">…</text><text class="lbl sub" y="50" font-size="12">Weitere Felder der</text><text class="lbl sub" y="65" font-size="12">Prisca Theologia folgen</text></g>`;
   else{const s=n.s,c=HOSTS[s.host],lit=!!S.bossWon[s.id],avail=playable(s)&&unlocked(s)&&!lit,veiled=!lit&&!avail;
    svg+=`<g class="node" data-id="${s.id}" transform="translate(${x},${y})" ${veiled?'opacity=".45"':""}>
@@ -1135,12 +1552,12 @@ function drawMap(){
  svg+=`</svg>`;
  const m=h("div",{class:"map",html:svg});
  m.querySelectorAll(".node").forEach(g=>g.addEventListener("click",()=>stationSheet(STB[g.dataset.id])));
- const gt=m.querySelector(".gate");if(gt)gt.addEventListener("click",()=>toast(gateOpen||S.test?"Das Sternentor ist offen. Die Lichtlehre beginnt bei der Sonne.":"Das Sternentor der Lichtlehre öffnet sich nach der Meisterprüfung (Station 8)."));
+ m.querySelectorAll(".gate").forEach(g=>g.addEventListener("click",()=>toast(torTxt(g.dataset.f))));
  // Aufleucht-Animation des Weges
  if(S.justLit){const lp=m.querySelector("#lit"),jl=nodes.findIndex(n=>n.k==="st"&&n.s.id===S.justLit);requestAnimationFrame(()=>{const L=lp.getTotalLength();const tmp=document.createElementNS("http://www.w3.org/2000/svg","path");tmp.setAttribute("d",pathTo(Math.max(0,Math.min(litIdx,jl)-1)));m.querySelector("svg").append(tmp);const L0=tmp.getTotalLength();tmp.remove();lp.style.strokeDasharray=L;lp.style.strokeDashoffset=L-L0;lp.getBoundingClientRect();lp.style.transition="stroke-dashoffset 2.2s ease-in-out";lp.style.strokeDashoffset=0});S.justLit=null;save()}
  return {el:m,focus:()=>{const g=m.querySelector(`.node[data-id="${cur.id}"]`);if(g){const r=g.getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:"instant"})}}}}
 function jumpTo(f){const g=document.querySelector(".map "+f.go);if(g){const r=g.getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.4,behavior:"smooth"})}
- if(f.t==="Lichtlehre"&&!S.bossWon.s8&&!S.test)toast("Das Sternentor der Lichtlehre öffnet sich nach der Meisterprüfung (Station 8).")}
+ if(f.f&&!toreOffen(f.f)&&!S.test)toast(torTxt(f.f))}
 
 const VIEWS={
  home(){
@@ -1163,11 +1580,11 @@ function welcome(){const ov=h("div",{class:"modal mid"},h("div",{class:"panel ce
 function stationSheet(st){
  const c=HOSTS[st.host];
  if(st.bald)return toast(`${PN(st)} ist noch verhüllt. Es öffnet sich bald.`);
- if(!unlocked(st))return toast(st.nr===9?"Das Sternentor der Lichtlehre öffnet sich nach der Meisterprüfung (Station 8).":"Entzünde zuerst das vorige Portal.");
+ if(!unlocked(st))return toast(TORE[FELD(st)]&&st.dn===1?torTxt(FELD(st)):"Entzünde zuerst das vorige Portal.");
  const lit=!!S.bossWon[st.id];
  const close=()=>ov.remove();
  const p=h("div",{class:"panel"},
-  h("div",{class:"row",style:"flex-wrap:nowrap"},h("div",{style:"flex:0 0 96px",html:wesen(st.host)}),h("div",null,h("div",{class:"tag"},(FELD(st)==="licht"?"Lichtlehre":"Astrologie")+" · Station "+(st.dn||st.nr)),h("h2",{style:"margin:.2em 0"},PN(st)),h("div",{class:"muted"},st.t+(lit?" · leuchtet ✦":"")))),
+  h("div",{class:"row",style:"flex-wrap:nowrap"},h("div",{style:"flex:0 0 96px",html:wesen(st.host)}),h("div",null,h("div",{class:"tag"},FELDNAME[FELD(st)]+" · Station "+(st.dn||st.nr)),h("h2",{style:"margin:.2em 0"},PN(st)),h("div",{class:"muted"},st.t+(lit?" · leuchtet ✦":"")))),
   S.resume&&S.resume.sid===st.id?h("button",{class:"btn gold wide",onclick:()=>{close();enterStation(st,S.resume)}},"✦ Weiter, wo du warst"):null,
   h("button",{class:"btn "+(S.resume&&S.resume.sid===st.id?"":"gold ")+"wide",onclick:()=>{close();if(S.resume&&S.resume.sid===st.id){S.resume=null;save()}enterStation(st)}},S.resume&&S.resume.sid===st.id?"Von vorn beginnen":lit?"✦ Noch einmal erleben":"✦ Portal betreten"),
   lit?h("button",{class:"btn wide",onclick:()=>{close();startRun(st)}},"⚡ Herausforderung · Tempo & Rekord"+(S.best[st.id]?" ("+S.best[st.id]+")":"")):null,
@@ -1208,14 +1625,16 @@ function bibliothek(){
  p.append(sec("Fachbegriffe",tbl(["Begriff","Erklärung"],[["tropisch","Tierkreis-Einteilung ab dem Frühlingspunkt (0° Widder)"],["Ekliptik","scheinbare Sonnenbahn"],["Chaldäische Reihe","Saturn – Jupiter – Mars – Sonne – Venus – Merkur – Mond (langsam → schnell)"],["Wandelsterne","alter Name aller Planeten, auch Sonne und Mond"],["Domizil","Planet im eigenen Zeichen"],["Exil","Planet im Zeichen gegenüber seinem Domizil"],["Erhöhung","Sonne Widder, Mond Stier, Merkur Jungfrau, Venus Fische, Mars Steinbock, Jupiter Krebs, Saturn Waage"],["Fall","Planet im Zeichen gegenüber seiner Erhöhung"],["Orbis","erlaubte Abweichung vom exakten Winkel, meist etwa 3–8°"],["Chartherrscher","Herrscher des Aszendenten-Zeichens"],["AC / IC / DC / MC","Spitzen des 1. / 4. / 7. / 10. Hauses"]])));
  p.append(sec("Zusatz: moderne Planeten",`<p><i>Nicht Teil der sieben klassischen (chaldäischen) Planeten. Nur zur Information.</i></p>`+tbl(["","Planet","Zeichenaufenthalt (ca.)"],[["♅","Uranus","7 Jahre"],["♆","Neptun","14 Jahre"],["♇","Pluto","12–31 Jahre"]].map(r=>[sy(r[0]),r[1],r[2]]))+`<p class="muted" style="font-size:.85em">Quelle: Foliensatz „Astro-logia (Logos)“.</p>`));
  p.append(sec("Lichtlehre",["s9","s10","s11","s12","s13"].map(id=>WISSEN[id].replace(/<h2>(.*?)<\/h2>/,"<h3 style='color:var(--gold2)'>$1</h3>")).join("")+`<p class="muted" style="font-size:.85em">Quelle: Foliensatz „Astro-logia (Logos) – Die Lichtlehre“.</p>`));
- p.append(sec("Syncretisten-Wissen",`<p class="muted">Syncrota-Rad, Sabian-Symbole & Kristalle und Atomic Language folgen, sobald die Quellen da sind.</p>`));
+ p.append(sec("Syncrota-Rad",["s14","s15","s16","s17","s18"].map(id=>WISSEN[id].replace(/<h2>(.*?)<\/h2>/,"<h3 style='color:var(--gold2)'>$1</h3>")).join("")+`<p class="muted" style="font-size:.85em">Wissen aus dem Syncrota-Handbuch und dem Buch zur medizinischen Astrologie (Drive › Wissen), in eigenen Worten.</p>`));
+ p.append(sec("Sabian & Kristalle",["s19","s20","s21","s22"].map(id=>WISSEN[id].replace(/<h2>(.*?)<\/h2>/,"<h3 style='color:var(--gold2)'>$1</h3>")).join("")+`<p class="muted" style="font-size:.85em">Wissen aus M. Costelloe, „The Complete Guide to Crystal Astrology“ (Drive › Wissen), in eigenen Worten – ohne Symbol-Texte und ohne die vollständige Gradliste.</p>`));
+ p.append(sec("Syncretisten-Wissen",`<p class="muted">Atomic Language folgt, sobald die Quellen da sind.</p>`));
  app.append(p)}
 
 function fortschritt(){
  app.append(h("h1",{class:"center"},"Dein Fortschritt"));
  const p=h("div",{class:"panel"});
  p.append(h("p",null,"Sternenstaub gesamt: ",h("b",{style:"color:var(--gold2)"},String(S.dust)," ✦")));
- p.append(h("div",{html:tbl(["Portal","Status","Rekord","Karten gewusst"],STATIONEN.filter(playable).map(st=>[(FELD(st)==="licht"?"Lichtlehre ":"")+(st.dn||st.nr)+". "+HOSTS[st.host].k+" · "+st.t,S.bossWon[st.id]?"leuchtet ✦":"dunkel",S.best[st.id]||"–",KARTEN[st.id].filter(c=>S.cards[c.id]===3).length+" / "+KARTEN[st.id].length]))}));
+ p.append(h("div",{html:tbl(["Portal","Status","Rekord","Karten gewusst"],STATIONEN.filter(playable).map(st=>[(FELD(st)!=="astro"?FELDNAME[FELD(st)]+" ":"")+(st.dn||st.nr)+". "+HOSTS[st.host].k+" · "+st.t,S.bossWon[st.id]?"leuchtet ✦":"dunkel",S.best[st.id]||"–",KARTEN[st.id].filter(c=>S.cards[c.id]===3).length+" / "+KARTEN[st.id].length]))}));
  app.append(p);
  const e=h("div",{class:"panel"});
  e.append(h("h3",null,"Lernstand sichern"),STORE_OK?h("p",{class:"muted",style:"font-size:.88em"},"✓ Dein Fortschritt wird automatisch auf diesem Gerät gespeichert – nur für dich. Mit dem Code kannst du ihn auf ein anderes Gerät übertragen oder sichern."):h("p",{style:"font-size:.9em;color:var(--bad)"},"Hier kann der Browser nicht dauerhaft speichern (z. B. privates Fenster). Sichere deinen Stand mit dem Code, bevor du die Seite schließt."));

@@ -1,5 +1,7 @@
 # Götterbilder für die Sternenlehre – Prompts (Film-Look)
 
+> **Stand:** Denis hat sich für stilisierte Bilder ohne KI entschieden. Die acht Götter sind jetzt als Marmorbüsten im Stil antiker Statuen gerendert (`assets/goetter/*.png`, erzeugt mit `assets/goetter/bust.glsl` und `render.js`). Die Prompts unten bleiben nur als Option, falls später doch Film-Look-Bilder gewünscht sind – ein Bild mit gleichem Namen ersetzt dann einfach die Büste.
+
 Freigegeben: KI-Bilder, die Denis selbst erzeugt, im Look „Lebendige Götter (Film-Look)“.
 
 ## So gehst du vor

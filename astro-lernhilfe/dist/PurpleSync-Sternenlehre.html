@@ -228,6 +228,21 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
 .endscreen .row{justify-content:center;margin-top:18px}
 .shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* Filmszenen & lebendige Figuren */
+.sbody.cine{padding:0}
+.sbody canvas.cv,.sbody canvas.ig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sbody canvas.ig~*{position:relative;z-index:1}
+.sbody.cine .dlg{z-index:2;transition:opacity .5s}.sbody.cine .dlg.off{opacity:0;pointer-events:none}
+.cskip{position:absolute;top:6px;right:12px;z-index:3;background:rgba(16,10,26,.6);border:1px solid rgba(201,169,92,.4);color:var(--dim);border-radius:999px;padding:5px 12px;font:inherit;font-size:.82em;cursor:pointer}
+.sbody.cfade{animation:cfade .45s forwards}@keyframes cfade{to{opacity:0}}
+.hostbig{transition:width .5s,opacity .9s,filter .9s}.hostbig.litwait{opacity:0;filter:blur(10px) brightness(2)}
+.wesen .eye{transform-box:fill-box;transform-origin:center;animation:blink 6.5s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.speaking .wesen .mouth{transform-box:fill-box;transform-origin:50% 35%;animation:talkm .26s ease-in-out infinite alternate}
+@keyframes talkm{from{transform:scaleY(.75)}to{transform:scaleY(1.7)}}
+.hostbig.speaking .wesen{animation:sway 3.4s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes sway{25%{transform:rotate(-1.3deg)}75%{transform:rotate(1.3deg)}}
+.hostbig.speaking .wesen .glow{opacity:.22;animation:glowp 1.7s ease-in-out infinite}@keyframes glowp{50%{opacity:.07}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -315,7 +330,7 @@ const tbl=(head,rows)=>`<div class="tablewrap"><table><tr>${head.map(x=>`<th>${x
 
 /* ---------------- Speicher ---------------- */
 const KEY="purplesync-sternenlehre-v1";
-const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null};
+const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null,reise:{}};
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
 let STORE_OK=true;try{localStorage.setItem("__ps","1");localStorage.removeItem("__ps")}catch(e){STORE_OK=false}
@@ -458,10 +473,10 @@ function wesenSVG(key,cls=""){const c=HOSTS[key],L=LOOK[key],K="#161216";
   beard=pth(`M68 104 L100 136 L131 114 L126 ${e-30} L100 ${e} L76 ${e-26}Z`,L.bc)+poly(`100,136 131,114 126,${e-30} 100,${e}`,K,0,'fill-opacity=".18" stroke="none"')+
    [0,1,2,3,4].map(k=>pth(`M${78+k*10} ${122+k*2} l-6 ${(e-140)*.55}`,"none",1.6)).join("")+pth("M84 112 L100 106 L118 112 L100 116Z",L.bc,2.5)}
  const face=`<g class="brow">${pth(L.f?"M72 76 Q84 70 96 76":"M70 76 L96 72","none",3.5)}${pth("M108 72 L128 70","none",3)}</g>
-  ${pth("M71 86 Q84 75 97 86 Q84 95 71 86Z","#fbf7ee",2.5)}<circle class="iris" cx="84" cy="86" r="4.6" fill="${c.base}" ${S(2)}/><circle cx="84" cy="86" r="1.8" fill="${K}"/>
-  ${pth("M111 82 L120 75 L128 82 L120 87Z","#fbf7ee",2.5)}<circle class="iris" cx="121" cy="81.5" r="2.8" fill="${c.base}"/><circle cx="121" cy="81.5" r="1.2" fill="${K}"/>
+  <g class="eye">${pth("M71 86 Q84 75 97 86 Q84 95 71 86Z","#fbf7ee",2.5)}<circle class="iris" cx="84" cy="86" r="4.6" fill="${c.base}" ${S(2)}/><circle cx="84" cy="86" r="1.8" fill="${K}"/></g>
+  <g class="eye">${pth("M111 82 L120 75 L128 82 L120 87Z","#fbf7ee",2.5)}<circle class="iris" cx="121" cy="81.5" r="2.8" fill="${c.base}"/><circle cx="121" cy="81.5" r="1.2" fill="${K}"/></g>
   ${pth("M100 70 L94 104 L103 106","none",2.5)}
-  ${pth("M85 118 Q94 111 103 118 Q94 125 85 118Z",L.f?"#c43c3c":"#a8473e",2.5)}${pth("M85 118 L103 118","none",1.5)}${pth("M121 116 L131 114","none",2.5)}`;
+  <g class="mouth">${pth("M85 118 Q94 111 103 118 Q94 125 85 118Z",L.f?"#c43c3c":"#a8473e",2.5)}${pth("M85 118 L103 118","none",1.5)}</g><g class="mouth">${pth("M121 116 L131 114","none",2.5)}</g>`;
  // Haar / Kopfschmuck vorn
  if(!L.f&&(L.head==="rays"||L.head==="wings"||L.head==="wreath"))front+=pth("M66 86 L64 62 L82 42 L104 38 L126 44 L136 64 L131 76 L118 60 L98 56 L80 64 L70 86Z",L.head==="rays"?"#b5651d":L.head==="wings"?"#3b2a20":"#2a2030")+pth("M80 52 q6 -6 12 0 M96 46 q6 -6 12 0 M112 48 q6 -6 12 0","none",2);
  if(L.head==="wings")for(const d of [-1,1]){const x=d<0?66:134;front+=poly(`${x},64 ${x+d*30},34 ${x+d*18},62`,"#fff",2.5)+poly(`${x},70 ${x+d*36},52 ${x+d*22},72`,"#e9f6f3",2.5)+poly(`${x},76 ${x+d*32},70 ${x+d*18},82`,"#fff",2.5)}
@@ -734,16 +749,9 @@ Object.assign(WISSEN,{
 /* =====================================================================
    GESCHICHTE: Die erloschenen Lichtportale
    ===================================================================== */
-const PROLOG=[
- {say:"Sei gegrüßt. Schön, dass du da bist."},
- {say:"Ich bin Hermes Trismegistos. Die Überlieferung kennt mich auch als Thoth, Enoch oder Idris."},
- {say:"Sieh hinauf. Die sieben Wandelsterne nannten die Assyrer und Sumerer – so wird erzählt – Lichtportale."},
- {say:"Doch die Portale sind erloschen. Nur wer ihre Sprache versteht, kann sie wieder entzünden."},
- {say:"Wir reisen gemeinsam, Station für Station, von Alpha bis Omega. Hier gibt es keine Eile. Nimm dir Zeit – und spüre, was du lernst."},
- {say:"Unser erstes Ziel ist das Portal des Merkur. Komm."}];
 const STATIONEN=[
  {id:"s1",nr:1,host:"merkur",t:"Die vier Bausteine",
-  intro:[{say:"Sei willkommen. Ich bin Merkur, Bote der Götter. Denken und Sprache sind mein Reich."},{say:"Mein Portal ist dunkel. Lernen wir zusammen die Sprache des Himmels, dann leuchtet es wieder."}],
+  intro:[{say:"Da bist du ja. Hermes hat mir von dir erzählt. Ich bin Merkur, Bote der Götter – Denken und Sprache sind mein Reich."},{say:"Darum beginnt die Reise bei mir: mit den ersten Wörtern der Himmelssprache. Lernen wir sie zusammen, dann leuchtet mein Portal wieder."}],
   lesson:[
    {say:"Jede Aussage über den Himmel baut sich aus vier Bausteinen. Stell dir dafür ein Theater vor.",panel:"bausteine"},
    {say:"Der Planet zeigt, WAS wirkt: eine Kraft, eine Funktion. Im Theater ist er der Schauspieler.",panel:"bausteine",hl:0},
@@ -754,9 +762,9 @@ const STATIONEN=[
    {say:"Schauspieler im Kostüm, auf der Bühne, im Dialog. Mehr braucht es für den Anfang nicht."},
    {say:"Jetzt zeig mir, was du behalten hast. Ganz in Ruhe – ich warte."}],
   ritualIntro:"Zum Schluss meine Rätselbühne. Ordne jedes Wort seinem Baustein zu – dann entzündest du mein Portal.",
-  outro:[{say:"Spürst du das? Mein Portal leuchtet wieder!"},{say:"Danke dir. Die Sonne wartet schon auf dich – sie kennt den Weg durch den Tierkreis."}]},
+  outro:[{say:"Spürst du das? Mein Portal leuchtet wieder!"},{say:"Planet, Zeichen, Haus, Aspekt – mit diesen vier Wörtern kannst du nun jeden Satz des Himmels zerlegen. Geh weiter, Hermes kennt den Weg."}]},
  {id:"s2",nr:2,host:"sonne",t:"Tierkreiszeichen",
-  intro:[{say:"Willkommen in meinem Licht. Ich bin die Sonne – Wille und Wesenskern."},{say:"Von der Erde aus gesehen ziehe ich über den Himmel. Folge mir."}],
+  intro:[{say:"Schön, dass du kommst. Ich bin die Sonne – Wille und Wesenskern."},{say:"Von der Erde aus gesehen ziehe ich über den Himmel, durch zwölf Zeichen. Geh ein Stück mit mir."}],
   lesson:[
    {say:"Meinen scheinbaren Weg nennt man Ekliptik. Er ist in 12 gleich große Zeichen geteilt, jedes 30° groß.",panel:"rad"},
    {say:"Tropisch beginnt die Einteilung am Frühlingspunkt – bei 0° Widder. Deshalb stimmen die Zeichen nicht mehr genau mit den sichtbaren Sternbildern überein.",panel:"rad"},
@@ -768,7 +776,7 @@ const STATIONEN=[
    {say:"Und jedes Zeichen hat seinen eigenen Stil – sein Kostüm, du erinnerst dich an Merkur.",panel:"stil"},
    {say:"Jetzt bist du dran. Keine Eile – ich scheine ja den ganzen Tag."}],
   ritualIntro:"Mein Rätsel für dich: Erstelle zwei Steckbriefe – Element, Qualität, Polarität und Stil.",
-  outro:[{say:"Wie hell es wird! Mein Portal strahlt wieder."},{say:"Saturn erwartet dich. Er wirkt streng – aber er ist gerecht."}]},
+  outro:[{say:"Wie hell es wird! Mein Portal strahlt wieder."},{say:"Zwölf Kostüme kennst du nun – mit Element, Qualität und Polarität. Behalte sie bei dir: Du wirst sie auf jeder Station wiedersehen."}]},
  {id:"s3",nr:3,host:"saturn",t:"Die sieben Planeten",
   intro:[{say:"Ah. Da bist du. Ich bin Saturn – Struktur und Grenze."},{say:"Ich bin der langsamste der sieben Wandelsterne. Ich lasse mir Zeit. Das darfst du auch."}],
   lesson:[
@@ -782,9 +790,9 @@ const STATIONEN=[
    {ask:{q:"Welches Zeichen ist ein Domizil der Venus?",opts:[["Waage",1],["Löwe",0],["Krebs",0],["Schütze",0]],why:"Venus: Stier und Waage."},panel:"domizil"},
    {say:"Ordnung gibt Halt. Zeig mir, was du weißt."}],
   ritualIntro:"Nun steig meine Leiter hinauf: zuerst die ganze Reihe, dann Domizil und Bedeutung.",
-  outro:[{say:"…Gut. Sehr gut sogar."},{say:"Drei Portale leuchten wieder. Der Weg führt weiter zu Mars – sein Portal ist noch verhüllt. Bald öffnet es sich."}]},
+  outro:[{say:"…Gut. Sehr gut sogar."},{say:"Sieben Schauspieler, in ihrer Reihe vom Langsamsten zum Schnellsten. Ab jetzt kennst du die Namen derer, die du entzündest."}]},
  {id:"s4",nr:4,host:"mars",t:"Würden",
-  intro:[{say:"Ich bin Mars – Tatkraft, Antrieb, Durchsetzung."},{say:"Kein Planet ist überall gleich stark. Wo wir stehen, gibt uns Würde – oder nimmt sie uns."}],
+  intro:[{say:"Endlich. Ich bin Mars – Tatkraft, Antrieb, Durchsetzung."},{say:"Kein Planet ist überall gleich stark. Wo wir stehen, gibt uns Würde – oder nimmt sie uns."}],
   lesson:[
    {say:"Domizil: Der Planet steht im eigenen Zeichen. Mein Domizil sind Widder und Skorpion.",panel:"exil"},
    {say:"Exil: Der Planet steht im Zeichen gegenüber seinem Domizil. Für mich sind das Waage und Stier.",panel:"exil"},
@@ -796,9 +804,9 @@ const STATIONEN=[
    {say:"Eine Besonderheit: Merkur in Jungfrau ist Domizil und Erhöhung zugleich. Merkur in Fische ist Exil und Fall zugleich."},
    {say:"Jetzt zeig mir deine Kraft. Ohne Eile."}],
   ritualIntro:"Meine Prüfung: Bestimme die Würde jedes Planeten, den ich dir zeige – und ob er stark steht.",
-  outro:[{say:"Stark. Mein Portal brennt wieder."},{say:"Der Mond erwartet dich. Er kennt die Häuser – die Lebensbereiche."}]},
+  outro:[{say:"Stark. Mein Portal brennt wieder."},{say:"Domizil, Erhöhung, Exil, Fall – jetzt siehst du, wo ein Planet zu Hause ist und wo er sich fremd fühlt. Weiter, der Weg ruft."}]},
  {id:"s5",nr:5,host:"mond",t:"Häuser",
-  intro:[{say:"Willkommen in meinem stillen Licht. Ich bin der Mond – Gefühl, Bedürfnis."},{say:"Ich führe dich durch die zwölf Häuser des Himmels."}],
+  intro:[{say:"Willkommen in meinem stillen Licht. Ich bin der Mond – Gefühl, Bedürfnis."},{say:"Jedes Spiel braucht eine Bühne. Ich führe dich durch die zwölf Häuser des Himmels."}],
   lesson:[
    {say:"Die 12 Häuser teilen den Himmel vom eigenen Standort aus in Lebensbereiche ein."},
    {say:"Sie werden aus Geburtszeit und Geburtsort berechnet, weil sich die Erde dreht."},
@@ -811,9 +819,9 @@ const STATIONEN=[
    {ask:{q:"Der MC ist die Spitze welches Hauses?",opts:[["10. Haus",1],["1. Haus",0],["4. Haus",0],["7. Haus",0]],why:"MC = Spitze des 10. Hauses."}},
    {say:"Spür den Kreis der Häuser. Dann zeig mir, was du behalten hast."}],
   ritualIntro:"Geh mit mir den Kreis der Häuser ab – Bereich für Bereich.",
-  outro:[{say:"Mein Licht ist zurück – sanft und klar."},{say:"Venus wartet auf dich. Sie zeigt dir, wie Planeten miteinander sprechen."}]},
+  outro:[{say:"Mein Licht ist zurück – sanft und klar."},{say:"Nun weißt du, auf welcher Bühne gespielt wird. Fehlt nur noch, wie die Schauspieler miteinander sprechen."}]},
  {id:"s6",nr:6,host:"venus",t:"Aspekte",
-  intro:[{say:"Wie schön, dich zu sehen. Ich bin Venus – Liebe, Beziehung, Werte."},{say:"Ich zeige dir, wie wir Planeten miteinander sprechen: die Aspekte."}],
+  intro:[{say:"Wie schön, dich zu sehen. Ich bin Venus – Liebe, Beziehung, Werte."},{say:"Ich zeige dir den vierten Baustein: wie wir Planeten miteinander sprechen – die Aspekte."}],
   lesson:[
    {say:"Ein Aspekt zeigt, wie Planeten zueinander stehen – ihren Winkel. Fünf Aspekte lernst du hier.",panel:"aspekte"},
    {say:"Konjunktion 0°: Verschmelzung. Sextil 60°: Chance. Quadrat 90°: Spannung. Trigon 120°: Fluss. Opposition 180°: Polarität.",panel:"aspekte"},
@@ -825,9 +833,9 @@ const STATIONEN=[
    {ask:{q:"10° Stier bis 10° Löwe – welcher Aspekt?",opts:[["Quadrat",1],["Trigon",0],["Sextil",0],["Opposition",0]],why:"3 Zeichen × 30° = 90° = Quadrat."}},
    {say:"Wunderbar. Nun spiel mit mir."}],
   ritualIntro:"Mein Rätsel: Berechne die Winkel – und sag mir, was sie bedeuten.",
-  outro:[{say:"Mein Portal leuchtet wieder. Danke dir."},{say:"Jupiter erwartet dich. Er lehrt dich, ein ganzes Horoskop zu lesen."}]},
+  outro:[{say:"Mein Portal leuchtet wieder. Danke dir."},{say:"Jetzt hast du alle vier Bausteine beisammen. Was fehlt, ist das Lesen – Satz für Satz, ein ganzes Horoskop."}]},
  {id:"s7",nr:7,host:"jupiter",t:"Horoskop lesen",
-  intro:[{say:"Willkommen auf meinem Weg. Ich bin Jupiter – Wachstum, Sinn."},{say:"Alles, was du gelernt hast, fügt sich jetzt zusammen."}],
+  intro:[{say:"Willkommen auf meinem Weg. Ich bin Jupiter – Wachstum, Sinn."},{say:"Alles, was du gelernt hast, fügt sich jetzt zusammen: Wir lesen ein ganzes Horoskop."}],
   lesson:[
    {say:"Die Grundformel lautet: [Planet] wirkt [Zeichen-Art] im Bereich [Haus].",panel:"formel"},
    {say:"Ein Beispiel: Venus in Stier im 7. Haus. Liebe und Werte zeigen sich beständig und sinnlich – vor allem in Partnerschaften.",panel:"formel"},
@@ -840,9 +848,9 @@ const STATIONEN=[
    {say:"Für ein Horoskop brauchst du: Geburtsdatum, genaue Geburtszeit und Geburtsort."},
    {say:"Nun lies mit mir."}],
   ritualIntro:"Meine Prüfung: Lies drei Konstellationen, ordne die Schritte und finde den Chartherrscher.",
-  outro:[{say:"Großartig. Mein Portal strahlt wieder."},{say:"Nun fehlt nur noch ein Tor. Hermes erwartet dich zur Meisterprüfung."}]},
+  outro:[{say:"Großartig. Mein Portal strahlt wieder."},{say:"Alle sieben Lichtportale leuchten. Doch eine Prüfung bleibt – und Hermes selbst wird sie dir stellen."}]},
  {id:"s8",nr:8,host:"hermes",t:"Übungen · Meisterprüfung",
-  intro:[{say:"Du bist weit gekommen. Sieben Portale leuchten wieder."},{say:"Am letzten Tor prüfe ich dein Verständnis. Nimm dir Zeit."}],
+  intro:[{say:"Du bist weit gekommen. Sieben Portale leuchten wieder – durch dich."},{say:"Am letzten Tor prüfe ich dein Verständnis. Nimm dir Zeit."}],
   lesson:[
    {say:"Zuerst übst du frei: Formuliere die Lesart selbst – in Gedanken oder laut. Dann deckst du die Lösung auf."},
    {reveal:FREI8[0]},{reveal:FREI8[1]},{reveal:FREI8[2]},
@@ -1045,7 +1053,7 @@ Object.assign(PANEL,{
 
 STATIONEN.push(
  {id:"s9",nr:9,dn:1,feld:"licht",host:"sonne",portal:"Lichttor der Sonne",t:"Astro-logia · Herkunft",
-  intro:[{say:"Willkommen hinter dem Sternentor. Hier beginnt die Lichtlehre."},{say:"Ich bin die Sonne. Und die Lichtlehre beginnt mit einem Wort."}],
+  intro:[{say:"Wir sehen uns wieder – diesmal hinter dem Sternentor. Ich bin die Sonne."},{say:"Die Lichtlehre beginnt mit einem Wort. Hör genau hin."}],
   lesson:[
    {say:"Astron und astra – griechisch und lateinisch – bedeuten Stern.",panel:"wort"},
    {say:"Logos heißt sammeln, Lehre. Zusammen ergibt das Astro-logia: die Lichtlehre.",panel:"wort"},
@@ -1058,9 +1066,9 @@ STATIONEN.push(
    {say:"Auch die Stundenherrscher reichen der Überlieferung nach weit zurück: in die frühe Antike, ins ägyptische Totenbuch und in den mesopotamischen Ischtar-Mythos."},
    {say:"Jetzt du. Ganz in Ruhe – mein Licht wartet."}],
   ritualIntro:"Mein Rätsel: Sammle, was du gelernt hast – das Wort, die Überlieferung und die Reihe der sieben Regenten.",
-  outro:[{say:"Spürst du es? Mein Lichttor leuchtet."},{say:"Jupiter erwartet dich. Er zeigt dir, warum Licht eine Identität hat."}]},
+  outro:[{say:"Spürst du es? Mein Lichttor leuchtet."},{say:"Jetzt weißt du, woher das Wort kommt – und wer das Wissen zuerst offenbart hat."}]},
  {id:"s10",nr:10,dn:2,feld:"licht",host:"jupiter",portal:"Lichttor des Jupiter",t:"Licht-Identität",
-  intro:[{say:"Willkommen. Ich bin Jupiter."},{say:"Warum hat Licht eine Identität? Lass uns gemeinsam hinsehen."}],
+  intro:[{say:"Schön, dass du wieder da bist. Ich bin Jupiter."},{say:"Warum hat Licht eine Identität? Lass uns gemeinsam hinsehen."}],
   lesson:[
    {say:"Die Assyrer und Sumerer nannten die Planeten auch „Lichtportale“."},
    {say:"Jeder Wandelstern bleibt unterschiedlich lange in einem Zeichen: sein Zeichenaufenthalt.",panel:"aufenthalt"},
@@ -1074,7 +1082,7 @@ STATIONEN.push(
    {say:SATZ_SPH},
    {say:"Nun zeig mir, was du weißt."}],
   ritualIntro:"Meine Lichtwaage: Ordne die Wandelsterne nach ihrem Zeichenaufenthalt – und nenne die Engel.",
-  outro:[{say:"Mein Lichttor strahlt. Danke dir."},{say:"Saturn erwartet dich. Er spricht über die Zeit."}]},
+  outro:[{say:"Mein Lichttor strahlt. Danke dir."},{say:"Langsam oder schnell – jeder Wandelstern hat seinen eigenen Takt. Und wo Takt ist, ist Zeit."}]},
  {id:"s11",nr:11,dn:3,feld:"licht",host:"saturn",portal:"Lichttor des Saturn",t:"Zeitqualität",
   intro:[{say:"Da bist du wieder. Ich bin Saturn."},{say:"Diesmal spreche ich über die Zeit – und über den Himmel, durch den sie läuft."}],
   lesson:[
@@ -1087,9 +1095,9 @@ STATIONEN.push(
    {ask:{q:"Was ist das Äquinoktium?",opts:[["die Tag-und-Nacht-Gleiche",1],["die Sonnenwende",0],["die scheinbare Sonnenbahn",0],["die quantitative Zeit",0]],why:"Äquinoktium: Tag-und-Nacht-Gleiche."}},
    {say:"Zeit lässt sich nicht drängen. Zeig mir, was du weißt."}],
   ritualIntro:"Mein Stundenglas: Gib jedem Begriff seine Bedeutung.",
-  outro:[{say:"…Gut. Mein Lichttor leuchtet."},{say:"Venus erwartet dich. Sie zeigt dir die Elemente – auf eine neue Weise."}]},
+  outro:[{say:"…Gut. Mein Lichttor leuchtet."},{say:"Chronos misst die Menge, Kairos die Qualität. Wir brauchen beide."}]},
  {id:"s12",nr:12,dn:4,feld:"licht",host:"venus",portal:"Lichttor der Venus",t:"Geschlechter & Elemente",
-  intro:[{say:"Wie schön, dich zu sehen. Ich bin Venus."},{say:"Die vier Elemente kennst du schon. Die Lichtlehre sieht sie noch genauer an."}],
+  intro:[{say:"Wie schön, dich wiederzusehen. Ich bin Venus."},{say:"Die vier Elemente kennst du schon. Die Lichtlehre sieht sie noch genauer an."}],
   lesson:[
    {say:"Feuer und Luft sind elektrisch. Wasser und Erde sind magnetisch.",panel:"elmag"},
    {say:"Das Magnetische entspricht der femininen Energieform, das Elektrische der maskulinen.",panel:"elmag"},
@@ -1103,7 +1111,7 @@ STATIONEN.push(
    {say:"Die Eigenschaften der Elemente in Korrelation zu den Geschlechtern ergeben eine Synergie zwischen den Charakteren und Energiequalitäten."},
    {say:"Nun du – mit Gefühl."}],
   ritualIntro:"Mein Elementkreis: Erstelle die Steckbriefe zweier Elemente.",
-  outro:[{say:"Wie schön es leuchtet."},{say:"Nun fehlt nur noch das Sternentor des Hermes. Dort warten die hermetischen Gesetze."}]},
+  outro:[{say:"Wie schön es leuchtet."},{say:"Heiß und kalt, feucht und trocken – und in der Mitte der Äther. Hermes wartet am Sternentor auf dich."}]},
  {id:"s13",nr:13,dn:5,feld:"licht",host:"hermes",portal:"Sternentor des Hermes",t:"Hermetische Gesetze",
   intro:[{say:"Willkommen am Sternentor. Hier schließt sich der Kreis der Lichtlehre."},{say:"Hör gut zu – und nimm dir Zeit."}],
   lesson:[
@@ -1271,7 +1279,7 @@ Object.assign(PANEL,{
 
 STATIONEN.push(
  {id:"s14",nr:14,dn:1,feld:"syncrota",host:"merkur",portal:"Ring des Merkur",t:"Das Rad der Entsprechungen",
-  intro:[{say:"Willkommen am Syncrota-Rad. Ich bin Merkur – der Vermittler zwischen Himmel und Erde."},{say:"Dieses Rad verbindet, was oben ist, mit dem, was unten ist."}],
+  intro:[{say:"Da bist du wieder! Ich bin Merkur – der Vermittler zwischen Himmel und Erde."},{say:"Dieses Rad verbindet, was oben ist, mit dem, was unten ist."}],
   lesson:[
    {say:"Das Syncrota-Rad stammt von Santos Bonacci. Sonia Bonacci hat es in einem Handbuch geordnet und erklärt."},
    {say:"Es legt 18 Ringe um den Tierkreis. Jeder Ring zeigt eine weitere Schicht von Entsprechungen – vom Himmel bis in den Körper.",panel:"ringe"},
@@ -1286,9 +1294,9 @@ STATIONEN.push(
    {ask:{q:"Was zeigt ein dunkler Grad?",opts:[["verdunkelten, erschwerten Ausdruck",1],["klaren, sichtbaren Ausdruck",0],["Wachstum und Zunahme",0],["den aktiven Ausdruck",0]],why:"Dunkle Grade: verdunkelter, erschwerter Ausdruck."}},
    {say:"Zeig mir, was du behalten hast."}],
   ritualIntro:"Meine Ringprobe: das Rad, sein Leitsatz und die Qualität der Grade.",
-  outro:[{say:"Mein Ring leuchtet. Danke dir."},{say:"Mars erwartet dich. Mit ihm beginnen die Dekane."}]},
+  outro:[{say:"Mein Ring leuchtet. Danke dir."},{say:"Wie oben, so unten. Behalte den Satz – das ganze Rad dreht sich um ihn."}]},
  {id:"s15",nr:15,dn:2,feld:"syncrota",host:"mars",portal:"Ring des Mars",t:"Dekane",
-  intro:[{say:"Da bist du wieder. Ich bin Mars."},{say:"Diesmal teilen wir die Zeichen – in Gesichter."}],
+  intro:[{say:"Wir kennen uns schon. Ich bin Mars."},{say:"Diesmal teilen wir die Zeichen – in Gesichter."}],
   lesson:[
    {say:"Jedes Zeichen wird in drei Teile zu je 10 Grad geteilt: die Dekane, auch Gesichter genannt.",panel:"dekan"},
    {say:"Jeder Dekan hat einen eigenen Herrscher. Er färbt den Ausdruck des Zeichens."},
@@ -1300,9 +1308,9 @@ STATIONEN.push(
    {say:"Die Dekane gehören zu den ältesten Einteilungen des Himmels. Sie stammen aus der ägyptischen Himmelskunde."},
    {say:"Probier es selbst. Zähle einfach in der Reihe weiter."}],
   ritualIntro:"Meine Dekanprobe: Zähle die Herrscher weiter – Zeichen für Zeichen.",
-  outro:[{say:"Kraftvoll. Mein Ring brennt."},{say:"Die Sonne erwartet dich. Sie hütet die Elemente – am Tag."}]},
+  outro:[{say:"Kraftvoll. Mein Ring brennt."},{say:"Sechsunddreißig Gesichter, eines nach dem anderen – und die Chaldäische Reihe läuft durch alle hindurch."}]},
  {id:"s16",nr:16,dn:3,feld:"syncrota",host:"sonne",portal:"Ring der Sonne",t:"Triplizitäten & Terme",
-  intro:[{say:"Willkommen in meinem Licht."},{say:"Ich zeige dir, wer über die Elemente wacht – bei Tag und bei Nacht."}],
+  intro:[{say:"Willkommen in meinem Licht – schon wieder."},{say:"Ich zeige dir, wer über die Elemente wacht – bei Tag und bei Nacht."}],
   lesson:[
    {say:"Jedes Element hat eigene Herrscher – einen für den Tag, einen für die Nacht. Man nennt sie Triplizitätsherrscher.",panel:"trip"},
    {say:"Nach Ptolemäus: Feuer – am Tag ich, die Sonne, in der Nacht Jupiter. Luft – am Tag Saturn, in der Nacht Merkur.",panel:"trip"},
@@ -1316,9 +1324,9 @@ STATIONEN.push(
    {say:"Ein Beispiel: 17° Widder liegt in einem Merkur-Term. Der Widder gehört Mars – doch dieser Grad bekommt Merkurs Denken und Sprache dazu."},
    {say:"Nun zeig mir dein Licht."}],
   ritualIntro:"Meine Wacht: Nenne die Hüter der Elemente – und ordne die Terme des Widders.",
-  outro:[{say:"Wie hell es wird. Mein Ring strahlt."},{say:"Jupiter erwartet dich. Er zeigt dir den Tierkreis im Tierkreis."}]},
+  outro:[{say:"Wie hell es wird. Mein Ring strahlt."},{say:"Wächter für die Elemente, Grenzen innerhalb der Zeichen – das Rad wird immer feiner."}]},
  {id:"s17",nr:17,dn:4,feld:"syncrota",host:"jupiter",portal:"Ring des Jupiter",t:"Dodekatemorien",
-  intro:[{say:"Willkommen. Ich bin Jupiter."},{say:"Ich zeige dir etwas Wunderbares: den ganzen Tierkreis – in jedem einzelnen Zeichen."}],
+  intro:[{say:"Schön, dich zu sehen. Ich bin Jupiter."},{say:"Ich zeige dir etwas Wunderbares: den ganzen Tierkreis – in jedem einzelnen Zeichen."}],
   lesson:[
    {say:"Jedes Zeichen wird in zwölf Teile zu je 2,5 Grad geteilt: die Dodekatemorien, auch Zwölftel genannt.",panel:"dode"},
    {say:"Der erste Teil gehört dem Zeichen selbst. Dann folgen die übrigen Zeichen der Reihe nach.",panel:"dode"},
@@ -1329,7 +1337,7 @@ STATIONEN.push(
    {ask:{q:"Wie groß ist ein Dodekatemorion?",opts:[["2,5°",1],["10°",0],["5°",0],["30°",0]],why:"30° : 12 = 2,5°."}},
    {say:"Rechne mit mir – ganz in Ruhe."}],
   ritualIntro:"Meine Probe: Finde das Zeichen, das unter jedem Grad mitklingt.",
-  outro:[{say:"Großartig. Mein Ring leuchtet."},{say:"Der Mond erwartet dich. Mit ihm endet das Rad – im Körper."}]},
+  outro:[{say:"Großartig. Mein Ring leuchtet."},{say:"Der Himmel ist durchmessen, bis in die kleinsten Teile. Nun steigt das Rad hinab."}]},
  {id:"s18",nr:18,dn:5,feld:"syncrota",host:"mond",portal:"Ring des Mondes",t:"Körperzonen & Salze",
   intro:[{say:"Willkommen in meinem stillen Licht."},{say:"Ich führe dich vom Himmel in den Körper. Hier vollendet sich das Rad."}],
   lesson:[
@@ -1490,7 +1498,7 @@ STATIONEN.push(
    {say:"Diese Planetenmetalle nutzen Alchemie, Homöopathie und Astrologie seit langer Zeit."},
    {say:"Nun du – mit Gefühl."}],
   ritualIntro:"Meine Schatzkammer: Ordne Metalle und Steine richtig zu.",
-  outro:[{say:"Wie es funkelt. Mein Tor leuchtet."},{say:"Saturn erwartet dich. Er zählt die Grade – alle 360."}]},
+  outro:[{say:"Wie es funkelt. Mein Tor leuchtet."},{say:"Sieben Metalle für sieben Wandelsterne. Du siehst: Die Reihe begleitet dich überallhin."}]},
  {id:"s20",nr:20,dn:2,feld:"kristall",host:"saturn",portal:"Kristalltor des Saturn",t:"Die 360 Grade",
   intro:[{say:"Da bist du. Ich bin Saturn."},{say:"Ordnung braucht Zahlen. Ich zeige dir, wie man die 360 Grade zählt."}],
   lesson:[
@@ -1502,7 +1510,7 @@ STATIONEN.push(
    {ask:{q:"Welche astrologische Zahl hat Zwillinge 21?",opts:[["81",1],["21",0],["51",0],["111",0]],why:"2 × 30 + 21 = 81."}},
    {say:"Rechne mit mir. Zahlen haben Zeit."}],
   ritualIntro:"Mein Zahlenkreis: Runde auf – und finde die Zahl jedes Grades.",
-  outro:[{say:"Genau. Mein Tor leuchtet."},{say:"Der Mond erwartet dich. Er zeigt dir die Bilder der Grade."}]},
+  outro:[{say:"Genau. Mein Tor leuchtet."},{say:"Jeder Grad hat jetzt seine Zahl. Und jeder hat auch ein Bild."}]},
  {id:"s21",nr:21,dn:3,feld:"kristall",host:"mond",portal:"Kristalltor des Mondes",t:"Sabian-Symbole & Kristall-Sequenz",
   intro:[{say:"Willkommen in meinem Licht. Ich bin der Mond."},{say:"Jeder Grad hat ein eigenes Bild. Lass uns hineinschauen."}],
   lesson:[
@@ -1517,9 +1525,9 @@ STATIONEN.push(
    {say:"Diese Sequenz hat Lynda Hill für die Sabian-Symbole entwickelt. Den Stein muss man übrigens nicht besitzen – ein Bild oder ein Stein in der Natur reicht."},
    {say:"Nun schau mit mir."}],
   ritualIntro:"Mein Spiegel: Symbole, Sequenz und ein Kristall.",
-  outro:[{say:"Mein Tor schimmert wieder."},{say:"Merkur erwartet dich zum letzten Rätsel: der Zahl im Namen."}]},
+  outro:[{say:"Mein Tor schimmert wieder."},{say:"Was davor war, wohin es geht – und dazwischen dein Fokus. Ein Rätsel bleibt noch."}]},
  {id:"s22",nr:22,dn:4,feld:"kristall",host:"merkur",portal:"Kristalltor des Merkur",t:"Zahl & Name",
-  intro:[{say:"Willkommen zurück. Ich bin Merkur – Denken und Sprache."},{say:"Jedes Wort trägt eine Zahl. Ich zeige dir, wie man sie findet."}],
+  intro:[{say:"Hier schließt sich ein Kreis: Bei mir hat deine Reise begonnen. Ich bin Merkur – Denken und Sprache."},{say:"Jedes Wort trägt eine Zahl. Ich zeige dir, wie man sie findet."}],
   lesson:[
    {say:"Jeder Buchstabe hat einen Wert von 1 bis 9. A ist 1, B ist 2 … I ist 9. Dann beginnt es von vorn: J ist 1, K ist 2.",panel:"nwert"},
    {say:"Du addierst alle Werte. Dann bildest du die Quersumme, bis eine Zahl von 1 bis 9 übrig bleibt. Nur die 11 bleibt stehen.",panel:"nwert"},
@@ -1765,12 +1773,163 @@ async function ritual(st){
   chk();i++;S.dust+=5;save();sfx.ok();mood(ring,"happy",900);pr();await wait(250)}
  await wait(500)}
 
+/* =====================================================================
+   FILMSZENEN: Prolog, Reise zwischen den Stationen, Entzündung
+   (eigene Canvas-Animationen, keine Fremdgrafik)
+   ===================================================================== */
+const PROLOG=[
+ "Sei gegrüßt. Schön, dass du da bist.",
+ "Ich bin Hermes Trismegistos. Die Überlieferung kennt mich auch als Thoth, Enoch oder Idris.",
+ "Sieh hinauf. Die sieben Wandelsterne nannten die Assyrer und Sumerer – so wird erzählt – Lichtportale.",
+ "Einst sprach ihr Licht zu den Menschen. Wer seine Sprache verstand, las im Himmel wie in einem Buch.",
+ "Doch die Sprache geriet in Vergessenheit. Wort um Wort – und mit jedem vergessenen Wort wurde ein Portal dunkler.",
+ "Nun sind alle sieben erloschen. Zerstört sind sie nicht. Sie warten.",
+ "Wer ihre Sprache wieder lernt, entzündet sie neu. Jedes Portal, das wieder leuchtet, macht den Weg heller.",
+ "Wir reisen gemeinsam, Station für Station, von Alpha bis Omega. Hier gibt es keine Eile. Nimm dir Zeit – und spüre, was du lernst.",
+ "Unser erstes Ziel ist das Portal des Merkur. Komm."];
+const BRIDGE={
+ s2:["Sieh, wie sein Licht den Weg erhellt.","Merkur hat dir die vier Bausteine gezeigt. Einer davon ist das Zeichen – das Kostüm. Die Sonne trägt sie alle, eines nach dem anderen."],
+ s3:["Der Himmel wird schon heller.","Jetzt fehlen dir noch die Schauspieler selbst: die sieben Wandelsterne. Der Langsamste von ihnen wartet am nächsten Portal. Er ist streng – aber gerecht."],
+ s4:["Du kennst nun Schauspieler und Kostüme.","Doch nicht jedes Kostüm steht jedem gleich gut. Mars weiß das wie kein anderer."],
+ s5:["Die Nacht wird stiller.","Schauspieler und Kostüm hast du – fehlt noch die Bühne. Der Mond kennt die zwölf Häuser. Folge seinem sanften Licht."],
+ s6:["Hörst du es? Zwischen den Portalen beginnt ein Klingen.","Planeten sprechen miteinander, über Winkel. Venus kennt diese Gespräche – die Aspekte."],
+ s7:["Nur noch eines der sieben ist dunkel.","Jupiter wartet dort. Bei ihm fügt sich alles zusammen, was du gelernt hast."],
+ s8:["Die Sprache des Himmels kehrt zurück.","Komm zu meinem Tor. Dort prüfe ich, ob du sie wirklich sprichst."],
+ s9:["Das Sternentor öffnet sich. Dahinter liegt die Lichtlehre.","Hier fragen wir nicht mehr nur, was ein Planet bedeutet – sondern was Licht ist. Die Sonne geht voran. Sie beginnt mit einem einzigen Wort."],
+ s10:["Die Wandelsterne ziehen wieder ihre Bahnen.","Jeder von ihnen hat seinen eigenen Takt. Jupiter zeigt dir, warum Licht eine Identität hat."],
+ s11:["Wo Takt ist, ist Zeit.","Doch Zeit ist nicht gleich Zeit. Saturn kennt beide Arten."],
+ s12:["Venus wartet bei den Elementen.","Du kennst sie schon – doch die Lichtlehre sieht genauer hin."],
+ s13:["Nur mein Sternentor ist noch dunkel.","Dort warten die hermetischen Gesetze. Komm – ich gehe voran."],
+ s14:["Ein neues Tor öffnet sich: das Syncrota-Rad. Achtzehn Ringe liegen um den Tierkreis.","Es beginnt im Himmel und vollendet sich im Körper. Merkur, der Vermittler, nimmt dich in Empfang."],
+ s15:["Das Rad beginnt sich zu drehen.","Jedes Zeichen hat drei Gesichter. Mars zeigt sie dir – und wer über jedes wacht."],
+ s16:["Die Elemente haben Wächter – einen für den Tag, einen für die Nacht.","Die Sonne kennt sie alle."],
+ s17:["Jetzt wird es noch feiner.","In jedem Zeichen steckt der ganze Tierkreis. Jupiter zeigt dir, wie."],
+ s18:["Vom Himmel führt der Weg nun hinab – in den Körper.","Der Mond geleitet dich. Mit ihm vollendet sich das Rad."],
+ s19:["Ein weiteres Tor öffnet sich: Sabian & Kristalle.","Was der Himmel zeigt, bewahrt die Erde in Stein und Metall. Venus erwartet dich in ihrer Schatzkammer."],
+ s20:["Ordnung braucht Zahlen.","Saturn zählt die Grade – alle 360."],
+ s21:["Dreihundertsechzig Grade – und jeder hat ein Bild.","Der Mond hält einen Spiegel für dich bereit."],
+ s22:["Nur eines ist noch dunkel.","Merkur, der dich am Anfang empfangen hat, wartet dort mit dem letzten Rätsel: der Zahl im Namen."]};
+const LITWORT={astro:["Portal","Portale"],licht:["Lichttor","Lichttore"],syncrota:["Ring","Ringe"],kristall:["Kristalltor","Kristalltore"]};
+const ZAHLW=["","Ein","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun"];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CK=Object.fromEntries(PLANETEN.map(p=>[p.n,Object.keys(HOSTS).find(k=>HOSTS[k].n===p.n)]));
+const CSTARS=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.28,d:Math.random()*.8+.2}));
+const clamp01=x=>x<0?0:x>1?1:x,ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+function canvasLoop(parent,draw,cls="cv"){const cv=h("canvas",{class:cls});parent.prepend(cv);const c=cv.getContext("2d");let W=0,H=0,dpr=1,stop=false,last=0;const t0=performance.now();
+ const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)};
+ const f=now=>{if(stop||!cv.isConnected)return;if(cv.clientWidth!==W||cv.clientHeight!==H)fit();const t=(now-t0)/1000,dt=Math.min(.05,t-last);last=t;c.setTransform(dpr,0,0,dpr,0,0);draw(c,t,W,H,dt);requestAnimationFrame(f)};
+ requestAnimationFrame(f);return {cv,stop(){stop=true}}}
+function drawSky(c,t,W,H,drift=0){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#06040c");g.addColorStop(.6,"#120b22");g.addColorStop(1,"#1d1236");c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle="#fff";for(const s of CSTARS){const y=((s.y+drift*s.d)%1+1)%1;c.globalAlpha=.25+.55*Math.sin(t*1.1+s.p)**2;c.beginPath();c.arc(s.x*W,y*H,s.r,0,6.283);c.fill()}c.globalAlpha=1}
+function glowDot(c,x,y,r,col,a=1){if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexA(col,a));g.addColorStop(.35,hexA(col,a*.45));g.addColorStop(1,hexA(col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
+let SYMF="";
+function drawPortal(c,x,y,r,host,L,t,pulse=0){const P_=HOSTS[host];
+ if(L>0)glowDot(c,x,y,r*3.2,P_.aura,.6*L);
+ c.beginPath();c.arc(x,y,r,0,6.283);c.fillStyle="#150f22";c.fill();
+ if(L>0){const g=c.createRadialGradient(x,y-r*.35,r*.1,x,y,r);g.addColorStop(0,P_.light);g.addColorStop(1,P_.base);c.globalAlpha=L;c.fillStyle=g;c.fill();c.globalAlpha=1}
+ c.lineWidth=2;c.strokeStyle=L>0?hexA("#e6cf8f",.35+.65*L):"rgba(236,230,243,.28)";c.stroke();
+ SYMF=SYMF||getComputedStyle(document.documentElement).getPropertyValue("--sym");c.font=`${Math.round(r*1.05)}px ${SYMF}`;c.textAlign="center";c.textBaseline="middle";
+ c.fillStyle=L>.5?hexA("#161216",.85):hexA("#ece6f3",.25+.5*L);c.fillText(P_.s+VS,x,y+1);
+ if(pulse>0){c.save();c.setLineDash([4,6]);c.lineDashOffset=-t*12;c.strokeStyle=hexA("#e6cf8f",pulse*(.45+.35*Math.sin(t*3)));c.lineWidth=1.6;c.beginPath();c.arc(x,y,r+8+2*Math.sin(t*2.2),0,6.283);c.stroke();c.restore()}}
+function drawMote(c,x,y,t,trail){glowDot(c,x,y,34,"#f3e2a8",.55);glowDot(c,x,y,9,"#fff6dc",1);
+ for(let k=0;k<3;k++){const a=t*2.4+k*2.09;glowDot(c,x+Math.cos(a)*16,y+Math.sin(a)*7,4,"#fff6dc",.8)}
+ if(trail){trail.push({x,y,a:1});if(trail.length>40)trail.shift();for(const p of trail){p.a*=.93;glowDot(c,p.x,p.y,6,"#f3e2a8",p.a*.35)}}}
+function stepParts(c,arr,dt){for(let i=arr.length-1;i>=0;i--){const p=arr[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g||0)*dt;p.life-=dt;if(p.life<=0){arr.splice(i,1);continue}glowDot(c,p.x,p.y,p.r,p.col,Math.min(1,p.life/(p.max||1))*(p.a||1))}}
+
+/* Laufzeit einer Filmszene: Bild auf Canvas, Text von Hermes unten, jederzeit überspringbar */
+async function cinema(host,caps,draw,endMs=0){
+ const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();
+ SB.className="sbody cine";SB.innerHTML="";const st={cap:0,tc:0,t:0,end:false,n:caps.length};
+ let dlgEl=null;const loop=canvasLoop(SB,(c,t,W,H,dt)=>{st.t=t;st.U=dlgEl&&dlgEl.offsetTop>100?dlgEl.offsetTop-8:H*.72;draw(c,t,W,H,dt,st)});
+ const dt=h("div",{class:"dtext"}),nx=h("div",{class:"dnext"},"weiter ▸"),dlg=h("div",{class:"dlg"},h("div",{class:"dname"},HOSTS[host].n),dt,nx);
+ let skipped=false;const sk=h("button",{class:"cskip"},"Überspringen »");const skipP=new Promise(r=>sk.onclick=e=>{e.stopPropagation();skipped=true;r()});
+ SB.append(dlg,sk);dlgEl=dlg;
+ try{for(let i=0;i<caps.length&&!skipped;i++){chk();st.cap=i;st.tc=st.t;
+   const tp=typeText(dt,caps[i]);const skip=()=>dt._skip&&dt._skip();dlg.addEventListener("click",skip);
+   await Promise.race([tp,skipP]);dlg.removeEventListener("click",skip);chk();if(skipped)break;
+   await Promise.race([tapOnce(dlg),skipP]);chk();if(!skipped)sfx.tap()}
+  if(!skipped&&endMs){st.end=true;st.cap=caps.length;st.tc=st.t;dlg.classList.add("off");sk.remove();await wait(RM?200:endMs);chk()}
+  SB.classList.add("cfade");await wait(450);chk()}
+ finally{loop.stop();if(dt._skip)dt._skip(true)}}
+
+/* Prolog: Sieben Portale im Heptagramm leuchten – und erlöschen eines nach dem anderen */
+function prologScene(){const L=Array(7).fill(0),emb=[],trail=[];let mx=null,my=null;
+ return (c,t,W,H,dt,st)=>{drawSky(c,t,W,H,t*.004);
+  const cx=W/2,cy=H*.34,R=Math.min(W*.36,H*.22),r=Math.max(15,R*.2);
+  const pos=i=>{const a=-Math.PI/2+i*2*Math.PI/7;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+  const k=st.cap,d=t-st.tc;
+  // Horizont
+  c.fillStyle="#0a0714";c.beginPath();c.ellipse(W/2,H*1.18,W*.95,H*.42,0,0,6.283);c.fill();
+  c.strokeStyle=hexA("#8a72bf",.35);c.lineWidth=1.5;c.beginPath();c.ellipse(W/2,H*1.18,W*.95,H*.42,0,Math.PI*1.05,Math.PI*1.95);c.stroke();
+  for(let i=0;i<7;i++){let tg=0;
+   if(k===2)tg=clamp01((d-.3-i*.35)/.5);else if(k===3)tg=1;else if(k===4)tg=1-clamp01((d-.4-i*.55)/.7);
+   else if(k>=6&&i===5)tg=.12+.12*Math.abs(Math.sin(t*5.3)*Math.sin(t*1.7))+(st.end?.25:0);
+   const before=L[i];L[i]+=(tg-L[i])*Math.min(1,dt*(k===4?3:5));
+   if(k===4&&before>.08&&L[i]<before&&Math.random()<.5){const [x,y]=pos(i);emb.push({x:x+(Math.random()-.5)*r,y,vx:(Math.random()-.5)*20,vy:10+Math.random()*25,g:18,r:3+Math.random()*3,col:HOSTS[CK[PLANETEN[i].n]].aura,life:1.6,max:1.6})}}
+  // Heptagramm in der Reihenfolge der Wochentage (Schritt 3 der Chaldäischen Reihe)
+  c.lineWidth=1.4;for(let i=0;i<7;i++){const j=(i+3)%7,a=Math.min(L[i],L[j]);if(a<.02)continue;const [x1,y1]=pos(i),[x2,y2]=pos(j);c.strokeStyle=hexA("#e6cf8f",.5*a);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+  // Lichtströme zur Erde
+  if(k===3){c.save();c.setLineDash([5,13]);c.lineDashOffset=-t*42;for(let i=0;i<7;i++){const [x,y]=pos(i);const a=clamp01(d/1.2)*L[i];c.strokeStyle=hexA(HOSTS[CK[PLANETEN[i].n]].aura,.55*a);c.lineWidth=2;c.beginPath();c.moveTo(x,y+r);c.quadraticCurveTo(x,(y+H*.8)/2,W/2+(x-W/2)*.35,H*.8);c.stroke()}c.restore()}
+  for(let i=0;i<7;i++){const [x,y]=pos(i);drawPortal(c,x,y,r,CK[PLANETEN[i].n],L[i],t,(k>=8||st.end)&&i===5?1:0)}
+  stepParts(c,emb,dt);
+  // Hermes als Lichtfunke
+  if(k>=1){const hx=W/2,hy=Math.min(H*.72,st.U-30);let tx=hx+(k>=7?Math.sin(t*.9)*W*.18:0),ty=hy+(k>=7?Math.sin(t*1.8)*12:0);
+   if(k>=8||st.end){const [x,y]=pos(5);const p=ease(clamp01((t-st.tc-(st.end?0:.6))/(st.end?1.1:2.2)));tx=tx+(x-tx)*p;ty=ty+(y+r+18-ty)*p}
+   if(mx==null){mx=tx;my=ty}mx+=(tx-mx)*Math.min(1,dt*4);my+=(ty-my)*Math.min(1,dt*4);
+   c.globalAlpha=clamp01(k===1?d/1:1);drawMote(c,mx,my,t,trail);c.globalAlpha=1}}}
+
+/* Reise: Hermes fliegt vom letzten leuchtenden Portal zum nächsten. Am Anfang eines Feldes öffnet sich ein Sternentor. */
+function reiseScene(st0){const F=FELD(st0),list=STATIONEN.filter(s=>playable(s)&&FELD(s)===F),n=list.length,ti=list.indexOf(st0),gate=ti===0,trail=[],spark=[];
+ return (c,t,W,H,dt,st)=>{const fly=st.cap>=st.n-1||st.end;
+  const prog=fly?ease(clamp01((t-st.tc-(st.end?0:.5))/(st.end?1:2.6))):0;
+  drawSky(c,t,W,H,t*.004+prog*.12);
+  const U=st.U,pos=i=>[W*(.5+.26*Math.sin(i*1.9+.6)),U*(gate?.74:.86)-i*(U*(gate?.64:.76)/Math.max(1,n-1))];
+  const gx=W/2,gy=U*.97,go=gate?ease(clamp01((t-.4)/1.8)):1;
+  // Pfad
+  c.save();c.setLineDash([3,7]);c.strokeStyle=hexA("#e6cf8f",.3*go);c.lineWidth=1.5;c.beginPath();
+  list.forEach((s,i)=>{const [x,y]=pos(i);if(i===0){c.moveTo(gx,gy);c.lineTo(x,y)}else c.lineTo(x,y)});c.stroke();c.restore();
+  // Sternentor
+  if(gate){const R=Math.min(W*.24,80),sp=go*R*1.1;glowDot(c,gx,gy,R*2.2*go+1,"#f3e2a8",.5*go);
+   c.lineWidth=5;c.strokeStyle="#c9a95c";for(const d of [-1,1]){c.save();c.translate(gx+d*sp,gy);c.beginPath();c.arc(0,0,R,d<0?Math.PI/2:-Math.PI/2,d<0?Math.PI*1.5:Math.PI/2);c.stroke();
+    c.lineWidth=1.5;c.strokeStyle=hexA("#e6cf8f",.6);c.beginPath();c.arc(0,0,R*.78,d<0?Math.PI/2:-Math.PI/2,d<0?Math.PI*1.5:Math.PI/2);c.stroke();c.restore();c.lineWidth=5;c.strokeStyle="#c9a95c"}
+   if(go>.05&&go<.98&&Math.random()<.6)spark.push({x:gx+(Math.random()-.5)*R,y:gy-R*.2,vx:(Math.random()-.5)*60,vy:-40-Math.random()*80,r:3,col:"#fff6dc",life:1.2,max:1.2})}
+  stepParts(c,spark,dt);
+  c.globalAlpha=go;
+  list.forEach((s,i)=>{const [x,y]=pos(i);const lit=!!S.bossWon[s.id];drawPortal(c,x,y,i===ti?20:16,s.host,lit?.9+.1*Math.sin(t*2+i):(i===ti?.08*prog:0),t,i===ti?1:0)});
+  c.globalAlpha=1;
+  // Hermes-Funke
+  const [ax,ay]=gate?[gx,gy-10]:pos(ti-1),[bx,by]=pos(ti);const mx=(ax+bx)/2+(by-ay)*.25,my=(ay+by)/2-30;
+  const q=prog,x=(1-q)**2*ax+2*(1-q)*q*mx+q*q*bx,y=(1-q)**2*ay+2*(1-q)*q*my+q*q*(by+30);
+  if(!gate||go>.3){c.globalAlpha=gate?clamp01((go-.3)/.4):1;drawMote(c,x,y+(prog<1?Math.sin(t*2)*4:0),t,trail);c.globalAlpha=1}
+  if(prog>=1)glowDot(c,bx,by,60+10*Math.sin(t*4),HOSTS[st0.host].aura,.35)}}
+
+function bridgeCaps(st){const F=FELD(st),list=STATIONEN.filter(s=>playable(s)&&FELD(s)===F),lit=list.filter(s=>S.bossWon[s.id]).length,w=LITWORT[F]||LITWORT.astro;
+ const b=[...(BRIDGE[st.id]||[])];if(!b.length)return [];
+ if(list.indexOf(st)>0&&lit>0)b[0]=`${ZAHLW[lit]||lit} ${lit===1?w[0]+" leuchtet":w[1]+" leuchten"}. `+b[0];return b}
+async function reise(st){const caps=bridgeCaps(st);if(!caps.length)return;$("#stitle").textContent="Die Reise";
+ await cinema("hermes",caps,reiseScene(st),1700);S.reise=S.reise||{};S.reise[st.id]=true;save();$("#stitle").textContent=PN(st)}
+
+/* Entzündung: Funken ziehen sich zusammen, das Portal flammt auf, Lichtwellen laufen nach außen */
+function igniteScene(st,hb){const C=HOSTS[st.host],sp=[],rings=[];let flashed=false;
+ for(let i=0;i<54;i++)sp.push({a:Math.random()*6.283,d:1.4+Math.random()*.9,s:.5+Math.random()*.7,col:i%3?C.aura:"#e6cf8f"});
+ return (c,t,W,H,dt)=>{c.clearRect(0,0,W,H);const r=hb.getBoundingClientRect(),o=c.canvas.getBoundingClientRect();
+  const cx=r.left-o.left+r.width/2,cy=r.top-o.top+r.height*.45,R=Math.max(40,r.width*.5),T=1.25;
+  if(t<T){const p=t/T;c.lineWidth=2;c.strokeStyle=hexA("#ece6f3",.3+.4*p);c.beginPath();c.arc(cx,cy,R,0,6.283);c.stroke();
+   for(const s of sp){const d=R*(s.d-(s.d-1)*ease(clamp01(p*s.s*1.4))),a=s.a+p*3*s.s;glowDot(c,cx+Math.cos(a)*d,cy+Math.sin(a)*d,5,s.col,.9)}}
+  else{if(!flashed){flashed=true;for(let k=0;k<4;k++)rings.push(T+k*.28)}
+   const e=t-T;glowDot(c,cx,cy,R*3.2,C.aura,.55);glowDot(c,cx,cy,R*1.6,C.light,.35);
+   c.save();c.translate(cx,cy);c.rotate(e*.25);for(let k=0;k<12;k++){c.rotate(Math.PI/6);const g=c.createLinearGradient(0,0,0,-R*3);g.addColorStop(0,hexA("#e6cf8f",.32));g.addColorStop(1,hexA("#e6cf8f",0));c.fillStyle=g;c.beginPath();c.moveTo(-R*.08,0);c.lineTo(0,-R*3.2);c.lineTo(R*.08,0);c.fill()}c.restore();
+   c.lineWidth=3;c.strokeStyle=hexA("#e6cf8f",.85);c.beginPath();c.arc(cx,cy,R,0,6.283);c.stroke();
+   for(const r0 of rings){const q=(t-r0)/1.6;if(q<0||q>1)continue;c.lineWidth=3*(1-q)+.5;c.strokeStyle=hexA(q<.5?"#e6cf8f":C.aura,1-q);c.beginPath();c.arc(cx,cy,R+q*Math.max(W,H),0,6.283);c.stroke()}
+   if(e<.5){c.fillStyle=hexA("#fff6dc",.55*(1-e/.5));c.fillRect(0,0,W,H)}}}}
+
 async function lightUp(st){
- const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();const c=HOSTS[st.host];SB.className="sbody";SB.innerHTML="";
+ const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();SB.className="sbody";SB.innerHTML="";
  S.bossWon[st.id]=true;S.dust+=50;S.justLit=st.id;save();dots(6,6,true);
- const hb=h("div",{class:"hostbig",style:"margin-top:8vh",html:wesen(st.host,"happy")});
- SB.append(hb,h("div",{class:"littitle"},PN(st)+" leuchtet!"),h("div",{class:"muted center"},"+50 Sternenstaub ✦"));
- for(let k=0;k<4;k++)setTimeout(()=>SB.append(h("div",{class:"burst",style:`border-color:${k%2?c.aura:"#e6cf8f"}`})),k*350);
+ const hb=h("div",{class:"hostbig litwait",style:"margin-top:8vh",html:wesen(st.host,"happy")});
+ SB.append(hb);canvasLoop(SB,igniteScene(st,hb),"ig");sfx.up();
+ await wait(RM?100:1250);chk();hb.classList.remove("litwait");
+ SB.append(h("div",{class:"littitle"},PN(st)+" leuchtet!"),h("div",{class:"muted center"},"+50 Sternenstaub ✦"));
  sfx.win();MUS.swell();await wait(2600);chk();
  await talk(st.host,st.outro)}
 
@@ -1779,7 +1938,8 @@ async function enterStation(st,res){
   openScene(st.host,PN(st));
   const R0=res&&res.sid===st.id?res:null;
   const setR=o=>{S.resume=Object.assign({sid:st.id},o);save()};
-  if(st.nr===1&&!S.prolog){$("#stitle").textContent="Prolog";await talk("hermes",PROLOG);S.prolog=true;save();$("#stitle").textContent=PN(st)}
+  if(st.nr===1&&!S.prolog){$("#stitle").textContent="Prolog";await cinema("hermes",PROLOG,prologScene(),1800);S.prolog=true;save();$("#stitle").textContent=PN(st)}
+  if(!R0&&st.nr>1&&!S.bossWon[st.id]&&!(S.reise&&S.reise[st.id]))await reise(st);
   const phase=R0?R0.phase:"talk";
   if(phase==="talk"){const steps=[...st.intro,...st.lesson],i0=R0?Math.max(0,Math.min((R0.i||0)-1,steps.length-1)):0;dots(TRIALS,0,false);
    await talk(st.host,steps.slice(i0),i=>setR({phase:"talk",i:i0+i}));S.read[st.id]=true;save()}
@@ -1794,7 +1954,7 @@ function resumeOffer(){const r=S.resume,st=r&&STB[r.sid];if(!st||!playable(st)||
  const ov=h("div",{class:"modal mid"},h("div",{class:"panel center"},h("div",{style:"width:120px;margin:0 auto",html:wesen(st.host)}),h("h2",null,"Willkommen zurück"),h("p",null,`Du warst im ${PN(st)} – ${resumeText(r)}.`),
   h("div",{class:"row",style:"justify-content:center;margin-top:12px"},h("button",{class:"btn ghost",onclick:()=>ov.remove()},"Zur Karte"),h("button",{class:"btn gold",onclick:()=>{ov.remove();enterStation(st,S.resume)}},"✦ Weiter"))));
  document.body.append(ov)}
-async function runPrologOnly(first){try{openScene("hermes","Prolog");await talk("hermes",first?PROLOG:PROLOG.slice(0,5));S.prolog=true;save();if(first){SCN.alive=false;SC.classList.remove("on");document.body.style.overflow="";SB.innerHTML="";SCN=null;enterStation(STATIONEN[0])}else closeScene()}catch(e){if(e!==ABORT)throw e}}
+async function runPrologOnly(first){try{openScene("hermes","Prolog");await cinema("hermes",first?PROLOG:PROLOG.slice(0,8),prologScene(),first?1800:0);S.prolog=true;save();if(first){SCN.alive=false;SC.classList.remove("on");document.body.style.overflow="";SB.innerHTML="";SCN=null;enterStation(STATIONEN[0])}else closeScene()}catch(e){if(e!==ABORT)throw e}}
 
 /* =====================================================================
    HERAUSFORDERUNG (freiwillig: Tempo, Leben, Rekord – sanft dosiert)

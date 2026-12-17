@@ -92,7 +92,7 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
 .map .sbild,.map .herm,.map .tor{cursor:pointer}.map .sbild{transition:opacity .5s}.map .sbild.zu{opacity:.42}.map .sbild.weg{opacity:.08}
 .map .sl{filter:drop-shadow(0 0 3px #e6cf8f)}
 .map.ein{animation:einflug .55s ease-out}@keyframes einflug{from{opacity:0;transform:scale(.95)}}
-.mapkopf{display:flex;align-items:center;gap:10px;justify-content:center;min-height:40px;margin:2px 0;position:sticky;top:calc(92px + env(safe-area-inset-top));z-index:4;background:rgba(13,9,18,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:0 6px}.mapkopf .mtitel{font-size:.95em}.mapkopf.ov{display:none}
+.mapkopf{display:flex;align-items:center;gap:10px;justify-content:center;min-height:40px;margin:2px 0;position:sticky;top:calc(92px + env(safe-area-inset-top));z-index:4;background:rgba(13,9,18,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:0 6px}.mapkopf .mtitel{font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mapkopf .btn{white-space:nowrap;flex:none}.mapkopf.ov{display:none}
 
 /* Lichtwesen */
 .wesen{display:block;width:100%;height:auto;overflow:visible}
@@ -269,6 +269,13 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
 .oc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;border-radius:14px;border:1px solid var(--gold);background:rgba(138,114,191,.22);color:var(--txt);font:inherit;font-size:.95em;cursor:pointer;padding:6px}
 .oc b{font-size:1.5em}.oc.hit{background:rgba(201,169,92,.4);border-color:var(--gold2);box-shadow:0 0 18px rgba(230,207,143,.5)}.oc.same{opacity:.55}.oc.miss{border-color:var(--bad)}
 .oddc{margin-top:10px;text-align:center;max-width:420px;color:var(--gold2);animation:rise .4s}
+/* Sternsplitter */
+.splint{position:absolute;z-index:6;width:44px;height:44px;border:none;border-radius:50%;background:radial-gradient(circle,rgba(255,246,220,.55),rgba(255,246,220,0) 70%);color:#fff6dc;font-size:22px;cursor:pointer;animation:splint 2.4s ease-in-out infinite;text-shadow:0 0 10px #fff}
+@keyframes splint{0%,100%{transform:scale(.8) rotate(0);opacity:.55}50%{transform:scale(1.15) rotate(25deg);opacity:1}}
+.sbody.asking .splint{display:none}.spov{z-index:70}.sppan{max-height:92vh;overflow:auto;display:flex;flex-direction:column}.spstage{min-height:300px;flex:none;margin-top:8px}
+.spfund{font-size:64px;text-align:center;color:#fff6dc;text-shadow:0 0 24px #f3e2a8,0 0 48px #e6cf8f;animation:pop .7s}
+.spbild svg{width:100%;max-width:380px;display:block;margin:0 auto}.spst{font-family:var(--sym);fill:#fff6dc;font-size:13px;text-anchor:middle;dominant-baseline:central}.spst.a{fill:var(--gold);font-size:15px;font-family:inherit}
+.map .geheim{cursor:pointer}
 /* Siegel */
 .siegel{width:58px;height:58px;margin:0 auto 2px;position:relative;z-index:3;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
 .siegel svg{width:100%;height:100%;overflow:visible;animation:sglow 2.6s ease-in-out infinite}@keyframes sglow{0%,100%{filter:drop-shadow(0 0 4px rgba(243,226,168,.5))}50%{filter:drop-shadow(0 0 12px rgba(243,226,168,.95))}}
@@ -404,7 +411,7 @@ const tbl=(head,rows)=>`<div class="tablewrap"><table><tr>${head.map(x=>`<th>${x
 
 /* ---------------- Speicher ---------------- */
 const KEY="purplesync-sternenlehre-v1";
-const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null,reise:{},srs:{},srsNeu:null,srsTag:null,siegel:{}};
+const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null,reise:{},srs:{},srsNeu:null,srsTag:null,siegel:{},splitter:{},geheim:{}};
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
 let STORE_OK=true;try{localStorage.setItem("__ps","1");localStorage.removeItem("__ps")}catch(e){STORE_OK=false}
@@ -1685,8 +1692,8 @@ function detSVG(f){const B=SBILD[f],L=feldSt(f),P=B.pts;let o=`<svg viewBox="0 0
    <circle r="32" fill="${lit?`url(#pg-${s.host})`:"#150f22"}"/>
    <text class="glyph" font-size="28" fill="${lit?"#fff":avail?c.light:"rgba(236,230,243,.35)"}">${c.s}${VS}</text>
    <text class="lbl" y="58" font-size="15" font-weight="600">${s.dn||s.nr}. ${PN(s)}</text>
-   <text class="lbl sub" y="75" font-size="12.5">${s.t}${s.bald?" · verhüllt":lit?" · leuchtet ✦":""}</text></g>`});
- return o+`</svg>`}
+   <text class="lbl sub" y="75" font-size="12.5">${s.t}${s.bald?" · verhüllt":lit?" · leuchtet ✦":""}${S.splitter&&S.splitter[s.id]?" ✧":""}</text></g>`});
+ return o+geheimNode(f)+`</svg>`}
 
 function vbAnim(svg,a,b,ms){return new Promise(r=>{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
  svg.setAttribute("viewBox",a.map((v,i)=>v+(b[i]-v)*e).join(" "));if(k<1)requestAnimationFrame(st);else r()};requestAnimationFrame(st)})}
@@ -1700,6 +1707,7 @@ function drawMap(){const m=h("div",{class:"map"}),kopf=h("div",{class:"mapkopf"}
   m.innerHTML=detSVG(f);const i=FREIHE.indexOf(f),nx=FREIHE[i+1];
   kopf.append(h("button",{class:"btn small ghost",onclick:()=>zurueck()},"← Sternenhimmel"),h("div",{class:"mtitel"},h("b",null,FELDNAME[f]),h("span",{class:"muted"}," · "+zaehl(f)+" ✦")));
   m.querySelectorAll(".node").forEach(g=>g.addEventListener("click",()=>stationSheet(STB[g.dataset.id])));
+  m.querySelectorAll(".geheim").forEach(g=>g.addEventListener("click",()=>{const [a,n]=spFeld(f);if(a===n)geheimerPfad(f);else toast(`Ein verborgener Pfad schläft hier. Finde alle Sternsplitter dieses Sternbilds (${a} / ${n}) – sie verstecken sich in den Portalen.`)}));
   if(nx)m.append(h("div",{class:"center",style:"margin:4px 0 8px"},h("button",{class:"btn small ghost",onclick:()=>feldOffen(nx)?(zeig(nx,true),scrollTo({top:wrap.offsetTop-70})):toast(torTxt(nx))},`Nächstes Sternbild: ${FELDNAME[nx]} ›`)));
   if(S.justLit){S.justLit=null;save()}};
  const oeffne=async f=>{if(busy)return;if(!feldOffen(f))return toast(torTxt(f));busy=true;sfx.page();const svg=m.querySelector("svg");
@@ -1742,6 +1750,7 @@ function stationSheet(st){
   S.resume&&S.resume.sid===st.id?h("button",{class:"btn gold wide",onclick:()=>{close();enterStation(st,S.resume)}},"✦ Weiter, wo du warst"):null,
   h("button",{class:"btn "+(S.resume&&S.resume.sid===st.id?"":"gold ")+"wide",onclick:()=>{close();if(S.resume&&S.resume.sid===st.id){S.resume=null;save()}enterStation(st)}},S.resume&&S.resume.sid===st.id?"Von vorn beginnen":lit?"✦ Noch einmal erleben":"✦ Portal betreten"),
   lit?h("button",{class:"btn wide",onclick:()=>{close();startRun(st)}},"⚡ Herausforderung · Tempo & Rekord"+(S.best[st.id]?" ("+S.best[st.id]+")":"")):null,
+  lit&&!(S.splitter&&S.splitter[st.id])?h("button",{class:"btn wide",onclick:()=>{close();splitterRaetsel(st).then(()=>go("home"))}},"✧ Verborgenen Sternsplitter suchen"):null,
   h("button",{class:"btn wide ghost",onclick:()=>{close();go("karten",st)}},"Karteikarten"),
   h("button",{class:"btn wide ghost",onclick:()=>{close();go("wissen",st)}},"Wissen nachlesen"),
   h("button",{class:"btn small ghost",style:"margin-top:6px",onclick:close},"Schließen"));
@@ -1867,6 +1876,7 @@ function fortschritt(){
  const p=h("div",{class:"panel"});
  p.append(h("p",null,"Sternenstaub gesamt: ",h("b",{style:"color:var(--gold2)"},String(S.dust)," ✦")));
  p.append(h("div",{html:tbl(["Portal","Status","Rekord","Karten gewusst"],STATIONEN.filter(playable).map(st=>[(FELD(st)!=="astro"?FELDNAME[FELD(st)]+" ":"")+(st.dn||st.nr)+". "+HOSTS[st.host].k+" · "+st.t,S.bossWon[st.id]?"leuchtet ✦":"dunkel",S.best[st.id]||"–",KARTEN[st.id].filter(c=>S.cards[c.id]===3).length+" / "+KARTEN[st.id].length]))}));
+ app.append(splitterPanel());
  app.append(p);
  app.append(planPanel());
  const e=h("div",{class:"panel"});
@@ -2127,6 +2137,59 @@ async function lightUp(st){
  sfx.win();MUS.swell();await wait(2600);chk();
  await talk(st.host,st.outro)}
 
+/* ---------------- Sternsplitter und verborgene Pfade ---------------- */
+const SPLITTER_ALLE=()=>STATIONEN.filter(playable);
+const spZahl=()=>SPLITTER_ALLE().filter(s=>S.splitter&&S.splitter[s.id]).length;
+const spFeld=f=>{const l=feldSt(f).filter(playable);return [l.filter(s=>S.splitter&&S.splitter[s.id]).length,l.length]};
+const spTask=id=>{const g=pick(G3[id]&&G3[id].length?G3[id]:G2[id])();if(g.opts)g.opts=shuffle(g.opts);return g};
+function splitterRaetsel(st){return new Promise(res=>{const g=spTask(st.id),box=h("div",{class:"tstage spstage"}),cl=[];let done=false;
+ const pan=h("div",{class:"panel sppan"},h("div",{class:"tag"},"✧ Verborgener Sternsplitter · "+PN(st)),h("p",{class:"muted",style:"font-size:.88em;margin:.25em 0 .6em"},"Ein Meister-Rätsel bewacht ihn. Löse es, dann gehört er dir."),h("div",{class:"bubble"},g.prompt),box);
+ const ov=h("div",{class:"modal mid spov"},pan);document.body.append(ov);
+ const fin=(ok,why)=>{cl.forEach(f=>f());pan.innerHTML="";
+  if(ok){S.splitter=Object.assign({},S.splitter,{[st.id]:true});S.dust+=15;save();sfx.win();const [a,n]=spFeld(FELD(st));
+   pan.append(...[h("div",{class:"spfund"},"✧"),h("h2",{class:"center",style:"margin:.2em 0"},"Sternsplitter gefunden!"),h("p",{class:"center muted"},`${spZahl()} von ${SPLITTER_ALLE().length} Splittern · +15 Sternenstaub ✦`),
+    a===n?h("p",{class:"center",style:"color:var(--gold2)"},`Alle Splitter des Sternbilds „${FELDNAME[FELD(st)]}“! Ein verborgener Pfad hat sich geöffnet – du findest ihn auf der Karte.`):null].filter(Boolean))}
+  else{sfx.bad();pan.append(h("div",{class:"tag"},"✧ Der Splitter entgleitet dir"),h("div",{class:"tfb",style:"position:static;margin:.6em 0"},h("div",{class:"why"},why)),h("p",{class:"muted",style:"font-size:.9em"},"Er wartet weiter im Portal auf dich. Du kannst ihn jederzeit über die Karte erneut suchen."))}
+  pan.append(h("div",{class:"center",style:"margin-top:10px"},h("button",{class:"btn gold",onclick:()=>{ov.remove();res(ok)}},"Weiter ▸")))};
+ MINI[g.type](g,{win(){if(done)return;done=true;setTimeout(()=>fin(true),500)},lose(w){if(done)return;done=true;setTimeout(()=>fin(false,w||g.why),300)}},box,f=>cl.push(f),12,true)})}
+function splitterGlint(st,gi){if(!SCN||SCN.glint||(S.splitter&&S.splitter[st.id])||gi<st.intro.length+Math.floor(st.lesson.length*.5))return;SCN.glint=true;
+ const b=h("button",{class:"splint",style:`top:${12+Math.random()*16}%;left:${6+Math.random()*72}%`,"aria-label":"Sternsplitter",onclick:e=>{e.stopPropagation();b.remove();sfx.up();splitterRaetsel(st)}},"✧");SB.append(b)}
+
+const GEHEIM_POS={astro:[62,228],licht:[62,205],syncrota:[180,240],kristall:[180,255]},GEHEIM_N=7;
+const GEHEIM_TXT=[{say:"Du hast alle Sternsplitter dieses Sternbilds gefunden. Gemeinsam haben sie einen verborgenen Pfad geöffnet – nur wenige finden hierher."},{say:"Hier warten Meister-Rätsel aus dem ganzen Sternbild, bunt gemischt. Nimm dir Zeit – nichts drängt."}];
+const GEHEIM_END=[{say:"Der verborgene Stern leuchtet. Was du hier gelöst hast, trägst du jetzt sicher in dir."}];
+function geheimNode(f){const L=feldSt(f).filter(playable),[a,n]=spFeld(f),allLit=L.every(s=>S.bossWon[s.id]),done=!!(S.geheim&&S.geheim[f]),offen=a===n;
+ if(!a&&!allLit&&!done)return "";const [x,y]=GEHEIM_POS[f];
+ return `<g class="geheim${offen?" offen":""}" data-f="${f}" transform="translate(${x},${y})" ${offen||done?"":'opacity=".55"'}>
+  ${done?`<circle r="56" fill="url(#gl-hermes)"/>`:offen?`<circle class="pulse" r="34" fill="none" stroke="#f3e2a8" stroke-width="2"/>`:""}
+  <circle r="26" fill="${done?"url(#pg-hermes)":"#150f22"}" stroke="${offen||done?"#e6cf8f":"rgba(236,230,243,.35)"}" stroke-width="2" ${offen||done?"":'stroke-dasharray="3 4"'}/>
+  <text class="glyph" font-size="22" fill="${done?"#fff":offen?"#fff6dc":"rgba(236,230,243,.5)"}">✧</text>
+  <text class="lbl" y="44" font-size="13" font-weight="600">Verborgener Stern</text>
+  <text class="lbl sub" y="59" font-size="11">${done?"leuchtet ✦":offen?"Der Pfad ist offen":`Sternsplitter ${a} / ${n}`}</text></g>`}
+async function geheimerPfad(f){try{openScene("hermes","Verborgener Stern");const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};
+ await talk("hermes",GEHEIM_TXT);chk();setHost("hermes");SB.className="sbody";SB.innerHTML="";
+ const av=h("div",{class:"av",html:wesen("hermes")}),bub=h("div",{class:"bubble"}),stage=h("div",{class:"tstage"});
+ SB.append(h("div",{class:"trow"},av,bub),h("div",{class:"stufe s2"},"Meister-Rätsel · "+FELDNAME[f]),stage);
+ const L=feldSt(f).filter(playable);let got=0,last=null;dots(GEHEIM_N,0,false);
+ while(got<GEHEIM_N){chk();let g;for(let k=0;k<6;k++){const sid=pick(L).id;g=SPIELE[sid]&&Math.random()<.25?pick(SPIELE[sid])():spTask(sid);if(g.type!==last)break}last=g.type;
+  stage.innerHTML="";bub.className="bubble";bub.textContent=g.prompt;
+  const res=await new Promise(r=>{let done=false;const cl=[];const api={win(){if(done)return;done=true;r(true)},lose(w){if(done)return;done=true;r(w||g.why)}};me.cleanup=()=>cl.forEach(x=>x());me.cur={g,api};MINI[g.type](g,api,stage,x=>cl.push(x),12,true)});
+  if(me.cleanup){me.cleanup();me.cleanup=null}chk();
+  if(res===true){got++;dots(GEHEIM_N,got,false);sfx.ok();mood(av,"happy",1400);bub.className="bubble soft";bub.textContent=pick(PRAISE);await wait(1300)}
+  else{sfx.bad();mood(av,"think",0);bub.className="bubble soft";bub.textContent=pick(SOFT);const fb=h("div",{class:"tfb"},h("div",{class:"why"},res),h("button",{class:"btn gold"},"Verstanden ▸"));stage.append(fb);await tapOnce(fb.querySelector("button"));mood(av,null)}}
+ S.geheim=Object.assign({},S.geheim,{[f]:true});S.dust+=50;save();
+ SB.className="sbody";SB.innerHTML="";const hb=h("div",{class:"hostbig litwait",style:"margin-top:8vh",html:wesen("hermes","happy")});SB.append(hb);canvasLoop(SB,igniteScene({host:"hermes"},hb),"ig");sfx.up();
+ await wait(RM?100:1250);chk();hb.classList.remove("litwait");SB.append(h("div",{class:"littitle"},"Der verborgene Stern leuchtet!"),h("div",{class:"muted center"},"+50 Sternenstaub ✦"));sfx.win();MUS.swell();await wait(2600);chk();
+ await talk("hermes",GEHEIM_END);closeScene()}catch(e){if(e!==ABORT)throw e}}
+function splitterPanel(){const p=h("div",{class:"panel"});const L=SPLITTER_ALLE(),n=L.length;
+ // Spirale von Alpha nach Omega: jeder gefundene Splitter ist ein Stern
+ const pts=L.map((s,i)=>{const u=Math.sqrt((i+1)/n),a=-Math.PI/2+u*Math.PI*3.3,r=14+128*u;return [180+r*Math.cos(a),165+r*Math.sin(a)]});
+ let o=`<svg viewBox="0 0 360 330">`;for(let i=0;i<n-1;i++){const on=S.splitter&&S.splitter[L[i].id]&&S.splitter[L[i+1].id];o+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i+1][0]}" y2="${pts[i+1][1]}" stroke="${on?"#e6cf8f":"rgba(236,230,243,.15)"}" stroke-width="${on?1.6:1}" ${on?"":'stroke-dasharray="2 4"'}/>`}
+ L.forEach((s,i)=>{const on=S.splitter&&S.splitter[s.id],[x,y]=pts[i];o+=on?`<circle cx="${x}" cy="${y}" r="9" fill="${HOSTS[s.host].aura}" opacity=".35"/><text x="${x}" y="${y}" class="spst">✧</text>`:`<circle cx="${x}" cy="${y}" r="2.6" fill="rgba(236,230,243,.35)"/>`});
+ o+=`<text x="180" y="165" class="spst a">α</text></svg>`;
+ p.append(h("h3",null,"Sternsplitter · ",h("span",{style:"color:var(--gold2)"},`${spZahl()} / ${n}`)),h("div",{class:"spbild",html:o}),
+  h("p",{class:"muted",style:"font-size:.88em"},"In jedem Portal ist ein Splitter verborgen – er blitzt mitten im Gespräch auf oder lässt sich über die Karte suchen. Sind alle Splitter eines Sternbilds gefunden, öffnet sich dort ein verborgener Pfad."),
+  h("div",{html:tbl(["Sternbild","Splitter","Verborgener Stern"],FREIHE.map(f=>{const [a,b]=spFeld(f);return [FELDNAME[f],a+" / "+b,S.geheim&&S.geheim[f]?"leuchtet ✦":a===b?"offen":"verborgen"]}))}));return p}
 /* ---------------- Siegel: das Wesen bittet um Hilfe, ein Spiel löst das Siegel des Portals ---------------- */
 const SIEGEL_TXT=["Bevor wir weitergehen: Auf dem Portal liegt noch ein Siegel. Es öffnet sich nur für jemanden, der verstanden hat. Hilfst du mir, es zu lösen?",
  "Sieh nur – das Siegel des Portals glimmt. Es wartet auf dein Wissen. Löse es, dann führt der Weg weiter.",
@@ -2167,8 +2230,8 @@ async function enterStation(st,res){
   if(!R0&&st.nr>1&&!S.bossWon[st.id]&&!(S.reise&&S.reise[st.id]))await reise(st);
   const phase=R0?R0.phase:"talk";
   if(phase==="talk"){const steps=[...st.intro,...st.lesson],i0=R0?Math.max(0,Math.min((R0.i||0)-1,steps.length-1)):0;dots(TRIALS,0,false);
-   if(!R0&&!S.read[st.id]&&st.id!=="s8"&&G[st.id]){await talk(st.host,st.intro,i=>setR({phase:"talk",i}));await vortest(st);await talk(st.host,st.lesson,i=>setR({phase:"talk",i:st.intro.length+i}))}
-   else await talk(st.host,steps.slice(i0),i=>setR({phase:"talk",i:i0+i}));
+   if(!R0&&!S.read[st.id]&&st.id!=="s8"&&G[st.id]){await talk(st.host,st.intro,i=>setR({phase:"talk",i}));await vortest(st);await talk(st.host,st.lesson,i=>{setR({phase:"talk",i:st.intro.length+i});splitterGlint(st,st.intro.length+i)})}
+   else await talk(st.host,steps.slice(i0),i=>{setR({phase:"talk",i:i0+i});splitterGlint(st,i0+i)});
    S.read[st.id]=true;save()}
   if((phase==="talk"||phase==="siegel")&&SPIELE[st.id]&&!(S.siegel&&S.siegel[st.id])){setR({phase:"siegel"});await siegel(st);S.siegel=Object.assign({},S.siegel,{[st.id]:true});save()}
   if(phase!=="ritual"){const g0=phase==="trials"?(R0.got||0):0;setR({phase:"trials",got:g0});await trials(st,TRIALS,g0)}

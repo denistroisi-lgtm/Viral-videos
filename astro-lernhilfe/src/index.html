@@ -228,6 +228,14 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
 .endscreen .row{justify-content:center;margin-top:18px}
 .shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* Buchstabenkacheln & Vortest */
+.tslots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tslot{width:28px;height:40px;padding:0;border:0;border-bottom:2px solid var(--gold);border-radius:6px 6px 2px 2px;background:rgba(138,114,191,.14);color:var(--txt);font:inherit;font-size:1.25em;font-weight:700;cursor:pointer}
+.tslot.fix{color:var(--gold2)}.tslots.ok .tslot{border-color:var(--ok);background:rgba(134,214,166,.25)}
+.tbank{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:360px}
+.tile{width:44px;height:46px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(138,114,191,.5),rgba(60,40,100,.65));color:var(--txt);font:inherit;font-size:1.3em;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.tile:disabled{opacity:.15;box-shadow:none}.tinfo{font-size:.85em;margin-top:10px;max-width:340px}
+.vstage{width:100%;max-width:460px;margin-top:8px}.vstage .dopts{margin:0 auto}.vfb{margin-top:10px;text-align:center}.stufe.vt{border-style:dashed}
 /* Weiterlernen & Wiederholungsplan */
 .weiter{margin:6px 0 4px;text-align:center}
 .wstick{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:5;margin:6px 0 2px}
@@ -1826,7 +1834,8 @@ async function talk(host,steps,onStep){
 const STUFEN=[{n:"Stufe I · Erkennen",say:null},{n:"Stufe II · Verstehen",say:"Jetzt gehen wir tiefer. Nicht nur erkennen – verstehen."},{n:"Stufe III · Meistern",say:"Die letzte Stufe: Rätsel und Gedankenketten. Verbinde, was du weißt."}];
 const PER_STUFE=3,TRIALS=9;
 const stufeVon=got=>Math.min(2,Math.floor(got/PER_STUFE));
-function genFor(sid,lv){const pool=lv===2?G3[sid]:lv===1?G2[sid]:null;return pick(pool&&pool.length?pool:G[sid])()}
+function genFor(sid,lv){if(lv>=1&&Math.random()<.3)for(let k=0;k<8;k++){const t=toTiles(pick(G[sid])(),lv);if(t)return t}
+ const pool=lv===2?G3[sid]:lv===1?G2[sid]:null;return pick(pool&&pool.length?pool:G[sid])()}
 async function trials(st,n=TRIALS,got0=0){
  const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();const host=st.host;setHost(host);SB.className="sbody";SB.innerHTML="";
  const av=h("div",{class:"av",html:wesen(host)}),bub=h("div",{class:"bubble"}),stage=h("div",{class:"tstage"});
@@ -1839,7 +1848,7 @@ async function trials(st,n=TRIALS,got0=0){
   if(lv!==shownLv){shownLv=lv;stufeTag.textContent=STUFEN[lv].n;stufeTag.className="stufe s"+lv;
    if(STUFEN[lv].say&&got>got0-1){stage.innerHTML="";sfx.up();mood(av,"happy",1600);bub.className="bubble";stufeTag.classList.add("neu");await typeText(bub,STUFEN[lv].say);await wait(1400);chk()}}
   let src=st.id;if(prev.length&&Math.random()<.25)src=pick(prev).id;
-  let g;for(let k=0;k<8;k++){g=genFor(src,lv);if(g.type!==last)break}last=g.type;
+  let g;if(lv===0&&me.pre&&me.pre.length){g=me.pre.shift();g.opts=shuffle(g.opts)}else for(let k=0;k<8;k++){g=genFor(src,lv);if(g.type!==last)break}last=g.type;
   stage.innerHTML="";bub.className="bubble";bub.textContent=g.prompt;
   const res=await new Promise(r=>{let done=false;const cl=[];const api={win(){if(done)return;done=true;r(true)},lose(w){if(done)return;done=true;r(w||g.why)}};
    me.cleanup=()=>cl.forEach(f=>f());me.cur={g,api};MINI[g.type](g,api,stage,f=>cl.push(f),12,true)});
@@ -2035,7 +2044,9 @@ async function enterStation(st,res){
   if(!R0&&st.nr>1&&!S.bossWon[st.id]&&!(S.reise&&S.reise[st.id]))await reise(st);
   const phase=R0?R0.phase:"talk";
   if(phase==="talk"){const steps=[...st.intro,...st.lesson],i0=R0?Math.max(0,Math.min((R0.i||0)-1,steps.length-1)):0;dots(TRIALS,0,false);
-   await talk(st.host,steps.slice(i0),i=>setR({phase:"talk",i:i0+i}));S.read[st.id]=true;save()}
+   if(!R0&&!S.read[st.id]&&st.id!=="s8"&&G[st.id]){await talk(st.host,st.intro,i=>setR({phase:"talk",i}));await vortest(st);await talk(st.host,st.lesson,i=>setR({phase:"talk",i:st.intro.length+i}))}
+   else await talk(st.host,steps.slice(i0),i=>setR({phase:"talk",i:i0+i}));
+   S.read[st.id]=true;save()}
   if(phase!=="ritual"){const g0=phase==="trials"?(R0.got||0):0;setR({phase:"trials",got:g0});await trials(st,TRIALS,g0)}
   setR({phase:"ritual"});await ritual(st);
   S.resume=null;save();
@@ -2510,6 +2521,47 @@ Object.assign(G3,{
     ["Namenszahl von AMETHYST?",O("3",["30","9","270"]),"1+4+5+2+8+7+1+2 = 30 → 3."],
     ["Astrologische Zahl von Amethyst (Schütze 30)?",O("270",["3","240","300"]),"8×30 + 30 = 270."],
     ["Welche der beiden hängt von der Schreibweise ab?",O("die Namenszahl",["die astrologische Zahl","beide","keine"]),"Die Namenszahl hängt von Schreibweise und Sprache ab."]],"Namenszahl 3 · astrologische Zahl 270.")]});
+/* ---------------- Aktiv abrufen: Antwort aus Buchstabenkacheln legen ----------------
+   Stufe II: nur die Buchstaben des Wortes, der erste liegt schon. Stufe III: ohne Hilfe, mit ein paar Buchstaben zu viel. */
+const TILE_OK=/^[A-Za-zÄÖÜäöüß]{3,11}$/;
+const UP=w=>[...w].map(c=>c==="ß"?c:c.toUpperCase());
+function toTiles(g,lv){if(!g||g.type!=="tap")return null;const ok=g.opts.find(o=>o.ok);if(!ok||!TILE_OK.test(ok.label))return null;
+ if(g.prompt.toLowerCase().includes(ok.label.toLowerCase()))return null;
+ if(/^Tippe|im Exil\?/.test(g.prompt))return null; // mehrere richtige Antworten möglich – hier nur Auswahl
+ const extra=[...new Set(g.opts.filter(o=>!o.ok).flatMap(o=>UP(o.label.replace(/[^A-Za-zÄÖÜäöüß]/g,""))))];
+ return {type:"tiles",prompt:g.prompt,word:ok.label,hint:lv<2,decoys:lv>=2?3:0,extra,why:g.why}}
+MINI.tiles=function(g,api,box){const W=UP(g.word),fixed=g.hint?1:0;let miss=0,over=false;
+ const slots=W.map((ch,i)=>({ch:i<fixed?ch:null,fix:i<fixed,src:null}));
+ const pool0=W.slice(fixed),src=g.extra&&g.extra.length?g.extra:"ENRSTAILHUDMO".split("");for(let k=0;k<(g.decoys||0);k++)pool0.push(pick(src));
+ const pool=shuffle(pool0).map(ch=>({ch,used:false}));
+ const row=h("div",{class:"tslots"}),bank=h("div",{class:"tbank"}),info=h("div",{class:"muted center tinfo"},g.hint?"Leg das Wort aus den Kacheln. Der erste Buchstabe liegt schon.":"Leg das Wort aus den Kacheln – ohne Hilfe. Ein paar Buchstaben sind zu viel.");
+ const back=s=>{s.src.used=false;s.ch=null;s.src=null};
+ const draw=()=>{row.innerHTML="";slots.forEach(s=>row.append(h("button",{class:"tslot"+(s.fix?" fix":"")+(s.ch?" on":""),onclick:()=>{if(over||s.fix||!s.ch)return;back(s);sfx.tap();draw()}},s.ch||"")));
+  bank.innerHTML="";pool.forEach(t=>bank.append(h("button",{class:"tile",disabled:t.used,onclick:()=>{if(over)return;const s=slots.find(x=>!x.ch);if(!s)return;s.ch=t.ch;s.src=t;t.used=true;sfx.tap();draw();check()}},t.ch)))};
+ const check=()=>{if(slots.some(s=>!s.ch))return;
+  if(slots.map(s=>s.ch).join("")===W.join("")){over=true;row.classList.add("ok");api.win();return}
+  miss++;sfx.bad();row.classList.add("shake");setTimeout(()=>row.classList.remove("shake"),450);
+  if(miss>=2){over=true;api.lose(`Gesucht war: ${g.word}. ${g.why}`);return}
+  info.textContent="Noch nicht ganz – du hast noch einen Versuch.";setTimeout(()=>{slots.forEach(s=>{if(!s.fix&&s.ch)back(s)});draw()},550)};
+ draw();box.append(h("div",{class:"choices deep"},row,bank,info))};
+
+/* ---------------- Vortest: vor der Erklärung raten (Fehler ausdrücklich erwünscht) ---------------- */
+async function vortest(st){const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();
+ const tasks=[];for(let k=0;k<30&&tasks.length<3;k++){const g=pick(G[st.id]||[()=>null])();if(g&&g.type==="tap"&&g.opts.length<=4&&!tasks.some(t=>t.prompt===g.prompt))tasks.push(g)}
+ if(!tasks.length)return;
+ await talk(st.host,[{say:"Bevor ich dir etwas erkläre: Rate einmal! Fehler sind hier ausdrücklich erwünscht – wer vorher rät, merkt sich die Antwort danach besser."}]);chk();
+ const host=st.host;SB.className="sbody";SB.innerHTML="";
+ const av=h("div",{class:"av",html:wesen(host)}),bub=h("div",{class:"bubble"}),tag=h("div",{class:"stufe vt"}),stage=h("div",{class:"vstage"});
+ SB.append(h("div",{class:"trow"},av,bub),tag,stage);let hits=0;
+ for(const [i,g] of tasks.entries()){chk();tag.textContent=`Vortest · Raten erwünscht · ${i+1} von ${tasks.length}`;bub.className="bubble";bub.textContent=g.prompt;stage.innerHTML="";
+  const c=h("div",{class:"dopts"});stage.append(c);
+  await new Promise(res=>g.opts.forEach(o=>c.append(h("button",{class:"choice",onclick:e=>{if(c.dataset.done)return;c.dataset.done=1;const b=e.currentTarget;
+   c.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(g.opts[k].ok)x.classList.add("hit")});if(!o.ok)b.classList.add("miss");else hits++;
+   (o.ok?sfx.ok:sfx.tap)();mood(av,o.ok?"happy":"think",1600);bub.className="bubble soft";bub.textContent=o.ok?"Gut geraten!":"Nicht schlimm – gleich erfährst du, warum.";
+   stage.append(h("div",{class:"tfb vfb"},h("div",{class:"why"},g.why),h("button",{class:"btn gold",onclick:res},i<tasks.length-1?"Nächste Frage ▸":"Weiter ▸")))}},o.sym?symSpan(o.sym):null,o.label))));
+  chk();sfx.tap()}
+ me.pre=tasks.map(g=>({...g,opts:g.opts.map(o=>({...o}))}));
+ await talk(host,[{say:hits===tasks.length?"Alles richtig geraten – du hast ein gutes Gespür. Jetzt schauen wir genau hin.":"Behalte deine Vermutungen im Kopf. Jetzt schauen wir genau hin – und nachher frage ich dich noch einmal."}])}
 /* ---------------- Start ---------------- */
 window.__w=wesen;window.PS_DEBUG={G,G2,G3,RITUAL,MINI,STATIONEN,get R(){return R},get SCN(){return SCN},enterStation,startRun};
 go("home");

@@ -311,15 +311,27 @@ const enc=o=>"PS1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>{t=t.trim();if(!t.startsWith("PS1:"))throw 0;return JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))))};
 
 /* ---------------- Klang: Effekte + Sphärenmusik (selbst erzeugt) ---------------- */
-let AC;const actx=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC};
-function tone(fs,dur=.09,type="sine",vol=.1){if(!S.sound)return;const c=actx();if(!c)return;let t=c.currentTime;fs.forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur*2.2);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur*2.4);t+=dur})}
+let AC;const actx=()=>{try{if(AC&&AC.state==="closed")AC=null;if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();AC.addEventListener("statechange",()=>{if(AC&&AC.state==="running"&&!document.hidden&&MUS.on&&!MUS.paused&&!MUS.timers.length)MUS.loops()})}if(AC.state!=="running"&&!document.hidden)AC.resume().catch(()=>{})}catch(e){}return AC};
+const acRunning=()=>AC&&AC.state==="running"&&!document.hidden;
+function tone(fs,dur=.09,type="sine",vol=.1){if(!S.sound||document.hidden)return;const c=actx();if(!c)return;
+ if(c.state!=="running"){c.resume().then(()=>{if(c.state==="running"&&!document.hidden)play()}).catch(()=>{});return}play();
+ function play(){let t=c.currentTime;fs.forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur*2.2);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur*2.4);t+=dur})}}
 const sfx={ok:()=>tone([784,1175],.11,"sine",.06),bad:()=>tone([330,262],.16,"triangle",.08),tap:()=>tone([988],.05,"sine",.05),up:()=>tone([523,659,784],.1,"sine",.07),boss:()=>tone([196,233,294],.2,"sine",.07),win:()=>tone([523,659,784,1047,1319,1568],.14,"sine",.08),over:()=>tone([392,330,262],.2,"triangle",.08),page:()=>tone([1319],.05,"sine",.025)};
 /* Orientalisch-meditative Klangwelt, live erzeugt (keine Audiodateien):
    Bordun wie eine Tanpura, eine Ney-artige Flöte im Maqam Hijaz, ab und zu eine Klangschale, alles mit Hall. */
 const MUS={on:false,root:196,b:null,timers:[],
  HIJAZ:[0,1,4,5,7,8,10,12,13,16],
- later(fn,ms){const t=setTimeout(()=>{this.timers=this.timers.filter(x=>x!==t);if(this.on)fn()},ms);this.timers.push(t)},
- start(){if(!S.music||this.on)return;const c=actx();if(!c)return;this.on=true;
+ paused:false,
+ later(fn,ms){const t=setTimeout(()=>{this.timers=this.timers.filter(x=>x!==t);if(this.on&&!this.paused&&acRunning())fn()},ms);this.timers.push(t)},
+ loops(){this.timers.forEach(clearTimeout);this.timers=[];this.tanpura();this.later(()=>this.phrase(),3500);this.later(()=>this.bowl(),9000)},
+ pause(){if(!this.on||this.paused)return;this.paused=true;this.timers.forEach(clearTimeout);this.timers=[];
+  const b=this.b,c=b.c,t=c.currentTime;b.out.gain.cancelScheduledValues(t);b.out.gain.setValueAtTime(b.out.gain.value,t);b.out.gain.linearRampToValueAtTime(0,t+.12);
+  setTimeout(()=>{if(this.paused&&document.hidden&&c.state==="running")c.suspend().catch(()=>{})},180)},
+ wake(){if(!this.on||!this.paused||document.hidden)return;const c=actx();if(!c)return;
+  const go=()=>{if(!this.on||!this.paused||c.state!=="running"||document.hidden)return;this.paused=false;
+   const t=c.currentTime,g=this.b.out.gain;g.cancelScheduledValues(t);g.setValueAtTime(0,t);g.linearRampToValueAtTime(2.2,t+2.5);this.loops()};
+  if(c.state==="running")go();else c.resume().then(go).catch(()=>{})},
+ start(){if(!S.music)return;if(this.on){this.wake();return}const c=actx();if(!c)return;this.on=true;
   const out=c.createGain();out.gain.value=0;const comp=c.createDynamicsCompressor();comp.threshold.value=-20;out.connect(comp).connect(c.destination);
   const len=c.sampleRate*5,ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
   const rev=c.createConvolver();rev.buffer=ir;const wet=c.createGain();wet.gain.value=.7;rev.connect(wet).connect(out);
@@ -331,7 +343,7 @@ const MUS={on:false,root:196,b:null,timers:[],
   const drone=[[.5,0],[.5,7],[.75,-5],[1,4]].map(([m,dt],k)=>{const o=c.createOscillator();o.type=k<3?"sawtooth":"sine";o.frequency.value=this.root*m;o.detune.value=dt;const g=c.createGain();g.gain.value=[.5,.35,.4,.12][k];o.connect(g).connect(lp);o.start();return {o,m}});
   this.b={c,out,send,drone,lfo};
   out.gain.setValueAtTime(0,c.currentTime);out.gain.linearRampToValueAtTime(2.2,c.currentTime+5);
-  this.tanpura();this.later(()=>this.phrase(),3500);this.later(()=>this.bowl(),9000)},
+  this.paused=false;this.loops()},
  pluck(f,t,vol){const {c,send}=this.b;const g=c.createGain(),lp=c.createBiquadFilter();g.gain.value=0;lp.type="lowpass";lp.frequency.setValueAtTime(2600,t);lp.frequency.exponentialRampToValueAtTime(500,t+3);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+4.2);lp.connect(g);send(g);
   [0,3,-4].forEach(dt=>{const o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+4.4)})},
@@ -362,9 +374,16 @@ const MUS={on:false,root:196,b:null,timers:[],
   [[1,.03],[2.76,.012],[5.4,.006]].forEach(([m,v])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0003,t+9);o.connect(g);send(g);o.start(t);o.stop(t+9.2)});
   this.later(()=>this.bowl(),22000+Math.random()*20000)},
  to(root){this.root=root;if(!this.on)return;const t=this.b.c.currentTime;this.b.drone.forEach(({o,m})=>o.frequency.setTargetAtTime(root*m,t,1.5))},
- stop(){if(!this.on)return;this.on=false;this.timers.forEach(clearTimeout);this.timers=[];const b=this.b,t=b.c.currentTime;b.out.gain.cancelScheduledValues(t);b.out.gain.setTargetAtTime(0,t,.5);
+ stop(){if(!this.on)return;this.on=false;this.paused=false;this.timers.forEach(clearTimeout);this.timers=[];const b=this.b,t=b.c.currentTime;b.out.gain.cancelScheduledValues(t);b.out.gain.setTargetAtTime(0,t,.5);
   setTimeout(()=>{b.drone.forEach(x=>x.o.stop());b.lfo.stop();b.out.disconnect()},3000);this.b=null},
- swell(){if(!this.on)return;const t=this.b.c.currentTime,g=this.b.out.gain;g.cancelScheduledValues(t);g.setTargetAtTime(3.2,t,.3);g.setTargetAtTime(2.2,t+3,1.2)}};
+ swell(){if(!this.on||this.paused)return;const t=this.b.c.currentTime,g=this.b.out.gain;g.cancelScheduledValues(t);g.setTargetAtTime(3.2,t,.3);g.setTargetAtTime(2.2,t+3,1.2)}};
+
+/* Browser verlassen und zurückkehren: Klang sauber anhalten und wieder aufnehmen.
+   iOS meldet nach Unterbrechungen "interrupted" – dann beim nächsten Tippen wecken. */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)MUS.pause();else MUS.wake()});
+addEventListener("pagehide",()=>MUS.pause());
+addEventListener("pageshow",e=>{if(e.persisted&&AC&&AC.state==="closed"){const was=MUS.on;MUS.on=false;MUS.paused=false;MUS.b=null;AC=null;if(was)MUS.start()}else MUS.wake()});
+["pointerdown","touchend","keydown"].forEach(ev=>addEventListener(ev,()=>{if(AC&&AC.state!=="running"&&!document.hidden){if(MUS.on){MUS.paused=true;MUS.wake()}else actx()}},{capture:true,passive:true}));
 
 /* ---------------- Sternenhimmel ---------------- */
 (function sky(){const c=$("#sky"),x=c.getContext("2d");let st=[],W,H;function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;st=Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.3+.3)*devicePixelRatio,p:Math.random()*6.28,s:.4+Math.random()*1.2}))}rs();addEventListener("resize",rs);

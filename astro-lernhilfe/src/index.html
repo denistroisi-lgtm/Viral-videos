@@ -228,6 +228,18 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
 .endscreen .row{justify-content:center;margin-top:18px}
 .shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* Weiterlernen & Wiederholungsplan */
+.weiter{margin:6px 0 4px;text-align:center}
+.wstick{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:5;margin:6px 0 2px}
+.wbtn{flex-direction:column;gap:2px;padding:10px 14px;box-shadow:0 6px 22px rgba(0,0,0,.55)}.wbtn span{font-size:1.12em;letter-spacing:.05em}.wbtn small{font-size:.78em;opacity:.85;letter-spacing:0;line-height:1.25}
+.wchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.chip{background:rgba(20,13,30,.75);border:1px solid rgba(201,169,92,.45);color:var(--gold2);border-radius:999px;padding:6px 14px;font:inherit;font-size:.86em;cursor:pointer}
+.wplan{color:var(--dim);font-size:.78em;margin-top:6px;letter-spacing:.03em}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85em;margin-top:6px}
+.rtag{color:var(--gold2)}
+.rbar{height:4px;background:rgba(236,230,243,.12);border-radius:2px;margin-top:6px;overflow:hidden}.rbar i{display:block;height:100%;background:var(--gold2);transition:width .4s}
+.rctl{max-width:460px;margin:0 auto}.rctl p{margin:.3em 0}.rev .cardwrap{margin:8px auto}.rev .fcard{height:176px}.rtitle{margin:.2em 0 0}header.top.mini{padding:6px 0 0}header.top.mini img{width:120px}header.top.mini .ttl,header.top.mini .ver{display:none}.conf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.conf .btn{padding:.6em .3em;font-size:.86em;line-height:1.2}.rintro{margin:.2em 0;font-size:.88em}
+.hyper{border:1px solid var(--gold);background:rgba(201,169,92,.12);border-radius:12px;padding:10px 14px;margin:6px 0 10px;text-align:center}
 /* Filmszenen & lebendige Figuren */
 .sbody.cine{padding:0}
 .sbody canvas.cv,.sbody canvas.ig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -330,7 +342,7 @@ const tbl=(head,rows)=>`<div class="tablewrap"><table><tr>${head.map(x=>`<th>${x
 
 /* ---------------- Speicher ---------------- */
 const KEY="purplesync-sternenlehre-v1";
-const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null,reise:{}};
+const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null,reise:{},srs:{},srsNeu:null,srsTag:null};
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
 let STORE_OK=true;try{localStorage.setItem("__ps","1");localStorage.removeItem("__ps")}catch(e){STORE_OK=false}
@@ -1603,6 +1615,7 @@ function jumpTo(f){const g=document.querySelector(".map "+f.go);if(g){const r=g.
 const VIEWS={
  home(){
   app.append(h("div",{class:"felder"},FELDER.map(f=>h("button",{class:f.bald?"bald":"",onclick:()=>f.bald?toast("„"+f.t+"“ folgt, sobald die Quellen da sind."):jumpTo(f)},h("span",{class:"i sym"},f.ico+VS),f.t+(f.bald?" · folgt":"")))));
+  const wp=weiterPanel();app.append(wp.querySelector(".wstick"),wp);
   const mp=drawMap();app.append(mp.el);
   app.append(h("div",{class:"center",style:"margin:6px 0 10px"},h("button",{class:"btn small ghost",onclick:()=>runPrologOnly()},"✶ Hermes’ Worte noch einmal hören")));
   requestAnimationFrame(mp.focus);
@@ -1612,6 +1625,7 @@ const VIEWS={
  },
  wissen(st){app.append(h("button",{class:"btn small ghost",onclick:()=>go("home")},"← Zur Karte"));app.append(h("div",{class:"panel",html:WISSEN[st.id]}))},
  karten(st){karten(st)},
+ review(m){wiederholen(m)},
  bib(){bibliothek()},
  prog(){fortschritt()}};
 
@@ -1647,11 +1661,89 @@ function karten(st){
   if(!q.length){area.append(h("div",{class:"panel center"},h("h2",null,"✦ Runde geschafft!"),h("p",null,"Karten, die du nicht wusstest, kommen beim nächsten Mal öfter wieder."),h("button",{class:"btn",onclick:()=>go("karten",st)},"Noch eine Runde")));return}
   const c=q[0];const card=h("div",{class:"fcard"},h("div",{class:"side front"},h("div",{class:"big",html:c.f}),h("div",{class:"hint"},"antippen")),h("div",{class:"side back"},h("div",{style:"font-size:1.12em",html:c.b})));
   const btns=h("div",{class:"row",style:"justify-content:center;visibility:hidden;margin-top:6px"},
-   h("button",{class:"btn",style:"border-color:var(--bad)",onclick:()=>{S.cards[c.id]=1;save();q.shift();again[c.id]=(again[c.id]||0)+1;if(again[c.id]<=2)q.splice(Math.min(q.length,3),0,c);drawBoxes();show()}},"✗ Nicht gewusst"),
+   h("button",{class:"btn",style:"border-color:var(--bad)",onclick:()=>{srsGrade(c,false);S.cards[c.id]=1;save();q.shift();again[c.id]=(again[c.id]||0)+1;if(again[c.id]<=2)q.splice(Math.min(q.length,3),0,c);drawBoxes();show()}},"✗ Nicht gewusst"),
    h("button",{class:"btn",style:"border-color:var(--ok)",onclick:()=>{S.cards[c.id]=Math.min(3,box(c)+1);save();q.shift();drawBoxes();sfx.ok();show()}},"✓ Gewusst"));
   card.onclick=()=>{card.classList.toggle("flip");btns.style.visibility="visible";sfx.page()};
   area.append(h("p",{class:"center muted",style:"font-size:.85em"},"Noch "+q.length+" Karte(n)"),h("div",{class:"cardwrap"},card),btns)}
  show()}
+
+/* =====================================================================
+   WIEDERHOLUNGS-PLAN: verteiltes Lernen (1 – 3 – 7 – 14 – 30 Tage),
+   aktives Abrufen, Sicherheit einschätzen, gemischte Reihenfolge –
+   und der Knopf „Weiterlernen“
+   ===================================================================== */
+const INTERVALL=[0,1,3,7,14,30],NEU_PRO_TAG=8,RUNDE_MAX=20;
+const heute=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const KARTE_ST={};STATIONEN.forEach(st=>(KARTEN[st.id]||[]).forEach(c=>KARTE_ST[c.id]=st));
+const ALLKARTEN=STATIONEN.filter(playable).flatMap(st=>KARTEN[st.id]||[]);
+const srsDue=(d=heute())=>ALLKARTEN.filter(c=>S.srs[c.id]&&S.srs[c.id].due<=d);
+function srsNeu(){const d=heute(),used=S.srsNeu&&S.srsNeu.d===d?S.srsNeu.n:0;
+ const kand=ALLKARTEN.filter(c=>!S.srs[c.id]&&S.read[KARTE_ST[c.id].id]),by={};kand.forEach(c=>{const k=KARTE_ST[c.id].id;(by[k]=by[k]||[]).push(c)});
+ const gr=Object.values(by),out=[];while(gr.some(g=>g.length))for(const g of gr)if(g.length)out.push(g.shift()); // neue Karten reihum aus allen gelesenen Stationen
+ return out.slice(0,Math.max(0,NEU_PRO_TAG-used))}
+const rundeTxt=(due,neu)=>[due?`${due} fällig`:"",neu?`${neu} neu`:""].filter(Boolean).join(" · ");
+// Bewertung: sicher + richtig → eine Stufe weiter; unsicher + richtig → Stufe halten; falsch → zurück auf Stufe 1 (morgen wieder)
+function srsGrade(c,ok,sicher){const d=heute();let r=S.srs[c.id];
+ if(!r){r=S.srs[c.id]={b:0,due:d,n:0,f:0};if(!(S.srsNeu&&S.srsNeu.d===d))S.srsNeu={d,n:0};S.srsNeu.n++}
+ r.n++;if(ok)r.b=Math.min(5,sicher==="sicher"?r.b+1:Math.max(1,r.b));else{r.b=1;r.f++}
+ r.due=d+INTERVALL[r.b];S.cards[c.id]=ok?(r.b>=3?3:2):1;save()}
+// Gemischt: Karten verschiedener Stationen wechseln sich ab
+function mischen(cards){const by={};cards.forEach(c=>{const k=KARTE_ST[c.id].id;(by[k]=by[k]||[]).push(c)});
+ const gr=shuffle(Object.values(by).map(g=>shuffle(g))),out=[];while(gr.some(g=>g.length))for(const g of gr)if(g.length)out.push(g.shift());return out}
+function rundePlan(){const d=heute(),R=c=>S.srs[c.id];
+ const due=srsDue(d).sort((a,b)=>R(a).b-R(b).b||R(a).due-R(b).due).slice(0,RUNDE_MAX);
+ const neu=srsNeu().slice(0,Math.max(0,RUNDE_MAX-due.length));return {due,neu,q:mischen([...due,...neu])}}
+// Freies Üben: Schwerpunkt auf schwachen Karten (niedrige Stufe, oft falsch)
+function rundeFrei(){const pool=ALLKARTEN.filter(c=>S.srs[c.id]);const w=c=>{const r=S.srs[c.id];return 6-r.b+2*r.f};
+ const pick1=[],rest=[...pool];for(let k=0;k<Math.min(12,pool.length);k++){const tot=rest.reduce((a,c)=>a+w(c),0);let x=Math.random()*tot,i=0;while(i<rest.length-1&&(x-=w(rest[i]))>0)i++;pick1.push(rest.splice(i,1)[0])}
+ return {due:pick1,neu:[],q:mischen(pick1)}}
+function naechsteStation(){return STATIONEN.find(st=>playable(st)&&unlocked(st)&&!S.bossWon[st.id])}
+function weiterPlan(){const d=heute(),due=srsDue(d).length,neu=srsNeu().length,r=S.resume&&STB[S.resume.sid],ns=naechsteStation();
+ if(r&&playable(r)&&unlocked(r))return {sub:`${PN(r)} – ${resumeText(S.resume)}`,go:()=>enterStation(r,S.resume)};
+ if((due>=5&&S.srsTag!==d)||(!ns&&due+neu>0))return {rev:true,sub:`Tagesrunde · ${due+neu} Karte${due+neu===1?"":"n"} (${rundeTxt(due,neu)})`,go:()=>go("review","plan")};
+ if(ns)return {sub:`Nächste Station: ${PN(ns)} · ${ns.t}`,go:()=>enterStation(ns)};
+ return {rev:true,sub:"Freies Üben – gemischt, mit Schwerpunkt auf deinen schwächeren Karten",go:()=>go("review","frei")}}
+function weiterPanel(){const w=weiterPlan(),d=heute(),due=srsDue(d).length,neu=srsNeu().length,morgen=srsDue(d+1).length-due,any=ALLKARTEN.some(c=>S.srs[c.id]);
+ const chips=h("div",{class:"wchips"});
+ if(!w.rev&&due+neu>0)chips.append(h("button",{class:"chip",onclick:()=>go("review","plan")},`↻ Tagesrunde · ${rundeTxt(due,neu)}`));
+ if(any)chips.append(h("button",{class:"chip",onclick:()=>go("review","frei")},"✧ Freies Üben"));
+ return h("div",{class:"weiter"},h("div",{class:"wstick"},h("button",{class:"btn gold wide wbtn",onclick:w.go},h("span",null,"✦ Weiterlernen"),h("small",null,w.sub))),chips.childNodes.length?chips:null,
+  any?h("div",{class:"wplan"},`Wiederholungsplan: heute ${due} · morgen ${Math.max(0,morgen)}`):null)}
+
+function wiederholen(mode){
+ const hd=app.querySelector("header.top");if(hd)hd.classList.add("mini");
+ app.append(h("button",{class:"btn small ghost",onclick:()=>go("home")},"← Zur Karte"));
+ const {q,due,neu}=mode==="frei"?rundeFrei():rundePlan();
+ app.append(h("h2",{class:"rtitle"},mode==="frei"?"Freies Üben":"Tagesrunde"),h("p",{class:"muted rintro"},mode==="frei"?"Gemischt aus allen Stationen – schwächere Karten kommen öfter.":"Erst erinnern, dann umdrehen. Die Stationen wechseln sich ab."));
+ const area=h("div",{class:"rev"});app.append(area);
+ if(!q.length){area.append(h("div",{class:"panel center"},h("h2",null,"Heute ist nichts fällig ✦"),h("p",null,ALLKARTEN.some(c=>S.srs[c.id])?"Dein Wiederholungsplan meldet sich, wenn die nächsten Karten dran sind.":"Sobald du in einer Station das Gespräch gehört hast, kommen ihre Karten in deinen Wiederholungsplan."),h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn",onclick:()=>go("home")},"Zur Karte"),ALLKARTEN.some(c=>S.srs[c.id])?h("button",{class:"btn",onclick:()=>go("review","frei")},"Freies Üben"):null)));return}
+ const total=q.length,graded=new Set(),again={},stat={ok:0,n:0};
+ function show(){area.innerHTML="";
+  if(!q.length){if(mode!=="frei")S.srsTag=heute();save();const d=heute(),m=srsDue(d+1).length,w7=srsDue(d+7).length;
+   area.append(h("div",{class:"panel center"},h("h2",null,"✦ Runde geschafft!"),h("p",null,`${stat.ok} von ${stat.n} Karten auf Anhieb gewusst.`),
+    h("p",{class:"muted"},`Morgen fällig: ${m} · in den nächsten 7 Tagen: ${w7}`),h("p",{class:"muted",style:"font-size:.88em"},"Was du wusstest, kommt in immer größeren Abständen wieder: nach 1, 3, 7, 14 und 30 Tagen. Was du nicht wusstest, kommt morgen wieder."),
+    h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn gold",onclick:()=>go("home")},"Zur Karte"),h("button",{class:"btn",onclick:()=>go("review","frei")},"Freies Üben"))));return}
+  const c=q[0],st=KARTE_ST[c.id],isNew=!S.srs[c.id],r=S.srs[c.id];
+  const card=h("div",{class:"fcard"},h("div",{class:"side front"},h("div",{class:"big",html:c.f})),h("div",{class:"side back"},h("div",{style:"font-size:1.12em",html:c.b})));
+  const ctl=h("div",{class:"rctl"});
+  area.append(h("div",{class:"rhead"},h("span",{class:"rtag"},h("b",{class:"sym"},HOSTS[st.host].s+VS)," "+PN(st)+" · "+st.t),h("span",{class:"muted"},isNew?"neu":"Stufe "+r.b)),
+   h("div",{class:"rbar"},h("i",{style:`width:${Math.round(100*(total-q.length)/total)}%`})),h("div",{class:"cardwrap"},card),ctl);
+  const done=(ok,sicher,hyper)=>{if(!graded.has(c.id)){graded.add(c.id);stat.n++;if(ok)stat.ok++;srsGrade(c,ok,sicher);if(ok)S.dust+=2}
+   q.shift();if(!ok){again[c.id]=(again[c.id]||0)+1;if(again[c.id]<=2)q.splice(Math.min(q.length,hyper?2:3),0,c)}save();show()};
+  ctl.append(h("p",{class:"center"},"Erinnere dich an die Antwort. Wie sicher bist du?"),
+   h("div",{class:"conf"},...[["sicher","Ich weiß es"],["unsicher","Ich glaube schon"],["nein","Keine Ahnung"]].map(([k,l])=>h("button",{class:"btn"+(k==="sicher"?" gold":""),onclick:()=>reveal(k)},l))));
+  function reveal(sicher){card.classList.add("flip");sfx.page();ctl.innerHTML="";
+   if(sicher==="nein"){ctl.append(h("p",{class:"center muted"},"Kein Problem – präg dir die Antwort ein. Die Karte kommt gleich noch einmal."),h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn gold",onclick:()=>done(false,"nein")},"Weiter ▸")));return}
+   ctl.append(h("p",{class:"center"},"Hattest du es richtig?"),h("div",{class:"row",style:"justify-content:center"},
+    h("button",{class:"btn",style:"border-color:var(--bad)",onclick:()=>{sfx.bad();if(sicher==="sicher"){ctl.innerHTML="";ctl.append(h("div",{class:"hyper"},"Du warst dir sicher – und es war anders. Genau solche Überraschungen merkt sich das Gedächtnis besonders gut. Lies die Antwort noch einmal in Ruhe."),h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn gold",onclick:()=>done(false,sicher,true)},"Verstanden ▸")))}else done(false,sicher)}},"✗ Nicht ganz"),
+    h("button",{class:"btn",style:"border-color:var(--ok)",onclick:()=>{sfx.ok();done(true,sicher)}},"✓ Richtig")))}}
+ show()}
+
+function planPanel(){const d=heute(),known=ALLKARTEN.filter(c=>S.srs[c.id]);const p=h("div",{class:"panel"});p.append(h("h3",null,"Wiederholungsplan"));
+ if(!known.length){p.append(h("p",{class:"muted"},"Noch leer. Sobald du in einer Station das Gespräch gehört hast, kommen ihre Karten hier hinein."));return p}
+ p.append(h("p",null,`Fällig heute: `,h("b",null,String(srsDue(d).length)),` · morgen: ${srsDue(d+1).length-srsDue(d).length} · in 7 Tagen insgesamt: ${srsDue(d+7).length}`));
+ p.append(h("div",{html:tbl(["Stufe","Abstand","Karten"],[1,2,3,4,5].map(b=>[String(b),INTERVALL[b]===1?"1 Tag":INTERVALL[b]+" Tage",String(known.filter(c=>S.srs[c.id].b===b).length)]))}));
+ p.append(h("p",{class:"muted",style:"font-size:.85em"},`${ALLKARTEN.length-known.length} Karten warten noch auf ihre erste Runde (höchstens ${NEU_PRO_TAG} neue pro Tag).`));return p}
 
 function bibliothek(){
  app.append(h("h1",{class:"center"},"Bibliothek"),h("p",{class:"center muted"},"Alles zum Nachschlagen · tropisch · chaldäisch"));
@@ -1677,6 +1769,7 @@ function fortschritt(){
  p.append(h("p",null,"Sternenstaub gesamt: ",h("b",{style:"color:var(--gold2)"},String(S.dust)," ✦")));
  p.append(h("div",{html:tbl(["Portal","Status","Rekord","Karten gewusst"],STATIONEN.filter(playable).map(st=>[(FELD(st)!=="astro"?FELDNAME[FELD(st)]+" ":"")+(st.dn||st.nr)+". "+HOSTS[st.host].k+" · "+st.t,S.bossWon[st.id]?"leuchtet ✦":"dunkel",S.best[st.id]||"–",KARTEN[st.id].filter(c=>S.cards[c.id]===3).length+" / "+KARTEN[st.id].length]))}));
  app.append(p);
+ app.append(planPanel());
  const e=h("div",{class:"panel"});
  e.append(h("h3",null,"Lernstand sichern"),STORE_OK?h("p",{class:"muted",style:"font-size:.88em"},"✓ Dein Fortschritt wird automatisch auf diesem Gerät gespeichert – nur für dich. Mit dem Code kannst du ihn auf ein anderes Gerät übertragen oder sichern."):h("p",{style:"font-size:.9em;color:var(--bad)"},"Hier kann der Browser nicht dauerhaft speichern (z. B. privates Fenster). Sichere deinen Stand mit dem Code, bevor du die Seite schließt."));
  const ta=h("textarea",{id:"code",placeholder:"Hier erscheint dein Code – oder füge einen Code zum Laden ein."});

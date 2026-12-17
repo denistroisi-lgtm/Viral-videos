@@ -31,6 +31,9 @@ def gods():
 html = (root / "src" / "index.html").read_text(encoding="utf-8")
 html = html.replace("{{LOGO}}", b64("logo-900.png")).replace("{{FONT_REG}}", b64("regular.woff2")).replace("{{FONT_IT}}", b64("italic.woff2"))
 html = html.replace("{{GODS}}", json.dumps(gods()))
+from datetime import datetime
+from zoneinfo import ZoneInfo
+html = html.replace("{{BUILD_DATE}}", datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d.%m.%Y"))
 out = root / "dist" / "PurpleSync-Sternenlehre.html"
 out.write_text(html, encoding="utf-8")
 print(out, round(out.stat().st_size / 1024), "KB")

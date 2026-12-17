@@ -228,6 +228,30 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
 .endscreen .row{justify-content:center;margin-top:18px}
 .shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* Neue Spiele */
+.ghost{position:fixed;z-index:300;transform:translate(-50%,-50%) scale(1.08);pointer-events:none;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.piece{touch-action:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:50px;padding:4px 8px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(138,114,191,.5),rgba(60,40,100,.65));color:var(--txt);font:inherit;font-size:.95em;cursor:grab;box-shadow:0 3px 0 rgba(0,0,0,.45);user-select:none;-webkit-user-select:none}
+.piece b{font-size:1.35em;line-height:1}.piece small{font-size:.68em;margin-top:2px}.piece.wide{min-height:40px;font-size:.88em;padding:6px 10px}
+.piece.sel{border-color:var(--gold2);background:rgba(201,169,92,.45);box-shadow:0 0 14px rgba(230,207,143,.55)}.piece.done{visibility:hidden}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px;margin-top:8px}
+.rad{justify-content:flex-start;padding-top:4px}.radw{width:min(100%,46vh,330px);aspect-ratio:1}.radw svg{width:100%;height:100%;display:block}
+.radw text{text-anchor:middle;dominant-baseline:central;fill:var(--txt)}.radw .rsym{font-family:var(--sym);font-size:15px}.radw .rname{font-size:7.5px;fill:var(--dim)}
+.radw .rin{font-family:var(--sym);font-size:13px;fill:var(--gold2)}.radw .q{fill:var(--gold2);font-size:13px}.radw .rc{font-size:10px;fill:var(--gold);letter-spacing:.1em}.radw .rc2{font-size:8px;fill:var(--dim)}
+.radw .rs.open{cursor:pointer}.radw .rs.open circle{animation:pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:440px}
+.mc{position:relative;aspect-ratio:3/4;border-radius:12px;border:1px solid var(--gold);background:radial-gradient(circle at 50% 30%,#3a2a5c,#160e24);color:var(--txt);font:inherit;cursor:pointer;padding:4px;overflow:hidden;transition:transform .35s}
+.mc .mb{font-size:1.5em;color:var(--gold)}.mc .mf{display:none;font-size:.74em;line-height:1.2;overflow-wrap:break-word;hyphens:auto}.mc .mf.lang{font-size:.6em}
+.mc.up{transform:rotateY(180deg)}.mc.up .mb{display:none}.mc.up .mf{display:block;transform:rotateY(180deg)}
+.mc.ok{border-color:var(--ok);background:rgba(134,214,166,.22)}
+.bins{display:grid;gap:8px;width:100%;max-width:460px}.bins.c2{grid-template-columns:1fr 1fr}.bins.c3{grid-template-columns:repeat(3,1fr)}.bins.c4{grid-template-columns:1fr 1fr}
+.bin{border:1px dashed var(--gold);border-radius:14px;padding:6px;min-height:66px;background:rgba(20,13,30,.55);cursor:pointer;transition:background .3s}
+.bin.pulse{background:rgba(134,214,166,.2)}.bin-l{color:var(--gold2);font-size:.82em;text-align:center;margin-bottom:4px}
+.bin-in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.bchip{font-size:.7em;border:1px solid var(--ok);border-radius:999px;padding:1px 7px;background:rgba(134,214,166,.15)}
+.sortg{justify-content:flex-start;padding-top:6px}
+.oddg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
+.oc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;border-radius:14px;border:1px solid var(--gold);background:rgba(138,114,191,.22);color:var(--txt);font:inherit;font-size:.95em;cursor:pointer;padding:6px}
+.oc b{font-size:1.5em}.oc.hit{background:rgba(201,169,92,.4);border-color:var(--gold2);box-shadow:0 0 18px rgba(230,207,143,.5)}.oc.same{opacity:.55}.oc.miss{border-color:var(--bad)}
+.oddc{margin-top:10px;text-align:center;max-width:420px;color:var(--gold2);animation:rise .4s}
 /* Buchstabenkacheln & Vortest */
 .tslots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .tslot{width:28px;height:40px;padding:0;border:0;border-bottom:2px solid var(--gold);border-radius:6px 6px 2px 2px;background:rgba(138,114,191,.14);color:var(--txt);font:inherit;font-size:1.25em;font-weight:700;cursor:pointer}
@@ -1834,7 +1858,8 @@ async function talk(host,steps,onStep){
 const STUFEN=[{n:"Stufe I · Erkennen",say:null},{n:"Stufe II · Verstehen",say:"Jetzt gehen wir tiefer. Nicht nur erkennen – verstehen."},{n:"Stufe III · Meistern",say:"Die letzte Stufe: Rätsel und Gedankenketten. Verbinde, was du weißt."}];
 const PER_STUFE=3,TRIALS=9;
 const stufeVon=got=>Math.min(2,Math.floor(got/PER_STUFE));
-function genFor(sid,lv){if(lv>=1&&Math.random()<.3)for(let k=0;k<8;k++){const t=toTiles(pick(G[sid])(),lv);if(t)return t}
+function genFor(sid,lv){if(SPIELE[sid]&&Math.random()<.28)return pick(SPIELE[sid])();
+ if(lv>=1&&Math.random()<.3)for(let k=0;k<8;k++){const t=toTiles(pick(G[sid])(),lv);if(t)return t}
  const pool=lv===2?G3[sid]:lv===1?G2[sid]:null;return pick(pool&&pool.length?pool:G[sid])()}
 async function trials(st,n=TRIALS,got0=0){
  const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();const host=st.host;setHost(host);SB.className="sbody";SB.innerHTML="";
@@ -2562,8 +2587,146 @@ async function vortest(st){const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==
   chk();sfx.tap()}
  me.pre=tasks.map(g=>({...g,opts:g.opts.map(o=>({...o}))}));
  await talk(host,[{say:hits===tasks.length?"Alles richtig geraten – du hast ein gutes Gespür. Jetzt schauen wir genau hin.":"Behalte deine Vermutungen im Kopf. Jetzt schauen wir genau hin – und nachher frage ich dich noch einmal."}])}
+/* =====================================================================
+   NEUE SPIELE: Memory · Tierkreisrad legen · Sortier-Körbe · Was passt nicht?
+   (Inhalte nur aus den vorhandenen Lerndaten)
+   ===================================================================== */
+// Antippen und Ablegen – oder Ziehen und Fallenlassen
+function legeUI(pieces,targets,tryPlace){let sel=null;
+ const choose=p=>{if(sel)sel.el.classList.remove("sel");sel=p;if(p)p.el.classList.add("sel")};
+ targets.forEach(t=>t.addEventListener("click",()=>{if(sel&&!sel.done){const p=sel;choose(null);tryPlace(p,t)}}));
+ pieces.forEach(p=>{let sx=null,sy=0,ghost=null;
+  p.el.addEventListener("pointerdown",e=>{if(p.done)return;sx=e.clientX;sy=e.clientY;try{p.el.setPointerCapture(e.pointerId)}catch(x){}});
+  p.el.addEventListener("pointermove",e=>{if(sx==null||p.done)return;
+   if(!ghost&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){ghost=p.el.cloneNode(true);ghost.classList.add("ghost");ghost.classList.remove("sel");document.body.append(ghost);choose(null)}
+   if(ghost){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px"}});
+  p.el.addEventListener("pointerup",e=>{if(sx==null)return;sx=null;
+   if(ghost){ghost.remove();ghost=null;const el=document.elementFromPoint(e.clientX,e.clientY);const t=el&&targets.find(t=>t===el||t.contains(el));if(t)tryPlace(p,t)}
+   else if(!p.done){choose(sel===p?null:p);sfx.tap()}});
+  p.el.addEventListener("pointercancel",()=>{sx=null;if(ghost){ghost.remove();ghost=null}})})}
+
+MINI.memory=function(g,api,box){const cards=shuffle(g.pairs.flatMap((p,i)=>[{t:p[0],i},{t:p[1],i}]));let open=[],left=g.pairs.length,busy=false,zuege=0;
+ const grid=h("div",{class:"memo"}),info=h("div",{class:"muted center tinfo"},"Finde die Paare – decke immer zwei Karten auf.");
+ cards.forEach(c=>{const b=h("button",{class:"mc"},h("span",{class:"mb"},"✦"),h("span",{class:"mf"+(c.t.length>18||c.t.split(/[ ,–]+/).some(w=>w.length>11)?" lang":"")},c.t));c.el=b;
+  b.onclick=()=>{if(busy||c.done||open.includes(c))return;b.classList.add("up");sfx.page();open.push(c);
+   if(open.length<2)return;zuege++;const [a,d]=open;
+   if(a.i===d.i){a.done=d.done=true;a.el.classList.add("ok");d.el.classList.add("ok");open=[];sfx.ok();if(--left===0){info.textContent=`Alle Paare in ${zuege} Zügen gefunden.`;setTimeout(api.win,600)}}
+   else{busy=true;setTimeout(()=>{a.el.classList.remove("up");d.el.classList.remove("up");open=[];busy=false},950)}};grid.append(b)});
+ box.append(h("div",{class:"choices deep"},grid,info,g.note?h("div",{class:"muted center tinfo"},g.note):null))};
+
+MINI.rad=function(g,api,box){let miss=0,left=g.ring.filter(s=>s.open).length;const R=g.inner?96:88;
+ const pos=(i,r)=>{const a=(180-30*i)*Math.PI/180;return [r*Math.cos(a),r*Math.sin(a)]};
+ let svg=`<svg viewBox="-124 -124 248 248"><circle r="118" fill="rgba(60,42,98,.45)" stroke="#c9a95c" stroke-width="1.2"/><circle r="${g.inner?36:56}" fill="rgba(13,9,18,.7)" stroke="#8a72bf"/>`;
+ for(let i=0;i<12;i++){const a=(180-30*i-15)*Math.PI/180;svg+=`<line x1="${(g.inner?36:56)*Math.cos(a)}" y1="${(g.inner?36:56)*Math.sin(a)}" x2="${118*Math.cos(a)}" y2="${118*Math.sin(a)}" stroke="rgba(201,169,92,.3)"/>`}
+ if(g.inner)g.inner.forEach((t,i)=>{if(!t)return;const [x,y]=pos(i,58);svg+=`<text class="rin" x="${x}" y="${y}">${t}</text>`});
+ g.ring.forEach((s,i)=>{const [x,y]=pos(i,R);svg+=`<g class="rs${s.open?" open":""}" data-i="${i}" transform="translate(${x},${y})">`+(s.open?`<circle r="17" fill="rgba(13,9,18,.6)" stroke="#e6cf8f" stroke-dasharray="3 3"/><text class="q" y="1">?</text>`:s.sym?`<text class="rsym" y="${s.name?-3:1}">${s.sym}${VS}</text>${s.name?`<text class="rname" y="12">${s.name}</text>`:""}`:"")+`</g>`});
+ svg+=`<text class="rc" y="-4">${g.center||""}</text><text class="rc2" y="10">${g.center2||""}</text></svg>`;
+ const wrap=h("div",{class:"radw",html:svg}),tray=h("div",{class:"tray"}),info=h("div",{class:"muted center tinfo"},"Tippe eine Kachel und dann ihren Platz – oder zieh sie direkt hinein.");
+ const slots=[...wrap.querySelectorAll(".rs.open")];slots.forEach(t=>t._s=g.ring[+t.dataset.i]);
+ const pieces=shuffle(g.pieces).map(pc=>{const el=h("button",{class:"piece"},h("b",{class:"sym"},pc.sym+VS),pc.txt?h("small",null,pc.txt):null);tray.append(el);return {el,key:pc.key,pc}});
+ legeUI(pieces,slots,(p,t)=>{const s=t._s;if(s.filled)return;
+  if(p.key===s.key){s.filled=true;p.done=true;p.el.classList.add("done");t.classList.remove("open");t.classList.add("fill");
+   t.innerHTML=`<circle r="17" fill="rgba(134,214,166,.25)" stroke="#86d6a6"/><text class="rsym" y="${p.pc.txt&&!g.inner?-3:1}">${p.pc.sym}${VS}</text>`+(p.pc.txt&&!g.inner?`<text class="rname" y="12">${p.pc.txt}</text>`:"");sfx.ok();if(--left===0)setTimeout(api.win,500)}
+  else{miss++;sfx.bad();p.el.classList.add("shake");setTimeout(()=>p.el.classList.remove("shake"),400);if(miss>=3)api.lose(g.why);else info.textContent=`Noch nicht – ${3-miss===1?"ein Versuch":"zwei Versuche"} übrig.`}});
+ box.append(h("div",{class:"choices deep rad"},wrap,tray,info))};
+
+MINI.sort=function(g,api,box){let miss=0,left=g.items.length;
+ const bins=h("div",{class:"bins c"+g.bins.length}),pool=h("div",{class:"tray"}),info=h("div",{class:"muted center tinfo"},"Tippe eine Karte und dann ihren Korb – oder zieh sie hinein.");
+ const targets=g.bins.map(b=>{const inner=h("div",{class:"bin-in"});const el=h("div",{class:"bin"},h("div",{class:"bin-l"},b.label),inner);el._b=b;el._in=inner;bins.append(el);return el});
+ const pieces=shuffle(g.items).map(it=>{const el=h("button",{class:"piece wide"},it.label);pool.append(el);return {el,key:it.key,it}});
+ legeUI(pieces,targets,(p,t)=>{if(p.key===t._b.key){p.done=true;p.el.remove();t._in.append(h("span",{class:"bchip"},p.it.label));t.classList.add("pulse");setTimeout(()=>t.classList.remove("pulse"),400);sfx.ok();if(--left===0)setTimeout(api.win,500)}
+  else{miss++;sfx.bad();p.el.classList.add("shake");setTimeout(()=>p.el.classList.remove("shake"),400);if(miss>=3)api.lose(g.why);else info.textContent=`Gehört woanders hin – ${3-miss===1?"ein Versuch":"zwei Versuche"} übrig.`}});
+ box.append(h("div",{class:"choices deep sortg"},bins,pool,info))};
+
+MINI.odd=function(g,api,box){const grid=h("div",{class:"oddg"});let done=false;
+ shuffle(g.items).forEach(it=>grid.append(h("button",{class:"oc",onclick:e=>{if(done)return;done=true;const b=e.currentTarget;
+  if(it.odd){b.classList.add("hit");sfx.ok();grid.querySelectorAll(".oc").forEach(x=>{if(x!==b)x.classList.add("same")});grid.after(h("div",{class:"oddc"},g.common));setTimeout(api.win,1700)}
+  else{b.classList.add("miss");api.lose(g.why)}}},it.sym?h("b",{class:"sym"},it.sym+VS):null,h("span",null,it.label))));
+ box.append(h("div",{class:"choices deep"},grid))};
+
+/* ---------------- Aufgaben je Station ---------------- */
+const memo=(prompt,pairs,why)=>({type:"memory",prompt,pairs,why:why||pairs.map(p=>p.join(" – ")).join(" · ")});
+const odd3=(prompt,same,other,common,why)=>({type:"odd",prompt,items:[...same.map(x=>({...x,odd:false})),{...other,odd:true}],common,why:why||common});
+const zItem=z=>({label:z.n,sym:z.s}),pItem=p=>({label:p.n,sym:p.s});
+function radZeichen(){const open=sample([...Array(11).keys()].map(i=>i+1),4);
+ return {type:"rad",prompt:"Tierkreisrad: Leg die fehlenden Zeichen an ihren Platz!",center:"Tierkreis",ring:ZEICHEN.map((z,i)=>open.includes(i)?{open:true,key:z.n}:{sym:z.s,name:z.n}),pieces:open.map(i=>({key:ZEICHEN[i].n,sym:ZEICHEN[i].s,txt:ZEICHEN[i].n})),
+  why:"Die Reihenfolge: "+ZEICHEN.map(z=>z.n).join(" – ")+"."}}
+function radHerrscher(){const open=sample([...Array(12).keys()],4);
+ return {type:"rad",prompt:"Tierkreisrad: Leg jeden Herrscher zu seinem Zeichen!",center:"Herrscher",inner:ZEICHEN.map(z=>z.s+VS),ring:ZEICHEN.map((z,i)=>{const p=herrscher(z.n);return open.includes(i)?{open:true,key:p.n}:{sym:p.s}}),
+  pieces:open.map(i=>{const p=herrscher(ZEICHEN[i].n);return {key:p.n,sym:p.s,txt:p.n}}),why:ZEICHEN.map(z=>`${z.n}: ${herrscher(z.n).n}`).join(" · ")}}
+function radErhoehung(){const er=PLANETEN.map(p=>[Z[p.erh].i,p]),open=sample(er,4).map(x=>x[0]);
+ return {type:"rad",prompt:"Ring der Erhöhungen: Leg jeden Planeten in das Zeichen seiner Erhöhung!",center:"Erhöhung",inner:ZEICHEN.map(z=>z.s+VS),ring:ZEICHEN.map((z,i)=>{const e=er.find(x=>x[0]===i);return !e?{}:open.includes(i)?{open:true,key:e[1].n}:{sym:e[1].s}}),
+  pieces:open.map(i=>{const p=er.find(x=>x[0]===i)[1];return {key:p.n,sym:p.s,txt:p.n}}),why:PLANETEN.map(p=>`${p.n}: ${p.erh}`).join(" · ")}}
+const wuerdenVon=(p,zn)=>[p.dom.includes(zn)&&"Domizil",p.erh===zn&&"Erhöhung",p.exil.includes(zn)&&"Exil",p.fall===zn&&"Fall"].filter(Boolean);
+function sortWuerde(){const all=[];PLANETEN.forEach(p=>ZEICHEN.forEach(z=>{const w=wuerdenVon(p,z.n);if(w.length===1)all.push({label:`${p.s}${VS} ${p.n} in ${z.n}`,key:w[0]})}));
+ const items=["Domizil","Erhöhung","Exil","Fall"].flatMap(k=>sample(all.filter(x=>x.key===k),2));
+ return {type:"sort",prompt:"Sortier-Körbe: Welche Würde hat der Planet?",bins:["Domizil","Erhöhung","Exil","Fall"].map(k=>({label:k,key:k})),items,why:items.map(x=>`${x.label.slice(2).trim()}: ${x.key}`).join(" · ")}}
+function sortZeichen(){const k=pick(["el","q","p"]);
+ if(k==="el"){const items=ELEMENTE.flatMap(e=>sample(ZEICHEN.filter(z=>z.el===e),2)).map(z=>({label:zl(z),key:z.el}));return {type:"sort",prompt:"Sortier-Körbe: Welches Element?",bins:ELEMENTE.map(e=>({label:e,key:e})),items,why:ELEMENTE.map(e=>`${e}: ${ZEICHEN.filter(z=>z.el===e).map(z=>z.n).join(", ")}`).join(" · ")}}
+ if(k==="q"){const qs=Object.keys(QUAL),items=qs.flatMap(q=>sample(ZEICHEN.filter(z=>z.q===q),2)).map(z=>({label:zl(z),key:z.q}));return {type:"sort",prompt:"Sortier-Körbe: Welche Qualität?",bins:qs.map(q=>({label:QUAL[q].lang,key:q})),items,why:qs.map(q=>`${QUAL[q].lang}: ${ZEICHEN.filter(z=>z.q===q).map(z=>z.n).join(", ")}`).join(" · ")}}
+ const items=["m","w"].flatMap(x=>sample(ZEICHEN.filter(z=>z.p===x),3)).map(z=>({label:zl(z),key:z.p}));return {type:"sort",prompt:"Sortier-Körbe: Welche Polarität?",bins:["m","w"].map(x=>({label:POL[x],key:x})),items,why:["m","w"].map(x=>`${POL[x]}: ${ZEICHEN.filter(z=>z.p===x).map(z=>z.n).join(", ")}`).join(" · ")}}
+function oddElement(){const e=pick(ELEMENTE),s=sample(ZEICHEN.filter(z=>z.el===e),3),o=pick(ZEICHEN.filter(z=>z.el!==e));
+ return odd3("Was passt nicht?",s.map(zItem),zItem(o),`${s.map(z=>z.n).join(", ")}: alle ${ELZ[e]}. ${o.n} ist ${o.el}.`)}
+function oddQual(){const q=pick(Object.keys(QUAL)),s=sample(ZEICHEN.filter(z=>z.q===q),3),o=pick(ZEICHEN.filter(z=>z.q!==q));
+ return odd3("Was passt nicht?",s.map(zItem),zItem(o),`${s.map(z=>z.n).join(", ")}: alle ${QUAL[q].adj.replace(/e$/,"")}. ${o.n} ist ${o.q}.`)}
+const ASPD={2:"Sextil",3:"Quadrat",4:"Trigon",6:"Opposition"};
+function aspPaar(d){const z=pick(ZEICHEN),g=1+rnd(29),w=ZEICHEN[(z.i+d)%12];return `${g}° ${z.n} – ${g}° ${w.n}`}
+function aspListe(ds){let l;do{l=ds.map(aspPaar)}while(new Set(l).size<l.length);return l}
+function sortAspekt(){const ds=shuffle([2,4,pick([2,4]),3,6,pick([3,6])]),ls=aspListe(ds),items=ds.map((d,i)=>({label:ls[i],key:d===2||d===4?"z":"r",d}));
+ return {type:"sort",prompt:"Sortier-Körbe: Arbeiten die Kräfte zusammen oder reiben sie sich?",bins:[{label:"arbeiten zusammen",key:"z"},{label:"reiben sich",key:"r"}],items,why:items.map(x=>`${x.label}: ${ASPD[x.d]}`).join(" · ")+". Trigon und Sextil arbeiten zusammen, Quadrat und Opposition reiben sich."}}
+function oddAspekt(){const d=pick([2,3,4,6]),o=pick([2,3,4,6].filter(x=>x!==d)),ls=aspListe([d,d,d,o]);
+ return odd3("Was passt nicht?",ls.slice(0,3).map(label=>({label})),{label:ls[3]},`Drei Paare bilden ein ${ASPD[d]} (${d} Zeichen = ${d*30}°) – eines ein ${ASPD[o]} (${o*30}°).`)}
+
+const SPIELE={
+ s1:[()=>memo("Memory: Finde Baustein und Bild!",BAUSTEINE.map(b=>[b.k,b.bild])),
+  ()=>{const ex={Planet:["Sonne","Mars","Venus","Mond"],Sternzeichen:["Stier","Waage","Löwe","Fische"],Haus:["4. Haus","7. Haus","10. Haus","1. Haus"],Aspekt:["Trigon","Quadrat","Sextil","Opposition"]};
+   const items=BAUSTEINE.flatMap(b=>sample(ex[b.k],2).map(t=>({label:t,key:b.k})));return {type:"sort",prompt:"Sortier-Körbe: Zu welchem Baustein gehört das Wort?",bins:BAUSTEINE.map(b=>({label:b.k,key:b.k})),items,why:"Planet = Schauspieler · Sternzeichen = Kostüm · Haus = Bühne · Aspekt = Dialog."}}],
+ s2:[radZeichen,sortZeichen,oddElement,oddQual,()=>{const s=sample(ZEICHEN,4);return memo("Memory: Finde Zeichen und Stil!",s.map(z=>[zl(z),z.stil]))}],
+ s3:[radHerrscher,()=>{const s=sample(PLANETEN,4);return memo("Memory: Finde Planet und Bedeutung!",s.map(p=>[pl(p),p.bed]))},
+  ()=>{const s=sample(PLANETEN.filter(p=>p.dom.length===2),3),o=pick(PLANETEN.filter(p=>p.dom.length===1));return odd3("Was passt nicht?",s.map(pItem),pItem(o),`${s.map(p=>p.n).join(", ")} haben je zwei Domizile – ${o.n} hat nur eines (${o.dom[0]}).`)}],
+ s4:[radErhoehung,sortWuerde,()=>{const s=sample(PLANETEN,4);const o=s.pop(),zn=pick(o.dom.filter(d=>d!==o.erh));return odd3("Was passt nicht?",s.map(p=>({label:`${p.n} in ${p.erh}`,sym:p.s})),{label:`${o.n} in ${zn}`,sym:o.s},`Drei stehen in ihrer Erhöhung – ${o.n} in ${zn} steht im Domizil.`)}],
+ s5:[()=>{const s=sample([...Array(12).keys()],4);return memo("Memory: Finde Haus und Lebensbereich!",s.map(i=>[(i+1)+". Haus",HAEUSER[i]]))},
+  ()=>{const s=sample([0,1,2,3,4,5],4),o=s.pop(),w=pick([1,2,4,5].map(d=>(o+d)%12).filter(x=>x!==(o+6)%12));return odd3("Was passt nicht?",s.map(i=>({label:`${i+1}. und ${i+7}. Haus`})),{label:`${o+1}. und ${w+1}. Haus`},`Drei Paare liegen einander gegenüber und bilden eine Achse – ${o+1}. und ${w+1}. Haus nicht.`)}],
+ s6:[sortAspekt,oddAspekt,()=>{const s=sample(ASPEKTE,4);return memo("Memory: Finde Aspekt und Winkel!",s.map(a=>[a[0],a[1]]))},()=>{const s=sample(ASPEKTE,4);return memo("Memory: Finde Aspekt und Bedeutung!",s.map(a=>[a[0],a[2]]))}],
+ s7:[radHerrscher,()=>{const ps=sample(PLANETEN,4);return memo("Memory: Finde Aszendent und Chartherrscher!",ps.map(p=>["AC "+pick(p.dom),pl(p)]))}],
+ s9:[()=>memo("Memory: Finde Wort und Bedeutung!",[["astron / astra","Stern"],["Logos","sammeln, Lehre"],["Astro-logia","Lichtlehre"],["Hermes Trismegistos","Thoth · Enoch · Idris"]]),
+  ()=>{const s=sample(["Thoth","Enoch","Idris"],3);const o=pick(ENGEL)[0];return odd3("Was passt nicht?",s.map(t=>({label:t})),{label:o},`Thoth, Enoch und Idris: Namen für Hermes Trismegistos. ${o} ist ein Erzengel.`)}],
+ s10:[()=>{const s=sample(AUF,4);return memo("Memory: Finde Planet und Zeichenaufenthalt!",s.map(a=>[pl(P[a.n]),a.t]))},
+  ()=>{const s=["Saturn","Jupiter","Mars"].map(n=>pItem(P[n]));return odd3("Was passt nicht?",s,pItem(P.Mond),"Saturn, Jupiter und Mars bleiben länger als einen Monat in einem Zeichen – der Mond nur etwa 2,5 Tage.")},
+  ()=>memo("Memory: Finde Erzengel, Planet und Aufenthalt!",[["Raphael",pl(P.Merkur)],["Tzadkiel",pl(P.Jupiter)],[pl(P.Saturn),"2,5 Jahre"],[pl(P.Mond),"2,5 Tage"]])],
+ s11:[()=>{const s=sample(BEGRIFFE,4);return memo("Memory: Finde Begriff und Bedeutung!",s.map(b=>[b[0],b[1]]))},
+  ()=>{const items=[["Die Uhr zeigt 14:32.","Chronos"],["Wie viele Minuten bis Mitternacht?","Chronos"],["Der richtige, stimmige Augenblick.","Kairos"],["Die besondere Qualität eines Moments.","Kairos"]].map(x=>({label:x[0],key:x[1]}));
+   return {type:"sort",prompt:"Sortier-Körbe: Chronos oder Kairos?",bins:[{label:"Chronos · quantitativ",key:"Chronos"},{label:"Kairos · qualitativ",key:"Kairos"}],items,why:"Chronos: die quantitative Zeit · Kairos: die qualitative Zeit."}}],
+ s12:[()=>{const items=[...sample(ZEICHEN.filter(z=>z.el==="Feuer"||z.el==="Luft"),3),...sample(ZEICHEN.filter(z=>z.el==="Wasser"||z.el==="Erde"),3)].map(z=>({label:zl(z),key:ELK[z.el].k}));
+   return {type:"sort",prompt:"Sortier-Körbe: Ist das Element des Zeichens elektrisch oder magnetisch?",bins:[{label:"elektrisch",key:"elektrisch"},{label:"magnetisch",key:"magnetisch"}],items,why:"Feuer und Luft: elektrisch · Wasser und Erde: magnetisch."}},
+  ()=>{const k=pick(["z","sa","q"]);return memo({z:"Memory: Finde Element und Jahreszeit!",sa:"Memory: Finde Element und Saft!",q:"Memory: Finde Element und Qualitäten!"}[k],EL2.map(x=>[x.e,x[k]]))},
+  ()=>{const el=pick(["elektrisch","magnetisch"]),s=sample(ZEICHEN.filter(z=>ELK[z.el].k===el),3),o=pick(ZEICHEN.filter(z=>ELK[z.el].k!==el));return odd3("Was passt nicht?",s.map(zItem),zItem(o),`${s.map(z=>z.n).join(", ")}: Element ${el}. ${o.n} (${o.el}) ist ${ELK[o.el].k}.`)}],
+ s13:[()=>{const s=sample(GKURZ.filter(x=>!x.includes(" ")),3),o=pick(GDECOY);return odd3("Was passt nicht?",s.map(t=>({label:t})),{label:o},`${s.join(", ")}: hermetische Gesetze. „${o}“ ist keines.`)},
+  ()=>{const items=[...sample(GKURZ,4).map(t=>({label:t,key:"g"})),...sample(GDECOY,2).map(t=>({label:t,key:"n"}))];return {type:"sort",prompt:"Sortier-Körbe: Hermetisches Gesetz oder nicht?",bins:[{label:"Gesetz",key:"g"},{label:"kein Gesetz",key:"n"}],items,why:`Die sieben Gesetze: ${GKURZ.join(", ")}.`}}],
+ s14:[radErhoehung,()=>memo("Memory: Finde Grad und Ausdruck!",GRADQ.slice(0,4).map(g=>[g[0],g[1]]))],
+ s15:[()=>{const z=pick(ZEICHEN),ds=[...sample([1,2,3,4,5,6,7,8,9],2),...sample([11,12,13,14,15,16,17,18,19],2),...sample([21,22,23,24,25,26,27,28,29],2)];
+   return {type:"sort",prompt:`Sortier-Körbe: In welchem Dekan liegt der Grad (${z.n})?`,bins:[0,1,2].map(k=>({label:`${k+1}. Dekan · ${dekan(z.i,k).s}${VS} ${dekan(z.i,k).n}`,key:k})),items:ds.map(d=>({label:`${d}° ${z.n}`,key:Math.floor(d/10)})),why:`${z.n}: ${[0,1,2].map(k=>`${DEKNR[k]} ${dekan(z.i,k).n}`).join(" · ")}.`}},
+  ()=>{let s;do{s=sample(ZEICHEN,4)}while(new Set(s.map(z=>dekan(z.i,0).n)).size<4);return memo("Memory: Finde Zeichen und Herrscher des 1. Dekans!",s.map(z=>[zl(z),pl(dekan(z.i,0))]))}],
+ s16:[()=>{const items=[...["Sonne","Saturn","Venus"].map(n=>({label:pl(P[n]),key:"t"})),...["Jupiter","Merkur","Mond"].map(n=>({label:pl(P[n]),key:"n"}))];
+   return {type:"sort",prompt:"Sortier-Körbe: Tag- oder Nachtherrscher (Feuer, Luft, Erde)?",bins:[{label:"am Tag",key:"t"},{label:"in der Nacht",key:"n"}],items,why:"Feuer: Sonne / Jupiter · Luft: Saturn / Merkur · Erde: Venus / Mond (Tag / Nacht)."}},
+  ()=>memo("Memory: Finde Element und Tagherrscher!",ELEMENTE.map(e=>[e,pl(P[TRIP[e][0]])]))],
+ s17:[()=>{const z=pick(ZEICHEN),k=rnd(10),parts=[k,k+1,k+2];   const items=parts.flatMap(p=>{const a=Math.floor(p*2.5)+1;const c=[a,a+1].filter(d=>d>p*2.5&&d<(p+1)*2.5);return c.map(d=>({label:`${d}° ${z.n}`,key:p}))});
+   return {type:"sort",prompt:`Sortier-Körbe: In welchem Dodekatemorion liegt der Grad?`,bins:parts.map(p=>({label:`${ZEICHEN[(z.i+p)%12].s}${VS} ${ZEICHEN[(z.i+p)%12].n}`,key:p})),items,why:`Je 2,5° ein Zeichen weiter, beginnend mit ${z.n}: ${parts.map(p=>`${String(p*2.5).replace(".",",")}°–${String((p+1)*2.5).replace(".",",")}° ${ZEICHEN[(z.i+p)%12].n}`).join(" · ")}.`}}],
+ s18:[()=>{const s=sample(ZEICHEN,4);return {...memo("Memory: Finde Zeichen und Körperbereich!",s.map(z=>[zl(z),KOERPER[z.n]]),s.map(z=>`${z.n} – ${KOERPER[z.n]}`).join(" · ")+". "+HINWEIS_K),note:HINWEIS_K}},
+  ()=>{const s=sample(ZEICHEN,4);return {...memo("Memory: Finde Zeichen und Salz!",s.map(z=>[zl(z),SALZ[z.n]]),s.map(z=>`${z.n} – ${SALZ[z.n]}`).join(" · ")+". "+HINWEIS_K),note:HINWEIS_K}}],
+ s19:[()=>{const s=sample(PLANETEN,4);return memo("Memory: Finde Planet und Metall!",s.map(p=>[pl(p),METALL[p.n]]))},()=>{const s=sample(WTAG,4);return memo("Memory: Finde Wochentag und Stein!",s.map(w=>[w[0],w[1]]))},
+  ()=>{const s=sample(Object.values(METALL),3),o=pick(WTAG)[1];return odd3("Was passt nicht?",s.map(t=>({label:t})),{label:o},`${s.join(", ")}: Metalle der Planeten. ${o} ist ein Stein.`)},
+  ()=>{const items=[...sample(Object.values(METALL),3).map(t=>({label:t,key:"m"})),...sample(WTAG,3).map(w=>({label:w[1],key:"s"}))];return {type:"sort",prompt:"Sortier-Körbe: Metall oder Stein?",bins:[{label:"Metall",key:"m"},{label:"Stein",key:"s"}],items,why:`Metalle: ${Object.values(METALL).join(", ")} · Steine der Wochentage: ${WTAG.map(w=>w[1]).join(", ")}.`}}],
+ s20:[()=>{const zs=sample(ZEICHEN,3);const items=zs.flatMap(z=>sample([...Array(30).keys()].map(g=>g+1),2).map(g=>({label:String(azahl(z.i,g)),key:z.n})));
+   return {type:"sort",prompt:"Sortier-Körbe: In welchem Zeichen liegt die astrologische Zahl?",bins:zs.map(z=>({label:`${z.s}${VS} ${z.n}`,key:z.n})),items,why:zs.map(z=>`${z.n}: ${z.i*30+1}–${z.i*30+30}`).join(" · ")}}],
+ s21:[()=>memo("Memory: Finde Begriff und Bedeutung!",[["Grad davor","karmische Bedingung"],["Grad der Sonne","Fokus"],["Grad danach","Suche"],["Sabian-Symbole","360 Bilder"]])],
+ s22:[()=>{let ws,ns;do{ws=sample(NWORT,6);ns=[...new Set(ws.map(w=>nred(nsumme(w))))]}while(ns.length<2||ns.length>3);
+   return {type:"sort",prompt:"Sortier-Körbe: Welche Namenszahl hat das Wort?",bins:ns.sort((a,b)=>a-b).map(n=>({label:"Zahl "+n,key:n})),items:ws.map(w=>({label:w,key:nred(nsumme(w))})),why:ws.map(w=>`${w}: ${nweg(w)}`).join(" · ")}},
+  ()=>{let s,o;do{const n=pick([1,2,3,4,5,6,7,8,9,11]);s=NWORT.filter(w=>nred(nsumme(w))===n)}while(s.length<3);s=sample(s,3);const n=nred(nsumme(s[0]));o=pick(NWORT.filter(w=>nred(nsumme(w))!==n));
+   return odd3("Was passt nicht?",s.map(t=>({label:t})),{label:o},`${s.join(", ")}: Namenszahl ${n}. ${o}: ${nred(nsumme(o))}.`,`${s.map(w=>`${w}: ${nweg(w)}`).join(" · ")} · ${o}: ${nweg(o)}`)}]};
+SPIELE.s8=[radZeichen,radHerrscher,sortWuerde,sortAspekt,oddElement];
 /* ---------------- Start ---------------- */
-window.__w=wesen;window.PS_DEBUG={G,G2,G3,RITUAL,MINI,STATIONEN,get R(){return R},get SCN(){return SCN},enterStation,startRun};
+window.__w=wesen;window.PS_DEBUG={G,G2,G3,SPIELE,RITUAL,MINI,STATIONEN,get R(){return R},get SCN(){return SCN},enterStation,startRun};
 go("home");
 </script>
 </body>

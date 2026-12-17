@@ -1482,7 +1482,8 @@ Object.assign(G,{
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS20()})],
  s21:[
   ()=>({type:"tap",prompt:"Wie viele Sabian-Symbole gibt es?",opts:optsOf("360",["12","36","365"]),why:"Eines für jeden der 360 Grade."}),
-  ()=>({type:"tap",prompt:"Wer empfing die Sabian-Symbole?",opts:optsOf("Marc Edmund Jones und Elsie Wheeler",["Ptolemäus und Valens","Carey und Perry","Abū Maʿschar und Al-Qabisi"]),why:"Der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler."}),
+  ()=>({type:"tap",prompt:"Wer empfing die Sabian-Symbole?",opts:optsOf("Marc Edmund Jones und Elsie Wheeler",["Ptolemäus und Valens","Carey und Perry","Abū Maʿschar und Al-Qabisi"]),why:"Der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler, im Jahr 1925."}),
+  ()=>({type:"tap",prompt:"In welchem Jahr empfingen Jones und Wheeler die Sabian-Symbole?",opts:optsOf("1925",["1915","1935","1952"]),why:"1925 empfingen Marc Edmund Jones und Elsie Wheeler die 360 Sabian-Symbole."}),
   ()=>({type:"tap",prompt:"Was gab Marc Edmund Jones jedem Symbol?",opts:optsOf("ein Schlüsselwort",["einen Kristall","ein Metall","eine Farbe"]),why:"Jones gab jedem Sabian-Symbol ein Schlüsselwort."}),
   ()=>({type:"order",prompt:"Die Kristall-Sequenz – der Reihe nach!",items:[{n:"Karmische Bedingung (Grad davor)",ci:0},{n:"Fokus (Sonnengrad)",ci:1},{n:"Suche (Grad danach)",ci:2}],why:"Karmische Bedingung – Fokus – Suche (Quest).",base:9}),
   ()=>{const k=[["Karmische Bedingung","der Grad vor dem Fokus"],["Fokus","der Grad der Sonne"],["Suche (Quest)","der Grad nach dem Fokus"]];const x=pick(k);return {type:"tap",prompt:`Was ist in der Sequenz „${x[0]}“?`,opts:shuffle(k.concat([["","der Grad des Mondes"]])).map(y=>({label:y[1],ok:y===x})),why:k.map(y=>`${y[0]}: ${y[1]}`).join(" · ")}},
@@ -1528,7 +1529,7 @@ Object.assign(KARTEN,{
  s20:[{id:"s20-auf",f:"Wie bestimmt man den Sabian-Grad?",b:"Minuten immer aufrunden: 12°05′ Widder → Widder 13. Der Tierkreis beginnt bei 0°, die Symbole bei 1°."},
      {id:"s20-zahl",f:"Astrologische Zahl",b:"fortlaufend von 1 (Widder 1) bis 360 (Fische 30)<br><i>(Zeichen-Nr. − 1) × 30 + Grad</i>"},
      ...ZEICHEN.map(z=>({id:"s20-"+z.n,f:`${sy(z.s)}<br>${z.n} 1 = ?`,b:String(z.i*30+1)}))],
- s21:[{id:"s21-sab",f:"Sabian-Symbole",b:"360 symbolische Bilder – eines für jeden Grad, empfangen von Marc Edmund Jones und Elsie Wheeler. Jones gab jedem ein Schlüsselwort."},
+ s21:[{id:"s21-sab",f:"Sabian-Symbole",b:"360 symbolische Bilder – eines für jeden Grad, empfangen 1925 von Marc Edmund Jones und Elsie Wheeler. Jones gab jedem ein Schlüsselwort."},
      {id:"s21-deut",f:"Wie liest man ein Sabian-Symbol?",b:"Jeder versteht es aus der eigenen Lebenserfahrung – genutzt in der Deutung und als Orakel."},
      {id:"s21-kris",f:"Kristall-Astrologie",b:"ordnet jedem der 360 Grade einen eigenen Kristall zu (Marina Costelloe)"},
      {id:"s21-seq",f:"Kristall-Sequenz",b:"Karmische Bedingung (Grad davor) – Fokus (Sonnengrad) – Suche (Grad danach)<br><i>nach Lynda Hill</i>"},
@@ -1542,7 +1543,7 @@ Object.assign(WISSEN,{
  s19:`<h2>Steine & Metalle</h2><p>Geburtssteine gibt es in vielen Traditionen – die Listen unterscheiden sich je nach Zeit und Kultur. Eine der ältesten Überlieferungen ist das <b>Brustschild Hoschen</b> aus dem Buch Exodus: zwölf Steine für die zwölf Stämme Israels. Die moderne Monatsliste legte der amerikanische Juwelierverband <b>1912</b> fest. Listen nach Tierkreiszeichen nennen oft mehrere Steine pro Zeichen.</p>
 <h3>Steine der Wochentage</h3>${tbl(["Tag","Stein"],WTAG)}<h3>Planeten und Metalle</h3>${tbl(["Planet","Metall"],PLANETEN.map(p=>[sy(p.s)+" "+p.n,METALL[p.n]]))}<p class="muted" style="font-size:.88em">Zusatz – moderne Planeten: ${METALL_MOD.map(x=>x.join(": ")).join(" · ")}. Die Planetenmetalle nutzen Alchemie, Homöopathie und Astrologie.</p>`,
  s20:`<h2>Die 360 Grade</h2><p>Der Tierkreis beginnt bei 0°, die Sabian-Symbole bei 1°. Darum rundet man die Minuten <b>immer auf</b> – egal wie viele: <i>12°05′ Widder → Widder 13</i>.</p><p>Die <b>astrologische Zahl</b> zählt alle Grade fortlaufend: Widder 1 = 1, Stier 1 = 31 … Fische 30 = 360.</p><blockquote>(Zeichen-Nr. − 1) × 30 + Grad</blockquote>${tbl(["Zeichen","1. Grad","30. Grad"],ZEICHEN.map(z=>[sy(z.s)+" "+z.n,z.i*30+1,z.i*30+30]))}`,
- s21:`<h2>Sabian-Symbole & Kristall-Sequenz</h2><p>Die <b>Sabian-Symbole</b> sind 360 symbolische Bilder – eines für jeden Grad. Empfangen haben sie der Astrologe <b>Marc Edmund Jones</b> und die Hellseherin <b>Elsie Wheeler</b>. Jones gab jedem Symbol ein Schlüsselwort. Jeder liest sein Symbol aus der eigenen Lebenserfahrung; genutzt werden sie in der Deutung und als Orakel.</p>
+ s21:`<h2>Sabian-Symbole & Kristall-Sequenz</h2><p>Die <b>Sabian-Symbole</b> sind 360 symbolische Bilder – eines für jeden Grad. Empfangen haben sie der Astrologe <b>Marc Edmund Jones</b> und die Hellseherin <b>Elsie Wheeler</b>, im Jahr <b>1925</b>. Jones gab jedem Symbol ein Schlüsselwort. Jeder liest sein Symbol aus der eigenen Lebenserfahrung; genutzt werden sie in der Deutung und als Orakel.</p>
 <p>Die <b>Kristall-Astrologie</b> (Marina Costelloe) ordnet jedem der 360 Grade einen Kristall zu. Der Grad der Sonne ist der <b>Fokus</b>. Dazu gehören der Grad davor (<b>karmische Bedingung</b>) und der Grad danach (<b>Suche</b>) – eine Sequenz, die Lynda Hill für die Sabian-Symbole entwickelt hat.</p>${tbl(["Beispiel","Grad","Zahl"],KBSP.map(b=>[b[0],`${b[1]} ${b[2]}`,azahl(ZEICHEN.findIndex(z=>z.n===b[1]),b[2])]))}<p class="muted" style="font-size:.88em">Die Symbol-Texte und die vollständige Kristall-Liste stehen im Buch; hier nur Beispiele. Laut Buch muss man den Stein nicht besitzen – ein Bild oder ein Stein in der Natur reicht.</p>`,
  s22:`<h2>Zahl & Name</h2><p>Die <b>Namenszahl</b> entsteht aus den Buchstaben eines Namens. Jeder Buchstabe hat einen Wert von 1 bis 9:</p>${tbl(["Wert","Buchstaben"],[1,2,3,4,5,6,7,8,9].map(n=>[n,[...NUMT].filter(c=>nwert(c)===n).join(" ")]))}<p>Alle Werte addieren, dann die Quersumme bilden, bis 1–9 erreicht ist. Die <b>11</b> bleibt stehen.</p><blockquote>AMETHYST: 1+4+5+2+8+7+1+2 = 30 → 3</blockquote><p>Die Namenszahl hängt von Schreibweise und Sprache ab. Die <b>astrologische Zahl</b> dagegen kommt aus dem Grad (Amethyst: Schütze 30 = 270).</p>`});
 
@@ -1587,7 +1588,7 @@ STATIONEN.push(
   intro:[{say:"Willkommen in meinem Licht. Ich bin der Mond."},{say:"Jeder Grad hat ein eigenes Bild. Lass uns hineinschauen."}],
   lesson:[
    {say:"Die Sabian-Symbole sind 360 symbolische Bilder – eines für jeden Grad."},
-   {say:"Empfangen haben sie der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler. Jones gab jedem Symbol ein Schlüsselwort."},
+   {say:"Empfangen haben sie der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler – im Jahr 1925. Jones gab jedem Symbol ein Schlüsselwort."},
    {ask:{q:"Wie viele Sabian-Symbole gibt es?",opts:[["360",1],["12",0],["36",0],["365",0]],why:"Eines für jeden der 360 Grade."}},
    {say:"Jeder liest sein Symbol aus der eigenen Lebenserfahrung. Genutzt werden sie in der Deutung und als Orakel."},
    {say:"Die Kristall-Astrologie von Marina Costelloe ordnet jedem der 360 Grade einen Kristall zu.",panel:"kbsp"},

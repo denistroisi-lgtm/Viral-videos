@@ -374,6 +374,8 @@ const ZEICHEN=[
  {n:"Fische",s:"♓",el:"Wasser",q:"veränderlich",p:"w",stil:"einfühlsam, verträumt"}];
 const Z=Object.fromEntries(ZEICHEN.map((z,i)=>[z.n,Object.assign(z,{i})]));
 const ELEMENTE=["Feuer","Erde","Luft","Wasser"];
+const vT=n=>n===1?"1 voller Teil":n+" volle Teile";
+const EZ=e=>(e==="Erde"?"Erd":e)+"zeichen";
 const QUAL={kardinal:{lang:"Kardinal (Anfang)",adj:"kardinale",pl:"kardinalen"},fix:{lang:"Fix (Halten)",adj:"fixe",pl:"fixen"},"veränderlich":{lang:"Veränderlich (Übergang)",adj:"veränderliche",pl:"veränderlichen"}};
 const POL={m:"männlich/aktiv",w:"weiblich/empfangend"};
 const PLANETEN=[ // Chaldäische Reihe: langsamster -> schnellster
@@ -574,7 +576,7 @@ function stmtS1(){const b=pick(BAUSTEINE),attr=pick(["frage","bild","detail"]),t
 const FIX2=[["Jedes Zeichen umfasst 30°.",true,"12 Zeichen zu je 30°."],["Es gibt 10 Tierkreiszeichen.",false,"Es sind 12 Zeichen zu je 30°."],["Der tropische Tierkreis beginnt am Frühlingspunkt (0° Widder).",true,"Tropisch: Beginn am Frühlingspunkt."],["Die tropischen Zeichen stimmen genau mit den sichtbaren Sternbildern überein.",false,"Weil die Einteilung am Frühlingspunkt beginnt, stimmen sie nicht mehr genau überein."],["Die Ekliptik ist die scheinbare Sonnenbahn.",true,"Ekliptik = scheinbare Sonnenbahn."],["Erde und Wasser gelten als männlich/aktiv.",false,"Erde und Wasser: weiblich/empfangend. Feuer und Luft: männlich/aktiv."],["Feuer und Luft gelten als männlich/aktiv.",true,"Feuer und Luft: männlich/aktiv."]];
 function stmtS2(){if(Math.random()<.3){const f=pick(FIX2);return {text:f[0],truth:f[1],why:f[2]}}
  const z=pick(ZEICHEN),kind=pick(["el","q","p","stil"]),truth=Math.random()<.5;
- if(kind==="el"){const e=truth?z.el:pick(ELEMENTE.filter(x=>x!==z.el));return {text:`${zl(z)} ist ein ${e}zeichen.`,truth,why:`${z.n} gehört zum Element ${z.el}.`}}
+ if(kind==="el"){const e=truth?z.el:pick(ELEMENTE.filter(x=>x!==z.el));return {text:`${zl(z)} ist ein ${EZ(e)}.`,truth,why:`${z.n} gehört zum Element ${z.el}.`}}
  if(kind==="q"){const q=truth?z.q:pick(Object.keys(QUAL).filter(x=>x!==z.q));return {text:`${zl(z)} ist ${q}.`,truth,why:`${z.n}: ${QUAL[z.q].lang}.`}}
  if(kind==="p"){const p=truth?z.p:(z.p==="m"?"w":"m");return {text:`${zl(z)} gilt als ${POL[p]}.`,truth,why:`${z.n} (${z.el}) gilt als ${POL[z.p]}.`}}
  const o=truth?z:pick(ZEICHEN.filter(x=>x!==z));return {text:`Stil von ${z.n}: ${o.stil}`,truth,why:`${z.n}: ${z.stil}.`}}
@@ -596,19 +598,19 @@ const G={
   ()=>{const b=pick(BAUSTEINE),others=BAUSTEINE.filter(x=>x!==b).flatMap(x=>[x.frage,x.detail,x.bild]);return {type:"catch",prompt:`Fang alles, was zum ${b.k} gehört!`,targets:[b.frage,b.detail,b.bild],others:sample(others,4),why:`${b.k}: ${b.frage} · ${b.detail} · ${b.bild}.`}},
   ()=>{const [a,b]=sample(BAUSTEINE,2);const cards=sample([[a,"frage"],[a,"bild"],[a,"detail"],[b,"frage"],[b,"bild"],[b,"detail"]],2).map(([x,k])=>({label:x[k],dir:x===a?"left":"right"}));return {type:"swipe",prompt:`${a.k} oder ${b.k}? Wisch die Karte!`,dirs:{left:a.k,right:b.k},cards,why:`${a.k}: ${a.frage}, ${a.bild}. ${b.k}: ${b.frage}, ${b.bild}.`}}],
  s2:[
-  ()=>{const e=pick(ELEMENTE),z=pick(ZEICHEN.filter(x=>x.el===e)),o=sample(ZEICHEN.filter(x=>x.el!==e),3);return {type:"tap",prompt:`Tippe das ${e}zeichen!`,opts:shuffle([z,...o]).map(x=>({label:x.n,sym:x.s,ok:x===z})),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}},
+  ()=>{const e=pick(ELEMENTE),z=pick(ZEICHEN.filter(x=>x.el===e)),o=sample(ZEICHEN.filter(x=>x.el!==e),3);return {type:"tap",prompt:`Tippe das ${EZ(e)}!`,opts:shuffle([z,...o]).map(x=>({label:x.n,sym:x.s,ok:x===z})),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}},
   ()=>{const q=pick(Object.keys(QUAL)),z=pick(ZEICHEN.filter(x=>x.q===q)),o=sample(ZEICHEN.filter(x=>x.q!==q),3);return {type:"tap",prompt:`Tippe das ${QUAL[q].adj} Zeichen!`,opts:shuffle([z,...o]).map(x=>({label:x.n,sym:x.s,ok:x===z})),why:`${QUAL[q].lang}: ${ZEICHEN.filter(x=>x.q===q).map(x=>x.n).join(", ")}.`}},
   ()=>{const z=pick(ZEICHEN),o=sample(ZEICHEN.filter(x=>x!==z),3);return {type:"tap",prompt:`Welches Zeichen ist „${z.stil}“?`,opts:shuffle([z,...o]).map(x=>({label:x.n,sym:x.s,ok:x===z})),why:`${z.n}: ${z.stil}.`}},
   ()=>pick([
     {type:"tap",prompt:"Wie viele Grad umfasst ein Zeichen?",opts:shuffle([{label:"30°",ok:true},{label:"12°",ok:false},{label:"45°",ok:false},{label:"60°",ok:false}]),why:"12 Zeichen zu je 30°."},
     {type:"tap",prompt:"Wo beginnt der tropische Tierkreis?",opts:shuffle([{label:"Frühlingspunkt (0° Widder)",ok:true},{label:"0° Löwe",ok:false},{label:"0° Steinbock",ok:false},{label:"0° Fische",ok:false}]),why:"Tropisch: Beginn am Frühlingspunkt (0° Widder)."},
     {type:"tap",prompt:"Was ist die Ekliptik?",opts:shuffle([{label:"die scheinbare Sonnenbahn",ok:true},{label:"ein Lebensbereich",ok:false},{label:"der Winkel zwischen Planeten",ok:false},{label:"ein Sternbild",ok:false}]),why:"Ekliptik = scheinbare Sonnenbahn."}]),
-  ()=>{const e=pick(ELEMENTE);return {type:"catch",prompt:`Fang alle ${e}zeichen!`,targets:ZEICHEN.filter(x=>x.el===e).map(zl),others:sample(ZEICHEN.filter(x=>x.el!==e),4).map(zl),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}},
+  ()=>{const e=pick(ELEMENTE);return {type:"catch",prompt:`Fang alle ${EZ(e)}!`,targets:ZEICHEN.filter(x=>x.el===e).map(zl),others:sample(ZEICHEN.filter(x=>x.el!==e),4).map(zl),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}},
   ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Männlich/aktiv oder weiblich/empfangend? Wisch!",dirs:{left:"männlich/aktiv",right:"weiblich/empfangend"},cards:zs.map(z=>({label:z.n,sym:z.s,dir:z.p==="m"?"left":"right"})),why:"Feuer & Luft: männlich/aktiv · Erde & Wasser: weiblich/empfangend."}},
   ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Welche Qualität? Wisch!",dirs:{left:"kardinal",up:"fix",right:"veränderlich"},cards:zs.map(z=>({label:z.n,sym:z.s,dir:{kardinal:"left",fix:"up","veränderlich":"right"}[z.q]})),why:zs.map(z=>`${z.n}: ${z.q}`).join(" · ")}},
   ()=>{const z=pick(ZEICHEN);return {type:"wheel",prompt:`Dreh das ${QUAL[z.q].adj} ${z.el}zeichen nach oben!`,targets:[z.n],why:`Das ${QUAL[z.q].adj} ${z.el}zeichen ist ${z.n}.`}},
   ()=>({type:"wheel",prompt:"Dreh den Frühlingspunkt (0° Widder) nach oben!",targets:["Widder"],why:"Der Frühlingspunkt ist 0° Widder."}),
-  ()=>{if(Math.random()<.5){const e=pick(ELEMENTE);return {type:"star",prompt:`Verbinde alle ${e}zeichen!`,targets:ZEICHEN.filter(x=>x.el===e).map(x=>x.n),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}}
+  ()=>{if(Math.random()<.5){const e=pick(ELEMENTE);return {type:"star",prompt:`Verbinde alle ${EZ(e)}!`,targets:ZEICHEN.filter(x=>x.el===e).map(x=>x.n),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}}
         const q=pick(Object.keys(QUAL));return {type:"star",prompt:`Verbinde alle ${QUAL[q].pl} Zeichen!`,targets:ZEICHEN.filter(x=>x.q===q).map(x=>x.n),why:`${QUAL[q].lang}: ${ZEICHEN.filter(x=>x.q===q).map(x=>x.n).join(", ")}.`}},
   ()=>{const zs=ELEMENTE.map(e=>pick(ZEICHEN.filter(x=>x.el===e)));const s=sample(zs,3);return {type:"pairs",prompt:"Verbinde Zeichen und Element!",pairs:s.map(z=>[zl(z),z.el]),why:s.map(z=>`${z.n} – ${z.el}`).join(" · ")}},
   ()=>{const s=sample(ZEICHEN,3);return {type:"pairs",prompt:"Verbinde Zeichen und Stil!",pairs:s.map(z=>[zl(z),z.stil]),why:s.map(z=>`${z.n} – ${z.stil}`).join(" · ")}},
@@ -697,11 +699,11 @@ const AINFO=Object.fromEntries(ASPEKTE.map(a=>[a[0],{w:a[1],b:a[2]}]));
 function calcAsp(){const k=pick([2,3,4,6]),a=pick(ZEICHEN),b=ZEICHEN[(a.i+k)%12],d=1+rnd(29),name=ASP_N[k];return {k,name,q:`${d}° ${a.n} bis ${d}° ${b.n}`,why:`${k} Zeichen × 30° = ${k*30}° = ${name}.`}}
 const LESEN=["Big Three: Sonne, Mond, Aszendent","Chartherrscher","Jeden Planeten einzeln lesen","Aspekte: die engsten zuerst","Würden","Gesamtbild"].map((n,ci)=>({n,ci}));
 const QUIZ8=[
- {q:"Mond in Krebs im 4. Haus. Welche Lesart passt?",a:"Gefühle und Bedürfnisse zeigen sich fürsorglich und schützend, vor allem im Zuhause und in der Familie.",f:["Tatkraft impulsiv im Beruf","Denken strukturiert in Partnerschaften","Wille vielseitig in Freundeskreisen"]},
- {q:"Mars in Steinbock im 10. Haus. Welche Lesart passt?",a:"Tatkraft zeigt sich diszipliniert und zielstrebig, vor allem in Beruf und Öffentlichkeit.",f:["Liebe beständig im Bereich Besitz","Gefühle verträumt im Rückzug","Tatkraft spontan im Zuhause"]},
+ {q:"Mond in Krebs im 4. Haus. Welche Lesart passt?",a:"Gefühle und Bedürfnisse zeigen sich fürsorglich und schützend, vor allem im Zuhause und in der Familie.",f:["Tatkraft impulsiv im Beruf","Denken strukturiert in Partnerschaften","Wille vielseitig in Freundeskreisen"],why:"Mond = Gefühl, Bedürfnis · Krebs = fürsorglich, schützend · 4. Haus = Herkunft, Zuhause, Familie."},
+ {q:"Mars in Steinbock im 10. Haus. Welche Lesart passt?",a:"Tatkraft zeigt sich diszipliniert und zielstrebig, vor allem in Beruf und Öffentlichkeit.",f:["Liebe beständig im Bereich Besitz","Gefühle verträumt im Rückzug","Tatkraft spontan im Zuhause"],why:"Mars = Tatkraft, Antrieb, Durchsetzung · Steinbock = diszipliniert, zielstrebig · 10. Haus = Beruf, Öffentlichkeit."},
  {q:"Venus in Skorpion. Welche Würde?",a:"Exil",f:["Domizil","Erhöhung","Fall"],why:"Exil – gegenüber dem Domizil Stier."},
  {q:"Sonne 10° Widder, Mond 10° Löwe. Welcher Aspekt?",a:"Trigon (120°)",f:["Quadrat","Opposition","Sextil"],why:"4 Zeichen × 30° = 120° = Trigon."},
- {q:"Was lässt sich ohne Geburtszeit nicht bestimmen?",a:"Häuser und Aszendent",f:["Sonnenzeichen","Zeichen von Venus, Mars, Jupiter, Saturn","Aspekte der langsamen Planeten"]},
+ {q:"Was lässt sich ohne Geburtszeit nicht bestimmen?",a:"Häuser und Aszendent",f:["Sonnenzeichen","Zeichen von Venus, Mars, Jupiter, Saturn","Aspekte der langsamen Planeten"],why:"Häuser und Aszendent werden aus Geburtszeit und Geburtsort berechnet, weil sich die Erde dreht."},
  {q:"AC in Jungfrau. Wer ist der Chartherrscher?",a:"Merkur",f:["Venus","Saturn","Mond"],why:"Chartherrscher = Herrscher des Aszendenten-Zeichens: Jungfrau → Merkur."}];
 const FREI8=[
  {q:"Sonne in Löwe im 5. Haus",a:"Der Wesenskern zeigt sich strahlend und selbstbewusst, vor allem in Kreativität, Spiel und bei Kindern. Die Sonne steht hier im Domizil."},
@@ -710,7 +712,7 @@ const FREI8=[
 const quizGame=x=>({type:"tap",prompt:x.q,opts:shuffle([{label:x.a,ok:true},...x.f.map(l=>({label:l,ok:false}))]),why:x.why||("Richtig: "+x.a)});
 const zOpts=(c,ex=[])=>shuffle([c,...sample(ZEICHEN.filter(x=>x!==c&&!ex.includes(x.n)),3)]).map(x=>({label:x.n,sym:x.s,ok:x===c}));
 const pOpts=(c,ex=[])=>shuffle([c,...sample(PLANETEN.filter(x=>x!==c&&!ex.includes(x.n)),3)]).map(x=>({label:x.n,sym:x.s,ok:x===c}));
-const hOpts=i=>shuffle([i,...sample([...Array(12).keys()].filter(k=>k!==i),3)]).map(k=>({label:(k+1)+". Haus",ok:k===i}));
+const hOpts=(i,ex=-1)=>shuffle([i,...sample([...Array(12).keys()].filter(k=>k!==i&&k!==ex),3)]).map(k=>({label:(k+1)+". Haus",ok:k===i}));
 function lesartGame(){const p=pick(PLANETEN),z=pick(ZEICHEN),i=rnd(12),ok=lesart(p,z,i);
  const w=[lesart(pick(PLANETEN.filter(x=>x!==p)),z,i),lesart(p,pick(ZEICHEN.filter(x=>x!==z)),i),lesart(p,z,(i+1+rnd(11))%12)];
  return {type:"tap",prompt:`${p.n} in ${z.n} im ${i+1}. Haus – welche Lesart passt?`,opts:shuffle([{label:ok,ok:true},...w.map(l=>({label:l,ok:false}))]),why:`${p.n} = ${p.bed} · ${z.n} = ${z.stil} · ${i+1}. Haus = ${HAEUSER[i]}.`}}
@@ -767,9 +769,9 @@ Object.assign(G,{
   lesartGame,lesartGame,
   ()=>{const z=pick(ZEICHEN),p=herrscher(z.n);return {type:"tap",prompt:`AC in ${z.n} – wer ist der Chartherrscher?`,opts:pOpts(p),why:`Chartherrscher = Herrscher des Aszendenten-Zeichens: ${z.n} → ${p.n}.`}},
   ()=>({type:"order",prompt:"Bring die Schritte beim Lesen in die richtige Reihenfolge!",items:LESEN.slice(),why:LESEN.map(x=>x.n).join(" → "),base:18}),
-  ()=>({type:"tap",prompt:"Was brauchst du für ein Horoskop?",opts:shuffle([{label:"Geburtsdatum, genaue Geburtszeit, Geburtsort",ok:true},{label:"nur das Geburtsdatum",ok:false},{label:"Geburtsdatum und Sonnenzeichen",ok:false},{label:"Geburtsort und Aszendent",ok:false}]),why:"Benötigt: Geburtsdatum, genaue Geburtszeit, Geburtsort."}),
+  ()=>({type:"tap",prompt:"Was brauchst du für ein Horoskop?",opts:shuffle([{label:"Geburtsdatum, genaue Geburtszeit, Geburtsort",ok:true},{label:"Geburtsdatum, Geburtsort und Sonnenzeichen",ok:false},{label:"Geburtsdatum, Sonnenzeichen und Mondzeichen",ok:false},{label:"Geburtsort, Aszendent und Chartherrscher",ok:false}]),why:"Benötigt: Geburtsdatum, genaue Geburtszeit, Geburtsort."}),
   ()=>({type:"tap",prompt:"Was sind die Big Three?",opts:shuffle([{label:"Sonne, Mond, Aszendent",ok:true},{label:"Sonne, Merkur, Venus",ok:false},{label:"Mond, Mars, MC",ok:false},{label:"Saturn, Jupiter, DC",ok:false}]),why:"Big Three: Sonne, Mond, Aszendent."}),
-  ()=>({type:"tap",prompt:"Welche Aspekte liest du zuerst?",opts:shuffle([{label:"die engsten (kleinster Orbis)",ok:true},{label:"die weitesten",ok:false},{label:"nur die Quadrate",ok:false},{label:"nur die Trigone",ok:false}]),why:"Die engsten zuerst – kleinster Orbis."}),
+  ()=>({type:"tap",prompt:"Welche Aspekte liest du zuerst?",opts:shuffle([{label:"die engsten (kleinster Orbis)",ok:true},{label:"die weitesten (größter Orbis)",ok:false},{label:"zuerst alle Quadrate (Spannung)",ok:false},{label:"zuerst alle Trigone (Fluss)",ok:false}]),why:"Die engsten zuerst – kleinster Orbis."}),
   ()=>{const ps=sample(PLANETEN,3);return {type:"pairs",prompt:"Verbinde Aszendent und Chartherrscher!",pairs:ps.map(p=>["AC "+pick(p.dom),pl(p)]),why:ps.map(p=>`${p.dom.join("/")} → ${p.n}`).join(" · ")}},
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS7()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS7()})],
@@ -962,12 +964,15 @@ const AUF=[{n:"Saturn",t:"2,5 Jahre"},{n:"Jupiter",t:"1 Jahr"},{n:"Mars",t:"1,5 
 const AUFN=Object.fromEntries(AUF.map(a=>[a.n,a]));
 const AUF_MOD=[["♅","Uranus","7 Jahre"],["♆","Neptun","14 Jahre"],["♇","Pluto","12–31 Jahre"]];
 const aufTxt=a=>(a.u?"üblich ":"")+"ca. "+a.t;
+const AUF_OV=["Mars","Sonne","Venus","Merkur"];
+const aufOk=(a,x)=>x!==a&&!(AUF_OV.includes(a.n)&&AUF_OV.includes(x.n));
+const aufPO=a=>shuffle([a,...sample(AUF.filter(x=>aufOk(a,x)),3)]).map(x=>({label:x.n,sym:P[x.n].s,ok:x===a}));
 const ENGEL=[["Raphael","Merkur"],["Tzadkiel","Jupiter"]];
 const HUETER=["Ägypter","Babylonier","Chinesen","Inder","Griechen","Hellenisten","Araber","Byzantiner","die Renaissance"];
 const GKURZ=["Resonanz","Ursache und Wirkung","Geistigkeit","Rhythmus","Bewegung","Geschlechter","Polarität"];
 const GESETZE=GKURZ.map(g=>(g==="Rhythmus"?"Gesetz des ":"Gesetz der ")+g);
-const GDECOY=["Ekliptik","Wanderer","Sektoren","Sphären","Äquators","Heptagramme"];
-const gDecoy=d=>(d==="Äquators"?"Gesetz des ":"Gesetz der ")+d;
+const GDECOY=["Ekliptik","Wanderer","Sektoren","Sphären","Lichtportale","Heptagramme"];
+const gDecoy=d=>"Gesetz der "+d;
 const EL2=[{e:"Feuer",k:"elektrisch",q:"heiß und trocken",z:"Sommer",sa:"gelbe Galle"},{e:"Luft",k:"elektrisch",q:"heiß und feucht",z:"Frühling",sa:"Blut"},{e:"Wasser",k:"magnetisch",q:"kalt und feucht",z:"Winter",sa:"Schleim (Phlegma)"},{e:"Erde",k:"magnetisch",q:"kalt und trocken",z:"Herbst",sa:"schwarze Galle"}];
 const ELK=Object.fromEntries(EL2.map(x=>[x.e,x]));
 const BEGRIFFE=[["Chronos","die quantitative Zeit"],["Kairos","die qualitative Zeit"],["Ekliptik","die scheinbare Sonnenbahn"],["Äquator","der Kreis senkrecht zur Rotationsachse eines Planeten"],["Äquinoktium","die Tag-und-Nacht-Gleiche"],["Solstitium","die Sonnenwende"]];
@@ -981,7 +986,7 @@ const fixStmt=(arr,rate,fn)=>()=>{if(Math.random()<rate||!fn){const f=pick(arr);
 const FIX9=[["Astron und astra bedeuten Stern.",true],["Logos bedeutet Stern.",false,"Logos: sammeln, Lehre. Astron/astra: Stern."],["Die Planeten sind auch als die „Wanderer“ bekannt.",true],["Die Fixsterne sind die „Wanderer“.",false,"Die „Wanderer“ sind die Planeten."],["Die Chaldäische Reihe heißt auch Heptagramm-Reihenfolge.",true],["Die Chaldäische Reihe umfasst zwölf Regenten.",false,"Sie umfasst die sieben Regenten: Saturn – Jupiter – Mars – Sonne – Venus – Merkur – Mond."],["Die Überlieferung kennt Hermes Trismegistos auch als Thoth, Enoch oder Idris.",true],["Astro-logia (Logos) heißt auch die Lichtlehre.",true],["Die Chaldäische Reihe beginnt mit dem Mond.",false,"Sie beginnt mit Saturn und endet mit dem Mond."]];
 const stmtS9=fixStmt(FIX9,1);
 const FIX10=[["Die Assyrer und Sumerer nannten die Planeten auch „Lichtportale“.",true],["Raphael wird Merkur zugeordnet.",true],["Tzadkiel wird Merkur zugeordnet.",false,"Tzadkiel: Jupiter · Raphael: Merkur."],["Raphael wird Jupiter zugeordnet.",false,"Raphael: Merkur · Tzadkiel: Jupiter."]];
-const stmtS10=fixStmt(FIX10,.35,()=>{const a=pick(AUF),truth=Math.random()<.5,o=truth?a:pick(AUF.filter(x=>x!==a));return {text:`${a.n} bleibt ${aufTxt(o)} in einem Zeichen.`,truth,why:`${a.n}: ${aufTxt(a)}.`}});
+const stmtS10=fixStmt(FIX10,.35,()=>{const a=pick(AUF),truth=Math.random()<.5,o=truth?a:pick(AUF.filter(x=>aufOk(a,x)));return {text:`${a.n} bleibt ${aufTxt(o)} in einem Zeichen.`,truth,why:`${a.n}: ${aufTxt(a)}.`}});
 const FIX11=[["Kairos ist die quantitative Zeit.",false,"Kairos: qualitative Zeit · Chronos: quantitative Zeit."],["Chronos ist die quantitative Zeit.",true],["Der Äquator ist die Rotationsachse eines Planeten.",false,"Der Äquator ist der Kreis senkrecht zur Rotationsachse."],["Solstitium heißt Sonnenwende – sol bedeutet Sonne.",true],["Chronos und Kairos sind griechische Wörter.",true]];
 const stmtS11=fixStmt(FIX11,.35,()=>{const b=pick(BEGRIFFE),truth=Math.random()<.5,o=truth?b:pick(BEGRIFFE.filter(x=>x!==b));return {text:`${b[0]}: ${o[1]}`,truth,why:`${b[0]}: ${b[1]}.`}});
 const FIX12=[["Elektrisch und magnetisch meinen nicht das menschliche Geschlecht.",true],["Wer viele Wasser- und Erdzeichen hat, ist weiblicher.",false,"Nein – magnetisch hat nichts mit dem menschlichen Geschlecht zu tun."],["Feuer und Luft sind magnetisch.",false,"Feuer und Luft: elektrisch · Wasser und Erde: magnetisch."],["In der Mitte der Elemente steht der Äther: Er ist Geist.",true]];
@@ -992,20 +997,20 @@ const ORD10=["Saturn","Jupiter","Mars","Sonne","Mond"];
 Object.assign(G,{
  s9:[
   ()=>({type:"tap",prompt:"Was bedeuten astron und astra?",opts:optsOf("Stern",["Licht","Lehre","Zeit"]),why:"Astron/astra (griechisch/lateinisch) = Stern."}),
-  ()=>({type:"tap",prompt:"Was bedeutet Logos?",opts:optsOf("sammeln, Lehre",["Stern","Zeit","Geist"]),why:"Logos: sammeln, Lehre."}),
+  ()=>({type:"tap",prompt:"Was bedeutet Logos?",opts:optsOf("sammeln, Lehre",["Stern, Himmel","Zeit, Dauer","Licht, Glanz"]),why:"Logos: sammeln, Lehre."}),
   ()=>({type:"tap",prompt:"Wie heißt Astro-logia (Logos) auch?",opts:optsOf("die Lichtlehre",["die Zeitlehre","die Zahlenlehre","die Elementlehre"]),why:"Astro-logia (Logos) – die Lichtlehre."}),
   ()=>({type:"tap",prompt:"Unter welchen Namen kennt die Überlieferung Hermes Trismegistos auch?",opts:optsOf("Thoth, Enoch, Idris",["Raphael, Tzadkiel","Chronos, Kairos","Saturn, Jupiter, Mars"]),why:"Hermes Trismegistos – Thoth / Enoch / Idris."}),
   ()=>({type:"tap",prompt:"Wen nennt man auch die „Wanderer“?",opts:optsOf("die Planeten",["die Fixsterne","die Tierkreiszeichen","die Häuser"]),why:"Die „Wanderer“ sind die Planeten."}),
   ()=>({type:"tap",prompt:"Wie heißt die Chaldäische Reihe auch?",opts:optsOf("Heptagramm-Reihenfolge",["Pentagramm-Reihenfolge","Tierkreis-Reihenfolge","Häuser-Reihenfolge"]),why:"Chaldäische Reihe = Heptagramm-Reihenfolge."}),
   ()=>({type:"tap",prompt:"Wie viele Regenten umfasst die Chaldäische Reihe?",opts:optsOf("7",["5","9","12"]),why:"Die sieben Regenten unseres Sonnensystems."}),
-  ()=>({type:"tap",prompt:"Wo finden sich der Überlieferung nach schon Stundenherrscher?",opts:optsOf("im ägyptischen Totenbuch und im Ischtar-Mythos",["erst in der Neuzeit","erst im 20. Jahrhundert","nur in der Renaissance"]),why:"Überlieferung: frühe Antike, ägyptisches Totenbuch, mesopotamischer Ischtar-Mythos."}),
+  ()=>({type:"tap",prompt:"Wo finden sich der Überlieferung nach schon Stundenherrscher?",opts:optsOf("im ägyptischen Totenbuch und im Ischtar-Mythos",["erst in mittelalterlichen Kalendern und Almanachen","erst in Druckwerken der Renaissance","erst in der Astrologie des 20. Jahrhunderts"]),why:"Überlieferung: frühe Antike, ägyptisches Totenbuch, mesopotamischer Ischtar-Mythos."}),
   ()=>({type:"order",prompt:"Die sieben Regenten in Heptagramm-Reihenfolge!",items:PLANETEN.slice(),why:PLANETEN.map(x=>x.n).join(" – "),base:15}),
   ()=>({type:"pairs",prompt:"Verbinde Wort und Bedeutung!",pairs:[["astron / astra","Stern"],["Logos","sammeln, Lehre"],["Astro-logia","Lichtlehre"]],why:"astron/astra = Stern · Logos = sammeln, Lehre · Astro-logia = Lichtlehre"}),
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS9()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS9()})],
  s10:[
-  ()=>{const a=pick(AUF);return {type:"tap",prompt:`Wie lange bleibt ${a.n} etwa in einem Zeichen?`,opts:shuffle([a,...sample(AUF.filter(x=>x!==a),3)]).map(x=>({label:x.t,ok:x===a})),why:`${a.n}: ${aufTxt(a)}.`}},
-  ()=>{const a=pick(AUF);return {type:"tap",prompt:`Wer bleibt ${aufTxt(a)} in einem Zeichen?`,opts:pOpts(P[a.n]),why:`${a.n}: ${aufTxt(a)}.`}},
+  ()=>{const a=pick(AUF);return {type:"tap",prompt:`Wie lange bleibt ${a.n} etwa in einem Zeichen?`,opts:shuffle([a,...sample(AUF.filter(x=>aufOk(a,x)),3)]).map(x=>({label:x.t,ok:x===a})),why:`${a.n}: ${aufTxt(a)}.`}},
+  ()=>{const a=pick(AUF);return {type:"tap",prompt:`Wer bleibt ${aufTxt(a)} in einem Zeichen?`,opts:aufPO(a),why:`${a.n}: ${aufTxt(a)}.`}},
   ()=>{const it=sample(ORD10,4).map(n=>AUFN[n]);return {type:"order",prompt:"Wer bleibt am längsten in einem Zeichen? Tippe von lang nach kurz!",items:it,why:it.slice().sort((a,b)=>a.ci-b.ci).map(a=>`${a.n} (${a.t})`).join(" – "),base:10}},
   ()=>{const s=sample(AUF,3);return {type:"pairs",prompt:"Verbinde Planet und Zeichenaufenthalt!",pairs:s.map(a=>[pl(P[a.n]),a.t]),why:s.map(a=>`${a.n} – ${a.t}`).join(" · ")}},
   ()=>{const e=pick(ENGEL);return {type:"tap",prompt:`Welchem Planeten wird der Erzengel ${e[0]} zugeordnet?`,opts:pOpts(P[e[1]]),why:"Raphael – Merkur · Tzadkiel – Jupiter."}},
@@ -1033,15 +1038,15 @@ Object.assign(G,{
   ()=>{const k=pick(["elektrisch","magnetisch"]),o=k==="elektrisch"?"magnetisch":"elektrisch";return {type:"catch",prompt:`Fang die ${k}en Zeichen!`,targets:sample(elZ(k),3).map(zl),others:sample(elZ(o),3).map(zl),why:`${k}: ${elZ(k).map(z=>z.n).join(", ")}.`}},
   ()=>{const k=pick(["elektrisch","magnetisch"]);return {type:"wheel",prompt:`Dreh ein ${k}es Zeichen nach oben!`,targets:elZ(k).map(z=>z.n),why:k==="elektrisch"?"Elektrisch: Feuer und Luft.":"Magnetisch: Wasser und Erde."}},
   ()=>{const k=pick(["q","z","sa"]),s=sample(EL2,3);return {type:"pairs",prompt:{q:"Verbinde Element und Qualitäten!",z:"Verbinde Element und Jahreszeit!",sa:"Verbinde Element und Saft!"}[k],pairs:s.map(x=>[x.e,x[k]]),why:s.map(x=>`${x.e} – ${x[k]}`).join(" · ")}},
-  ()=>({type:"tap",prompt:"Was steht in der Mitte der vier Elemente?",opts:optsOf("der Äther – er ist Geist",["das Feuer","die Ekliptik","der Kairos"]),why:"In der Mitte steht der Äther: Er ist Geist."}),
+  ()=>({type:"tap",prompt:"Was steht in der Mitte der vier Elemente?",opts:optsOf("der Äther",["das Feuer","die Ekliptik","der Kairos"]),why:"In der Mitte steht der Äther: Er ist Geist."}),
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS12()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS12()})],
  s13:[
   ()=>({type:"tap",prompt:"Welches ist ein hermetisches Gesetz der Lichtlehre?",opts:optsOf(pick(GESETZE),sample(GDECOY,3).map(gDecoy)),why:"Die sieben Gesetze: "+GKURZ.join(", ")+"."}),
-  ()=>{const i=rnd(7),art=GESETZE[i].slice(0,11);return {type:"tap",prompt:`Welches Wort fehlt? „${art}…“`,opts:optsOf(GKURZ[i],sample(GDECOY.filter(d=>d!=="Äquators"),3)),why:GESETZE[i]+"."}},
+  ()=>{const i=rnd(7),art=GESETZE[i].slice(0,11);return {type:"tap",prompt:`Welches Wort fehlt? „${art}…“`,opts:optsOf(GKURZ[i],sample(GDECOY,3)),why:GESETZE[i]+"."}},
   ()=>({type:"tap",prompt:"Wie viele hermetische Gesetze nennt die Lichtlehre?",opts:optsOf("7",["3","5","12"]),why:"Sieben: "+GKURZ.join(", ")+"."}),
   ()=>({type:"tap",prompt:"Vervollständige: Gesetz der Ursache und …",opts:optsOf("Wirkung",["Zeit","Form","Frequenz"]),why:"Gesetz der Ursache und Wirkung."}),
-  ()=>({type:"catch",prompt:"Fang die hermetischen Gesetze!",targets:sample(GKURZ,3),others:sample(GDECOY.filter(d=>d!=="Äquators"),3),why:"Die sieben Gesetze: "+GKURZ.join(", ")+"."}),
+  ()=>({type:"catch",prompt:"Fang die hermetischen Gesetze!",targets:sample(GKURZ,3),others:sample(GDECOY,3),why:"Die sieben Gesetze: "+GKURZ.join(", ")+"."}),
   ()=>({type:"tap",prompt:"Wenn die Form ihre Frequenz lebt, kann … aus verschiedenen Dimensionen fließen.",opts:optsOf("das Licht",["die Zeit","der Logos","die Ekliptik"]),why:SATZ_FORM}),
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS13()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS13()}),
@@ -1058,7 +1063,7 @@ Object.assign(RITUAL,{
    {order:true,q:"Die sieben Regenten – in Heptagramm-Reihenfolge",items:PLANETEN.slice(),hint:"Nicht ganz – die Reihe beginnt bei Saturn und endet beim Mond."}]}},
  s10:{name:"Jupiters Lichtwaage",make(){const it=sample(ORD10,4).map(n=>AUFN[n]);
    return [{order:true,q:"Wer bleibt am längsten in einem Zeichen? Von lang nach kurz",items:it,hint:"Nicht ganz – beginne mit dem, der am längsten bleibt."},
-    ...sample(AUF,3).map(a=>({sent:pl(P[a.n]),q:"Wie lange bleibt er etwa in einem Zeichen?",opts:shuffle([a,...sample(AUF.filter(x=>x!==a),2)]).map(x=>({label:x.t,ok:x===a})),why:`${a.n}: ${aufTxt(a)}`})),
+    ...sample(AUF,3).map(a=>({sent:pl(P[a.n]),q:"Wie lange bleibt dieser Wandelstern etwa in einem Zeichen?",opts:shuffle([a,...sample(AUF.filter(x=>aufOk(a,x)),2)]).map(x=>({label:x.t,ok:x===a})),why:`${a.n}: ${aufTxt(a)}`})),
     ...shuffle(ENGEL).map(e=>({sent:e[0],q:"Welchem Planeten wird er zugeordnet?",opts:pOpts(P[e[1]]),why:"Raphael – Merkur · Tzadkiel – Jupiter"}))]}},
  s11:{name:"Saturns Stundenglas",make(){return shuffle(BEGRIFFE).map(b=>({sent:b[0],q:"Was bedeutet das?",opts:shuffle([b,...sample(BEGRIFFE.filter(x=>x!==b),2)]).map(x=>({label:x[1],ok:x===b})),why:`${b[0]}: ${b[1]}`}))}},
  s12:{name:"Der Elementkreis der Venus",make(){return sample(EL2,2).flatMap(x=>[
@@ -1066,7 +1071,7 @@ Object.assign(RITUAL,{
    {sent:x.e,q:"Welche Qualitäten?",opts:shuffle(EL2).map(y=>({label:y.q,ok:y===x})),why:`${x.e}: ${x.q}`},
    {sent:x.e,q:"Welche Jahreszeit?",opts:shuffle(EL2).map(y=>({label:y.z,ok:y===x})),why:`${x.e}: ${x.z}`},
    {sent:x.e,q:"Welcher Saft?",opts:shuffle(EL2).map(y=>({label:y.sa,ok:y===x})),why:`${x.e}: ${x.sa}`}])}},
- s13:{name:"Das Siegel des Hermes",make(){const st=sample([...Array(7).keys()],3).map(i=>({sent:GESETZE[i].slice(0,11)+"…",q:"Welches Wort fehlt?",opts:optsOf(GKURZ[i],sample(GDECOY.filter(d=>d!=="Äquators"),2)),why:GESETZE[i]}));
+ s13:{name:"Das Siegel des Hermes",make(){const st=sample([...Array(7).keys()],3).map(i=>({sent:GESETZE[i].slice(0,11)+"…",q:"Welches Wort fehlt?",opts:optsOf(GKURZ[i],sample(GDECOY,2)),why:GESETZE[i]}));
    st.push(rStep(null,"Wie viele hermetische Gesetze nennt die Lichtlehre?","7",["5","12"],"Sieben Gesetze"));
    st.push(rStep("Wenn die Form ihre Frequenz lebt, kann … aus verschiedenen Dimensionen fließen.","Was fehlt?","das Licht",["die Zeit","der Logos"],SATZ_FORM));
    ["s9","s10","s11","s12"].forEach(id=>st.push(pick(RITUAL[id].make().filter(s=>!s.order))));return st}}});
@@ -1225,9 +1230,9 @@ const FIX14=[["Das Syncrota-Rad hat 18 Ringe.",true],["Das Syncrota-Rad hat 12 R
 const stmtS14=fixStmt(FIX14,1);
 const stmtS15=()=>{const z=pick(ZEICHEN),d=rnd(3),p=dekan(z.i,d),truth=Math.random()<.5,o=truth?p:pick(PLANETEN.filter(x=>x!==p));return {text:`Den ${DEKNR[d]} von ${z.n} beherrscht ${o.n}.`,truth,why:`${z.n}: ${[0,1,2].map(k=>dekan(z.i,k).n).join(" – ")}.`}};
 const FIX16=[["Sonne und Mond haben keine Terme.",true],["Der Mond hat eigene Terme.",false,"Nur Merkur, Venus, Mars, Jupiter und Saturn haben Terme."],["Bei Ptolemäus herrscht Mars Tag und Nacht über die Wasserzeichen.",true],["Am Tag herrscht Jupiter über die Feuerzeichen.",false,"Feuer: am Tag die Sonne, in der Nacht Jupiter."],["Es gibt ägyptische und ptolemäische Terme.",true],["17° Widder liegt in einem Merkur-Term.",true]];
-const stmtS16=fixStmt(FIX16,.4,()=>{const e=pick(ELEMENTE),tn=rnd(2),p=TRIP[e][tn],truth=Math.random()<.5,o=truth?p:pick(PLANETEN.filter(x=>x.n!==p)).n;return {text:`${tn?"In der Nacht":"Am Tag"} herrscht ${o} über die ${e}zeichen.`,truth,why:`${e}: Tag ${TRIP[e][0]}, Nacht ${TRIP[e][1]}.`}});
+const stmtS16=fixStmt(FIX16,.4,()=>{const e=pick(ELEMENTE),tn=rnd(2),p=TRIP[e][tn],truth=Math.random()<.5,o=truth?p:pick(PLANETEN.filter(x=>x.n!==p)).n;return {text:`${tn?"In der Nacht":"Am Tag"} herrscht ${o} über die ${EZ(e)}.`,truth,why:`${e}: Tag ${TRIP[e][0]}, Nacht ${TRIP[e][1]}.`}});
 const stmtS17=()=>{if(Math.random()<.3){const f=pick([["Ein Dodekatemorion umfasst 2,5°.",true],["Ein Dodekatemorion umfasst 10°.",false,"2,5° – zwölf Teile pro Zeichen. 10° sind ein Dekan."],["Der erste Teil eines Zeichens gehört dem Zeichen selbst.",true],["15° Widder liegt im Dodekatemorion der Waage.",true]]);return {text:f[0],truth:f[1],why:f[2]||f[0]}}
- const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d),truth=Math.random()<.5,o=truth?r:pick(ZEICHEN.filter(x=>x!==r));return {text:`${d}° ${z.n} liegt im Dodekatemorion ${o.n}.`,truth,why:`${d} : 2,5 = ${Math.floor(d/2.5)} volle Teile → ${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}};
+ const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d),truth=Math.random()<.5,o=truth?r:pick(ZEICHEN.filter(x=>x!==r));return {text:`${d}° ${z.n} liegt im Dodekatemorion ${o.n}.`,truth,why:`${d} : 2,5 = ${vT(Math.floor(d/2.5))} → ${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}};
 const stmtS18=()=>{if(Math.random()<.25){const f=pick([["Die Körperzonen beginnen beim Widder mit dem Kopf und enden bei den Fischen mit den Füßen.",true],["Diese Zuordnungen ersetzen eine ärztliche Diagnose.",false,HINWEIS_K]]);return {text:f[0],truth:f[1],why:f[2]||f[0]}}
  const z=pick(ZEICHEN),k=Math.random()<.5?KOERPER:SALZ,truth=Math.random()<.5,o=truth?z:pick(ZEICHEN.filter(x=>x!==z));return {text:`${z.n}: ${k[o.n]}`,truth,why:`${z.n}: ${KOERPER[z.n]} · ${SALZ[z.n]}.`}};
 
@@ -1256,7 +1261,7 @@ Object.assign(G,{
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS15()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS15()})],
  s16:[
-  ()=>{const e=pick(["Feuer","Luft","Erde"]),tn=rnd(2),p=P[TRIP[e][tn]];return {type:"tap",prompt:`Wer herrscht ${tn?"in der Nacht":"am Tag"} über die ${e}zeichen?`,opts:pOpts(p,[TRIP[e][1-tn]]),why:`${e}: Tag ${TRIP[e][0]}, Nacht ${TRIP[e][1]}.`}},
+  ()=>{const e=pick(["Feuer","Luft","Erde"]),tn=rnd(2),p=P[TRIP[e][tn]];return {type:"tap",prompt:`Wer herrscht ${tn?"in der Nacht":"am Tag"} über die ${EZ(e)}?`,opts:pOpts(p,[TRIP[e][1-tn]]),why:`${e}: Tag ${TRIP[e][0]}, Nacht ${TRIP[e][1]}.`}},
   ()=>({type:"tap",prompt:"Wer herrscht bei Ptolemäus über die Wasserzeichen – am Tag wie in der Nacht?",opts:pOpts(P.Mars),why:"Wasser: Mars, Tag und Nacht."}),
   ()=>{const s=sample(["Feuer","Luft","Erde"],3);return {type:"pairs",prompt:"Triplizität: Verbinde Element und Tagherrscher!",pairs:s.map(e=>[e,pl(P[TRIP[e][0]])]),why:s.map(e=>`${e} – ${TRIP[e][0]}`).join(" · ")}},
   ()=>{const s=sample(["Feuer","Luft","Erde"],3);return {type:"pairs",prompt:"Triplizität: Verbinde Element und Nachtherrscher!",pairs:s.map(e=>[e,pl(P[TRIP[e][1]])]),why:s.map(e=>`${e} – ${TRIP[e][1]}`).join(" · ")}},
@@ -1269,12 +1274,12 @@ Object.assign(G,{
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS16()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS16()})],
  s17:[
-  ()=>{const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d);return {type:"tap",prompt:`${d}° ${z.n} – in welchem Dodekatemorion?`,opts:zOpt(r),why:`${d} : 2,5 = ${Math.floor(d/2.5)} volle Teile → ${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}},
+  ()=>{const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d);return {type:"tap",prompt:`${d}° ${z.n} – in welchem Dodekatemorion?`,opts:zOpt(r),why:`${d} : 2,5 = ${vT(Math.floor(d/2.5))} → ${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}},
   ()=>{const z=pick(ZEICHEN),d=dDeg(),r=dode(z.i,d);return {type:"wheel",prompt:`Dreh das Dodekatemorion von ${d}° ${z.n} nach oben!`,targets:[r.n],why:`${Math.floor(d/2.5)+1}. Teil ab ${z.n}: ${r.n}.`}},
   ()=>({type:"tap",prompt:"Wie groß ist ein Dodekatemorion?",opts:optsOf("2,5°",["10°","5°","30°"]),why:"30° : 12 = 2,5°."}),
   ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Wem gehört der erste Teil (0°–2,5°) von ${z.n}?`,opts:zOpt(z),why:"Der erste Teil gehört immer dem Zeichen selbst."}},
   ()=>({type:"tap",prompt:"Welches Zeichen klingt bei 15° Widder mit?",opts:zOpt(Z.Waage),why:"15 : 2,5 = 6 → 7. Teil ab Widder: Waage."}),
-  ()=>{const d=dDeg(),k=Math.floor(d/2.5)+1;return {type:"tap",prompt:`Der wievielte Teil eines Zeichens ist ${d}°?`,opts:shuffle([k,...sample([...Array(12).keys()].map(x=>x+1).filter(x=>x!==k),3)]).map(x=>({label:x+". Teil",ok:x===k})),why:`${d} : 2,5 = ${Math.floor(d/2.5)} volle Teile → ${k}. Teil.`}},
+  ()=>{const d=dDeg(),k=Math.floor(d/2.5)+1;return {type:"tap",prompt:`Der wievielte Teil eines Zeichens ist ${d}°?`,opts:shuffle([k,...sample([...Array(12).keys()].map(x=>x+1).filter(x=>x!==k),3)]).map(x=>({label:x+". Teil",ok:x===k})),why:`${d} : 2,5 = ${vT(Math.floor(d/2.5))} → ${k}. Teil.`}},
   ()=>{const z=pick(ZEICHEN),ds=sample([1,4,8,12,16,21,27],3);return {type:"pairs",prompt:`Verbinde Grad und Dodekatemorion (${z.n})!`,pairs:ds.map(d=>[`${d}° ${z.n}`,dode(z.i,d).n]),why:ds.map(d=>`${d}° → ${dode(z.i,d).n}`).join(" · ")}},
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS17()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS17()})],
@@ -1475,14 +1480,14 @@ Object.assign(G,{
   ()=>{const z=pick(ZEICHEN),g=1+rnd(30),n=azahl(z.i,g);return {type:"tap",prompt:`Welche astrologische Zahl hat ${z.n} ${g}?`,opts:numOpts(n,[n-30,n+30,n-1,n+1,n+10,n-10],1,360),why:`${z.n} ist das ${z.i+1}. Zeichen: ${z.i}×30 + ${g} = ${n}.`}},
   ()=>{const z=pick(ZEICHEN),g=1+rnd(30),n=azahl(z.i,g);return {type:"tap",prompt:`Welcher Grad hat die astrologische Zahl ${n}?`,opts:shuffle([[z,g],[ZEICHEN[(z.i+1)%12],g],[ZEICHEN[(z.i+11)%12],g],[z,g===30?29:g+1]]).map(([a,b])=>({label:`${a.n} ${b}`,ok:a===z&&b===g})),why:`${n} = ${z.i}×30 + ${g} → ${z.n} ${g}.`}},
   ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Welche Zahl hat ${z.n} 1?`,opts:numOpts(z.i*30+1,[1,31,61,91,121,151,181,211,241,271,301,331]),why:`${z.n} 1 = ${z.i}×30 + 1 = ${z.i*30+1}.`}},
-  ()=>({type:"tap",prompt:"Warum rundet man die Minuten immer auf?",opts:optsOf("Der Tierkreis beginnt bei 0°, die Symbole bei 1°.",["Weil Minuten nicht zählen.","Weil es 365 Tage gibt.","Weil die Sonne rückläufig ist."]),why:"Der Tierkreis beginnt bei 0°, die Sabian-Symbole bei 1° – darum wird immer aufgerundet."}),
+  ()=>({type:"tap",prompt:"Warum rundet man die Minuten immer auf?",opts:optsOf("Weil der Tierkreis bei 0° beginnt, die Symbole aber bei 1°.",["Weil die Minuten in der Deutung überhaupt keine Rolle spielen.","Weil das Jahr 365 Tage hat, der Kreis aber nur 360 Grad.","Weil die Sonne rückwärts durch den Tierkreis der Zeichen läuft."]),why:"Der Tierkreis beginnt bei 0°, die Sabian-Symbole bei 1° – darum wird immer aufgerundet."}),
   ()=>{const s=sample(ZEICHEN,3).map(z=>[z,1+rnd(30)]);return {type:"pairs",prompt:"Verbinde Grad und astrologische Zahl!",pairs:s.map(([z,g])=>[`${z.n} ${g}`,String(azahl(z.i,g))]),why:s.map(([z,g])=>`${z.n} ${g} = ${azahl(z.i,g)}`).join(" · ")}},
   ()=>{const it=sample(ZEICHEN,4).map(z=>{const g=1+rnd(30);return {n:`${z.n} ${g}`,ci:azahl(z.i,g)}});return {type:"order",prompt:"Ordne nach der astrologischen Zahl – von klein nach groß!",items:it,why:it.slice().sort((a,b)=>a.ci-b.ci).map(x=>`${x.n} (${x.ci})`).join(" – "),base:12}},
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS20()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS20()})],
  s21:[
   ()=>({type:"tap",prompt:"Wie viele Sabian-Symbole gibt es?",opts:optsOf("360",["12","36","365"]),why:"Eines für jeden der 360 Grade."}),
-  ()=>({type:"tap",prompt:"Wer empfing die Sabian-Symbole?",opts:optsOf("Marc Edmund Jones und Elsie Wheeler",["Ptolemäus und Valens","Carey und Perry","Abū Maʿschar und Al-Qabisi"]),why:"Der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler, im Jahr 1925."}),
+  ()=>({type:"tap",prompt:"Wer empfing die Sabian-Symbole?",opts:optsOf("Jones und Wheeler",["Ptolemäus und Valens","Carey und Perry","Bonatti und Al-Qabisi"]),why:"Der Astrologe Marc Edmund Jones und die Hellseherin Elsie Wheeler, im Jahr 1925."}),
   ()=>({type:"tap",prompt:"In welchem Jahr empfingen Jones und Wheeler die Sabian-Symbole?",opts:optsOf("1925",["1915","1935","1952"]),why:"1925 empfingen Marc Edmund Jones und Elsie Wheeler die 360 Sabian-Symbole."}),
   ()=>({type:"tap",prompt:"Was gab Marc Edmund Jones jedem Symbol?",opts:optsOf("ein Schlüsselwort",["einen Kristall","ein Metall","eine Farbe"]),why:"Jones gab jedem Sabian-Symbol ein Schlüsselwort."}),
   ()=>({type:"order",prompt:"Die Kristall-Sequenz – der Reihe nach!",items:[{n:"Karmische Bedingung (Grad davor)",ci:0},{n:"Fokus (Sonnengrad)",ci:1},{n:"Suche (Grad danach)",ci:2}],why:"Karmische Bedingung – Fokus – Suche (Quest).",base:9}),
@@ -1497,7 +1502,7 @@ Object.assign(G,{
   ()=>{const w=pick(NWORT),n=nred(nsumme(w));return {type:"tap",prompt:`Welche Namenszahl hat ${w}?`,opts:numOpts(n,[1,2,3,4,5,6,7,8,9,11]),why:`${w}: ${nweg(w)}.`}},
   ()=>{const w=pick(NWORT);return {type:"tap",prompt:`Welche Quersumme haben die Buchstaben von ${w}?`,opts:numOpts(nsumme(w),[nsumme(w)-1,nsumme(w)+1,nsumme(w)+9,nsumme(w)-9,nsumme(w)+2].filter(x=>x>0)),why:`${w}: ${[...w].map(nwert).join("+")} = ${nsumme(w)}.`}},
   ()=>({type:"tap",prompt:"Welche Zahl wird bei der Namenszahl nicht weiter verkürzt?",opts:optsOf("11",["10","12","22"]),why:"Gezählt wird im System 1–11: die 11 bleibt stehen."}),
-  ()=>({type:"tap",prompt:"Amethyst: Namenszahl und astrologische Zahl?",opts:optsOf("3 und 270",["270 und 3","3 und 30","9 und 270"]),why:"AMETHYST = 30 → 3 (Namenszahl) · Schütze 30 = 270 (astrologische Zahl)."}),
+  ()=>({type:"tap",prompt:"Amethyst: Namenszahl und astrologische Zahl?",opts:optsOf("3 und 270",["3 und 271","3 und 30","9 und 270"]),why:"AMETHYST = 30 → 3 (Namenszahl) · Schütze 30 = 270 (astrologische Zahl)."}),
   ()=>{const s=sample(NWORT,3).filter((w,i,a)=>a.findIndex(x=>nred(nsumme(x))===nred(nsumme(w)))===i);if(s.length<2)return {type:"tap",prompt:"Welche Namenszahl hat GOLD?",opts:numOpts(nred(nsumme("GOLD")),[1,2,3,4,5,6,7,8,9,11]),why:"GOLD: "+nweg("GOLD")+"."};return {type:"pairs",prompt:"Verbinde Wort und Namenszahl!",pairs:s.map(w=>[w,String(nred(nsumme(w)))]),why:s.map(w=>`${w} = ${nred(nsumme(w))}`).join(" · ")}},
   ()=>({type:"tf",prompt:"Stimmt das?",...stmtS22()}),
   ()=>({type:"scratch",prompt:"Rubbel frei: Stimmt das?",...stmtS22()}),
@@ -2392,6 +2397,7 @@ const ELZ={Feuer:"Feuerzeichen",Erde:"Erdzeichen",Luft:"Luftzeichen",Wasser:"Was
 const oppI=i=>(i+6)%12;
 const ELW=e=>ZEICHEN.filter(z=>z.el===e);
 // Fehler finden: eine Liste, in der genau ein Eintrag nicht passt
+function fehlerPaare(liste,prompt){const ch=sample(liste,4),[a,b,c,x]=ch,bad=rnd(3),rows=[a,b,c];const parts=[];rows.forEach((r,i)=>{parts.push((i?" · ":"")+r[0]+": ");parts.push({t:i===bad?x[1]:r[1],bad:i===bad})});parts.push(".");return {type:"fehler",prompt,parts,why:`${rows[bad][0]}: ${rows[bad][1]}.`}}
 function fehlerListe(intro,richtig,falsch,why){const items=shuffle([...richtig.map(t=>({t,bad:false})),{t:falsch,bad:true}]);
  const parts=[intro+" "];items.forEach((x,i)=>{parts.push(x);if(i<items.length-2)parts.push(", ");else if(i===items.length-2)parts.push(" und ")});parts.push(".");
  return {type:"fehler",prompt:"Ein Eintrag ist falsch – tippe ihn an!",parts,why}}
@@ -2407,7 +2413,7 @@ const G2={
   ()=>{const b=pick(BAUSTEINE);const rest=BAUSTEINE.filter(x=>x!==b);return fehlerListe(`${b.k} – das passt dazu:`,[b.frage,b.bild],pick(rest)[pick(["frage","bild"])],`${b.k}: ${b.frage} · ${b.bild}.`)}],
  s2:[
   ()=>{const z=pick(ZEICHEN);return {type:"tap",prompt:`Welches Zeichen ist ${QUAL[z.q].adj.replace(/e$/,"")} und ${z.el}?`,opts:zO(z,ZEICHEN.filter(x=>x.el===z.el||x.q===z.q)),why:`${QUAL[z.q].lang} + ${z.el} = ${z.n}.`}},
-  ()=>{const e=pick(ELEMENTE),r=ELW(e),f=pick(ZEICHEN.filter(x=>x.el!==e));return fehlerListe(`Die ${e}zeichen sind`,sample(r,2).map(x=>x.n),f.n,`${e}: ${r.map(x=>x.n).join(", ")}. ${f.n} ist ${f.el}.`)},
+  ()=>{const e=pick(ELEMENTE),r=ELW(e),f=pick(ZEICHEN.filter(x=>x.el!==e));return fehlerListe(`Die ${EZ(e)} sind`,sample(r,2).map(x=>x.n),f.n,`${e}: ${r.map(x=>x.n).join(", ")}. ${f.n} ist ${f.el}.`)},
   ()=>{const q=pick(Object.keys(QUAL)),r=ZEICHEN.filter(x=>x.q===q),f=pick(ZEICHEN.filter(x=>x.q!==q));return fehlerListe(`Die ${QUAL[q].pl} Zeichen sind`,sample(r,3).map(x=>x.n),f.n,`${QUAL[q].lang}: ${r.map(x=>x.n).join(", ")}. ${f.n} ist ${f.q}.`)},
   ()=>{const z=pick(ZEICHEN),o=ZEICHEN[oppI(z.i)];return {type:"tap",prompt:`Welches Zeichen liegt ${z.n} im Rad gegenüber?`,opts:zO(o,ZEICHEN.filter(x=>x!==z)),why:`6 Zeichen weiter (180°): ${z.n} – ${o.n}.`}},
   ()=>{if(Math.random()<.5){const v=pick(ELEMENTE),sh=sample(ELW(v),3);return {type:"tap",prompt:`Was haben ${sh.map(x=>x.n).join(", ")} gemeinsam?`,opts:O("das Element "+v,ELEMENTE.filter(e=>e!==v).map(e=>"das Element "+e)),why:`${sh.map(x=>x.n).join(", ")}: alle ${v}.`}}
@@ -2424,7 +2430,7 @@ const G2={
   ()=>{const p=pick(PLANETEN),k=pick(["Exil","Fall"]);const sx=k==="Exil"?p.exil:[p.fall];const f=pick(ZEICHEN.filter(x=>!sx.includes(x.n)&&!p.dom.includes(x.n)&&x.n!==p.erh));
    return fehlerListe(`${p.n} – ${k==="Exil"?"Exil":"Fall"} in`,sx,f.n,`${p.n}: ${k==="Exil"?`Domizil ${p.dom.join("/")} → Exil ${p.exil.join("/")}`:`Erhöhung ${p.erh} → Fall ${p.fall}`}.`)}],
  s5:[
-  ()=>{const i=rnd(12),o=oppI(i);return {type:"tap",prompt:`Welches Haus liegt dem ${hNr(i)} gegenüber?`,opts:hOpts(o),why:`Gegenüber = 6 Häuser weiter: ${hNr(i)} – ${hNr(o)}.`}},
+  ()=>{const i=rnd(12),o=oppI(i);return {type:"tap",prompt:`Welches Haus liegt dem ${hNr(i)} gegenüber?`,opts:hOpts(o,i),why:`Gegenüber = 6 Häuser weiter: ${hNr(i)} – ${hNr(o)}.`}},
   ()=>{const i=rnd(12),kw=pick(HAEUSER[i].split(", "));return {type:"tap",prompt:`Es geht um „${kw}“. Welches Haus?`,opts:hOpts(i),why:`${hNr(i)}: ${HAEUSER[i]}.`}},
   ()=>{const a=pick(ACHSEN);return {type:"tap",prompt:`Welcher Lebensbereich beginnt am ${a[0]}?`,opts:shuffle([a,...ACHSEN.filter(x=>x!==a)].slice(0,4)).map(x=>({label:HAEUSER[x[2]-1],ok:x===a})),why:`${a[0]} = Spitze des ${a[2]}. Hauses: ${HAEUSER[a[2]-1]}.`}},
   ()=>{const i=rnd(12),kws=HAEUSER[i].split(", ");const f=pick(HAEUSER.filter((x,k)=>k!==i)).split(", ")[0];if(kws.length<2)return G2.s5[1]();return fehlerListe(`Das ${hNr(i)} steht für`,kws.slice(0,3),f,`${hNr(i)}: ${HAEUSER[i]}.`)}],
@@ -2485,11 +2491,11 @@ const G3={
     [`Wo zeigt sich ${p.n}?`,O(HAEUSER[i],sample(HAEUSER.filter((x,k)=>k!==i),3)),`${hNr(i)}: ${HAEUSER[i]}.`],
     [`Welches Haus liegt gegenüber?`,O(hNr(o),sample([...Array(12).keys()].filter(k=>k!==o&&k!==i),3).map(hNr)),`6 Häuser weiter: ${hNr(o)}.`],
     [`Wofür steht das ${hNr(o)}?`,O(HAEUSER[o],sample(HAEUSER.filter((x,k)=>k!==o&&k!==i),3)),`${hNr(o)}: ${HAEUSER[o]}.`]],`${hNr(i)} ↔ ${hNr(o)}.`)},
-  ()=>{const i=rnd(12),kws=HAEUSER[i].split(", ");const cl=[`Ich liege dem ${hNr(oppI(i))} gegenüber.`,...kws.map(k=>`Ein Stichwort: ${k}.`)].slice(0,3);return riddle("Rätsel: Welches Haus bin ich?",cl,hOpts(i),`${hNr(i)}: ${HAEUSER[i]}.`)}],
+  ()=>{const i=rnd(12),kws=HAEUSER[i].split(", ");const cl=[`Ich liege dem ${hNr(oppI(i))} gegenüber.`,...kws.map(k=>`Ein Stichwort: ${k}.`)].slice(0,3);return riddle("Rätsel: Welches Haus bin ich?",cl,hOpts(i,oppI(i)),`${hNr(i)}: ${HAEUSER[i]}.`)}],
  s6:[
   ()=>{const z=pick(ZEICHEN),k=pick([2,3,4,6]),b=ZEICHEN[(z.i+k)%12],d=1+rnd(28),[p,q]=sample(PLANETEN,2),n=ASP_N[k];
    return chain(`${p.n} ${d}° ${z.n} – ${q.n} ${d}° ${b.n}`,[
-    [`Wie viele Zeichen liegen dazwischen?`,O(k,[2,3,4,6].filter(x=>x!==k)),`${z.n} → ${b.n}: ${k} Zeichen.`],
+    [`Wie viele Zeichen weiter liegt ${b.n}?`,O(k,[2,3,4,6].filter(x=>x!==k)),`${z.n} → ${b.n}: ${k} Zeichen weiter.`],
     [`Wie viel Grad sind das?`,O(k*30+"°",[60,90,120,180].filter(x=>x!==k*30).map(x=>x+"°")),`${k} × 30° = ${k*30}°.`],
     [`Was bedeutet dieser Aspekt?`,O(AINFO[n].b,ASPEKTE.filter(a=>a[0]!==n).map(a=>a[2]).slice(0,3)),`${n}: ${AINFO[n].b}.`]],`${k*30}° = ${n} (${AINFO[n].b}).`)},
   ()=>{const a=pick(ASPEKTE.slice(1));const hint={Sextil:"Die Zeichen liegen zwei Schritte auseinander.",Quadrat:"Die Zeichen teilen die Qualität, aber nicht die Polarität.",Trigon:"Die Zeichen teilen das Element.",Opposition:"Die Zeichen liegen sich genau gegenüber."}[a[0]];
@@ -2498,7 +2504,7 @@ const G3={
     [`Welches Zeichen steht im Trigon (120°) zu ${z.n}?`,zO(pick(t),ZEICHEN.filter(x=>!t.includes(x)&&x!==z)),`120° = 4 Zeichen weiter: ${t.map(x=>x.n).join(" und ")}.`],
     [`Was haben ${z.n} und die Trigon-Zeichen gemeinsam?`,O(`das Element ${z.el}`,ELEMENTE.filter(e=>e!==z.el).slice(0,2).map(e=>`das Element ${e}`)),`Alle drei sind ${z.el}.`]],`Trigon verbindet Zeichen desselben Elements.`)}],
  s7:[
-  ()=>{const z=pick(ZEICHEN),p=herrscher(z.n),zz=pick(ZEICHEN),i=rnd(12);return chain(`AC in ${z.n}. ${p.n} steht in ${zz.n} im ${hNr(i)}.`,[
+  ()=>{const z=pick(ZEICHEN),p=herrscher(z.n),zz=pick(ZEICHEN),i=rnd(12);return chain(`AC in ${z.n}. Der Herrscher des AC steht in ${zz.n} im ${hNr(i)}.`,[
     [`Wer ist der Chartherrscher?`,pO(p),`AC ${z.n} → ${p.n}.`],
     [`Wie zeigt er sich (Stil von ${zz.n})?`,O(zz.stil,sample(ZEICHEN.filter(x=>x!==zz),3).map(x=>x.stil)),`${zz.n}: ${zz.stil}.`],
     [`Wo wirkt er?`,O(HAEUSER[i],sample(HAEUSER.filter((x,k)=>k!==i),3)),`${hNr(i)}: ${HAEUSER[i]}.`]],`Chartherrscher ${p.n}: ${lesart(p,zz,i)}`)},
@@ -2533,18 +2539,18 @@ Object.assign(G2,{
  s9:[
   ()=>fehlerListe("Hermes Trismegistos ist der Überlieferung nach auch bekannt als",["Thoth","Enoch","Idris"].slice(0,2+rnd(2)),pick(["Raphael","Tzadkiel"]),"Hermes Trismegistos – Thoth, Enoch, Idris. Raphael und Tzadkiel sind Erzengel."),
   ()=>{const i=rnd(7),p=PLANETEN[i];return {type:"tap",prompt:`Der wievielte Regent der Chaldäischen Reihe ist ${p.n}?`,opts:O(`der ${i+1}.`,sample([1,2,3,4,5,6,7].filter(n=>n!==i+1),3).map(n=>`der ${n}.`)),why:PLANETEN.map((x,k)=>`${k+1}. ${x.n}`).join(" · ")}},
-  ()=>({type:"tap",prompt:"Astro-logia setzt sich zusammen aus …",opts:O("astron (Stern) + Logos (sammeln, Lehre)",["astron (Licht) + Logos (Zeit)","aster (Stern) + logia (Zahl)","astra (Himmel) + Logos (Gesetz)"]),why:"astron/astra = Stern · Logos = sammeln, Lehre → Astro-logia, die Lichtlehre."}),
-  ()=>({type:"tap",prompt:"Wo finden sich Stundenherrscher laut Überlieferung schon in der frühen Antike?",opts:O("im ägyptischen Totenbuch und im Ischtar-Mythos",["erst in der Renaissance","nur bei den Byzantinern","erst bei den Arabern"]),why:"Ägyptisches Totenbuch und mesopotamischer Ischtar-Mythos."})],
+  ()=>({type:"tap",prompt:"Astro-logia setzt sich zusammen aus …",opts:O("astron (Stern) + Logos (sammeln, Lehre)",["astron (Licht) + Logos (Zeit, Dauer)","aster (Stern) + logia (Zahl, Rechnung)","astra (Himmel) + Logos (Gesetz, Ordnung)"]),why:"astron/astra = Stern · Logos = sammeln, Lehre → Astro-logia, die Lichtlehre."}),
+  ()=>({type:"tap",prompt:"Wo finden sich Stundenherrscher laut Überlieferung schon in der frühen Antike?",opts:O("im ägyptischen Totenbuch und im Ischtar-Mythos",["erst in arabischen Schriften des Mittelalters","erst in Handschriften der Renaissance","erst bei den Byzantinern im Mittelalter"]),why:"Ägyptisches Totenbuch und mesopotamischer Ischtar-Mythos."})],
  s10:[
   ()=>{let a,b;do{[a,b]=sample(AUF,2)}while(![a.n,b.n].some(n=>["Saturn","Jupiter","Mond"].includes(n)));const l=P[a.n].ci<P[b.n].ci?a:b;return {type:"tap",prompt:`Wer bleibt länger in einem Zeichen: ${a.n} oder ${b.n}?`,opts:O(l.n,[a===l?b.n:a.n]),why:`${a.n}: ${aufTxt(a)} · ${b.n}: ${aufTxt(b)}.`}},
-  ()=>{const a=pick(AUF.filter(x=>!x.x));return {type:"tap",prompt:`Wer bleibt ${aufTxt(a)} in einem Zeichen?`,opts:pO(P[a.n]),why:`${a.n}: ${aufTxt(a)}.`}},
-  ()=>{const e=pick(ENGEL),f=pick(PLANETEN.filter(p=>p.n!==e[1]));const parts=["Erzengel ",{t:e[0],bad:false}," gehört zu ",{t:f.n,bad:true},"."];return {type:"fehler",prompt:"Ein Teil ist falsch – tippe ihn an!",parts,why:"Raphael – Merkur · Tzadkiel – Jupiter."}},
-  ()=>({type:"tap",prompt:"Was fällt bei der Aufenthaltsdauer auf?",opts:O("Sie folgt grob der Chaldäischen Reihe: Saturn am längsten, Mond am kürzesten.",["Alle Planeten bleiben gleich lang.","Der Mond bleibt am längsten.","Sie folgt dem Alphabet."]),why:AUF.map(a=>`${a.n} ${a.t}`).join(" · ")})],
+  ()=>{const a=pick(AUF.filter(x=>!x.x));return {type:"tap",prompt:`Wer bleibt ${aufTxt(a)} in einem Zeichen?`,opts:aufPO(a),why:`${a.n}: ${aufTxt(a)}.`}},
+  ()=>{const w=rnd(2),f=pick(PLANETEN.filter(p=>p.n!=="Jupiter"&&p.n!=="Merkur"));const parts=["Raphael – ",{t:w?"Merkur":f.n,bad:!w},", Tzadkiel – ",{t:w?f.n:"Jupiter",bad:!!w},"."];return {type:"fehler",prompt:"Ein Planet ist falsch zugeordnet – tippe ihn an!",parts,why:"Raphael – Merkur · Tzadkiel – Jupiter."}},
+  ()=>({type:"tap",prompt:"Was fällt bei der Aufenthaltsdauer auf?",opts:O("Sie folgt grob der Chaldäischen Reihe: Saturn am längsten, Mond am kürzesten.",["Sie folgt der umgekehrten Chaldäischen Reihe: Mond am längsten, Saturn am kürzesten.","Sie ist bei allen gleich: Jeder Wandelstern bleibt ungefähr einen Monat in einem Zeichen.","Sie folgt dem Alphabet der Namen: Jupiter am längsten, Venus am kürzesten."]),why:AUF.map(a=>`${a.n} ${a.t}`).join(" · ")})],
  s11:[
   ()=>{const t=pick([["Die Uhr zeigt 14:32 – messbare, gezählte Zeit.","Chronos"],["Der richtige, stimmige Augenblick für etwas.","Kairos"],["Wie viele Minuten bis Mitternacht?","Chronos"],["Die besondere Qualität eines Moments.","Kairos"]]);return {type:"tap",prompt:`${t[0]} Chronos oder Kairos?`,opts:O(t[1],[t[1]==="Chronos"?"Kairos":"Chronos"]),why:"Chronos: die quantitative Zeit · Kairos: die qualitative Zeit."}},
   ()=>({type:"tap",prompt:"Solstitium enthält das lateinische „sol“. Was bedeutet es?",opts:O("Sonne",["Stern","Licht","Zeit"]),why:"Solstitium (engl. solstice), von sol = Sonne: die Sonnenwende."}),
   ()=>{const b=pick([["Äquinoktium","equinox"],["Solstitium","solstice"]]);return {type:"tap",prompt:`Wie heißt ${b[0]} auf Englisch?`,opts:O(b[1],["equator","solar"].concat(b[1]==="equinox"?["solstice"]:["equinox"])),why:"Äquinoktium = equinox · Solstitium = solstice."}},
-  ()=>{const b=pick(BEGRIFFE),f=pick(BEGRIFFE.filter(x=>x!==b));const parts=[{t:b[0],bad:false}," bedeutet ",{t:f[1],bad:true},"."];return {type:"fehler",prompt:"Ein Teil ist falsch – tippe ihn an!",parts,why:`${b[0]}: ${b[1]}.`}}],
+  ()=>{return fehlerPaare(BEGRIFFE,"Eine Bedeutung ist falsch – tippe sie an!")}],
  s12:[
   ()=>{const x=pick(EL2);return {type:"tap",prompt:`Welches Element ist ${x.q}?`,opts:O(x.e,EL2.filter(y=>y!==x).map(y=>y.e)),why:EL2.map(y=>`${y.e}: ${y.q}`).join(" · ")}},
   ()=>{const x=pick(EL2);return {type:"tap",prompt:`Welches Element gehört zum ${x.z}?`,opts:O(x.e,EL2.filter(y=>y!==x).map(y=>y.e)),why:EL2.map(y=>`${y.e}: ${y.z}`).join(" · ")}},
@@ -2557,7 +2563,7 @@ Object.assign(G2,{
   ()=>({type:"tap",prompt:"Ergänze: „Wenn die Form ihre … lebt, kann das Licht aus verschiedenen Dimensionen fließen.“",opts:O("Frequenz",["Farbe","Zeit","Bahn"]),why:SATZ_FORM})],
  s14:[
   ()=>{const g=pick(GRADQ.slice(0,4));return {type:"tap",prompt:`Welche Grade zeigen: „${g[1]}“?`,opts:O(g[0],GRADQ.slice(0,4).filter(x=>x!==g).map(x=>x[0])),why:`${g[0]}: ${g[1]}.`}},
-  ()=>{const g=pick(GRADQ),f=pick(GRADQ.filter(x=>x!==g));const parts=[{t:g[0],bad:false},": ",{t:f[1],bad:true},"."];return {type:"fehler",prompt:"Ein Teil ist falsch – tippe ihn an!",parts,why:`${g[0]}: ${g[1]}.`}},
+  ()=>{return fehlerPaare(GRADQ.slice(0,4),"Eine Bedeutung ist falsch – tippe sie an!")},
   ()=>({type:"tap",prompt:"Die Sonne ist auf 19° Widder erhöht. Wo steht sie im Fall?",opts:zO(Z["Waage"]),why:"Fall = gegenüber der Erhöhung: Widder ↔ Waage."}),
   ()=>({type:"tap",prompt:"Wo beginnt und wo endet das Syncrota-Rad?",opts:O("im Himmel – und vollendet sich im Körper",["im Körper – und endet im Himmel","bei 0° Krebs – und endet bei 30° Zwillinge","bei den Salzen – und endet bei den Termen"]),why:"Das Rad beginnt im Himmel und vollendet sich im Körper: Wie oben, so unten."})],
  s15:[
@@ -2580,9 +2586,9 @@ Object.assign(G2,{
   ()=>{const z=pick(ZEICHEN),f=pick(ZEICHEN.filter(x=>x!==z));const k=rnd(2);const parts=[`${z.n}: `,{t:k?KOERPER[z.n]:KOERPER[f.n],bad:!k}," · ",{t:k?SALZ[f.n]:SALZ[z.n],bad:!!k},"."];return {type:"fehler",prompt:"Ein Teil ist falsch – tippe ihn an!",parts,why:`${z.n}: ${KOERPER[z.n]} · ${SALZ[z.n]}.`}}],
  s19:[
   ()=>{const z=pick(ZEICHEN),p=herrscher(z.n);return {type:"tap",prompt:`Welches Metall gehört zum Herrscher von ${z.n}?`,opts:O(METALL[p.n],sample(Object.values(METALL).filter(m=>m!==METALL[p.n]),3)),why:`${z.n} → ${p.n} → ${METALL[p.n]}.`}},
-  ()=>{const p=pick(PLANETEN),f=pick(PLANETEN.filter(x=>x!==p));if(Math.random()<.5)return {type:"fehler",prompt:"Ein Teil ist falsch – tippe ihn an!",parts:[`Metall `,{t:METALL[p.n],bad:false},` gehört zu `,{t:f.n,bad:true},"."],why:`${METALL[p.n]} – ${p.n}.`};
+  ()=>{const p=pick(PLANETEN),f=pick(PLANETEN.filter(x=>x!==p));void f;if(Math.random()<.5)return fehlerPaare(PLANETEN.map(x=>[x.n,METALL[x.n]]),"Ein Metall ist falsch zugeordnet – tippe es an!");
    return {type:"tap",prompt:`${METALL[p.n]} – welcher Planet?`,opts:pO(p),why:`${p.n}: ${METALL[p.n]}.`}},
-  ()=>{const w=pick(WTAG),f=pick(WTAG.filter(x=>x!==w));return {type:"fehler",prompt:"Ein Teil ist falsch – tippe ihn an!",parts:[{t:w[0],bad:false},": ",{t:f[1],bad:true},"."],why:`${w[0]}: ${w[1]}.`}}],
+  ()=>{return fehlerPaare(WTAG,"Ein Stein ist falsch zugeordnet – tippe ihn an!")}],
  s20:[
   ()=>{const z=pick(ZEICHEN),g=1+rnd(30),n=azahl(z.i,g);return {type:"tap",prompt:`Welcher Grad hat die astrologische Zahl ${n}?`,opts:shuffle([[z,g],[ZEICHEN[(z.i+1)%12],g],[ZEICHEN[(z.i+11)%12],g],[z,g===30?29:g+1]]).map(([a,b])=>({label:`${a.n} ${b}`,ok:a===z&&b===g})),why:`${n} = ${z.i}×30 + ${g} → ${z.n} ${g}.`}},
   ()=>{const z=pick(ZEICHEN),g=1+rnd(30),o=ZEICHEN[oppI(z.i)],n=azahl(o.i,g);return {type:"tap",prompt:`Welche Zahl hat der Grad gegenüber von ${z.n} ${g}?`,opts:numOpts(n,[azahl(z.i,g),n+30,n-30,n+1],1,360),why:`Gegenüber von ${z.n} ${g} liegt ${o.n} ${g}: ${o.i}×30 + ${g} = ${n}.`}},
@@ -2590,7 +2596,7 @@ Object.assign(G2,{
  s21:[
   ()=>{const z=pick(ZEICHEN),g=2+rnd(28);return {type:"tap",prompt:`Fokus: ${z.n} ${g}. Welcher Grad ist die karmische Bedingung?`,opts:O(`${z.n} ${g-1}`,[`${z.n} ${g+1}`,`${ZEICHEN[oppI(z.i)].n} ${g}`,`${ZEICHEN[oppI(z.i)].n} ${g-1}`]),why:`Karmische Bedingung = Grad davor (${z.n} ${g-1}) · Suche = Grad danach (${z.n} ${g+1}).`}},
   ()=>{const b=pick(KBSP);return {type:"tap",prompt:`${b[0]} steht auf ${b[1]} ${b[2]}. Welche astrologische Zahl?`,opts:numOpts(azahl(Z[b[1]].i,b[2]),[azahl(Z[b[1]].i,b[2])-30,azahl(Z[b[1]].i,b[2])+1,b[2]],1,360),why:`${Z[b[1]].i}×30 + ${b[2]} = ${azahl(Z[b[1]].i,b[2])}.`}},
-  ()=>({type:"tap",prompt:"Warum braucht man den Stein laut Buch nicht unbedingt zu besitzen?",opts:O("Ein Bild oder ein Stein in der Natur bzw. im Museum reicht auch.",["Weil Kristalle nur im Dunkeln wirken.","Weil nur Metalle zählen.","Weil die Sequenz ohnehin nur Zahlen nutzt."]),why:"Laut Buch reicht auch ein Bild oder ein Stein in der Natur oder im Museum."})],
+  ()=>({type:"tap",prompt:"Warum braucht man den Stein laut Buch nicht unbedingt zu besitzen?",opts:O("Weil auch ein Bild oder ein Stein in der Natur bzw. im Museum reicht.",["Weil Kristalle ohnehin nur im Dunkeln und nur bei Vollmond wirken.","Weil in der Kristall-Astrologie am Ende doch nur die Metalle zählen.","Weil die Kristall-Sequenz ohnehin nur mit Zahlen und Graden arbeitet."]),why:"Laut Buch reicht auch ein Bild oder ein Stein in der Natur oder im Museum."})],
  s22:[
   ()=>{const w=pick(NWORT),k=rnd(w.length);return {type:"tap",prompt:`${w}: Welchen Wert hat der ${k+1}. Buchstabe (${w[k]})?`,opts:numOpts(nwert(w[k]),[1,2,3,4,5,6,7,8,9],1,9),why:`${w[k]} = ${nwert(w[k])}. ${w}: ${[...w].map(nwert).join("+")}.`}},
   ()=>{const n=pick([23,29,34,41,46,52,58,67,75,88]);return {type:"tap",prompt:`Die Buchstabensumme ist ${n}. Welche Namenszahl?`,opts:numOpts(nred(n),[1,2,3,4,5,6,7,8,9,11],1,11),why:`${n} → ${[...String(n)].join("+")} = ${[...String(n)].reduce((a,c)=>a+ +c,0)}${nred(n)!==[...String(n)].reduce((a,c)=>a+ +c,0)?" → "+nred(n):""}${nred(n)===11?" (die 11 bleibt stehen)":""}.`}}]});
@@ -2612,7 +2618,7 @@ Object.assign(G3,{
     [`Wie lange braucht ${a.n} dann ungefähr für alle 12 Zeichen?`,O(a.tot,a.w),`12 × ${a.per} ≈ ${a.tot}.`]],`${a.n}: 12 × ${a.per} ≈ ${a.tot}.`)},
   ()=>{const e=pick(ENGEL),p=P[e[1]];return chain(`Erzengel ${e[0]}`,[
     [`Welchem Planeten ist ${e[0]} zugeordnet?`,pO(p),"Raphael – Merkur · Tzadkiel – Jupiter."],
-    [`Wie lange bleibt ${p.n} in einem Zeichen?`,O(aufTxt(AUFN[p.n]),AUF.filter(a=>a.n!==p.n).slice(0,3).map(aufTxt)),`${p.n}: ${aufTxt(AUFN[p.n])}.`]],`${e[0]} – ${p.n}.`)},
+    [`Wie lange bleibt ${p.n} in einem Zeichen?`,O(aufTxt(AUFN[p.n]),sample(AUF.filter(a=>aufOk(AUFN[p.n],a)),3).map(aufTxt)),`${p.n}: ${aufTxt(AUFN[p.n])}.`]],`${e[0]} – ${p.n}.`)},
   ()=>{const a=pick(AUF.filter(x=>!x.x));return riddle("Rätsel: Welcher Wandelstern bin ich?",[`Ich bleibe ${aufTxt(a)} in einem Zeichen.`,`In der Chaldäischen Reihe bin ich der ${P[a.n].ci+1}.`,`Ich stehe für ${P[a.n].bed}.`],pO(P[a.n]),`${a.n}: ${aufTxt(a)}.`)}],
  s11:[
   ()=>chain("Die Gleichen und die Wenden",[
@@ -2620,14 +2626,14 @@ Object.assign(G3,{
     ["Und die Sonnenwende?",O("Solstitium",["Äquinoktium","Äquator","Chronos"]),"Solstitium = Sonnenwende."],
     ["Wovon kommt „Solstitium“?",O("von sol = Sonne",["von solus = allein","von solum = Boden","von sal = Salz"]),"Solstitium, von sol = Sonne."]],"Äquinoktium (equinox) · Solstitium (solstice)."),
   ()=>{const b=pick(BEGRIFFE);return riddle("Rätsel: Welcher Begriff bin ich?",[`Ich bin ${b[1]}.`,`Ich beginne mit „${b[0][0]}“.`],O(b[0],sample(BEGRIFFE.filter(x=>x!==b),3).map(x=>x[0])),`${b[0]}: ${b[1]}.`)},
-  ()=>({type:"tap",prompt:"Wie sieht die Lichtlehre die Ekliptik?",opts:O("als geometrisch festgelegten Pfad, gemessen an Zeitqualität oder Sektoren",["als zufällige Bahn der Planeten","als Kreis senkrecht zur Rotationsachse","als Sonnenwende"]),why:"Die Ekliptik: geometrisch festgelegter Pfad, gemessen an Zeitqualität oder Sektoren."})],
+  ()=>({type:"tap",prompt:"Wie sieht die Lichtlehre die Ekliptik?",opts:O("als geometrisch festgelegten Pfad, gemessen an Zeitqualität oder Sektoren",["als zufällige Bahn der Planeten, ohne feste Form und ohne jedes Maß der Zeit","als Kreis senkrecht zur Rotationsachse eines Planeten, gemessen in Stunden","als Sonnenwende, also als einen einzelnen Zeitpunkt im Lauf des Jahres"]),why:"Die Ekliptik: geometrisch festgelegter Pfad, gemessen an Zeitqualität oder Sektoren."})],
  s12:[
   ()=>{const z=pick(ZEICHEN),x=ELK[z.el];return chain(`${z.n} in der Elementlehre`,[
     [`Welches Element hat ${z.n}?`,O(z.el,ELEMENTE.filter(e=>e!==z.el)),`${z.n}: ${z.el}.`],
     [`Elektrisch oder magnetisch?`,O(x.k,[x.k==="elektrisch"?"magnetisch":"elektrisch"]),"Feuer und Luft elektrisch · Wasser und Erde magnetisch."],
     [`Welche Jahreszeit gehört zu ${z.el}?`,O(x.z,EL2.filter(y=>y!==x).map(y=>y.z)),`${z.el}: ${x.z}.`]],`${z.n} → ${z.el} → ${x.k} → ${x.z}.`)},
   ()=>{const x=pick(EL2);return riddle("Rätsel: Welches Element bin ich?",[`Mein Saft: ${x.sa}.`,`Meine Jahreszeit: ${x.z}.`,`Ich bin ${x.q}.`],O(x.e,EL2.filter(y=>y!==x).map(y=>y.e)),`${x.e}: ${x.k}, ${x.q}, ${x.z}, ${x.sa}.`)},
-  ()=>({type:"tap",prompt:"Was steht laut Lichtlehre in der Mitte der vier Elemente?",opts:O("der Äther – er ist Geist",["das Feuer","die schwarze Galle","der Winter"]),why:"In der Mitte steht der Äther: Er ist Geist."})],
+  ()=>({type:"tap",prompt:"Was steht laut Lichtlehre in der Mitte der vier Elemente?",opts:O("der Äther",["das Feuer","die schwarze Galle","der Winter"]),why:"In der Mitte steht der Äther: Er ist Geist."})],
  s13:[
   ()=>{const m=sample(GKURZ,2),rest=GKURZ.filter(x=>!m.includes(x));return chain("Die sieben Gesetze vervollständigen",[
     [`Gegeben: ${rest.join(" · ")}. Zwei fehlen – welches ist eines davon?`,O(m[0],sample(GDECOY,3)),`Es fehlen ${m.join(" und ")}.`],
@@ -2829,7 +2835,7 @@ function aspListe(ds){let l;do{l=ds.map(aspPaar)}while(new Set(l).size<l.length)
 function sortAspekt(){const ds=shuffle([2,4,pick([2,4]),3,6,pick([3,6])]),ls=aspListe(ds),items=ds.map((d,i)=>({label:ls[i],key:d===2||d===4?"z":"r",d}));
  return {type:"sort",prompt:"Sortier-Körbe: Arbeiten die Kräfte zusammen oder reiben sie sich?",bins:[{label:"arbeiten zusammen",key:"z"},{label:"reiben sich",key:"r"}],items,why:items.map(x=>`${x.label}: ${ASPD[x.d]}`).join(" · ")+". Trigon und Sextil arbeiten zusammen, Quadrat und Opposition reiben sich."}}
 function oddAspekt(){const d=pick([2,3,4,6]),o=pick([2,3,4,6].filter(x=>x!==d)),ls=aspListe([d,d,d,o]);
- return odd3("Was passt nicht?",ls.slice(0,3).map(label=>({label})),{label:ls[3]},`Drei Paare bilden ein ${ASPD[d]} (${d} Zeichen = ${d*30}°) – eines ein ${ASPD[o]} (${o*30}°).`)}
+ return odd3("Was passt nicht?",ls.slice(0,3).map(label=>({label})),{label:ls[3]},`Drei Paare bilden ${d===6?"eine":"ein"} ${ASPD[d]} (${d} Zeichen = ${d*30}°) – eines ${o===6?"eine":"ein"} ${ASPD[o]} (${o*30}°).`)}
 
 const SPIELE={
  s1:[()=>memo("Memory: Finde Baustein und Bild!",BAUSTEINE.map(b=>[b.k,b.bild])),

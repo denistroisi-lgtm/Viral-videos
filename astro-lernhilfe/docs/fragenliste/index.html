@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragenliste Sternenlehre</title>
+<meta name="claude:search" content="Prüfbericht und vollständige Liste aller Lernfragen des Lernspiels PurpleSync Sternenlehre: 738 Fragen-Vorlagen über 22 Stationen mit Beispielen, richtigen und falschen Antworten, Erklärungen und Prüfvermerk. Man kann nach Station, Quelle und Stichwort filtern. Dunkler Sternenhimmel-Look in Violett und Gold, wie ein Fragenkatalog oder Quiz-Register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0912;--bg2:#17101f;--card:#1d1528;--line:#33274a;--ink:#ece6f3;--mut:#b4a8c6;--gold:#c9a95c;--gold2:#e6cf8f;--lila:#8a72bf;--ok:#86d6a6;--bad:#e4889a;--warn:#f0c870}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0 0 .4em;color:var(--gold2)}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:24px}
+p{margin:.3em 0 .8em;max-width:70ch}
+.hero{background:radial-gradient(ellipse at 80% 0%,#2a1c44 0%,var(--bg) 70%)}
+.lead{font-size:18px;color:var(--ink)}
+.kpi{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 26px}
+.kpi div{display:flex;flex-direction:column}
+.kpi b{font:700 40px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.kpi span{color:var(--mut);font-size:14px}
+.kpi .q b{color:var(--warn)}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar .lab{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .lab b{color:var(--ink);font-weight:500}
+.bar .tr{height:14px;background:#ffffff0d;border-radius:3px;overflow:hidden}
+.bar .fi{height:100%;border-radius:3px}
+.bar .num{text-align:right;font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.nav{display:flex;gap:18px;flex-wrap:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg2)}
+.nav a{color:var(--gold2);text-decoration:none;flex:none;font-weight:500}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.decide{background:#241a14}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.dc{background:#30231a;border:1px solid #5a4326;border-radius:10px;padding:16px 18px}
+.dc h3{color:var(--warn);font-size:22px}
+.dc p{font-size:15px;margin:.4em 0}
+.dc .s{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--gold2);font-weight:600;font-size:14px}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;white-space:nowrap}
+.p-behoben{background:#1f3a2b;color:var(--ok)}.p-Rückfrage{background:#4a3a14;color:var(--warn)}.p-bewusst{background:#2b2440;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 18px}
+input[type=search],select{font:16px Jost,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+input[type=search]{flex:1 1 240px}
+label.ck{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mut)}
+label.ck input{width:20px;height:20px;accent-color:var(--gold)}
+.cnt{color:var(--mut);font-size:14px;margin-bottom:10px}
+.st{margin:28px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+.st h3{margin:0}.st span{color:var(--mut);font-size:14px}
+.cards{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.c .m{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.c .m b{color:var(--gold);font-weight:600}
+.c .f{font-weight:500;margin:6px 0 3px}
+.c .r{color:var(--ok)}.c .x{color:var(--bad)}
+.c .w{color:var(--mut);font-size:14px;margin-top:3px}
+.c .ex+.ex{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+.c .nt{margin-top:8px}
+.foot{color:var(--mut);font-size:14px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.8em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold2)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Fragenliste Sternenlehre</h1>
+<p class="lead" id="lead">Alle Fragen des Lernspiels sind geprüft. Ich habe keinen fachlichen Fehler gefunden, aber handwerkliche Mängel behoben. Drei Fragen aus deinem Auftrag brauchen deine Entscheidung.</p>
+<div class="kpi" id="kpi"><div><b>…</b><span>Lade Daten</span></div></div>
+<div class="bars" id="bars" aria-label="Frage-Varianten je Station"></div>
+<div class="leg" id="leg"></div>
+</div></header>
+<nav class="nav" aria-label="Abschnitte"><a href="#entscheiden">Deine Entscheidung</a><a href="#bericht">Prüfbericht</a><a href="#fragen">Alle Fragen</a><a href="#hinweis">So wurde geprüft</a></nav>
+<section class="band decide" id="entscheiden"><div class="in">
+<h2>Drei Fragen aus deinem Auftrag – bitte entscheiden</h2>
+<p>Diese Fragen stammen wörtlich aus deinem Auftrag („bereits erstellt, übernehmen“). Darum habe ich sie nicht verändert, nur Vorschläge notiert.</p>
+<div class="dgrid" id="dgrid"></div>
+</div></section>
+<section class="band" id="bericht"><div class="in">
+<h2>Prüfbericht: 19 Befunde, 14 behoben</h2>
+<div class="scroll"><table class="stack" id="tab"><thead><tr><th>Station</th><th>Wo</th><th>Befund</th><th>Maßnahme / Vorschlag</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<section class="band" id="fragen" style="background:var(--bg2)"><div class="in">
+<h2>Alle Fragen-Vorlagen</h2>
+<p>Jede Karte ist eine Vorlage. Viele Vorlagen erzeugen per Zufall viele Varianten; gezeigt werden bis zu drei Beispiele. Die vollständige Liste aller Varianten steht in der Excel-Datei.</p>
+<div class="ctl">
+<input type="search" id="q" placeholder="Suchen, z. B. Chartherrscher, Dekan, Topas" aria-label="Suchen">
+<select id="fs" aria-label="Station"><option value="">Alle Stationen</option></select>
+<select id="fq" aria-label="Quelle"><option value="">Alle Quellen</option></select>
+<label class="ck"><input type="checkbox" id="fn"> nur mit Prüfvermerk</label>
+</div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+</div></section>
+<section class="band" id="hinweis"><div class="in foot">
+<h3>So wurde geprüft</h3>
+<p>Jeder Zufallsgenerator wurde 400-mal gezogen, Rituale bis zu 200-mal; doppelte Varianten wurden entfernt. Automatisch geprüft habe ich: genau eine richtige Antwort, keine Antwort einmal richtig und einmal falsch, keine Platzhalter, Erklärung vorhanden und richtige Antwort nicht dauerhaft die längste. Danach habe ich jede Vorlage gelesen und auf Sinn, Eindeutigkeit, Verrat der Antwort, Sprache und Übereinstimmung mit dem Lernstoff geprüft (tropisch, chaldäisch).</p>
+<p>Noch offen aus früheren Schritten: die Erklärung der „Welled Degrees“ und die Quelle für „Atomic Language“.</p>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FC={"Astrologie":"#8a72bf","Lichtlehre":"#e6cf8f","Syncrota-Rad":"#d98a6a","Kristall & Zahl":"#7fc4d4"};
+const QO=["Lektion","Stufe I","Stufe II","Stufe III","Spiel","Ritual","Karteikarte"];
+const nf=n=>n.toLocaleString("de-DE");
+let D=null,rows=[];
+const pill=s=>`<span class="pill p-${esc(s.split(" ")[0])}">${esc(s)}</span>`;
+function head(){
+ const V=D.vorlagen,n=s=>D.bericht.filter(b=>b.status===s).length;
+ $("kpi").innerHTML=[[nf(V.length),"Fragen-Vorlagen"],[nf(D.summe),"geprüfte Varianten"],[n("behoben"),"Mängel behoben"],[n("Rückfrage an Denis"),"Rückfragen an dich","q"],["0","fachliche Fehler"]].map(k=>`<div class="${k[2]||""}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+ const per={};V.forEach(v=>per[v.s]=(per[v.s]||0)+v.v);const mx=Math.max(...Object.values(per));
+ $("bars").innerHTML=D.stationen.map(s=>`<div class="bar"><span class="lab"><b>${esc(s.id)}</b> ${esc(s.t)}</span><span class="tr"><span class="fi" style="display:block;width:${(per[s.id]/mx*100).toFixed(1)}%;background:${FC[s.f]}"></span></span><span class="num">${nf(per[s.id])}</span></div>`).join("");
+ $("leg").innerHTML=Object.entries(FC).map(([k,c])=>`<span><i style="background:${c}"></i>${esc(k)}</span>`).join("")+`<span>Balken = Anzahl verschiedener Frage-Varianten je Station</span>`;
+ $("dgrid").innerHTML=D.bericht.filter(b=>b.status.startsWith("Rückfrage")).map(b=>`<div class="dc"><h3>${esc(b.wo)}</h3><p>${esc(b.befund)}</p><p><b>Vorschlag:</b> ${esc(b.massnahme.replace(/^Vorschlag: /,""))}</p><p class="s">Station ${esc(b.st)}</p></div>`).join("");
+ $("tab").tBodies[0].innerHTML=D.bericht.map(b=>`<tr><td>${esc(b.st)}</td><td>${esc(b.wo)}</td><td>${esc(b.befund)}</td><td>${esc(b.massnahme)}</td><td>${pill(b.status)}</td></tr>`).join("");
+ $("fs").innerHTML+=D.stationen.map(s=>`<option value="${esc(s.id)}">${esc(s.id+" · "+s.t)}</option>`).join("");
+ $("fq").innerHTML+=QO.map(q=>`<option>${esc(q)}</option>`).join("");
+}
+const card=v=>`<div class="c"><div class="m"><b>${esc(v.q)}${v.q==="Lektion"||v.q==="Karteikarte"?"":" #"+v.n}</b><span>${esc(v.t)}</span><span>${v.v>1?nf(v.v)+" Varianten":"1 Variante"}</span></div>${v.ex.map(e=>`<div class="ex"><div class="f">${esc(e.f)}</div><div class="r">✓ ${esc(e.r.join(" | "))}</div>${e.x.length?`<div class="x">✗ ${esc(e.x.join(" | "))}</div>`:""}${e.w?`<div class="w">${esc(e.w)}</div>`:""}</div>`).join("")}${v.note?`<div class="nt">${pill(v.note.startsWith("überarbeitet")?"behoben":v.note.startsWith("Rückfrage")?"Rückfrage an Denis":"bewusst belassen")} <span class="w">${esc(v.note)}</span></div>`:""}</div>`;
+function draw(){
+ const q=$("q").value.trim().toLowerCase(),fs=$("fs").value,fq=$("fq").value,fn=$("fn").checked;
+ rows=D.vorlagen.filter(v=>(!fs||v.s===fs)&&(!fq||v.q===fq)&&(!fn||v.note)&&(!q||JSON.stringify(v).toLowerCase().includes(q)));
+ const T=Object.fromEntries(D.stationen.map(s=>[s.id,s]));let h="";
+ D.stationen.forEach(s=>{const r=rows.filter(v=>v.s===s.id);if(!r.length)return;
+  h+=`<div class="st"><h3>${esc(s.id)} · ${esc(s.t)}</h3><span>${esc(s.f)} · ${r.length} Vorlagen</span></div><div class="cards">${r.map(card).join("")}</div>`});
+ $("list").innerHTML=h||`<p>Keine Frage passt zu diesem Filter.</p>`;
+ $("cnt").textContent=`${nf(rows.length)} von ${nf(D.vorlagen.length)} Vorlagen · ${nf(rows.reduce((a,v)=>a+v.v,0))} Varianten`;
+ void T;
+}
+addEventListener("claude:export",e=>e.detail.setRows("#list",(D?D.vorlagen:[]).map(v=>({Station:v.s,Quelle:v.q,Nr:v.n,Typ:v.t,Varianten:v.v,Frage:v.ex[0].f,Richtig:v.ex[0].r.join(" | "),Falsch:v.ex[0].x.join(" | "),"Erklärung":v.ex[0].w,"Prüfvermerk":v.note||"geprüft – in Ordnung"}))));
+async function load(){
+ try{
+  const res=await fetch("fragen.json");const rd=res.body.getReader();const ch=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("cnt").textContent=`Lade Fragen … ${Math.round(got/1024)} KB`}
+  const buf=new Uint8Array(got);let o=0;ch.forEach(c=>{buf.set(c,o);o+=c.length});
+  D=JSON.parse(new TextDecoder().decode(buf));
+  head();draw();
+  ["q","fs","fq","fn"].forEach(i=>$(i).addEventListener("input",draw));
+ }catch(err){$("cnt").textContent="Die Fragen konnten nicht geladen werden: "+err.message}
+}
+load();
+}
+</script>
+</body>
+</html>

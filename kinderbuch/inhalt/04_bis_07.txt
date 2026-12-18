@@ -1,0 +1,602 @@
+# ================================================================ KAPITEL 4 – GRÜN
+@seite kapitel
+@nr 4
+@farbe gruen
+@titel Die Wackelbrücke von Troll Knurz
+@untertitel Das vierte Geheimnis: Alles hat zwei Seiten.
+@fig knurz 50 88 34
+
+@seite text
+@deko knurz
+Die Freunde kamen an einen Bach. Auf dieser Seite war das Wasser warm wie Badewasser. Auf der anderen Seite war es kalt wie Eis. Es war der Gegenteil-Bach.
+
+Über den Bach führte eine Wackelbrücke. Und unter der Brücke wohnte Troll Knurz, der grummeligste Troll im ganzen Flüsterwald.
+
+„Wer über meine Brücke will“, brummte Knurz, „muss mich zum Lachen bringen. Das hat noch niemand geschafft. Knurz!“
+
+@seite text
+@deko fips
+Fips zitterte. „Ich … ich hab überhaupt gar keine Angst!“, sagte er.
+
+Dabei klapperten seine Knie wie zwei kleine Kastagnetten. **Klappklappklapp.**
+
+„Fips“, sagte Lotti, „deine Knie klappern.“
+
+„Das ist nur … Knie-Musik“, sagte Fips. „Die übe ich für das nächste Konzert.“
+
+Pupsi machte einen kleinen ängstlichen Pups. Er roch nach Zwiebeln.
+
+@seite bild
+@szene bach
+@fig knurz 50 92 30
+@fig fips 18 90 12
+@fig pupsi 84 95 30 flip
+@laut 52 30 12 0 KNURZ!
+@laut 16 62 7 -8 klappklapp
+@idee Troll Knurz steht mit verschränkten Armen unter der Wackelbrücke über dem Gegenteil-Bach. Fips zittert mit klappernden Knien.
+„Knurz!“
+
+@seite text
+@deko hermes
+Hermes setzte sich auf einen Stein. „Schaut euch den Bach an“, sagte er. „Hier ist er warm, dort ist er kalt. Aber ist das zweierlei Wasser?“
+
+„Nein“, sagte Lotti. „Es ist dasselbe Wasser. Nur mal mehr warm und mal weniger warm.“
+
+„Hmm-hmm. Genau. So ist es mit allem. Heiß und kalt. Hell und dunkel. Laut und leise. Angst und Mut. Sie sind wie die zwei Enden einer Rutsche. Und man kann von einem Ende zum anderen rutschen.“
+
+@seite text
+@deko fips
+„Angst und Mut sind Geschwister“, sagte Hermes zu Fips. „Weißt du, was Mut ist? Mut ist Angst, die trotzdem einen kleinen Schritt macht.“
+
+Fips dachte lange nach. Dann setzte er einen Fuß auf die Wackelbrücke.
+
+**Wackel.**
+
+Er setzte den zweiten Fuß darauf.
+
+**Wackel, wackel.**
+
+Seine Knie klapperten immer noch. Aber Fips ging weiter. Schritt für Schritt für Schritt.
+
+@seite text
+@deko lotti
+Lotti versuchte inzwischen, Knurz zum Lachen zu bringen.
+
+„Was ist grün und klopft an die Tür?“, fragte sie. „Ein Klopfsalat!“
+
+„Knurz“, sagte Knurz.
+
+Pupsi machte einen fröhlichen Pups mit Glitzer.
+
+„Knurz“, sagte Knurz.
+
+Fee Flimmeria machte einen Purzelbaum in der Luft. „Knurz.“
+
+Nichts half. Der Troll verzog keine Miene.
+
+@seite text
+@deko fee
+Da hatte Lotti eine Idee. „Alles hat zwei Seiten“, murmelte sie. „Wer ganz doll grummelig ist …“
+
+„… ist auf der anderen Seite vielleicht ganz doll kitzelig!“, rief Pupsi.
+
+Lotti lieh sich von Fee Flimmeria eine Feder. Ganz leise schlich sie sich an die großen grünen Trollfüße heran. Und dann – kitzelte sie.
+
+Kitzel, kitzel, kitzel.
+
+@seite bild
+@szene bach
+@fig knurz_lacht 56 92 32
+@fig feder 34 86 10
+@fig lotti 22 94 22
+@fig fee 80 34 10
+@laut 62 24 11 -6 HÖHÖHÖ!
+@laut 84 52 7 10 hihi
+@idee Lotti kitzelt die großen Füße des Trolls mit einer Feder. Knurz kann nicht mehr und lacht schallend, Tränen fliegen.
+„Hi … hi … HAHAHAHA!“
+
+@seite text
+@deko knurz_lacht
+„HÖHÖHÖ!“, lachte Knurz. „Hör auf! HÖHÖHÖ!“
+
+Er lachte so laut, dass die Brücke wackelte. Er lachte, bis ihm die Tränen kamen. Dann setzte er sich hin und wischte sich die Augen.
+
+„Ich war so lange grummelig“, sagte er leise. „Weil mich nie jemand besucht. Ich hatte ganz vergessen, wie man lacht.“
+
+„Jetzt hast du ja Freunde“, sagte Lotti. Und Knurz lächelte. Ein bisschen schief. Aber er lächelte.
+
+@seite text
+@deko fips
+„Leute! LEUTE!“, rief da jemand von der anderen Seite. Es war Fips. Er stand mitten auf dem anderen Ufer und hüpfte auf und ab.
+
+„Ich hab’s geschafft! Ich war mutig! Obwohl ich Angst hatte!“
+
+„Genau so geht Mut“, sagte Hermes.
+
+Da wurde das Gras grün. Das Moos wurde grün. Die Frösche wurden grün. Und auch die Nase von Knurz leuchtete auf einmal grasgrün. Knurz kramte in seiner Tasche. „Das hier hab ich als Zahnstocher benutzt“, sagte er. „Wollt ihr das haben?“
+
+@seite bild
+@szene bach
+@sat 1
+@fig knurz_lacht 34 92 28
+@fig schluessel 60 44 14 gruen
+@fig funkeln 60 44 36 gruen
+@fig fips 82 74 12 flip
+@fig lotti 14 94 20
+@idee Alles ist grün geworden. Knurz hält lachend einen grünen Schlüssel hoch, den er als Zahnstocher benutzt hat. Fips jubelt auf der anderen Seite.
+Der grüne Funkelschlüssel! Alles hat zwei Seiten.
+
+@seite spruch
+@titel Der Mut-Spruch
+Heiß und kalt
+und groß und klein,
+alles kann
+zwei Seiten sein.
+Hab ich Angst,
+dann mach ich klein
+einen Schritt –
+und Mut ist mein!
+
+@seite lehre
+Das vierte Geheimnis heißt: **Polarität.** Das bedeutet: Alles hat zwei Seiten, wie eine Münze.
+
+Heiß und kalt sind beide Wärme – nur mehr oder weniger. Hell und dunkel sind beide Licht – nur mehr oder weniger. Und Angst und Mut sind Geschwister.
+
+Darum kannst du rutschen: von traurig zu froh, von wütend zu ruhig, von ängstlich zu mutig. Stück für Stück. Schritt für Schritt.
+
+! Hinter jeder dunklen Wolke wartet die Sonne. Immer.
+
+@seite mitmach
+@titel Die Gefühls-Rutsche
+- Das Gegenteil-Spiel: Ein Großer sagt ein Wort, du sagst das Gegenteil. Groß – klein. Laut – leise. Nass – trocken.
+- Mach dich ganz klein und rund wie ein ängstlicher Igel.
+- Jetzt wachse langsam, Stück für Stück, bis du ganz groß bist. Arme hoch!
+- Rufe laut: „Ich bin mutig!“ Du bist von Angst zu Mut gerutscht!
+
+@seite malen
+@titel Male Troll Knurz – einmal grummelig und einmal lachend.
+
+# ================================================================ KAPITEL 5 – BLAU
+@seite kapitel
+@nr 5
+@farbe blau
+@titel Schnecke Gemach und das Wellenlied
+@untertitel Das fünfte Geheimnis: Alles hat seinen Takt.
+@fig welle 50 82 50
+
+@seite text
+@deko lotti
+Am Blauen See (der gerade gar nicht blau war, sondern grau) wurde Lotti ungeduldig.
+
+„Schnell, schnell, schnell!“, rief sie. „Wir müssen alle Schlüssel finden. Heute noch! Und dann will ich, dass immer Sommer ist. Und nie mehr Schlafenszeit!“
+
+Sie rannte am Ufer hin und her. Pupsi keuchte hinterher. Fips wurde schon ganz schwindelig vom Zugucken.
+
+@seite text
+@deko schnecke
+Auf einem Stein am Ufer saß eine Schnecke. Sie war sehr alt und sehr, sehr langsam.
+
+„Guuuuten … Taaaag“, sagte die Schnecke. „Ich … bin … Schnecke … Gemach.“
+
+Fips kicherte. „Bis du fertig geredet hast, ist ja schon Weihnachten!“
+
+Schnecke Gemach lächelte nur. „Wer … immer … rennt … verpasst … das … Wichtigste.“
+
+@seite bild
+@szene see
+@fig lotti 26 94 22
+@fig schnecke 64 90 16
+@fig pupsi 88 95 26 flip
+@laut 24 30 8 -8 Schnell, schnell!
+@laut 68 52 7 4 Guuuten Taaaag …
+@idee Lotti rennt hektisch am grauen See entlang, so schnell, dass ihre Krone fast fliegt. Auf einem Stein sitzt ganz ruhig die alte Schnecke Gemach.
+„Guuuten Taaaag.“
+
+@seite text
+@deko schnecke
+„Schaut auf den See“, sagte Gemach.
+
+Die Wellen kamen ans Ufer: **Schwapp.** Und sie gingen wieder zurück: **Schhhh.** Schwapp. Schhhh. Schwapp. Schhhh.
+
+„Alles hat seinen Takt“, sagte die Schnecke. „Tag und Nacht. Sommer und Winter. Ebbe und Flut. Einatmen und ausatmen. Wach sein und schlafen. Alles kommt und geht – wie die Wellen.“
+
+@seite text
+@deko fips
+„Aber ich will immer nur Sommer!“, rief Lotti.
+
+„Ohne Winter könnten sich die Bäume nicht ausruhen“, sagte Gemach. „Ohne Nacht gäbe es keine Sterne. Und ohne Einatmen gibt es kein Ausatmen.“
+
+„Pah!“, sagte Fips. „Ich atme jetzt einfach nur noch ein!“
+
+Er atmete ein. Und ein. Und ein. Er wurde rund wie ein Luftballon. Und dann – **PFFFFFFFFF!** – sauste er wie ein Ballon durch die Luft, dreimal um Lottis Krone herum und plumpste ins Gras.
+
+@seite text
+@deko pupsi
+Pupsi legte sich neben die Schnecke. „Manchmal bin ich traurig“, sagte sie leise. „Und dann denke ich, das hört nie mehr auf.“
+
+„Gefühle sind wie Wellen“, sagte Gemach. „Die traurige Welle kommt. Und sie geht auch wieder.
+
+Es ist wie beim Schaukeln. Nach unten kommt immer wieder oben.“
+
+Da entdeckte Pupsi an der alten Weide eine Schaukel. Sie schaukelte runter – und rauf. Runter – und rauf. Und sie musste lachen.
+
+@seite bild
+@szene see
+@fig schaukel 50 90 46
+@fig pupsi 50 76 22
+@fig schnecke 84 92 12 flip
+@fig lotti 16 94 20
+@laut 76 24 8 8 Juhuuu!
+@idee Pupsi schaukelt auf einer Schaukel, die an einer alten Trauerweide hängt, hoch hinauf in den Himmel. Die Schnecke schaut zufrieden zu.
+Nach unten kommt immer wieder oben!
+
+@seite text
+@deko schnecke
+„Jetzt zeige ich euch das Wellenatmen“, sagte Gemach.
+
+Alle setzten sich ans Ufer. „Atmet ein, wie eine Welle, die kommt: Schwaaapp. Und atmet aus, wie eine Welle, die geht: Schhhhhh.“
+
+Lotti atmete. Pupsi atmete. Sogar Fips war still. Zum ersten Mal in seinem ganzen Leben.
+
+„Fips, bist du krank?“, flüsterte Lotti.
+
+„Pssst“, sagte Fips. „Ich atme.“
+
+@seite text
+@deko welle
+Da fingen die Wellen an zu glitzern. Der See wurde blau. Der Himmel wurde blau. Die Vergissmeinnicht am Ufer wurden blau. Die Libellen wurden blau. Und Pupsis Augen funkelten blau wie zwei Edelsteine.
+
+Eine große blaue Welle rollte ans Ufer. Schwapp! Und als sie zurückging, lag dort ein Schlüssel. Genau vor der Schnecke.
+
+„Seht ihr?“, sagte Gemach. „Alles … kommt … zur … rechten … Zeit.“
+
+@seite text
+@deko mond
+Dann wurde es Abend. Die Sonne ging schlafen, und der Mond kam heraus. Lotti gähnte.
+
+Diesmal war sie nicht traurig, dass der Tag zu Ende ging. Denn sie wusste: Morgen kommt ein neuer.
+
+„Das fünfte Geheimnis“, flüsterte Hermes. „*Alles hat seinen Takt.* Und Ausruhen gehört dazu.“
+
+Die Freunde kuschelten sich ins weiche Gras. Und der Mond schaukelte die Wellen in den Schlaf.
+
+@seite bild
+@szene nacht
+@fig mond 78 26 20
+@fig schluessel 50 50 12 blau
+@fig funkeln 50 50 30 blau
+@fig pupsi 32 94 30
+@fig lotti 64 94 18
+@fig schnecke 86 94 10 flip
+@idee Nacht am Blauen See: Die Freunde schlafen aneinandergekuschelt im Gras, der blaue Schlüssel leuchtet sanft, der Mond spiegelt sich im Wasser.
+Gute Nacht, Blauer See. Morgen kommt ein neuer Tag.
+
+@seite spruch
+@titel Das Wellenlied
+Die Welle kommt,
+die Welle geht,
+die Nacht kommt
+und der Tag.
+Der Mond, der Wind,
+die Erde dreht
+sich in ihrem Takt.
+Ich atme ein,
+ich atme aus –
+und bin in mir zu Haus.
+
+@seite lehre
+Das fünfte Geheimnis heißt: **Rhythmus.** Das bedeutet: Alles hat seinen Takt.
+
+Die Erde dreht sich – und so gibt es Tag und Nacht. Sie wandert um die Sonne – und so gibt es Frühling, Sommer, Herbst und Winter. Dein Herz klopft im Takt. Und auch deine Gefühle kommen und gehen wie Wellen.
+
+Ausruhen ist genauso wichtig wie Spielen. Schlafen ist genauso wichtig wie Wachsein.
+
+! Wenn du traurig bist, darfst du wissen: Das geht vorbei. Nach unten kommt immer wieder oben.
+
+@seite mitmach
+@titel Das Wellen-Atmen
+- Leg dich auf den Rücken. Setz ein Kuscheltier auf deinen Bauch.
+- Atme ein wie eine Welle, die kommt: Schwaaapp. Das Kuscheltier fährt nach oben.
+- Atme aus wie eine Welle, die geht: Schhhhh. Das Kuscheltier fährt nach unten.
+- Mach das fünfmal. Dann leg die Hand auf dein Herz. Spürst du deinen Takt?
+
+@seite malen
+@titel Male einen Baum in allen vier Jahreszeiten.
+
+# ================================================================ KAPITEL 6 – INDIGO
+@seite kapitel
+@nr 6
+@farbe indigo
+@titel Die Zauberbohnen und der Bumerang
+@untertitel Das sechste Geheimnis: Jede Tat hat eine Folge.
+@fig bumerang 50 80 32
+
+@seite text
+@deko bohne
+Am nächsten Morgen kamen die Freunde an ein Feld voller glänzender Bohnen. Es waren Zauberbohnen.
+
+„Mmmh, Bohnen!“, rief Pupsi und leckte sich das Maul.
+
+„Hmm-hmm“, sagte Hermes. „Vorsicht. Zauberbohnen haben eine ganz besondere Wirkung.“
+
+Aber zu spät. Pupsi hatte schon eine gegessen. Und noch eine. Und noch eine. Am Ende waren es zwölf.
+
+@seite text
+@deko pupsi
+In Pupsis Bauch fing es an zu rumpeln. **Grummel-grummel-blubb.**
+
+„Oh-oh“, sagte Fips und ging drei Schritte zurück. Dann noch zehn.
+
+Und dann machte es:
+
+**PFFFRRRRRRRUMMMMS!**
+
+Pupsi schoss wie eine Rakete in die Luft! Hoch über die Baumwipfel, machte einen Looping und eine Schraube und landete – **plumps** – in einem Heuhaufen.
+
+Alle lachten. Und Pupsi lachte am allerlautesten.
+
+@seite bild
+@szene wiese
+@fig pupsi 62 46 30
+@fig raketenspur 34 82 40
+@fig fips 14 92 12
+@fig lotti 86 94 20 flip
+@laut 30 30 12 -14 PFFFRRRUMMS!
+@idee Pupsi fliegt wie eine Rakete über die Baumwipfel, hinter ihr ein langer glitzernder Pups-Schweif. Unten halten sich Lotti und Fips die Bäuche vor Lachen.
+Zwölf Zauberbohnen – ein Raketen-Pups!
+
+@seite text
+@deko hermes
+„Das ist das sechste Geheimnis“, sagte Hermes und putzte seine Brille. „*Ursache und Wirkung.* Alles hat einen Grund. Wer zwölf Zauberbohnen isst …“
+
+„… fliegt bis zum Mond!“, rief Fips.
+
+„Hmm-hmm. Fast. Nichts passiert einfach so. Alles, was du tust, ist wie ein Steinchen, das du ins Wasser wirfst. Es macht Kreise. Und die Kreise werden immer größer.“
+
+@seite text
+@deko baer
+In einer Höhle am Waldrand schlief Bär Brummbert. Fips bekam ein freches Funkeln in den Augen. Er nahm eine Feder.
+
+„Fips, lass das!“, flüsterte Lotti.
+
+Aber Fips kitzelte Brummbert an der Nase.
+
+„Haaa … haaa … HAAAATSCHI!“
+
+Der Nieser war so stark, dass Fips aus der Höhle flog – in hohem Bogen, quer über die Lichtung – und kopfüber in einem Honigtopf landete. **Platsch!**
+
+@seite bild
+@szene wald
+@fig baer 20 92 34
+@fig fips 56 40 12
+@fig honigtopf 84 94 20
+@laut 30 22 12 -10 HATSCHI!
+@laut 84 52 8 8 Platsch!
+@idee Bär Brummbert niest gewaltig aus seiner Höhle, Fips fliegt durch die Luft genau auf einen großen Honigtopf zu.
+„HATSCHI!“
+
+@seite text
+@deko fips
+Fips kletterte aus dem Topf. Er war von oben bis unten klebrig. Und die Bienen fanden ihn plötzlich sehr, sehr lecker.
+
+„Warum passiert immer MIR so was?“, jammerte er.
+
+„Hmm-hmm“, sagte Hermes. „Was du losschickst, kommt zu dir zurück. Wie ein Bumerang.“
+
+Fips ließ die Ohren hängen. Dann ging er zu Brummbert. „Entschuldigung“, sagte er.
+
+Der Bär lachte gutmütig. „Schon gut, Kleiner. Danke für den Nachtisch!“ Und er leckte Fips einmal ab. **Schlabber.**
+
+@seite text
+@deko ameise
+Etwas später sah Lotti eine Reihe Ameisen. Sie schleppten einen großen Krümel. Aber vor ihnen lag eine Pfütze, und sie kamen nicht hinüber.
+
+Lotti faltete aus einem Blatt ein kleines Boot. Sie setzte die Ameisen hinein und schob sie vorsichtig über die Pfütze. Dann teilte sie noch ihr Honigbrot mit ihnen.
+
+„Danke, Prinzessin!“, rief die Ameisen-Kapitänin Krümel. „Das vergessen wir dir nie!“
+
+@seite text
+@deko ameise
+Am Nachmittag fanden sie den sechsten Schlüssel. Er lag auf einer kleinen Insel mitten im Nachtfluss. Der Fluss war tief und breit, und es gab keine Brücke.
+
+„Wie sollen wir da rüberkommen?“, seufzte Pupsi.
+
+Da raschelte es. Tausende Ameisen kamen angelaufen. Sie hielten sich an den Beinchen fest und bauten eine lebendige Brücke über den Fluss!
+
+„Du hast uns geholfen“, rief Kapitänin Krümel. „Jetzt helfen wir dir!“
+
+@seite bild
+@szene fluss
+@fig ameisenbruecke 50 70 80
+@fig lotti 40 64 14
+@fig pupsi 60 66 18
+@fig schluessel 88 52 10 indigo
+@fig funkeln 88 52 22 indigo
+@idee Tausende Ameisen bilden eine lebendige Brücke über den dunklen Fluss. Lotti und Pupsi balancieren vorsichtig hinüber zur kleinen Insel mit dem Schlüssel.
+Freundlichkeit kommt immer zurück.
+
+@seite text
+@deko schluessel_indigo
+Der Schlüssel war dunkelblau-lila, wie der Himmel kurz bevor es Nacht wird. Diese Farbe heißt *Indigo.*
+
+Als Lotti ihn aufhob, wurden die Pflaumen indigo. Die Heidelbeeren wurden indigo. Und der Abendhimmel bekam einen tiefen, samtigen Schimmer.
+
+„Das sechste Geheimnis“, sagte Hermes. „Jede Tat hat eine Folge. Wer Freundlichkeit sät, erntet Freundlichkeit.“
+
+„Und wer Bohnen sät …“, sagte Pupsi.
+
+„… erntet Püpse!“, rief Fips. Und alle lachten.
+
+@seite spruch
+@titel Der Bumerang-Spruch
+Was ich tu,
+das fliegt hinaus
+wie ein Bumerang –
+und kommt nach Haus.
+Schick ich Freundlichkeit
+und Licht,
+kommt sie zurück –
+vergiss das nicht!
+
+@seite lehre
+Das sechste Geheimnis heißt: **Ursache und Wirkung.** Das bedeutet: Nichts passiert einfach so. Alles hat einen Grund.
+
+Wenn du einen Samen pflanzt, wächst eine Pflanze. Wenn du einen Freund tröstest, wird es in euren Herzen warm. Wenn du zwölf Zauberbohnen isst … na, das weißt du ja jetzt.
+
+Jede Tat ist wie ein Steinchen im Wasser: Sie macht Kreise. Und vieles kommt zu dir zurück wie ein Bumerang.
+
+! Du bist ein kleiner Zauberer. Mit jeder kleinen Tat machst du die Welt ein bisschen anders. Mach sie heller!
+
+@seite mitmach
+@titel Der Freundlichkeits-Bumerang
+- Baue mit Bausteinen oder Büchern eine Domino-Reihe. Stups den ersten an. Was passiert? Ein kleiner Stups – eine große Wirkung!
+- Tu heute drei kleine freundliche Dinge: Tür aufhalten, Danke sagen, jemandem helfen.
+- Mal für jede freundliche Tat einen Stern auf ein Blatt.
+- Schau genau hin: Was kommt zu dir zurück?
+
+@seite malen
+@titel Male, was du heute Gutes in die Welt schicken möchtest.
+
+# ================================================================ KAPITEL 7 – VIOLETT
+@seite kapitel
+@nr 7
+@farbe violett
+@titel Das Sternenboot von Sonne und Mond
+@untertitel Das siebte Geheimnis: Zusammen entsteht Neues.
+@fig sonnemond 50 82 40
+
+@seite text
+@deko mond
+In der Nacht stiegen die Freunde auf den Sternenberg, den höchsten Hügel im ganzen Flüsterwald.
+
+Hermes zeigte nach oben. „Seht ihr das Funkeln an der Spitze des Mondes? Dort hängt der siebte Funkelschlüssel.“
+
+„Am Mond?“, rief Fips. „Wie sollen wir denn da hinkommen?“
+
+„Hmm-hmm“, sagte Hermes. „Ihr müsst ein Sternenboot bauen.“
+
+@seite text
+@deko fips
+„Ich mach das!“, rief Fips sofort. „Zack, zack!“
+
+Er hämmerte. Er sägte. Er nagelte. Er rannte hin und her und her und hin. Ohne Plan, ohne Pause, ohne zuzuhören.
+
+Nach einer Weile stand da ein Boot. Es war sehr schief. Fips klopfte stolz darauf.
+
+**Knacks. Krach. Rumpel.**
+
+Das Boot fiel in sich zusammen. „Ups“, sagte Fips.
+
+@seite text
+@deko pupsi
+Pupsi lag derweil auf dem Rücken und träumte.
+
+„Das Boot soll Flügel aus Mondlicht haben“, murmelte sie. „Und Segel aus Wolken. Und eine kleine Glocke, die bei jeder Sternschnuppe bimmelt. Und Kissen aus Zuckerwatte …“
+
+Sie träumte und träumte und träumte. Aber gebaut wurde nichts. Nicht ein einziges Brett.
+
+@seite bild
+@szene nacht
+@fig bretter 30 94 30
+@fig fips 30 78 12
+@fig pupsi 72 95 34 flip
+@fig gedankenblase 72 46 34
+@laut 22 34 9 -8 Zack, zack!
+@idee Zweigeteiltes Bild: Links hämmert Fips wild zwischen schiefen Brettern, rechts liegt Pupsi verträumt auf dem Rücken, über ihr eine Gedankenblase mit einem wunderschönen Sternenboot.
+Zack, zack! – Hmmm, träum …
+
+@seite text
+@deko hermes
+„Hmm-hmm“, sagte Hermes. „In allem gibt es zwei Kräfte. Die *Sonnenkraft:* Sie macht, gibt und flitzt los. Und die *Mondkraft:* Sie lauscht, träumt und empfängt.
+
+Ein Samen braucht die Sonne und die Erde. Ein Lied braucht einen Sänger und ein Ohr. Ein Traum braucht Hände, die ihn bauen.
+
+Beide Kräfte wohnen in jedem Kind – in jedem Mädchen und in jedem Jungen. Und nur wenn sie sich die Hand geben, entsteht etwas Neues.“
+
+@seite text
+@deko lotti
+„Dann bauen wir zusammen!“, rief Lotti.
+
+Pupsi erzählte ihren Traum. Und Fips – hörte zu! Ganz genau. Dann baute er alles so, wie Pupsi es geträumt hatte. Lotti half beiden.
+
+Und dann kamen alle: Fee Flimmeria streute Glitzer auf die Segel. Troll Knurz schleppte Bretter. Die Ameisen brachten Nägel. Bär Brummbert hielt den Mast fest. Und Schnecke Gemach … war schon unterwegs. Sie kam am nächsten Dienstag an.
+
+„Zuhören ist ja auch super!“, staunte Fips.
+
+@seite bild
+@szene nacht
+@fig sternenboot 50 86 60
+@fig knurz 14 94 20
+@fig baer 88 94 22 flip
+@fig fee 36 32 10
+@fig fips 60 52 9
+@fig lotti 44 70 12
+@idee Alle Freunde bauen gemeinsam am Sternenboot: Knurz trägt Bretter, Brummbert hält den Mast, Fee Flimmeria streut Glitzer auf das Segel, Fips hämmert nach Pupsis Plan.
+Zusammen wird’s ein Wunder.
+
+@seite text
+@deko stern
+Das Boot war wunderschön. Es hatte Flügel aus Mondlicht und Segel aus Wolken und eine kleine Glocke.
+
+Lotti, Pupsi, Fips, Brummel, Fee Flimmeria und Hermes kletterten hinein. Pupsi machte einen kräftigen, fröhlichen Pups – und das Boot hob ab!
+
+Höher und höher segelten sie in den Nachthimmel. Rings um sie funkelten die Sterne. Lotti streckte die Hand aus und berührte einen. Er war warm und kitzelte ein bisschen.
+
+@seite text
+@deko hermes
+Hermes zog seinen Schal enger. „Wisst ihr, woraus ihr gemacht seid?“, fragte er.
+
+„Aus Spaghetti?“, fragte Fips.
+
+„Aus Sternenstaub“, sagte Hermes. „Vor langer, langer Zeit haben Sterne geleuchtet. Aus ihrem Staub sind Berge und Blumen geworden, Tiere und Kinder. In euch funkelt dasselbe Licht wie in den Sternen. Ihr seid Geschwister der Sterne.“
+
+Lotti schaute auf ihre Hände. Sie sahen aus wie immer. Aber innen drin, da funkelte es.
+
+@seite bild
+@szene sterne
+@fig mond 74 32 26
+@fig schluessel 82 18 10 violett
+@fig funkeln 82 18 22 violett
+@fig sternenboot 40 80 48
+@idee Das Sternenboot segelt zwischen unzähligen Sternen auf den großen Mond zu. An seiner Spitze funkelt der violette Schlüssel.
+Wir sind aus Sternenstaub gemacht!
+
+@seite text
+@deko mond
+An der Spitze des Mondes hing der violette Schlüssel. Fips wollte gleich danach greifen. Pupsi wollte erst lauschen.
+
+Da machten sie es zusammen: Pupsi lauschte, wo der Schlüssel am lautesten funkelte. Und Fips griff zu. Pling!
+
+Sofort wurde alles violett: der Lavendel, die Veilchen, der Rand des Himmels und Lottis Kleid.
+
+Sieben Schlüssel! Sieben Farben! Aber da hörten sie es – tief unten, mitten im Wald: Jemand weinte.
+
+@seite spruch
+@titel Der Sonne-und-Mond-Spruch
+Die Sonne strahlt,
+der Mond hört zu,
+der Samen schläft
+in Erdenruh.
+In mir wohnt Sonne,
+in mir wohnt Mond –
+ich tu und träume
+Hand in Hand,
+so wächst ein neues
+Wunderland.
+
+@seite lehre
+Das siebte Geheimnis heißt: **Sonnenkraft und Mondkraft.** Das bedeutet: In allem gibt es zwei Kräfte, die zusammen etwas Neues erschaffen.
+
+Die Sonnenkraft macht, gibt und bewegt. Die Mondkraft lauscht, empfängt und träumt. Ein Samen braucht die Erde. Ein Lied braucht ein Ohr. Eine Idee braucht Hände. Beide Kräfte wohnen in jedem Menschen.
+
+! Du bist aus Sternenstaub gemacht. In dir leuchtet dasselbe Licht wie in den Sternen.
+
+@seite mitmach
+@titel Das Sonne-Mond-Spiel
+- Ein Großer ruft „Sonne!“ – dann springst du hoch, streckst dich und bist laut.
+- Ein Großer ruft „Mond!“ – dann kauerst du dich hin, lauschst und bist ganz leise.
+- Ein Großer ruft „Sonne und Mond!“ – dann nehmt euch an den Händen und dreht euch langsam im Kreis.
+- Abends im Bett: Schließ die Augen. Stell dir vor, dein Herz funkelt wie ein kleiner Stern.
+
+@seite malen
+@titel Male dein eigenes Sternenboot! Wohin fliegst du damit?

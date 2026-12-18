@@ -1,0 +1,456 @@
+# ================================================================ KAPITEL 1 – ROT
+@seite kapitel
+@nr 1
+@farbe rot
+@titel Der Gedankengarten
+@untertitel Das erste Geheimnis: Alles beginnt mit einem Gedanken.
+@fig rose 50 88 36
+
+@seite text
+@deko hermes
+Hermes führte die Freunde durch eine kleine Tür hinter der Eiche. Dahinter lag ein Garten. Aber alle Pflanzen ließen die Köpfe hängen, und alles war grau.
+
+„Dies“, sagte Hermes feierlich, „ist der Gedankengarten. Jede Blume hier ist ein Gedanke. Was man denkt, wächst hier aus dem Boden.“
+
+„Echt jetzt?“, fragte Fips und kratzte sich am Ohr.
+
+„Hmm-hmm. Probiert es aus.“
+
+@seite text
+@deko pupsi_grau
+Pupsi ließ den Kopf hängen. „Ich bin ein dummes Einhorn“, murmelte sie. „Mein Horn ist krumm. Keiner will mit mir spielen.“
+
+**PLONK!**
+
+Genau vor ihren Hufen schoss eine graue Distel aus der Erde. Sie war stachelig und sah ziemlich schlecht gelaunt aus.
+
+Und dann machte es: **Pffffrrrt.**
+
+Diesmal roch es nach Kohlsuppe. Fips hielt sich die Nase zu. „Bei meinen Ohrenspitzen! Das ist ja ein Stinke-Gedanke!“
+
+@seite bild
+@szene garten
+@fig distel 50 92 22
+@fig pupsi_grau 25 94 38
+@fig fips 78 93 12
+@fig pupswolke 6 68 13 grau
+@laut 52 42 12 -6 PLONK!
+@idee Eine stachelige graue Distel schießt aus dem Boden. Pupsi schaut traurig, Fips hält sich mit beiden Händen die Nase zu.
+Plonk! Ein grauer Gedanke wächst ganz schnell.
+
+@seite text
+@deko lotti
+Jetzt war Lotti dran. Sie stemmte die Hände in die Hüften und sagte laut: „Ich bin mutig!“
+
+**Plopp!** Ein kleiner roter Tulpenknopf schob sich aus der Erde.
+
+„Jetzt ich!“, rief Fips. „Ich bin der größte, stärkste, tollste Elf der ganzen Welt!“
+
+**WUSCH!** Unter seinen Füßen wuchs ein riesiger Pilz und hob ihn hoch in die Luft. Der Pilz wackelte. Und wackelte. Und – **plumps!** – Fips landete in einem Laubhaufen.
+
+„Hmm-hmm“, sagte Hermes. „Angeber-Gedanken wachsen schnell. Aber sie sind wackelig.“
+
+@seite text
+@deko hermes
+Hermes setzte sich auf einen Stein. „Alles, was es gibt, war zuerst ein Gedanke“, sagte er.
+
+„Dein Schloss, Lotti, war zuerst ein Gedanke im Kopf eines Baumeisters. Dein Butterbrot war zuerst ein Gedanke von jemandem, der dich lieb hat. Und die ganze Welt war zuerst ein Gedanke – im großen Geist, der alles träumt.“
+
+„Die ganze Welt?“, staunte Lotti. „Auch die Regenwürmer?“
+
+„Auch die Regenwürmer“, sagte Hermes.
+
+@seite text
+@deko pupsi_grau
+„Aber ich kann doch nichts dafür, was ich denke!“, schniefte Pupsi.
+
+„Doch, Kleines“, sagte Hermes sanft. „Gedanken fliegen herum wie Samen im Wind. Manche landen bei dir. Aber *du* bist die Gärtnerin. Du entscheidest, welchen Samen du gießt.“
+
+Lotti klatschte in die Hände. „Ich hab eine Idee! Wir gießen Pupsis gute Gedanken!“
+
+Und sie holte eine große rote Gießkanne. Aber statt Wasser füllten sie schöne Worte hinein.
+
+@seite text
+@deko lotti
+„Dein krummes Horn ist das einzige krumme Horn im ganzen Wald“, sagte Lotti. „Es ist einzigartig!“
+
+„Und mit einem krummen Horn kann man um die Ecke gucken!“, rief Fips.
+
+„Und du hast die weichste Mähne, die ich je gestreichelt habe“, flüsterte Fee Flimmeria.
+
+Bei jedem schönen Wort machte die Gießkanne **pling**. Und Pupsi musste ein ganz kleines bisschen kichern.
+
+@seite bild
+@szene garten
+@fig giesskanne 30 70 24
+@fig lotti 18 94 24
+@fig pupsi 64 94 40
+@fig fee 86 40 11
+@fig herz 46 40 7
+@fig herz 54 30 5
+@fig tulpe 44 94 9
+@laut 42 52 8 -10 pling!
+@idee Lotti gießt mit einer roten Gießkanne – heraus fliegen kleine Herzen statt Wasser. Pupsi kichert, Fee Flimmeria schwebt dabei.
+Schöne Worte sind Wasser für gute Gedanken.
+
+@seite text
+@deko pupsi
+Pupsi schloss die Augen. Sie holte tief Luft. Und dann sagte sie, erst ganz leise und dann ein bisschen lauter:
+
+„Ich bin ein Wunder-Einhorn. Ich bin genau richtig, so wie ich bin.“
+
+Es war ganz still im Garten. Dann wuchs vor ihr die größte, schönste Rose, die Lotti je gesehen hatte. Und Pupsi machte:
+
+**PFFFRRRT!**
+
+Es roch nach Erdbeeren mit Sahne. Und rote Funken glitzerten durch die Luft!
+
+@seite text
+@deko rose
+Da passierte etwas Wunderbares. Der Marienkäfer wurde rot. Die Erdbeeren am Wegrand wurden rot. Die Äpfel am Baum wurden rot. Und Lottis Wangen wurden rot vor Freude.
+
+In der Mitte der Rose lag ein kleiner, funkelnder Schlüssel. Er war rot wie eine Kirsche.
+
+„Der erste Funkelschlüssel“, sagte Hermes und lächelte. „Das erste Geheimnis heißt: *Alles beginnt mit einem Gedanken.* Was du denkst, das wächst.“
+
+@seite bild
+@szene garten
+@sat 1
+@fig rose 50 92 30
+@fig schluessel 50 40 16 rot
+@fig pupsi 80 95 30 flip
+@fig lotti 20 94 22
+@fig funkeln 50 40 40 rot
+@idee Die Welt rund um die Rose leuchtet plötzlich rot: Marienkäfer, Erdbeeren, Äpfel. Über der großen Rose schwebt der rote Funkelschlüssel.
+Der rote Funkelschlüssel! Die Farbe Rot ist zurück!
+
+@seite spruch
+@titel Der Gedankengarten-Spruch
+Mein Kopf ist ein Garten,
+mein Kopf ist ein Beet.
+Ich schau, was ich säe,
+ich schau, was da steht.
+Die Distel darf gehen,
+die Rose bleibt hier –
+ich gieße das Gute,
+und das Gute wächst in mir!
+
+@seite lehre
+Das erste Geheimnis heißt: **Alles ist Geist.** Das bedeutet: Bevor etwas da ist, ist es ein Gedanke.
+
+Deine Gedanken sind wie Samen. Aus freundlichen Gedanken werden freundliche Worte. Aus freundlichen Worten werden freundliche Taten.
+
+Und weißt du was? Die ganze Welt ist wie ein riesiger Gedanke – und du bist ein Teil davon. Darum bist du so wichtig.
+
+! Du bist nicht deine Gedanken. Du bist der Gärtner, der sie sieht. Und du darfst wählen, welche du gießt.
+
+@seite mitmach
+@titel Die Gedanken-Gießkanne
+- Setz dich hin wie eine kleine Blume. Leg eine Hand auf dein Herz.
+- Denk drei gute Gedanken über dich. Zum Beispiel: „Ich bin mutig.“ „Ich bin lieb.“ „Ich bin genau richtig.“
+- Bei jedem Gedanken gießt du mit einer Zauber-Gießkanne und sagst: „Pling!“
+- Kommt ein Distel-Gedanke angeflogen? Dann sag: „Danke, du darfst weiterfliegen!“ – und puste ihn ganz fest weg.
+
+@seite malen
+@titel Male deinen Gedankengarten! Welche Blumen wachsen in deinem Kopf?
+
+# ================================================================ KAPITEL 2 – ORANGE
+@seite kapitel
+@nr 2
+@farbe orange
+@titel Der Spiegelteich
+@untertitel Das zweite Geheimnis: Wie innen, so außen.
+@fig fisch 50 80 30
+
+@seite text
+@deko fips
+Am nächsten Morgen war Fips schlecht gelaunt. Er hatte in einem Schneckenhaus geschlafen, und Brummel hatte die ganze Nacht geschnarcht.
+
+„Doofer Weg!“, schimpfte Fips. „Doofe Steine! Doofe Sonne! Und überhaupt alles doof!“
+
+Er stapfte so wütend, dass sein Mützenzipfel wippte.
+
+„Kommt“, sagte Hermes nur. „Ich zeige euch den Spiegelteich.“
+
+@seite text
+@deko fips
+Der Spiegelteich war so glatt wie ein Spiegel. Fips beugte sich darüber und sah hinein.
+
+Aus dem Wasser schaute ihn ein kleiner Elf an. Der kleine Elf hatte ein Gesicht wie eine saure Zitrone.
+
+„Was guckst du so doof?“, rief Fips. Und er streckte die Zunge heraus.
+
+Der Elf im Wasser streckte auch die Zunge heraus!
+
+„Frechheit!“, rief Fips. „Der da ist voll frech!“
+
+Lotti und Pupsi kugelten sich vor Lachen.
+
+@seite bild
+@szene teich
+@fig fips 50 66 14
+@fig fips_spiegel 50 70 14
+@fig lotti 14 94 22
+@fig pupsi 84 95 30 flip
+@laut 74 30 9 6 Frechheit!
+@idee Fips steht am Rand des Teiches und streckt seinem Spiegelbild die Zunge heraus. Das Spiegelbild streckt sie zurück. Lotti und Pupsi lachen sich kaputt.
+„Der da ist voll frech!“
+
+@seite text
+@deko hermes
+„Hmm-hmm“, sagte Hermes. „Der Teich zeigt dir nur, was du ihm bringst. Und so ist es mit der ganzen Welt. *Wie innen, so außen.*“
+
+Lotti dachte nach. „Stimmt! Wenn ich wütend bin, finde ich alles blöd. Sogar meinen Lieblingspudding.“
+
+„Und wenn du jemanden anlächelst?“, fragte Hermes.
+
+„Dann lächelt er meistens zurück!“, rief Lotti.
+
+„Hmm-hmm. Was in dir ist, das siehst du draußen.“
+
+@seite text
+@deko fips
+Fips schaute noch einmal ins Wasser. Er probierte ein kleines Lächeln. Der Elf im Wasser lächelte zurück.
+
+Fips lächelte ein bisschen mehr. Der Elf im Wasser auch. Da lachten die Frösche am Ufer. **Quak-quak-hihi!** Und dann kicherte sogar das Wasser und machte kleine glucksende Wellen.
+
+„Bei meinen Ohrenspitzen“, staunte Fips. „Der Teich ist ja gar nicht doof!“
+
+@seite text
+@deko tropfen
+„Es gibt noch einen zweiten Teil des Geheimnisses“, sagte Hermes. „*Wie oben, so unten.* Schaut mal hier.“
+
+Auf einem Blatt lag ein Tautropfen. Lotti ging ganz nah heran. In dem winzigen Tropfen sah sie den ganzen Himmel. Die Sonne. Die Bäume. Sogar sich selbst – ganz klein!
+
+„Im Kleinen steckt das Große“, sagte Hermes. „Schaut euch das Blatt an. Seine Äderchen sehen aus wie ein kleiner Baum. Und das Schneckenhaus dreht sich wie die Sterne am Himmel.“
+
+@seite bild
+@szene wald
+@fig tropfen 52 78 46
+@fig lotti 18 94 24
+@fig fips 84 92 12
+@idee Lotti schaut in einen riesigen glänzenden Tautropfen auf einem Blatt. Im Tropfen spiegelt sich der ganze Wald mit Sonne und Himmel.
+Ein ganzer Wald in einem Tropfen!
+
+@seite text
+@deko pupsi
+„Dann bin ich auch wie das Große?“, fragte Pupsi leise.
+
+„Ja“, sagte Hermes. „In dir ist ein kleiner Himmel. Dein Herz klopft wie die Wellen am Meer. Dein Atem geht wie der Wind. Du bist ein kleines Universum.“
+
+Pupsi spürte, wie es in ihr warm wurde. Ihr krummes Horn fing an, ganz leicht zu leuchten.
+
+„Ich bin ein kleines Universum“, flüsterte sie. „Mit einem krummen Horn.“
+
+@seite text
+@deko hermes
+Hermes legte sein Ohr auf den Waldboden. „Unter der Erde haben die Bäume ein Wurzeltelefon“, flüsterte er. „Sie sind mit feinen Pilzfäden verbunden. Wenn ein Baum Durst hat, schicken ihm die anderen Wasser.“
+
+Fips legte auch sein Ohr auf die Erde. Da hörte er: „Hal-lo-o!“
+
+„Bei meinen Ohrenspitzen! Der Baum spricht!“
+
+Aber es war Lotti, die kichernd in ein Wurzelloch geflüstert hatte.
+
+„Alles ist verbunden“, lachte Hermes. „Die Bäume, die Tiere, die Sterne – und ihr.“
+
+@seite text
+@deko fips
+Fips stand auf. „Dann mach ich innen jetzt mal Sonnenschein!“, beschloss er.
+
+Er dachte an Honigkuchen. Und an Brummel, seine beste Freundin, auch wenn sie schnarcht. Und er strahlte über das ganze Gesicht.
+
+Da leuchtete der Spiegelteich auf wie ein Sonnenuntergang. Die Goldfische wurden orange. Die Kürbisse am Ufer wurden orange. Der Fuchs, der gerade vorbeischlich, wurde orange.
+
+Und ein kleiner Goldfisch sprang aus dem Wasser – mit einem Schlüssel im Maul!
+
+@seite bild
+@szene teich
+@sat 1
+@fig fisch 50 56 20
+@fig schluessel 50 34 14 orange
+@fig funkeln 50 36 40 orange
+@fig fips 82 70 13 flip
+@fig lotti 16 94 22
+@idee Ein Goldfisch springt in hohem Bogen aus dem orange leuchtenden Teich und bringt den orangen Funkelschlüssel. Fips strahlt.
+Der orange Funkelschlüssel! Wie innen, so außen.
+
+@seite spruch
+@titel Der Spiegelteich-Spruch
+Wie innen, so außen,
+wie oben, so unten,
+im Tropfen hab ich
+den Himmel gefunden.
+Ich lache nach innen,
+dann lacht es nach draußen –
+die Welt ist mein Spiegel,
+von drinnen nach außen!
+
+@seite lehre
+Das zweite Geheimnis heißt: **Entsprechung.** Das bedeutet: Wie innen, so außen. Wie oben, so unten.
+
+Die Welt ist wie ein Spiegel. Bist du innen fröhlich, siehst du außen viel Fröhliches. Bist du innen grummelig, sieht alles grummelig aus.
+
+Und das Kleine sieht aus wie das Große: Ein Blatt sieht aus wie ein Baum. Ein Schneckenhaus dreht sich wie die Milchstraße. Und du bist wie ein kleines Universum.
+
+! Alles ist miteinander verbunden – die Bäume, die Tiere, die Sterne und du. Niemand ist ganz allein.
+
+@seite mitmach
+@titel Das Spiegel-Spiel
+- Spielt zu zweit: Einer macht lustige Gesichter, der andere ist der Spiegel und macht alles genau nach.
+- Hol dir ein Blatt von draußen. Schau dir die Äderchen an. Findest du den kleinen Baum darin?
+- Das Lächel-Experiment: Lächle heute fünf Menschen an. Zähle mit deinen Fingern, wie viele zurücklächeln!
+
+@seite malen
+@titel Male dich im Spiegelteich – einmal grummelig und einmal fröhlich.
+
+# ================================================================ KAPITEL 3 – GELB
+@seite kapitel
+@nr 3
+@farbe gelb
+@titel Das große Pups-Konzert
+@untertitel Das dritte Geheimnis: Alles schwingt.
+@fig noten 50 80 34
+
+@seite text
+@deko fee
+Hinter dem Spiegelteich lag die Summwiese. Früher hatten hier die Blumen gesungen und die Feen getanzt. Aber jetzt war alles grau und still.
+
+Fee Flimmeria seufzte. „Hier wohnen meine Schwestern. Aber ohne Musik können wir nicht tanzen. Und ohne Tanzen sind wir ganz traurig.“
+
+Die kleinen Feen saßen auf grauen Grashalmen und ließen die Flügel hängen.
+
+@seite text
+@deko hermes
+„Hmm-hmm“, sagte Hermes. „Das dritte Geheimnis heißt: *Alles schwingt.* Nichts ist ganz still, auch wenn es so aussieht.
+
+Der Stein schwingt ganz, ganz langsam: **Brrrummm.** Die Biene schwingt schnell: **Ssssss.** Das Licht schwingt. Die Luft schwingt. Und eure Gefühle schwingen auch.“
+
+Lotti legte die Hand an ihren Hals und summte. Es kribbelte! „Ich schwinge!“, rief sie. „Ich schwinge wirklich!“
+
+@seite text
+@deko fips
+Fips hob die Hand. „Und Püpse? Schwingen Püpse auch?“
+
+Hermes räusperte sich. „Hmm-hmm. Auch Püpse.“
+
+Alle lachten so laut, dass sogar eine graue Raupe vom Blatt fiel.
+
+Pupsi aber machte große Augen. „Dann kann ich ja Musik machen!“, rief sie. Sie stellte sich mitten auf die Wiese, hob stolz den Kopf und sagte: „Meine Damen und Herren. Das große Pups-Konzert beginnt!“
+
+@seite bild
+@szene wiese
+@fig pupsi 46 94 40
+@fig noten 18 60 20
+@fig fips 80 76 13 flip
+@fig fee 74 32 10
+@laut 16 34 9 -10 Pfiiiep!
+@laut 30 20 8 8 Pfrooomm!
+@laut 66 18 8 -4 hihihi!
+@idee Pupsi steht stolz wie ein Opernstar auf der Wiese, hinter ihr fliegen bunte Musiknoten heraus. Fips liegt vor Lachen auf dem Rücken.
+Pfrrt – pfröööt – pfiiiep!
+
+@seite text
+@deko pupsi
+Pupsi machte einen hohen Pups: **Pfiiiep!**
+
+Dann einen tiefen: **Pfrooomm!**
+
+Dann einen gaaanz langen: **Pfrrrrrrrrrrrrt!**
+
+Fips nahm einen Grashalm als Taktstock und dirigierte. Frosch Quakbert quakte mit. Brummel brummte. Der Specht trommelte. Und die Feen kicherten im Takt.
+
+Es war das lustigste Konzert, das der Flüsterwald je gehört hatte.
+
+@seite text
+@deko fips
+Aber dann spielte Brummel einen falschen Ton. **Brrrööö!**
+
+„Falsch, falsch, FALSCH!“, schimpfte Fips und stampfte mit dem Fuß. „Du machst alles kaputt!“
+
+Sofort klang die Musik ganz kratzig. Wie eine Gabel auf einem Teller. Die Blumen zogen ihre Köpfe ein. Die Feen hielten sich die Ohren zu. Und Brummel weinte eine kleine Hummelträne.
+
+„Hört ihr das?“, fragte Hermes leise. „Ärger hat eine kratzige Schwingung. Freude hat eine helle.“
+
+@seite text
+@deko lotti
+„Wir müssen die Schwingung ändern!“, rief Lotti. „Aber wie?“
+
+„Wer sein Lied ändern will, ändert zuerst sein Gefühl“, sagte Hermes. „Denk an etwas, das du lieb hast.“
+
+Fips dachte an Brummels flauschigen Pelz. An die Flüge über den Wald. An die Nächte, in denen sie zusammen Sterne gezählt hatten.
+
+Dann flog er zu Brummel und sagte: „Entschuldigung, Brummel. Du bist die beste Summerin der Welt.“
+
+@seite text
+@deko brummel
+Brummel schniefte – und summte wieder. Diesmal ganz hell und warm.
+
+Und plötzlich klang die ganze Wiese wie tausend Glöckchen. Die Feen flogen auf und tanzten. Lotti summte mit. Weit weg im Schloss schnarchte sogar König Kunibert im Takt mit.
+
+„Hmm-hmm“, sagte Hermes. „Die hellste Schwingung von allen ist die Liebe. Und gleich danach kommt das Danke. Sie klingen wie Glöckchen.“
+
+@seite bild
+@szene wiese
+@fig fee 22 40 12
+@fig fee 50 28 10
+@fig fee 78 42 11 flip
+@fig fips 40 74 12
+@fig brummel 60 60 12
+@fig pupsi 76 95 34 flip
+@fig lotti 16 94 22
+@fig noten 50 50 18
+@idee Ein fröhliches Wiesen-Konzert: Feen tanzen in der Luft, Fips dirigiert mit einem Grashalm, Brummel summt, Pupsi pupst Musiknoten, Lotti summt mit.
+Das schönste Konzert, das der Wald je gehört hat.
+
+@seite text
+@deko pupsi
+Zum großen Finale holte Pupsi ganz tief Luft. Und dann machte sie:
+
+**PFFFRRRÖÖÖÖT – PLING!**
+
+Es roch nach Vanillepudding und Zitronen. Und auf einmal wurden die Butterblumen gelb. Die Sonne wurde gelb. Die Streifen der Bienen wurden gelb. Und Lottis Gummistiefel leuchteten wie zwei kleine Sonnen.
+
+Fee Flimmeria flog herbei. In ihren Armen trug sie einen Schlüssel, golden wie Honig.
+
+@seite bild
+@szene wiese
+@sat 1
+@fig sonne 82 26 22
+@fig fee 50 42 16
+@fig schluessel 50 62 14 gelb
+@fig funkeln 50 58 40 gelb
+@fig pupsi 22 95 32
+@fig blume 64 95 8 gelb
+@fig blume 74 95 7 gelb
+@fig blume 86 95 9 gelb
+@idee Die Wiese leuchtet gelb, Butterblumen überall. Fee Flimmeria trägt stolz den gelben Funkelschlüssel durch die Luft.
+Der gelbe Funkelschlüssel! Alles schwingt – und du kannst dein Lied wählen.
+
+@seite spruch
+@titel Der Summ-Spruch
+Alles summt
+und alles klingt,
+alles tanzt
+und alles schwingt.
+Ist mein Lied
+mal grau und schwer,
+sing ich Liebe –
+bitte sehr!
+
+@seite lehre
+Das dritte Geheimnis heißt: **Schwingung.** Das bedeutet: Nichts steht still. Alles bewegt sich, auch wenn wir es nicht sehen – der Stein, das Wasser, das Licht und du.
+
+Gefühle sind wie Lieder. Wut klingt kratzig. Traurigkeit klingt leise und schwer. Freude klingt hell. Und du kannst dein Lied ändern, indem du an etwas denkst, das du lieb hast.
+
+! Liebe und Danke sind die hellsten Lieder im ganzen Universum. Wenn du sie singst, klingt die Welt mit.
+
+@seite mitmach
+@titel Das Summ-Experiment
+- Leg deine Hand an den Hals. Summe tief wie ein Bär: Brrrummm. Spürst du das Kribbeln?
+- Jetzt summe hoch wie eine Biene: Ssssss. Kribbelt es anders?
+- Wie klingt Wut? Stampfe! Wie klingt Freude? Hüpfe und klatsche!
+- Das Danke-Summen: Denk an etwas, wofür du dankbar bist, und summe dreimal ganz hell.
+
+@seite malen
+@titel Male das große Pups-Konzert! Welches Instrument spielst du?

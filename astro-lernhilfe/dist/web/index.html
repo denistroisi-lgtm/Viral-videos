@@ -165,6 +165,25 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
 .bub.miss{background:radial-gradient(circle,#ffd0d8,#9a3d50)}
 .stufe{align-self:center;font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,92,.45);border-radius:999px;padding:.15em .9em;margin:2px auto 0;min-height:1.2em}
 .stufe:empty{display:none}.stufe.s1{color:#c3b3ea;border-color:#8a72bf}.stufe.s2{color:#ffe7a8;border-color:#e6cf8f;background:rgba(201,169,92,.14)}
+.stufe.ub{border-style:dashed;color:#bfe6cf;border-color:#6fb08a}.stufe.pr{color:#ffe7a8;border-color:#e6cf8f}
+.urow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;max-width:540px}
+.tchip{font:inherit;font-size:.74em;letter-spacing:.06em;color:var(--gold);background:rgba(201,169,92,.12);border:1px solid rgba(201,169,92,.5);border-radius:999px;padding:.2em .8em;cursor:pointer}
+.szene{font-style:italic;color:#c3b3ea;font-size:.9em;text-align:center;max-width:520px;margin:3px auto 0;min-height:1.1em;padding:0 6px}
+.tfb.merk{max-height:calc(100% - 12px);overflow:auto;text-align:left}.tfb.merk .btn{display:block;margin:10px auto 0}
+.tfb .ml{font-size:.74em;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}.tfb .ml.ok{color:var(--ok)}.tfb .ml.bad{color:var(--bad)}
+.tfb .note{font-size:.88em;color:#c3b3ea;margin-top:6px}
+.tafel{margin:8px 0 0;border:1px solid rgba(201,169,92,.35);border-radius:12px;padding:8px 10px;max-height:30vh;overflow:auto;font-size:.88em;background:rgba(10,7,16,.6)}
+.tafel table{font-size:.92em;margin:0}
+details.tafd summary{cursor:pointer;color:var(--gold);font-size:.82em;letter-spacing:.08em;margin-top:8px}
+.ubox{position:absolute;inset:0;overflow:auto;padding:4px 2px calc(12px + env(safe-area-inset-bottom))}
+.ubox .card{background:rgba(16,10,26,.92);border:1px solid var(--gold);border-radius:18px;padding:14px 16px;max-width:520px;margin:6px auto;animation:rise .35s}
+.ubox ol{padding-left:1.3em;margin:.4em 0}.ubox li{margin:.35em 0;animation:rise .4s}
+.ubox .lsg{border-left:3px solid var(--ok);padding:.3em .7em;margin:.5em 0;background:rgba(134,214,166,.08)}
+.ubox .heft li{list-style:none;margin:.5em 0;padding:.5em .7em;border:1px solid rgba(201,169,92,.3);border-radius:12px}
+.ubox .heft{padding:0}.ubox .heft .q{font-weight:600}.ubox .heft .a{color:#d9cfe9;font-size:.92em;margin-top:3px}.ubox .heft .s{font-size:.8em;margin-top:3px}
+.ubox .row{justify-content:center;margin-top:12px}
+.mtafel{width:100%;max-width:440px;margin:8px auto 0}
+.mtafel .cardwrap{margin:8px auto}.mtafel .fcard{height:min(44vh,340px)}.mtafel .fcard .side{overflow:auto;justify-content:safe center}
 .stufe.neu{animation:stufeIn 1.2s ease}@keyframes stufeIn{0%{transform:scale(.6);opacity:0}50%{transform:scale(1.15);opacity:1;box-shadow:0 0 24px rgba(230,207,143,.6)}100%{transform:none}}
 .choices.deep{justify-content:flex-start;overflow:auto;gap:9px;padding:6px 4px 14px}
 .clues{display:flex;flex-direction:column;gap:6px;width:100%;max-width:460px}
@@ -355,7 +374,7 @@ textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size
    „Astro-logia (Logos)“ (Hermes, Lichtportale). Tropisch, chaldäisch.
    ===================================================================== */
 const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAADGCAMAAAC96L7zAAABIFBMVEUXBSkZDysVEmhlUXQ1KE8zJU0hFjRGN10nHy1jU48vH0yjjmX//v7IpxpcCl98e32Ga6VHNGiLcmpGNmFqagpXVqmslSx9fP0DAvr//wBoGA9VR2trWx38ev+KcyKpWKkVB5xoVh6fjJKnp1pXS2uihcRhURSafMGkpqP//30A/wAMaGwSaRFMMw3/AP+mYF7kqehfKJukpPKIcSFLNAt//3+lKvf/f3+rY/TGqEhKNQpVqlX/AAAA//9ZO5l8W8B///+WcB6jmBuRjpF/P/9gToVvW5Nfnz9tkbZ//wCZM2aRALaCczatrKi//z+Z/2b/fwD/qqr//6oAAAB6XqhkTJp7YaZrV5F4ZJmBaKhkS6RVVVRWRnE8PDsrKCNJOWY5CNfyAAAAYHRSTlMaXQj02qKd49joX/4B/QUC/ln+nQUD+gICAQah5ALrAwug/ANh/2H+CQIBAwdbAQQFFAStmgIFAgT/1gMBAf/+AhodUwRvvggHAgUHVK0EBQIDAwD+/v7+/v3+A/cE/PTjehYHAAA+OElEQVR42u19B3/buLIv2CVZkWjLju04e5JNsn3PlnNPveXd8novpFAkyvr+3+JhUEiwk3KJ5MX8dpPYEkkQwB/TZ1BiyZKlz0roCMfk7nY7+B/Z5bFkQfj8T3TR1vzxDbJItGRB+IxjWSogOmEQBGHoyMG5dpUsWRA+Kv3+7dvfJ5dVBrjYAgKR6wSrKCNUEMm8lUDi9dYulCULwkeif0zQ71797W0yN/CX/8sJ/D0hFBtEaRadwxh3lh9asiB8FHqToNevXr3WT70BbHG1Dzmzc2CAAnhpTvATY9SLZsiKpZYsCB+JrjgnfPXaSd7sNDN0wtDfcwAyVgJgjkL+ByNZ4CTJt1YqtWRB+HC6cd++evXqS6UUuuFKM8ACd+pvjUL5F818B66Yg+cCAdm1s2RBOJIW2+3V1TJJvn4NIFzMVqAAprjMALH8v/QrLH7D8PTOQWWRdLu1IqolC8Ject3FzrCqICc8OzvzPEo5/DgA015SJhoOw5hOo+DccUIHSI18u1vYVbRkQdgOwNwKyuXHxdUq8jJCaBxzBAKsOBIHg5B/n+D4Q0wI8QhQ5vnBTCMR3diltGRBWCfhe0fgel9F+4wzPyF64jTO4TUUhFJD5H+wb2JGBQvFgGPiZavQsatoyYKwjZzzVZR5wPskbgqDS9kI088JlZooYUhKH1GS+YEQTudX1nxqyYLQoLkTZFTwq7KZBVcML4PFUYVhFn/DOBZLvkQA4kRyxEu7ppYsCPWdfVqFGqXKGyH+Hg1CeQ1h8Ves9hXw6XuBK17H8kNLFoSgDgoMCtRUUZQqwfIQEIKRlLPBr2KWak0x92xwgZczxNA6EC1ZEOYY1DpfCYEpGEXTMVSCIGiFnBl+AyIpNsRayRu5YEpFcE0ytx5ES79lEC6SJMwY1lYYXAWhxuZQdoiVx96QYJVIWr8FKKEkW1mLqaXfOicMaJw+McVfxRKVOK3aWzGLifcJ8Xfb2QW29BsEIXqfOFEckxH2z/EEXFAqhnXRVTDOOKZEqIfWSGPptwZCfrvQ9wCD6ZOiECuRlFRhKBVHmQNFIoDhO7vIln5LIOR8J9xTFuP0KRGoVUGBQlaOAFAGWYlSRo0UqFu72JZ+E5zQiQgjMUufnoS1RvPCKgiNn6YrJG1F/3tuV9vSCwfhMkGOTygm7Jv0OUigjSkjaSXGzQQq9Vaz5DhrO1qy9IggdDmrcfwMPOlUMkL8pDqhRhxHfFxSP80AN5WMiEE5tCtt6WWD8JZLeijIKMMpS5VVZiQIc79+m+RZRNsopQ/+o5Tw5ynHhOmUzCtjSGMqJXdgo7EeC0svE4QubG3n0xozsenZNywdD8KqQ78WrmYGzeBC1OTSb/zNN+LLIg6HNl4iuKEoj2ETgC29PBCC4RHNIi9mIqaFcUzggxjhYBCmRQSb+DIhcUxTXHtk5TrwWNg4GksvDoSuKNgbZMSAwDfxAYyw7AAs/6sBhSoZQ5VIpFwLjVP2zynwwpxbGniVxAcpuOGVXXRLLwaEQgx1Iq8oUgE6YYwPBSHG1XDtxjQKjU/OAD3gg/z/i7MLL91AzQvxB2lDL2Nr36qGll4MCEG7coI9YapGhcJHnDNCfCAbbOJi8l5E04bTeu19uFiv12Sari/OzuCfFZJoLN8C4yywwWyWXgwnBJeEmTAo0t6/YmlNuxuuFhZFDo0bcDDVAMZBSDwvPvMy+Mm7eH3mwe8aiBR1MGTpRJqdWwuNpdMHoQsQJJiV8gVT6TzHB4GQf5sIuba4kqzbKEclZ4ESfFwgXW/WHRcYpRMx9WaJrapv6bRBuEySwGNNKtw3MTkMhMrpJzmfgZ52YIFMuvHOzvhXOFO8ADB2wFBKp1rQJXtrKLV0yiDkkhzyqHaD0xIKDWkUN4qaDaXulewJRdkqmCMd+FP/9MAoA1oi/3Y3CNfTtTbagK0ULDRLu/6WThKEboICIr2CaSmUBcyPX8nf41Iahelnr+bY6+pNYGxZg2wpkNcDJwOlm7UnRVJOhAy6Rj0ZmlvYmG5LJwhC0Ab3TTV7AUtE2EZbPPENlkoFQMndBJ6UYjcUhOKLAoUcj2ToRRKImO7DxJ3bdENLJwZC/nXBBlu8fN+wBhDWFUTpYqdcNjSZF4DwYjj+DMkUzDJgQ92MuBg0RBpxZmi9hpZOjBOiqKV0PQCNfcXaPjJVQxG/4nmRnxUQ3BDJ1LxxKBTa4CbzpJ9wBAg362m6xh/iO7sFLJ0WCF0nY0Z2Qi2v6KtGo6h2IpoVfNf+ZHJvgHA6BTR5FxfSB7heb4ZhULLSjRRJ15sxHHQ6JST+6sOnZGlVQ0snA0LkEx2U1iSOkpb6Trr6Ek0LJZD495P7fQWE/NeApeEgXCtrjDLPjEEhAHjqO87//HCXfGv3gaWTAOGvPzk+VmlKDSIp/EaUP8ON0ijnkzLGVOGO7O8nE78AobCOcgxdfACBlIzRCJVFFXwV68FWVY7BzBcNnb61ELR0IiCcJ84+hqTdFjc8TjtVQg7cmBpmGJIBCKekZOdMN0IrVKgapNkpPRBUQ84Mh0J3ChAU/vqthaCl0+GEYRbTlLSWrQAQxmmzoCp98R9KyJpyEN6bIBROP7B0egCSwRxN6XfpJhdJB0CXC6JQ8EIEkC6ty97SKYAQgTrISFclQwwVd1NcDWTTRhywfJISEJRlpmrQFG6K6XQ9zlExFbAFFHpc1ZuSDrkU1MgsTGzpJ0unxgl9yrrL+fIPv2HVJHnJA8HsAjqbiYwNARDu6yBcex8ECEe6C4WXEILY4nWfRgn2GJtGYem0QPhDgu4o7i5sDxzvG9zgHtQSYw2EEQeh3wDCtfS8j3TaS6mUeNLf36ZUwu9JNkE3NoXC0kmBcCsC1WRTsq5UJBabOqC4IIfClIPQTDbieMnuJ/f3TVgB2wxZj8agMpWCeaYNwAKde1v+0NKpgXCRSA99T3cJnMYlabSUD0jAnX5RjvnM7jkKM+XaM+EprJwjMbjJMWaYZ2pYFBh0bF69pRMD4V9uOAZ15YnORkkxSxt4YAFCrwIHcNfrmBkThDJ4bSwX1A8iwsDaDMJ0CiYZK4paOi0Q/hnSd5tyAhuMo0WwNqmaTQCEpKKdRfeTSVQDIYdOxtXH9fQAEMooNhnQvW5KbJoSH9kYNUunxgkDwiolLFpAyGKd0FTLx5UgrHA3sufyqN8EQnBTjHVSFLxwQ8jUg+iZKgg3Kee+ViG0dGIgnCczr5SAmyfslhs+wK+YSGMizQ6EqoeiiJmRaYAmCEX5NG8cCFUFNpFgP+U38M4+eA0Owmno2rKjlk4KhL+8Dwluq4ctIkFpXmctZZgCBhstk5sGEG7WYB7NJA/blARVsOIIz996vT7ATLpWfvu1iLxRoW3AWkVNC0uWTgiEbuIQ1lZZnkJWREpzPZDGcZWnlUAYX9RAOOEglO56Iyl+A1xNBK89CITgt/fWqT4SNkJFJIEtK2PppEC4SByvkhZR7sxCDTVRGkPaEMN//aEOwoiDUFhmyvn1RLgpLqYShQdiUKRViNozxc1JZmusWToxThhmshJoAcPCCQhcEEONwrwE6OsLwdGalcK196Hqdtik2f39vQ8GzQoIZUoEkQg8GITSSFpIxxsrjVo6ORCiPdY5vPWWEZRCToUhRsZcgGyHzKYZhFwgrVlHZbm1tajmezgbXE85lEXtmaI+IpdG/2RX3NLpgPALJ8LVgvRpXiYtJTmryqU/T9VMa8z682q5fumacBBOMmHT3FTSHDb/zusE9QAQTjdGOUQZuD2zwTKWTooT+hTnKKzVNoQw67IddJMn2TaGTdf87/C16O3b117tEq4Rwq9EHPfhIBRu+41GoUD93rHRMpZOB4S7JKC46M1SRaCwelTtLK2JD/DRxVmVN4qbvHolKjtVg2mEVvjBU3m+B+qEQtMkEoXg70itSmjphEC4EM6JokOZ0bWF5PlGFV2OI2faCsL1xcWmHnLtcRCeKWd+javKENDNZnOoXYZLpGQjXRWi/gXx7XJbOhkQbpOZx0olnHSMDLCwqZAuvYakvVazzNqrNhAEvU+CUJS+b9IkQSvckIcYZ4gGM/jtNyS0KqGlkwHhHO0ZLmuBKkVeevFGlsomqn5TLdBMgnDTKMmSqTCQTg9VC0V3CiH2ekJ0JmTq2HR6S6cCwnlulCm5JYx6THlhwoHVQWsgVHrfxatXry9aOCFRFx3OCRUMlURKsvBXu96WTgOEV8Iog80OvFj55Inwxm9Gl+itgnBTgPDVRbtLXmT3bg7UCKtue7IP39v1tnQSIASjTFG2PhdElYw4zbNmN2O6J1XchBuRfsv/eP36VWs1is3mgOzeOgYFOwT52TYGtXQiILxMnIym2OjeYrZOAjZotG0ZDMKLsyaQbNbSMpO2Ieni7GGyqBRICUnX3oezO/5uliwdPwjdOdoXHDCtp8lv1nn5iFHB1DUQCiBKeXTaZtDxzuKhxbjrIFT6LPScmE4zfnJYN6GlUwCh+wvycV6u0JREG/S7EY3Iqh4KpRZOu0BIppvx2b26ygW/dzb1It/3zz/NgnDmoPDsLUre2BW3dOwgXEqjTMUeUwahaPkwrqm18O1v6iBce687QQha4XQs/tbT/Z5jz6mqgF8DL7QotHTkIFwmoUjjbcPgRjj3vPEWyza/InkNMTPT9o70IMdu+pvwio85ALPID8IcfT8l8/l8u7ucL90FVwgvPVvu0NKxgxAlKGOpLHDYWC+GSL/BSAf6pqMDL1hmyHTdGWqj/Bl9HDDj/C/M38fdoZrJyZKlExBHdXlDYIPtboPRfoN2EIK7vlniVJ72WAZgrzeEdCDQy3yu9yU3wM13bakSFoWWjh6Eu8TXqfTNEFTJtuQxQfg3rhQ2F4cSpSlUdm9Hy0Lggf7M+gAtvQQQulwhVKEyKWnNkC8qMI0s99ICIZFIsWntHCHLtAn35KZeZ1RUONwHDn+LS1vCydLJgxBJLz1uNopqnfDsbHzhF9LldOcgfN1mUxUB2OTswhN5hZt60M06XfsBMMGtzda19CLE0T1TsdodeJIsrQGE/27aBcKLdlSDUtgka0onCIefZKObBhASsodWgxaBll4GCPNc+pT0lxFsqunSxQlFb4imj9L2mJmNTsoXWmGDCMx1wYAP/9YuoqWXAcJdMiO0aOrZYWAh1XIUA8TRVhCuW931wvEnC1OISsA1t4hsuHtpuaCllwLCuZMx0iGKbiB+RSXUj6ezi02Lc3EjLTNdYTGQ3euRaQX5otnn3ELQ0osBoZv4DHdYZDaqHIU3mg0qTbIVhOteEKZKCC4zV9tfydLLAqELCiHGpCPoBT4bmVBfAWFbnezOmBkdemqUuQA5NfNRYvsrWXpBINzKPF7SUSVmo02jIxLqTVWyE4R/u5h216gRuqiy1Ni+85ZeIAjdJdrjLpOMqvAUj06oL2yq7SD0ZPHR7uDTIgsjXRPiO8nSaoOWXhIIl1DYqcssSoSRsiixNh6E61brqK572I3CPIeRTAUGbX6upRcFQiQq/fakqStPwWFZ7sDHpqStWv0wEF7oPi+eb+NELb0wELqJk+G0Tx4kRf3esXxQBn1PGyNON2QqEilIX9kmbSAlmVUHLb00EC4vEx+nm/7iZd6ZaiR4GAhJS9j3VMXMdN1gSmTX0A1g0Eqill4aCL/9IpziUoGydZ3hcRiINvIHVj47o61F8sl02muZgdZpIn1jmmazZG4XzdJL44Ro+oFoMqFSAiFREWsHgtBr9WtsJAih+Cg0mBfF0Sokq34DKyT7iTWKWnqBOuHdBz/y/f3e22eZAmI1Z2Ejwz/J9DAMknYQbjQIPfno6TTL9jllnKYaivGZl83eWxBaenkg/PcfHOQiKC+DnNnM32dEttcsgVD1hdgcDsI2cRRYHyiFb1d+MJs5ihAfjKTZLPCDwPezaXZ2Yc2ill4mCD+Vfn7vBD7H4bTqXBeuvgNBeNEGQlGXd7/68vWrV192MevEcfh/X545tmKhpRcpjhaWDrQTBQGd0K849WR3bHI4CJs8G4DAfRCGKHE4CN8mruvu3rgIyJA50W6ZbNUI33p2vSy9RBB+W6nN4u6SGxRkpB54djgIL2ogFAj0ZYXQ7xAH4WsEP3SofAhdfv3Wrpell8kJm8jZm5DbyIi1g42jNRACAkWBtB1CycfkdxyEv4dqTc0gdG/yf35rV+yF78fdzgWZCDbGyyEu4In32sF7uQNBuAQUFs6KqUgkPNA2uqmCkDNBzgP5UOZbN+F/f0zevgKl8P+0vgKA0HVt3dAXTe5uXvUBz6+5XHbih4p71eDYns+vzOq4LefNLnF8ossOqpCXTVMUNiE9telzEIofoZh2thJSaF6e6WMClpm/S/6t7UUEI3RbJdXt9mq57aMu18Ztsr26arqI/3aZ8HvXHthMV/KLi+0g6m3dfXt7+aDXSpLu6y+3nT0BXP76QD0juFJ/Xm0f1GFA6f1goZ+dnws7+XspAC11EaH59na+lDTXpH+u8pDEyDZVV/AvvVss3gEJGMBvxW2T7mKZ1+8ULW/VQ5Plu5/VU/qWUFk7kbDzq/dCmsnDnLkdIISo7kj57lU63wHN42VZQpWGKFkhyWrx15fJGw7C3z25+LHYte37z+V8nO8Wj/Fa6OSdp8DvnJkfeR6hVHQjAtewFwWfnIHbwh2iZD2DHme+0xXih8p54Hv8tQgl/LUoFe+V8RczGxZ13CucporzidIyG5PrGfFtZpxL5SPJKYmWZacgiDroulIZ5k3igFKIDhQ30WwS+BNJ4URTCCT+noSzxUKfPk0l8pG6XF1RJt/3w0q46g7uaX43VA8LJw4wbCfsHA9cPFsKM7A4Dlu3FX90cXX5WeJm/L0cvUd3TdvS9YsLJtURhZPai1WnNSwGUHt6MQzxWz5WP/Bn6GBu6EQZLbqzc4JqK7BpPc+X6XahN+0iD2nWtEg+tX0pCJp+Gzlu20TMk7vpf2q8VTa964igdOEj4e2j4k0Yk++G9bvxN8vu/HCGbjpBuEwCQFDezkVWPzNj2vLAsmkmSUS3pGmlGgwpLheFYWoL9SdpmeFy6QGaRIJg9Wg38cMnu1uFblKXIrbJjMj1bib+geeUBfX2rwaABkjOpLR3RPw8XEnz8KLxHF1ROuAumXcXNGMJAvN7Lvd2yU3b7nMjuW/qb1mh4oPYP4wDIbDGxwzLNijiL0xhI6Vi+9KQ79LrxI9ZTvrZxW8YyTtuLZO7WH2Jlb6Dme/HEt3FLTD8OnzXJk+iu7jxoRjH3n9vFU7m8lgh8Jy0IN16V7wZ/wiQ6PCl7pi2LUfhRrcnU2VANY+TfC+DRoBBEIShiG4JQ4ht8QUWlfoI36fQEHvKL9kHzU97k3wJMTPJd4cp9J4+PEuU4vyt5czRmJK9UEdRFYRM9cDBTfdJMQlL6JjR+nfUc1YgFkWscTxMtz821pKPCGr4zxsnXzSKTKuDSvO7p/Iu/LW4eNMws+993PJWugcsWSQ/tWoz/DVw03SktVvltEcHSPb/153t+dpwcY3fOwdMmm9ejOFo+6fEl93CWoiR2TzfTnc43/QmkZiDUJQUVP+phaPUbxvcFfJYml9QIjx125RpYIIZsMD8uzmQjYNGQnHVDcJFgvYcPOCfEO4Jsin4Xyb6kIV1iR1kLM6G94JBStRCVYxp2qAMFiJx+PpQEHJO6MEZRXDjAulzR62U2PWhOy/tdocwfT6x6uWE35dRpwJCVnlYHKvbBwKEMR8OrY8nNk9EPTx+5DfOC+eETB8l1f1WnKf5oUqzwKnsie1NoLhLXJ8QuTPoLFm0ymGSEzZOakoqP8s/2f4gTujz+ScpnIT87/2K035PYORqy7I7PqtLDkJWfx0585yZASdc5JxQHHB68LHGAQYQ5v1vCxASxo/Z5lisLxJPXVHeGhxgsee2SJCcCXr6vCKwLTAIPmvgQ4IF02LW+Lnt3nbqly5XCzdGmSbIr4c2gHs/MIToJfg+JCWXc22YDQRDBE7oxZBXP93PWpU+Pgpw1x+YpPQ+4lqvkJKqW74QIcQrKxZC9qH7qwlClBFhDiCl5ZUTFXM+QzLzgOecE76PJWPLQYJhpsks2c0TH6wLcet4FOJxIaCA1oNqcz8DbT6mNRxi8SyMK0CkUI7cLcE48GCcrOlUEhuj/GLVreTLWWk4BBg2pD1cMIkDQLj4M/KpOGv4uRV7XKuU+yf0PSpOQLjtiu+MBd/Z+0zWpzaYcapkV84TkGlT5F+NJW/FMPVSB/OiMIzupvyjmGJTNCQxCd0WmX7mrzh6Cl1V/INL8pkXoGZZHvniCBb/waO8yJ/MZCTYLPDvPCG6660j5gx1s5lAlZbhCEwFA/SDwqqzQ81+g8VWuCdDrpYqEIqaFF+0Lbh7LZTCQyvHiChvuT64zMb2/vknME5x1qXFD9jCpCy8IX6DAOwCxuVK1OITGMxqfbeFuZlL/KzgtJwV+fybc/25Xx8Pf24WcWmdX1iwUjkium96dxG87lEtUxa8kz/qPID75Hwexspo5JTPMTd/sep7MT41DS+WVKblPMhqEgYUxsytEwTOCab3JstGr90XTkS16kAzGM98sRBWJhQRJZOyCOUj8j2s5sMQh7kUUBHJXL4Gfqb0V4HwLMi/AnehJRRznHqzLknaWXmmMkyioGXu+PwHGWb5yjLiBdVvhnuSawQp7gPhe7B6yERCQjZTvm76RfocVOqFEMSCA4j3YYefL3F/SP6Og/Drh3jjXWdf1cFyVc4JOAwJVqcTLHcD63F8gqvKJQm6zIfhnqnJJLAPauMpq46EeqH+iCsMSuFSJwPbO82C4Q0/Vkt6FwzeUR+FPjE5PYUnLBvsjjVjCt0PrU+AJuuS4scPcd9xcg7gus5sJY4vMQZv/LpFXDiTsyA0SjUJ7sIFMRVLPZGD04WagOptqmqqXOdtdfchN8oHnsmFvFosrq6WAgcsLVRjkK/jrOVEWl69A5fjLMzyu02DpMWufcXPDlqIulxLFl+92m4XrusuFtvtlSt2DtVrj+HlOsVRxEUaMMuQKVf95RaaL4ezKziWg+n6zAt6rrkUlpkvD+zt4qLtdv4zVMopgxC07aurazGMkJ9kLDUmBxlzyOcGVqZscAERBgrtz7c1twY8EOIgnL0Wd8UKLnWDbrTbLiHmqHRmp9iHu80lr1ppvqvtKxyFl/+5IlC82S7fCWOrcTiILfl+zl9LPGlPTUsL5/GlrbHb7eDFfGqOg/+Ti6HJ9XK76F6WnZiWkNLUfLwwFWuvtTpqAUcgbBC31draZvrLRXMs7ISmRcINqGxRVChfXNhP7sy3oWJC5nU8QOD/TOKBgojAV6cIzUlEW/hcJBSbAvgtao974avtaeEVGoGhZhk+zFghAIlDvA4YGEhAtDjaB0JO3zvR2cXe9yUL3I6VF/kiTqKzLzu8YVqKF5aZh9ASNrZpdqDB/Eqf13wKs5hwrRBL2QzzKa/xDGUIK+TEDM27ub2jOBENL79DDaJ8ScClM70P+G3RhORGVbUHkh9/bDZaZSWtjisR23yfwsGbY1Sg0GnQLvX20dudBslwfx7KSmI1n5QdKgWb/cxRrgR94oyyjnI9z2PFctUFIdUnjBhiAhfO9ob1meLyx2WzN0CUM7moNimuKDBY1hZohLo5is/vxsRKfdHqWicsFzUxa61Jxoc7I3rFZknPYZj8V/fLs1Boy4dW20XO68ukPwJQWGYeFsEQkPKkzoyttvzzzGNqzwvuQ4PqfrmGWS4pT6seU9E2yYRUwzLUKCBPy+M5N5mv6xOmnyOVyrDRXeB+7+xL2wVHJRHCleIPlrq+GIpb83XtyyAk4XDt+xb5JWWZeXWDOMcF5+UpHnVjqffl+mrDwN2FI84fkEh2JWu2IWJI6+kPDTf/2fUZgJDzmvoun8veK4aZGuT85C8dWTwLwC100T1ftHwLBaD1aHcGYPCXVpaB1G7FHIR9vO02+d3b5CE9AC+Tf3393YDr33IQhg8JN5J8qQ2EXFp3hKKvrWKgMVbYgRvQMmr6GMbtT768212DgVtWkmwDIT9MfYOFgUDaaqqMSqyIRRWoq41KpQmCf/xD3VxXBmE2wp13mZzTEiNuOHB2Ahcj0Q3Helgcm/iuPqbLufgCoOPWfFqoGmnqA8xzGhYKCf2kWTiQTMsAIdYHc+f+4sc4GNGb7+cu1HGFlb+GY7CjW8o7Z0K1WHKJejDoPMxewq/9t9f9138nlMKvH5I4z+WUdTsnFJs51iBs5Bk/uCYrlWuy65kdX8oeQcOmBrmpNB5yXh5PrsMq/kwDtGycmlUZhF5lr83ERsVUvVv9cCmBEL6yd4eDcJmUj6ZGri+dmgNmrEJ7bSIUw66Pae5EQsUqC4pzEUegZXkhSDZsdzVwQPB1c6AVMxxMUj8jYYf5cJ54DKxILSCUz1N8UB7yy+79GknDbZD0mFluXectemAK0ddv0QCofi1KXHz3IBB2cZ5kt5wRXHDCOqPbyu1suALCni11qUHY/EWhvLSCUPYeSPMYlBRsM81e+zIKvOre0DqS4XiqusNxSdfdj1K1A8JKIGyUy5E3GoSy8Hs+O01b25UsFke1CzE2Q15IU9ABypQda94iCmMThAI7zOtYcgChOC4a5YhLFORapjDq+cmPfa41YffmosstGuJqeHKSlpnfPeQWN4mbdXPCHKRKcMtqijwpKYWkz3G5TYRIAad4Iwj9Lk6IlAwnx4rb9mEvCLe7QJkLFQipUxvNA0C4K89Kiy9wK4+jUSDcckHXAGFj8M4StO6GcyWiNBcjJUrndcOrmBa+C1qG5NfDIDDYKpftIBSTPG3S3Rf/ITQxWPg22+lP0moN6kXvd794KA7nv/zjAP1fWGbQwxrQZ6xsjSyD8Asu12mLNKxhddNvDVS0H85lThiKI7lNFeoEIYxX7KBYaHSSdTcmQ3SDEIGuotzdGMK4sO9WhxmU/fXRKBA6A0DoKv/OapQ4GtE8RqllsqWMpxyFxq8dzwidEVd/X7taWHX5u7btX78ShqDEkVZ9eQ7yowBhnbW6fxCqeQ5DYJd9yHJdBwI6wLnaC0L3oSD8y38bYoR7uGVGgLBdHFXpEhqEIG6uSodvGYRwrvdzwkCCsOWLfpc4mrwr0CVtm6zRGiv7t7aDsMThKYAwq9njA2wqP48NwhsuhMzBv5NyEP58yHrBGdIoTYgTpi4BgjuKaqUBpw2vtBARvsIq0xbhuSqF3OlgIojjcNtBKCIS5i2SAASxSj2Ps7cBTiDh2Acl+0gqeXyn3PUPUT+7dUJlrjSSLJjfI46GvSCcCbGetHytG4Q7Lo5h4xDmp3Azk+kB4VxzXG3kIc4jgrCkubWCEPg1WHijMdvpvWdO913jtp2jKKbTqvlTmFUK4EDES0Xq5LJj3GYyU7c4V8YYpo3GyonqJ//QAkKRx8EaQOhCSANOZZSqstf2z8Sba+HIJEfT6E9aZh6iFPYZZjRK84Sc6qavGWYGgBAJu8GhIFSGfeW5bJH0dn0gvNbSpn4xEpStzE/NCSFKhmOVMkpW7scR62WCkDOEZo976Pl+Lchuq/34uTLnlS4H8ZiJKJw56gYhYZXcEsYV23kLCLGc/3nD+R8TFaUvhuUPqX0hZ4DRowGhssygw50U/SC8TbwChLi26ceDcCH3ESbJISBEFRBifBgIc46qg5Wru+jJQSgpmJy7aMx6OSVOSAO32SDgOA3+n+8N07OQImhwszSFTSEdg/k/6QIhI37OCYuFar5KcELcZAQCzZXiPApRWJmG6MbLhLP5mM6Op+UtgkSKN4fLo8NAiFMjC5egRwEhOxiEa5aDUITJHQjCmckJ8ecC4ej1KoGQv33bdM8bdvS2Eh8F4d9F1ZSt9Od3xR1KEGI68UuzKzA0bdRPgRPiRhAWDk/JUoemdF1xBWn1aXY0OmHyUSRS/PEpQWjkvKvUooeDEB5ZN5UMAmFSAmHr/u4FYT5uLY7SVdk9/eQghKply2R5Pare2o0siVDsfvCTDjcCLlFETV878K8rw7OBpX3c7QNhoNMeDBSyzGlAoRJHuag5r2LpXEVKFB7oQa/wX4rz+FhA+PeixMXH5wIhfjgndB8KQo+VdMLokUB4l7w7fk5YNaSlKc1GbMZLqEpiGrP5wG6LGaHC0IWWSR8IZ2CjJLgcOoM9VDcTzfk0wgTUQAhm0zwdA0uf549D32N+tTseEG6T3wvLzJ+eDYTpZwahoRNKC198GAh3DZxw+YwgXCRh5PvBARspK3vqZNrB0PtwxkTTSpThUptURRARcTr8BBqE5xA/yEgpdKY5o6IVhDd632hzgzd2Lo4FhJeixMXvDu+7NASEXgmEbJ18ThDuyiBsCxgfwgnL1lEaPCsI50kWY+YdsJHK7vJY5EMOv82yyIMqR7XuVNRop6+uAOEiCY3wOW0v8IeD0MzXFBz4bmy3hiOq+C/rHj4TCOvVGJ4fhOe0VOWvLWyt108Y0CKeGae1SK3HBaFXY4RgYMHTcem8yqaYJzbrAlYi/3Y+TDW88fX10rWgMxLnInKeEeevyRAQoj+4E43ComwNmVSv+EKCsK4TQva2CUJZc+8kQfivYJl59fXBSuEQPyFhqWGZqehgzw3C6zxihorgNRq5B4mjiUihKWJQa97fxwXhtGYhgXwjPB2vEiYVVqaKsgAMr4bsYtfJihqM4PGTFSpcuY6sGwoFCGFRJhRjkxM2BQQLEOIaCG9UkHlRq6QpPflEQHiZ/FFk18+fCoSF+FfoTvPPCMI5GLaFHKaGM2sUnwZwQg9j5SgWB7H3pjrMR+WEqEmqPACEyfego8dm2USRj45FbcwBzu7kfSCSKBnV9W98l+/+7cJj0v+0GAxCcNhVKkLCWbYbAMLkJjDi0NP2eP7TAKG0zDwZCKUlOS1q2FbEtmcGoVvd3fvm83MAJ/Ry4xx8k1UdWY+sE1aC4m7BrsFB+NPoFVtUbp1XAGKiLtOQjewVdZeFfuHMXW0a9ZOe2iQlEBZhcEWl4KwsUbSBUPrwTRA6JyuOKnf9wZaZAeJoVNTA1uWOPh8Il8ougfMK0s0ndx8IdyovTYtEdfvOo4IQV0DoJhMZxH5Aa5utXJEKCsU7CBhue/euUygYSl9bLKRptC96swzCXaIKFJg5X7iMwlYQehUQZu4Jg1AkUvz+6UAoDAgFCGmFYzwvCPPAaN17oS0Vrw+EkFGQmiAk1SzsRwQhf4Dn/j/3OqelMvBDobVDzl1V9Ezv35ylM5oNMJSCRJ+aGgZBl4IR1tw0fZxwJ02klYLKpQpRzSB0DUHkBYBQJ1J8fBoQ5pns2kFRdSM9Lwh/RVFuGpVFhnbJQSBUr61BSOp9FR4VhFVxVNQBpe1B7D03D1RtUXPdlK2UQs32XY+BNVfzqU6BgIR6cNX1mFgrIEx+EBwdVwqwmamZzSCsZpmMzJk+NhC+EYkUB9c97APhH5AWOJSr3q8JR88HQpS4vhl13d6RpA+ES/WxLj7KPAc9IQgJ86ADUCD/8COPxDD8A0EoPO6VUvsit1KaaIg/e9/n5vBxKR6YhAEdVNSxCkJYLkrT6oEQJH8dDcLoVEGI3IeWuOgB4R9kgAXTa85qlYWeD4Rb6VbIcygYOKXcg0CI8ti3vD53LRnhMUEIlVspLVpRMNHdBB8KQjkRuJrgrhtqsWyW9HRLcYoC5ULX8EEjZB66TkaDUOyQWumn/PNmEMrwefxSQKgsM4dmM3WDcJ44qjy5/suvRtg/NQjp+XJ5fT3PhThlSuPjaS0S2wtCVxa5L/KY2L6p+u/jgTBOzdpUWg2ibeWPBiwbRyEzqy3h1Gg3xzpEBGmblZOcN8ODlgSCgb0ZDUIon8pyzVRVHqFebkJvA+F5uYnJCYNQTsxbrhT+8cZ9JBB+0tvC3SWixGWxeURkhvusIMxbY7hOEOWxx3ybeUGf3lQF4V/Ujbb8aNmbRfKFUfDyCXXCtNK4SgmODwAhp3MvFmHPRVsNbe0F1EeosbSvfjcXeSwvHJrbvfudBA2cECqVTtNS3zRsuGS6OGF6aAmfowPh7c1DSlzUQMjFvyS53MkWPwEpWkzIKvgNBvMnBqG/ultBMyXRJCovtQ+eaTQGhFLvlx15nCw3isqa6uGiaZiPCMJyyxxdu/ohIOQnSUYNHlhyGmIa752eTrZxtf0VDfp9/U3i6C4JPV0gWs9qUQPmtwFCWeLi7w5t2FtNjaF5xzrogiNbams3fdPCPjEI06J5sy6aKco0o14UVEGoLS9oFhFKDA4A/WDQE4NQt8fOe01TycQewAlBOie6dy6l5VqgWDjNO6rTy1JQaUlWmP2UHALC5B9lXW7D9cj/0MktXeJoaZ2zUwZhoktcXD4GCPnyZdDLO/T9jDKq1EEli6KGo/KpQZgrVdhIfCG9lTqrICTU2/vwYtEeeqMWzUYZl5zcL5KnBSEX9Sazc0VB8CnyVFNv8oCNtBNN/VQcLa1kFWHZVKnj6PYrjZPj6H1yGAhl7RqzJXgq8yaWSbufsAxCPK7LwBGCUCRSXD4OCGX9OXFo592qZFDUetZoi3xyEEpdP8apUY6ECzs/jgKh6NMrXgyLaqNMpx+w1r36tGFrvkpkfWBlTLSSenKlKrb0Afror70GUqNS08z94UAQuv8ivclKQ03zoj3vhomjo1t9HB8IvxMxM388zDxaB2FKSs1Y5QHHSDRr0y6eEoTCjy6M+6lhVhQL/O0oTphqWVae0nk5YxBsd88AQs/96CpabhfXiWjO+mAQboXFmOHqmaWVvK48KRSVQUicAXGnzSDUndfKHbnBpnbdCsJyMIM8j04YhLfJ378+2DJTAaHQkaiu7qot3phEYVto8FNzQuKH0Cs779yjI616LHlVEIrokMpmVUFe7nNwQq8acasKID+8YQIKM8oaUcjZb4elxQ1K0WbDCnm2gFCYSBlhzOzILVCI3rU668uNZfD4GobHBEKVSIHmjwBC6MYLfeOZaqbLWRDlSiJwwcVjcUJdbS0bAkJV/sfx85ZceaTVKE6Is70nX0v+z98rizqzDp42qfcS7YV1dPHQ1YeWp0FGcc0MKwvILduP7krfKO8hIISurB4jRvxDyuQ9ly0B3MjovqDzCU+YE76RlhnnIFZYd1HMkDOLMsKlQELIOos+OUrw+UwgnG2XV1dzx9e2ByqrIpDZYjfOOurMgj1R75XtfcdJOhN/HheE68oXVEuwh4NQyqQ+KYoHGr6QjhpQ20pL5GGccNcGQhXLzUx5VDXSa8miUE1ci8yA1aBsyGM1zMyFZQYaIt48HIRQwwd+74RhOPtVPWDbtQWqrdGcQWXwh4IwD1vz8v5ZHdXv2zmhZEXugr+XbkE77+mE95Q1ZraJS9N/PqC8RQsMUUSL7JIiJrR9LaqeumEgvGoFoagXgkusGHjx3nm/Ep6ZSlXXa1kd3xRevbFJsUcFwkuVSHF7gM+pCYSoxB8WgyA1qjXaTMgq+zEg3OXt0vMF7szEboiYqbRX3vXOzBOXPARHHX2cjQTrHsouU+W2y6uO4NqHgLCpnMEyiZjJiIU5IfadT+AR4iC8Lm+Cc4pLIBxvHj0qEL5J/iiKj3530PK1xI6i3W63uBlyCo8F4VUSNtSq6eOEtypEUYGQiRJ5b8aAEOhmwV9rezNsZp4UhMvkjh1Wba2NIBavEhzHolbu8vgghBEww0Wi3JUT2eY+qJZWhhrOJRC23PRkOCFYZl4f1KVwSLW1Pg2vDMLeTr1XEmbsrmWDNIMQSuyVpR3md9ii+stbfGYQ8i27+o+rczR+WO0ruSqbScHK1spdngCEC9nLvPAFyQ4TsrRhUG2/7UQl9VXUS1yeMghViYvPA0InK4OwL5rlXbISZ+CnFoNri054mahafToHEJPwz1fHAsKb8SA8kN4jt9VOGpgoxLIWyc1jg1CWh7xq3gtEJ0epTF8sE3DqIJRRNtjsujeilPhyuzi2iBlZ4uLrQ0b1YBCW67LLJqLdIPxCaEPtLQ9aQAjhjiXbn/CDoePhhLuRIFxcv8uP/u1gHuAEftZSjQnNkV9hhZ77uCC85geoDIa5ar5pSKjhzi0mrwbChWiVjE3JhsxGtdb98bhAWFhmPgcIVcWS3AW+6rNyiTSa9kVvT+oNSidnZ22wZwYhcpyHcsJhpkHkxTj2UPtislL1J899XHF0DlKM2CRXLdzYV6EepZCrJnH0H5JVUUpTVp30b4baRwNw8R4XCN/fhIeWuHg4COd5U3s1pftedYnWmzsNAGHyk5MxzExdnm+cxRGA8BL5NIsco+HmSBAiZ4YGTrawqbb5tXcopCYH6qiedBgIZaVCgFSrIqAbIBuZ+2m9+6OqcIG15CrqLXpokMlsC/xWhlocEwiTN8Iy81lAeAl12Y1MMsiQ7ZIqvk0+0S7jaDsIv5fVLQz5pb0v2LOCUJ4OIjzkEBC+QQ71sjtngF0CbKpdPtI3iS7bkWo164lAeN1mLBEm0hSXwkiFpaB2BYrkN7GuvzysCLd7y6Vuioe2M3xGOrT46MNBeHuTd1ZRdwg75eI5iExxGreKkh3V1oqqU7qJQZuF9DlB+D3UtC6Hh9ZBiDo2Fd+3mNEhFah30AQAwoVaJICdHLRu8NBtHSVVECbDQMjv384JdyLZuJTCrPB1XTtQOEMzIjDELH3rDpgDsJPTIvH1qCwzXz4KCMd6a7jA45UqwDbl3xtT6MpSz+29kdtBKH2SuCKQup8ZhNA8NybA7P5wEAhVMDMZMvGuEDswu2spXiE2qJoiiCJbdfkJDwJhpMoFX3eoG17Z+ZA2gxA6FMqe9UUq8JD40Z1sHU1mRwbCy+TrV5Bd//EzgFDqKUZDAr6cy0X3MuKuXdnBCefOvtQICGoJfnZxdJeIfpn4zthmY0AI7ZCGGuh3sqN1q+zIT0RSiOtd7qIDQeiKBeBzcd0xxlkl0b4FhG615p1Yzb5oWtXUm2XukYFQ1j18e4A8CplgDwShqywzOE8C9tsFK6Tqt3V4ZjtAuICrS3UcCJdKtu7nBOFWRhGUgxRGgNCFTSUw/O2QQbmCa3KFqJHF3STvCSusx92xo+NBeJO4smZyFwilibRUiLEZhPLVDRBiqN6w7eaFb2TpffCEHZ04+ubAXqGP4aIo2nbqwkkd8yhySbvsmtq81liBewl2bWz058OUhE3avFKeqgHcI0Fo5ui1gfAqkZYIYkbRDQehe8sVXenN3g5dLumpu20DYb73u2wXZRDKFRn0eCaPtA4Quv+A/DwjtQuEyRKEAAODAxKalmDOUR27jw2E0jLzIzoMhKwEwqvRD9+zvG4elPfjWmGLKjJ3fdkCIku+d8dzQmg0mxmFLlLRXw+1WTBSA0UPAmHaDsKtzEnCZYtljc+0gvAdZxtEZoANWy7Z6R1aKbXolxqErFOq4SPEo0HIbz8VZ4DXacnlX4uMulztIExkoBs2Pfbd9qkvXDHdol7IsYFwDpaZv335OJxwLAhlmnje7hEM0n5z31g+hQR3NnIBnZGZVWErIISEGUpKMcLYR39ukFruStVln04cFZaQFDO/ywHQWtNT2JoYJng6rLrDn4QogFkLl0NcwMs5Ics6oALpuaMz65F+2+lNTxoYV96JETnTBkIIg6KkFIDRWSXuC2dCdBmpq2MD4WXyP85e/44rhT+OB2G5QGa7C6hrcfYmCJmo1F0Xl5DoRCJUmgi1ezH2Zc5cbSWPopgIfpu3x6D++9qQPwoQmihAo2dmVQJho6vPTUTPUrCYl8ZZLekHTsQWkhoO3g+L2MrF7GbBbQuD1ju6U713k0/ldW83V9c1bdahTSi1UNYi7eWEFVsqgyL+YSsv+dmFzGFhCwiqqWnHYJn5/du/n0wm/+sAkw7RPQyknOMf0HB0rgtPpgUwnPfJ0twlO37bmaeqYoYdun/GjMK8dQvOL44nO+zmFeWx0frAMH9j871q5c4G8Pc7bDaFAxDeNGmw4vOKXWPrnusGLVi2s3aakSA6tEHNDn/oegleJPrJhA1AUCojlnlMHezqW/F6Zsxv4PYu/FLPCWSddsMVBYT1c0JhnJkyI1k7lf0NWs6DUBXFECn7x6cTvplM7if344vloLDkWoWlG22Y0Q3UjMJmmO5FWNFyy+n28gpEXN1KAixb23ZBhuDUVBKiini8ENZEs9Ks4DNlruDOnX2pECYjs+W4bsx/RR4z5aQGpcn9Rby3tJhX6mquKK6Ue3EbEJVno/fmnpiSS6zqk9WKUF5B1yot13mdna/FBJXWzHf+0PtwRzWUo1lfbbZrtSVY2g1CwQsZM6NNGQka5Ci+ZZDig6LE0PL4DDPbJLyfAAjH7DTRTkbaBbDZl2ExOkP/EvkMm3WGYCr3gbFt0Szy1DSDN7/9CT7Fpu9IJAmXvr0F21s5LAoOxl1ZPA9JCYSwbN+NWLXFUtRMKUVeQYjGbrdDC6CdeyWbI0HDpbRWQwWVwkaKKL2Fpt0OXipQDcIwGXx83hQ1/AGFV24ZJLlZpr2Eobu4/DlBE1JpiyTEk92uBbiL7U7kACqvOhURGduODiiXSK1kDwgBTXvMzIhvWQz2D8aM3HBVhs92XnFcmG+Oz0WROJwR3ofDrxDtJlwoEWQyHtloldN3W3cUnBWbw3nElOgb6/lhMIOefJ5H8vZqzaq3QP57FGbYjIrJx1PsKLdo0pwDFYq+f3QVE4RFE3U9S/fRjGzbc0yh3VJIcSpN3OgeQSohwyjcYxX3CPKZuC+/+F+S+XtHdO0ziTREWanJFyrr8FozEdNl0eW5sBVn1I0LINnHqrgMKE1d0qWo0FaKPiKsr8svCiOqi9dwSSfsq2wJxpkBIIS8cJ9IIYlq+YFEoSMPLVf2ReGneCYih4X5fa8EiWOjr+85TcbJok6otoHJCpUgOY52UGoovxHVId3M7MGQptr81SKMOiEfD8NpeTy4ujmgyCVNS2n2lJUapTl+JjtoGPGLfFuOUAvhMMCluu6wM/Z+yMmZzWZOGKz2unM3rtgWHX9f5LaqN2d07/viUkG/8htEa1x0ABmsiSsnj3pyqStHmJc+BAy22ujcWbDKaEzLhxQmXHaJgrCtDKsTRiSvnA/bhM+G01WAaGckVnWCEKRmGXCair6NqnmygqF6eiAaaeHcerg8ShAiAOH98JYUs1W0zwjD5Sp5cueQzLtbrdCYSmBINq7EZrGhyi6W1eg5Bn9okkkWq4CPBzOMS1KtPBczGE5uZ4CW72ZTIamyyUK+aLWKoHJqDQWizcY+Wq06ofh94qxWd9ADipavV7YDUTBRkCqor4wgHnhG+dMDcTUt9QzEqoVZca24nrIixmiIaVK/uw4FkuOj2coBVpi3jtNdztrUlhmUs2SVFtfFmUmIF/BZqKpt8qJyzWyGCck6lENl+UxVcEG30d3xPYYrRahJFvF15+Rn+dNFq8d1eKSc8DswzAxXChHfxrjSE8Qsmce3TOCOrPkRkDx+tNJ3K28bDdL+D42OTr97PMwM5fmBrxnNfSI6eyODlIpVXrm42hIQ1pVh0bqvw15xAwVOWYGPtFK1pRyYrE8Azsmu4EQH/wGLqVGxv6k1WvkGvc6x6s6mcT4YUKD42ZLt9/k2FT0L2rfBTVCbm8owp35VZd9Jx0fjt7ssSjvdrgn3gnBXKp6aN+SC7BKKSxsDBGcp2h8fCHdgmRmhFIogwAacYDOKdJw98RfZfLNSfLJUfyYL2kp5Ix83b4rGeLqdqP6OS4Wn+Y9g8teRGmkdhAPc9tdc5aI5F0/7SPUkUykQWyOKtnY5bmA+KclbVQz3C6FIi/eGrMDyCkuUQrfsbac02/1OfpNzshgycHHjXO006yJg22wACLUWISJfa2dXWrRlENpNIA7y4wPhpbTM3A8dmQu2yhiIMdZwROPxIARx0cnKTbKKjccf43GRsjVKGSrjqeHUBwRl60uhMy4scORRUdQeGw75FS4/3ySxwN3JoLdJxL/GWPMdagPTv5ehAFuowKLM7Q18r5yFlRZFAhjf9yNKk6DQ9witVnFRHbU4BLsqP1wlM8pYPseMGT/In3Ds120sK8oMMr7M+oI9VRAiHRYD4syga1zhAS63JRICESHRBCXHyQnfJJcjQVjSUBpIG/xGOUrA7EbkOqVmXXbGiAdmzu2PbbpY1Dee87KpYcsXYQb6H1E9RFnsQTWwnrsQHKHv29/gn/rHUaOU0JVoxg0cgxxAtCHaoBOFLtdc9yTF5oEl+muAWwh1L5sTRftOimqBNovkvPXL0aILhCLRHigeAsLFRxjfaj8luHwSK+yL9gUB0n6RI9QJlWUmHKzhO6HTQaHj7g4YxFZMY5YRKTIx1RWQq9h9gvIvs+7xzJoUSbEjw+DuzouiLAsh1cfpptDpUXQXzgH0Tl88O+RqZzbWMTsXDDHwuCpIVH8NL8vugqPbl8tkxhcmg7UZZGDYijV1gjv+Oh68mLJmZXvvLlCW4HlyvCDchaNA+LQHAljgIw8MBl7kB6HzRJq0UfmCU/Lbod1cv7X767lwejxpFFcHgPpb2iDXGbE27pVe0NkM+qGol0P1oRzheu+4UsgF0knz0Bq26BaCP5Cghfpb/BsCzfjPu4MbBhkBLsZje8+G7Q41kRpP+3AWO9dk2luEFgi13qr/tba7rZqPYlpUmEv+jwW/Ffy44+Piwy7Ogu1CXrRYNA1iUaL814dNtfZiG/xx5x7fvjxkSAt30fTLyusdLwjvL5vOMTQumubhM8938m1u8LvcLY5wd7wIchdLEZ7Lz4QjnmLXPejVvk++v4RXWy4aX+4oJR90L2O46zDcjXTkW7J0/HSc6ocAYZNSKG02zlGoi5YsvWQQikSKya75Ey6rLu3CWbIgfGqlsNlTiOATkei0tUtnyYLwKcfkKKmzTh8nwCTDuV05SxaET0o/T6SnsE0evUd25SxZED4tTZQVtJlJTiwILVkQPjWFSh6tD+9SgNCxK2fJgvAp6Y1SCsOGT5AFoSULwmcZ1r2SR5fN4ughzdMsWbIgHC+PNvjrQwtCSxaEz0A6sbcaoKacF1YctWRB+AzjEoVmIJWiNMLL+3trHbVkQfgctFPyaCWhCU3Ubz/albNkQfjkAxMcb6LiZoRQeukoDDYmWFiyZEH4qLRVXgpIH3QgUHSOnInG4MSumyULwuegUKMQYrZzAN7boDVLFoTPNjStFt5XyJpGLVkQPtfYtBlGkcWgJQvC56al9MyXMDixsqglC8LnHJ20hwICFQhDZEtbWLIgfFb66ISFTjgJLQAtWRB+Hn7ohByADiiDtqyFpRdH/x/emMRU/g4/yQAAAABJRU5ErkJggg==";
-const APP_VERSION="0.9",APP_DATE="17.12.2026";
+const APP_VERSION="0.9",APP_DATE="18.12.2026";
 const VS="︎";
 const $=(s,r=document)=>r.querySelector(s);
 function h(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
@@ -413,7 +432,7 @@ const tbl=(head,rows)=>`<div class="tablewrap"><table><tr>${head.map(x=>`<th>${x
 
 /* ---------------- Speicher ---------------- */
 const KEY="purplesync-sternenlehre-v1";
-const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null,reise:{},srs:{},srsNeu:null,srsTag:null,siegel:{},splitter:{},geheim:{}};
+const DEF={v:2,resume:null,bossWon:{},best:{},dust:0,read:{},cards:{},sound:true,music:true,test:false,runs:0,prolog:false,justLit:null,reise:{},srs:{},srsNeu:null,srsTag:null,siegel:{},splitter:{},geheim:{},demo:{},uebIntro:false};
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
 let STORE_OK=true;try{localStorage.setItem("__ps","1");localStorage.removeItem("__ps")}catch(e){STORE_OK=false}
@@ -1941,7 +1960,7 @@ async function talk(host,steps,onStep){
 const STUFEN=[{n:"Stufe I · Erkennen",say:null},{n:"Stufe II · Verstehen",say:"Jetzt gehen wir tiefer. Nicht nur erkennen – verstehen."},{n:"Stufe III · Meistern",say:"Die letzte Stufe: Rätsel und Gedankenketten. Verbinde, was du weißt."}];
 const PER_STUFE=3,TRIALS=9;
 const stufeVon=got=>Math.min(2,Math.floor(got/PER_STUFE));
-function genFor(sid,lv){if(SPIELE[sid]&&Math.random()<.28)return pick(SPIELE[sid])();
+function genFor(sid,lv){
  if(lv>=1&&Math.random()<.3)for(let k=0;k<8;k++){const t=toTiles(pick(G[sid])(),lv);if(t)return t}
  const pool=lv===2?G3[sid]:lv===1?G2[sid]:null;return pick(pool&&pool.length?pool:G[sid])()}
 async function trials(st,n=TRIALS,got0=0){
@@ -1953,17 +1972,18 @@ async function trials(st,n=TRIALS,got0=0){
  const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr&&FELD(s)===FELD(st));
  while(got<n){chk();
   const lv=stufeVon(got);
-  if(lv!==shownLv){shownLv=lv;stufeTag.textContent=STUFEN[lv].n;stufeTag.className="stufe s"+lv;
+  if(lv!==shownLv){shownLv=lv;stufeTag.textContent="Prüfung · "+STUFEN[lv].n;stufeTag.className="stufe pr s"+lv;
    if(STUFEN[lv].say&&got>got0-1){stage.innerHTML="";sfx.up();mood(av,"happy",1600);bub.className="bubble";stufeTag.classList.add("neu");await typeText(bub,STUFEN[lv].say);await wait(1400);chk()}}
   let src=st.id;if(prev.length&&Math.random()<.25)src=pick(prev).id;
-  let g;if(lv===0&&me.pre&&me.pre.length){g=me.pre.shift();g.opts=shuffle(g.opts)}else for(let k=0;k<8;k++){g=genFor(src,lv);if(g.type!==last)break}last=g.type;
+  let g;for(let k=0;k<8;k++){g=genFor(src,lv);if(g.type!==last)break}last=g.type;
   stage.innerHTML="";bub.className="bubble";bub.textContent=g.prompt;
   const res=await new Promise(r=>{let done=false;const cl=[];const api={win(){if(done)return;done=true;r(true)},lose(w){if(done)return;done=true;r(w||g.why)}};
    me.cleanup=()=>cl.forEach(f=>f());me.cur={g,api};MINI[g.type](g,api,stage,f=>cl.push(f),12,true)});
   if(me.cleanup){me.cleanup();me.cleanup=null}chk();
-  if(res===true){got++;S.dust+=10;if(S.resume&&S.resume.sid===st.id)S.resume.got=got;save();dots(n,got,false);sfx.ok();mood(av,"happy",1400);bub.className="bubble soft";bub.textContent=pick(PRAISE);await wait(1300)}
+  const tk=tafelFor(src,g);
+  if(res===true){got++;S.dust+=10;if(S.resume&&S.resume.sid===st.id)S.resume.got=got;save();dots(n,got,false);sfx.ok();mood(av,"happy",1400);bub.className="bubble soft";bub.textContent=pick(PRAISE);await merkBox(stage,true,g.why,tk,"Weiter ▸")}
   else{sfx.bad();mood(av,"think",0);bub.className="bubble soft";bub.textContent=pick(SOFT);
-   const fb=h("div",{class:"tfb"},h("div",{class:"why"},res),h("button",{class:"btn gold"},"Verstanden ▸"));stage.append(fb);await tapOnce(fb.querySelector("button"));mood(av,null)}}
+   await merkBox(stage,false,res,tk,"Verstanden ▸");mood(av,null)}}
  stage.innerHTML=""}
 
 async function ritual(st){
@@ -2197,12 +2217,12 @@ function splitterPanel(){const p=h("div",{class:"panel"});const L=SPLITTER_ALLE(
   h("p",{class:"muted",style:"font-size:.88em"},"In jedem Portal ist ein Splitter verborgen – er blitzt mitten im Gespräch auf oder lässt sich über die Karte suchen. Sind alle Splitter eines Sternbilds gefunden, öffnet sich dort ein verborgener Pfad."),
   h("div",{html:tbl(["Sternbild","Splitter","Verborgener Stern"],FREIHE.map(f=>{const [a,b]=spFeld(f);return [FELDNAME[f],a+" / "+b,S.geheim&&S.geheim[f]?"leuchtet ✦":a===b?"offen":"verborgen"]}))}));return p}
 /* ---------------- Siegel: das Wesen bittet um Hilfe, ein Spiel löst das Siegel des Portals ---------------- */
-const SIEGEL_TXT=["Bevor wir weitergehen: Auf dem Portal liegt noch ein Siegel. Es öffnet sich nur für jemanden, der verstanden hat. Hilfst du mir, es zu lösen?",
- "Sieh nur – das Siegel des Portals glimmt. Es wartet auf dein Wissen. Löse es, dann führt der Weg weiter.",
- "Das Licht dahinter ist noch eingeschlossen, ein Siegel hält es fest. Zeig ihm, was du gelernt hast – dann gibt es nach."];
-const SIEGEL_OK=["Das Siegel bricht auf! Spürst du das Licht dahinter? Jetzt bist du bereit für die Prüfungen.",
- "Offen! Ohne dich wäre es verschlossen geblieben. Komm – jetzt folgen die Prüfungen.",
- "Das Siegel gibt nach, das Licht strömt schon heraus. Nun die Prüfungen – dann leuchtet das Portal wieder."];
+const SIEGEL_TXT=["Prüfung und Ritual sind geschafft. Nur ein letztes Siegel liegt noch auf dem Portal. Es öffnet sich für jemanden, der verstanden hat – und das hast du. Löse es, dann leuchtet das Portal.",
+ "Sieh nur – das Siegel des Portals glimmt. Es spürt, was du gelernt hast. Ein letztes Spiel, dann ist der Weg frei.",
+ "Das Licht ist schon ganz nah, nur ein Siegel hält es noch fest. Zeig ihm ein letztes Mal, was du weißt – dann gibt es nach."];
+const SIEGEL_OK=["Das Siegel bricht auf! Spürst du das Licht dahinter? Jetzt kann das Portal wieder leuchten.",
+ "Offen! Ohne dich wäre es verschlossen geblieben. Sieh hin – das Licht kehrt zurück.",
+ "Das Siegel gibt nach, das Licht strömt heraus. Gleich leuchtet das Portal wieder."];
 function siegelSVG(host){const c=HOSTS[host];let t="";for(let i=0;i<12;i++){const a=i*Math.PI/6;t+=`<line x1="${50+38*Math.cos(a)}" y1="${50+38*Math.sin(a)}" x2="${50+42*Math.cos(a)}" y2="${50+42*Math.sin(a)}" stroke="#fff6dc" stroke-width="1.4" opacity=".7"/>`}
  const body=`<circle cx="50" cy="50" r="45" fill="url(#sg-g)" stroke="#e6cf8f" stroke-width="2"/>${t}<circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,255,255,.45)" stroke-dasharray="2 3"/><text x="50" y="51" class="sgl">${c.s}${VS}</text>`;
  return `<svg viewBox="0 0 100 100"><defs><radialGradient id="sg-g" cx=".4" cy=".35"><stop offset="0" stop-color="${c.light}"/><stop offset=".55" stop-color="${c.aura}"/><stop offset="1" stop-color="${c.base}"/></radialGradient>
@@ -2214,7 +2234,7 @@ async function siegel(st){const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==m
  await talk(st.host,[{say:SIEGEL_TXT[st.nr%3]}]);chk();
  setHost(st.host);SB.className="sbody";SB.innerHTML="";
  const av=h("div",{class:"av",html:wesen(st.host)}),bub=h("div",{class:"bubble"}),seal=h("div",{class:"siegel",html:siegelSVG(st.host)}),stage=h("div",{class:"tstage"});
- SB.append(h("div",{class:"trow"},av,bub),seal,stage);dots(TRIALS,0,false);
+ SB.append(h("div",{class:"trow"},av,bub),seal,stage);dots(TRIALS,TRIALS,true);
  let last=null;
  for(;;){chk();let g;for(let k=0;k<6;k++){g=pick(pool)();if(g.type!==last)break}last=g.type;
   stage.innerHTML="";bub.className="bubble";bub.textContent="Das Siegel: "+g.prompt.replace(/^[^:]*: /,"");
@@ -2223,10 +2243,170 @@ async function siegel(st){const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==m
   if(me.cleanup){me.cleanup();me.cleanup=null}chk();
   if(res===true)break;
   sfx.bad();mood(av,"think",0);seal.classList.add("wack");setTimeout(()=>seal.classList.remove("wack"),500);bub.className="bubble soft";bub.textContent="Fast – das Siegel hält noch. Sieh dir die Lösung an, dann versuchen wir es noch einmal.";
-  const fb=h("div",{class:"tfb"},h("div",{class:"why"},res),h("button",{class:"btn gold"},"Noch einmal ▸"));stage.append(fb);await tapOnce(fb.querySelector("button"));mood(av,null)}
+  await merkBox(stage,false,res,tafelFor(st.id,g),"Noch einmal ▸");mood(av,null)}
  stage.innerHTML="";bub.className="bubble soft";bub.textContent="…";seal.classList.add("gross");sfx.up();await wait(700);chk();
  seal.classList.add("bricht");sfx.win();mood(av,"happy",2000);await wait(2000);chk();
  await talk(st.host,[{say:SIEGEL_OK[st.nr%3]}])}
+/* =====================================================================
+   STATIONSABLAUF: Lehre → Merktafeln → Übung (ohne Wertung) → Prüfung → Ritual → Siegel
+   Übung: Vormachen je neuer Aufgabenart, kleine Szene je Aufgabe, Merke-Satz nach jeder Antwort,
+   passende Tafel, Fehlerheft mit zweiter Chance. Die Prüfung beginnt erst auf „Ich bin bereit“.
+   ===================================================================== */
+const SZENE={
+ tap:["Im Portal glimmen mehrere Lichter auf – nur eines trägt die richtige Antwort.","Lichter steigen aus dem Portal. Welches ist das wahre?"],
+ tf:["Eine Stimme flüstert aus dem Portal. Spricht sie wahr?","Auf dem Portalstein leuchtet eine Inschrift auf. Stimmt sie?"],
+ scratch:["Unter goldenem Staub verbirgt sich eine Inschrift. Leg sie frei – und prüfe sie."],
+ catch:["Lichter regnen aus dem Portal. Fang nur die, die dazugehören."],
+ swipe:["Karten treiben aus dem Portal heran. Schick jede an ihren Platz."],
+ wheel:["Das Himmelsrad am Portal ist verstellt. Dreh es, bis es stimmt."],
+ star:["Am Himmel warten Sterne darauf, verbunden zu werden."],
+ order:["Die Steine des Portals liegen durcheinander. Bring sie in ihre Reihe."],
+ pairs:["Was zusammengehört, wurde getrennt. Führe es wieder zusammen."],
+ memory:["Verdeckte Tafeln liegen vor dem Portal. Finde die Paare."],
+ riddle:["Das Portal spricht in Rätseln. Hör auf seine Hinweise."],
+ chain:["Ein Pfad aus Gedankensteinen – Schritt für Schritt kommst du hinüber."],
+ fehler:["In die Inschrift hat sich ein Fehler eingeschlichen. Findest du ihn?"],
+ tiles:["Die Buchstaben eines Wortes sind zerstreut. Leg es wieder zusammen."],
+ rad:["Aus dem Rad sind Steine herausgefallen. Setz sie wieder ein."],
+ sort:["Die Lichter haben sich vermischt. Bring jedes in seinen Korb."],
+ odd:["Vier Lichter stehen im Kreis – eines gehört nicht dazu."]};
+const ARTNAME={tap:"Licht wählen",tf:"Wahr oder falsch",scratch:"Freirubbeln",catch:"Lichter fangen",swipe:"Karten wischen",wheel:"Rad drehen",star:"Sterne verbinden",order:"Reihenfolge",pairs:"Paare",memory:"Memory",riddle:"Rätsel",chain:"Gedankenkette",fehler:"Fehler finden",tiles:"Buchstabenkacheln",rad:"Rad legen",sort:"Sortier-Körbe",odd:"Was passt nicht?"};
+const SO_GEHTS={
+ tap:["Lies die Frage genau.","Schau dir alle Lichter an, bevor du wählst.","Tippe auf das eine Licht mit der richtigen Antwort."],
+ tf:["Lies die Aussage Wort für Wort.","Stimmt sie ganz, tippe ✓. Ist auch nur ein Teil falsch, tippe ✗."],
+ scratch:["Rubbel mit dem Finger die goldene Fläche frei.","Lies die Aussage.","Stimmt sie, tippe ✓ – sonst ✗."],
+ catch:["Von oben fallen Lichter mit Begriffen.","Tippe nur die an, die zur Frage passen.","Die anderen lässt du fallen. Hier in der Übung kommt alles wieder – du verpasst nichts."],
+ swipe:["Es erscheint eine Karte.","Wische sie zur passenden Seite – oder tippe auf das Schild am Rand.","Dann kommt die nächste Karte."],
+ wheel:["Dreh das Rad mit dem Finger – oder tippe ein Zeichen direkt an.","Das gesuchte Zeichen muss oben am goldenen Pfeil stehen."],
+ star:["Tippe nacheinander alle Sterne an, die dazugehören.","Eine goldene Linie verbindet sie zu einer Figur."],
+ order:["Tippe die Kärtchen in der richtigen Reihenfolge an – das erste zuerst.","Jedes richtige bekommt seine Nummer."],
+ pairs:["Tippe links einen Begriff an.","Dann rechts seinen Partner. Passende Paare verschwinden."],
+ memory:["Decke zwei Karten auf.","Gehören sie zusammen, bleiben sie offen – sonst drehen sie sich zurück.","Merk dir, wo was liegt."],
+ riddle:["Lies den ersten Hinweis.","Reicht er nicht, hol dir den nächsten.","Dann wähle die Antwort."],
+ chain:["Die Aufgabe hat mehrere Schritte.","Jeder Schritt baut auf dem vorigen auf – löse sie der Reihe nach."],
+ fehler:["Lies den ganzen Satz.","Genau ein Eintrag ist falsch – tippe ihn an."],
+ tiles:["Tippe die Buchstaben-Kacheln in der richtigen Reihenfolge.","Vertippt? Tippe das Feld oben an, dann kommt die Kachel zurück."],
+ rad:["Tippe eine Kachel unten an.","Dann tippe ihren Platz im Rad – oder zieh sie direkt hinein."],
+ sort:["Tippe eine Karte an.","Dann tippe den passenden Korb – oder zieh sie hinein."],
+ odd:["Drei gehören zusammen, eines nicht.","Finde, was die drei verbindet – und tippe das an, was nicht passt."]};
+// Lösung einer Aufgabe als Text (für das Vormachen)
+function loesung(g){try{switch(g.type){
+ case"tap":case"riddle":{const o=g.opts.find(o=>o.ok);return o&&o.label}
+ case"tf":case"scratch":return g.truth?"Stimmt – also ✓.":"Stimmt nicht – also ✗."
+ case"catch":case"star":return g.targets.join(", ")
+ case"wheel":return (g.targets.length>1?"Eines davon nach oben: ":"Nach oben: ")+g.targets.join(" oder ")
+ case"swipe":return g.cards.map(c=>c.label+" → "+g.dirs[c.dir])
+ case"order":return g.items.slice().sort((a,b)=>a.ci-b.ci).map(p=>p.n).join(" → ")
+ case"pairs":case"memory":return g.pairs.map(p=>p.join(" – "))
+ case"chain":return g.steps.map(s=>s.q+" → "+((s.opts.find(o=>o.ok)||{}).label||""))
+ case"fehler":{const p=g.parts.find(p=>p&&typeof p==="object"&&p.bad);return p&&("Falsch ist: "+p.t)}
+ case"tiles":return g.word
+ case"rad":return g.pieces.map(p=>p.txt||p.key).join(", ")
+ case"sort":return g.bins.map(b=>b.label+": "+g.items.filter(i=>i.key===b.key).map(i=>i.label).join(", "))
+ case"odd":{const o=g.items.find(i=>i.odd);return o&&o.label}}}catch(e){}return null}
+function beispielText(g){try{if(g.type==="tf"||g.type==="scratch")return "„"+g.text+"“";
+ if(g.type==="fehler")return g.parts.map(p=>typeof p==="string"?p:p.t).join("");
+ if(g.type==="riddle")return g.clues.map((c,i)=>"Hinweis "+(i+1)+": "+c).join(" · ")}catch(e){}return null}
+// passende Tafel zur Aufgabe: die Tafel der Station mit den meisten gemeinsamen Wörtern
+const STPAN={},PTXT={},TSTOP=new Set("der die das den dem des und ist ein eine einer eines mit von vom zum zur für auf aus bei nur oder wie was wer hat sind als auch im in an es er sie wird nicht label true false prompt type".split(" "));
+const tafTok=t=>new Set(((t||"").toLowerCase().replace(/<[^>]*>/g," ").match(/[a-zäöüß0-9°]{3,}/g)||[]).filter(w=>!TSTOP.has(w)));
+function tafelFor(sid,g){const st=STB[sid];if(!st||!g)return null;
+ const ks=STPAN[sid]||(STPAN[sid]=[...new Set([...(st.intro||[]),...(st.lesson||[])].map(x=>x.panel).filter(k=>k&&PANEL[k]))]);if(!ks.length)return null;
+ let gt;try{gt=tafTok([g.prompt,g.text,g.why,g.common,JSON.stringify(g.opts||g.items||g.pairs||g.cards||g.steps||g.targets||g.parts||g.pieces||g.word||"")].join(" "))}catch(e){gt=new Set()}
+ let best=ks[0],bs=-1;for(const k of ks){if(!PTXT[k]){try{PTXT[k]=tafTok(PANEL[k]())}catch(e){PTXT[k]=new Set()}}let n=0;gt.forEach(w=>{if(PTXT[k].has(w))n++});if(n>bs){bs=n;best=k}}
+ return best}
+const tafelHTML=k=>{try{return PANEL[k]()}catch(e){return ""}};
+// Merke-Feld nach jeder Antwort (mit Tafel)
+function merkBox(stage,ok,text,tk,btn,note){return new Promise(res=>{
+ const fb=h("div",{class:"tfb merk"},h("div",{class:"ml "+(ok?"ok":"bad")},ok?"✓ Richtig · Merke":"✗ Richtig wäre"),text?h("div",{class:"why"},text):null,note?h("div",{class:"note"},note):null,
+  tk?h("details",{class:"tafd",open:true},h("summary",null,"Tafel"),h("div",{class:"tafel",html:tafelHTML(tk)})):null,
+  h("button",{class:"btn gold",onclick:()=>{sfx.tap();res()}},btn));
+ stage.append(fb)})}
+// Hermes macht eine neue Aufgabenart einmal vor
+async function vormachen(me,ui,g,src){const {av,bub,stage,szene}=ui;
+ stage.innerHTML="";szene.textContent="";bub.className="bubble soft";bub.textContent="Eine neue Aufgabenart! Schau, ich mache sie dir einmal vor.";mood(av,"happy",1600);sfx.up();
+ const ol=h("ol"),box=h("div",{class:"ubox"},h("div",{class:"card"},h("div",{class:"tag"},"So geht’s · "+(ARTNAME[g.type]||"")),ol));stage.append(box);
+ for(const t of SO_GEHTS[g.type]||[]){await wait(700);chk(me);ol.append(h("li",null,t));sfx.tap()}
+ await wait(700);chk(me);
+ const l=loesung(g),bt=beispielText(g),tk=tafelFor(src,g);
+ const card=h("div",{class:"card"},h("div",{class:"tag"},"Ein Beispiel"),h("p",{style:"font-weight:600;margin:.4em 0"},g.prompt||""),bt?h("p",{class:"muted",style:"margin:.3em 0"},bt):null,
+  l?h("div",{class:"lsg"},h("b",null,"Lösung: "),Array.isArray(l)?h("ul",{style:"margin:.2em 0;padding-left:1.1em"},l.map(x=>h("li",null,x))):l):null,
+  g.why?h("p",{style:"margin:.4em 0"},h("span",{class:"muted"},"Warum? "),g.why):null,tk?h("div",{class:"tafel",html:tafelHTML(tk)}):null);
+ const go=h("button",{class:"btn gold"},"Jetzt du ▸");box.append(card,h("div",{class:"row"},go));sfx.page();
+ bub.textContent="Lies dir das Beispiel in Ruhe durch. Dann bist du dran – mit einer neuen Aufgabe dieser Art.";
+ await tapOnce(go);chk(me);stage.innerHTML=""}
+// Merktafeln: das Wichtigste der Station vor dem Üben
+async function merktafeln(st){const me=SCN;const cards=KARTEN[st.id]||[];if(!cards.length)return;
+ await talk(st.host,[{say:cards.length>1?`Bevor wir üben, halte ich dir das Wichtigste fest: ${cards.length} Merktafeln. Tippe eine Tafel an, um sie umzudrehen.`:"Bevor wir üben, halte ich dir das Wichtigste fest. Tippe die Tafel an, um sie umzudrehen."}]);chk(me);
+ setHost(st.host);SB.className="sbody";SB.innerHTML="";
+ const av=h("div",{class:"av",html:wesen(st.host)}),bub=h("div",{class:"bubble soft"},"Lies in Ruhe. Du kannst vor- und zurückblättern."),tag=h("div",{class:"stufe ub"}),area=h("div",{class:"mtafel"}),ctl=h("div",{class:"row",style:"justify-content:center;flex-wrap:wrap;gap:8px"});
+ SB.append(h("div",{class:"trow"},av,bub),tag,area,ctl);let i=0;
+ await new Promise(res=>{const show=()=>{tag.textContent=`Merktafel ${i+1} von ${cards.length}`;const c=cards[i];area.innerHTML="";
+   const card=h("div",{class:"fcard"},h("div",{class:"side front"},h("div",{class:"big",html:c.f}),h("div",{class:"hint"},"antippen")),h("div",{class:"side back"},h("div",{style:"font-size:1.12em",html:c.b})));
+   card.onclick=()=>{card.classList.toggle("flip");sfx.page()};area.append(h("div",{class:"cardwrap"},card));ctl.innerHTML="";
+   if(i>0)ctl.append(h("button",{class:"btn ghost",onclick:()=>{i--;sfx.tap();show()}},"◂ Zurück"));
+   if(i<cards.length-1)ctl.append(h("button",{class:"btn gold",onclick:()=>{i++;sfx.tap();show()}},"Weiter ▸"),h("button",{class:"btn small ghost",onclick:()=>res()},"Zur Übung springen"));
+   else ctl.append(h("button",{class:"btn gold",onclick:()=>{sfx.up();res()}},"Zur Übung ✦"))};show()});
+ chk(me)}
+// Auswahl im Gespräch
+async function waehle(host,q,opts){await talk(host,[]);const dt=SB.querySelector(".dtext"),o=SB.querySelector(".dopts"),nx=SB.querySelector(".dnext");nx.style.visibility="hidden";SB.classList.add("asking");
+ await typeText(dt,q);return new Promise(res=>opts.forEach(([l,v])=>o.append(h("button",{class:"choice",onclick:()=>{sfx.tap();o.innerHTML="";res(v)}},l))))}
+// Übung
+const UEB_PLAN=[0,0,"S",0,1,"S",1,1,2,"S",2,2];
+const cloneG=g=>{try{return structuredClone(g)}catch(e){return null}};
+function genUeb(sid,lv,last,seen){let g=null;
+ for(let k=0;k<12;k++){let c;
+  if(lv==="S")c=pick(SPIELE[sid])();
+  else if(lv>=1&&Math.random()<.25){for(let j=0;j<8&&!c;j++)c=toTiles(pick(G[sid])(),lv);if(!c)continue}
+  else{const pool=lv===2?G3[sid]:lv===1?G2[sid]:null;c=pick(pool&&pool.length?pool:G[sid])()}
+  g=c;if(c.type!==last&&!seen.has(c.prompt+"|"+(c.text||"")))break}
+ return g||pick(G[sid])()}
+function genGleich(sid,lv,type){for(let k=0;k<25;k++){const c=genUeb(sid,lv,null,new Set());if(c&&c.type===type)return c}return genUeb(sid,lv,null,new Set())}
+async function uebung(st,runde0=0){const me=SCN;chk(me);const host=st.host;
+ const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr&&FELD(s)===FELD(st));
+ S.demo=S.demo||{};let runde=runde0,offen=[];
+ for(;;){runde++;if(S.resume&&S.resume.sid===st.id){S.resume.runde=runde-1;save()}
+  setHost(host);SB.className="sbody";SB.innerHTML="";
+  const av=h("div",{class:"av",html:wesen(host)}),bub=h("div",{class:"bubble"}),tag=h("div",{class:"stufe ub"}),chip=h("button",{class:"tchip"},"✦ Tafel"),szene=h("div",{class:"szene"}),stage=h("div",{class:"tstage"});
+  SB.append(h("div",{class:"trow"},av,bub),h("div",{class:"urow"},tag,chip),szene,stage);
+  const ui={av,bub,stage,szene};
+  const plan=UEB_PLAN.filter(x=>x!=="S"||SPIELE[st.id]);const queue=plan.map(lv=>({lv}));offen.forEach((e,k)=>queue.splice(Math.min(queue.length,1+k*3),0,{retry:true,alt:true,orig:e.orig,src:e.src,tries:0}));
+  const heft=[],seen=new Set();let done=0,erst=0,last=null;dots(plan.length,0,null);
+  while(queue.length){chk(me);const it=queue.shift();let g,src;
+   if(it.retry){g=cloneG(it.orig)||it.orig;src=it.src}
+   else{src=it.lv!=="S"&&prev.length&&Math.random()<.25?pick(prev).id:st.id;g=genUeb(src,it.lv,last,seen);
+    if(!S.demo[g.type]){await vormachen(me,ui,g,src);S.demo[g.type]=true;save();g=genGleich(src,it.lv,g.type)}
+    seen.add(g.prompt+"|"+(g.text||""))}
+   last=g.type;const orig=it.retry?it.orig:cloneG(g);const tk=tafelFor(src,g);
+   tag.textContent=`Übung · Runde ${runde} · `+(it.retry?"Zweite Chance":it.lv==="S"?"Spiel":STUFEN[it.lv].n.split(" · ")[1]);
+   chip.style.display=tk?"":"none";chip.onclick=()=>{if(stage.querySelector(".tfb"))return;sfx.page();const ov=h("div",{class:"tfb merk"},h("div",{class:"ml"},"Tafel · Spicken erlaubt – es ist Übung"),h("div",{class:"tafel",html:tafelHTML(tk)}),h("button",{class:"btn gold",onclick:()=>{sfx.tap();ov.remove()}},"Zurück zur Aufgabe"));stage.append(ov)};
+   szene.textContent=pick(SZENE[g.type]||[""]);
+   stage.innerHTML="";bub.className="bubble";bub.textContent=(it.alt?"Aus deinem Fehlerheft: ":it.retry?"Zweite Chance: ":"")+(g.prompt||"");
+   if(it.retry){mood(av,"happy",1400)}
+   const res=await new Promise(r=>{let fin=false;const cl=[];const api={win(){if(fin)return;fin=true;r(true)},lose(w){if(fin)return;fin=true;r(w||g.why)}};
+    me.cleanup=()=>cl.forEach(f=>f());me.cur={g,api};MINI[g.type](g,api,stage,f=>cl.push(f),12,true)});
+   if(me.cleanup){me.cleanup();me.cleanup=null}chk(me);chip.onclick=null;
+   const tf=stage.querySelector(".tfb");if(tf)tf.remove();
+   if(!it.retry){done++;dots(plan.length,done,null)}
+   if(res===true){if(!it.retry)erst++;else if(it.eintrag)it.eintrag.ok=true;S.dust+=2;save();sfx.ok();mood(av,"happy",1400);bub.className="bubble soft";bub.textContent=it.retry?"Diesmal sitzt es! Genau so.":pick(PRAISE);
+    await merkBox(stage,true,g.why,tk,"Weiter ▸")}
+   else{sfx.bad();mood(av,"think",0);bub.className="bubble soft";bub.textContent=pick(SOFT);
+    const eintrag=it.eintrag||{q:g.prompt+(g.text?" „"+g.text+"“":""),a:res,ok:false,orig,src};if(!it.eintrag)heft.push(eintrag);
+    const tries=(it.tries||0)+1,nochmal=tries<3&&orig;
+    if(nochmal)queue.splice(Math.min(2,queue.length),0,{retry:true,orig,src,tries,eintrag});
+    await merkBox(stage,false,res,tk,"Verstanden ▸",nochmal?(tries===1?"Ich notiere sie dir im Fehlerheft. Gleich kommt diese Aufgabe noch einmal – deine zweite Chance.":"Schau noch einmal genau hin. Gleich bekommst du sie ein letztes Mal."):"Ich notiere sie dir im Fehlerheft.");mood(av,null)}
+   stage.innerHTML=""}
+  // Rundenende: Fehlerheft und Wahl
+  chk(me);sfx.up();mood(av,"happy",2000);tag.textContent=`Übung · Runde ${runde} geschafft`;chip.style.display="none";szene.textContent="";
+  const gut=erst>=Math.ceil(plan.length*.75);
+  bub.className="bubble soft";bub.textContent=gut?"Das sitzt schon richtig gut. Du kannst weiter üben – oder dich der Prüfung stellen.":"Schön geübt! Eine weitere Runde würde dir guttun – aber du entscheidest.";
+  const box=h("div",{class:"ubox"});stage.append(box);
+  const card=h("div",{class:"card"},h("div",{class:"tag"},"Runde "+runde),h("p",{style:"margin:.4em 0"},`${erst} von ${plan.length} Aufgaben beim ersten Versuch gelöst.`));box.append(card);
+  const wahl=h("div",{class:"row"});box.append(wahl);
+  if(heft.length)box.append(h("div",{class:"card"},h("div",{class:"tag"},"Dein Fehlerheft"),h("ul",{class:"heft"},heft.map(e=>h("li",null,h("div",{class:"q"},e.q),h("div",{class:"a"},h("span",{class:"muted"},"Richtig: "),e.a),h("div",{class:"s",style:"color:"+(e.ok?"var(--ok)":"var(--bad)")},e.ok?"✓ beim nächsten Versuch gelöst":"noch offen – übst du weiter, kommt sie wieder"))))));
+  else box.append(h("div",{class:"card"},h("div",{class:"tag"},"Dein Fehlerheft"),h("p",{style:"margin:.4em 0"},"Leer – kein einziger Fehler in dieser Runde.")));
+  const weiter=await new Promise(res=>wahl.append(h("div",{class:"row",style:"margin:0"},h("button",{class:"btn ghost",onclick:()=>{sfx.tap();res(true)}},"Weiter üben"),h("button",{class:"btn gold",onclick:()=>{sfx.tap();res(false)}},"✦ Ich bin bereit für die Prüfung"))));
+  offen=heft.filter(e=>!e.ok&&e.orig);chk(me);if(!weiter)return}}
 async function enterStation(st,res){
  try{
   openScene(st.host,PN(st));
@@ -2234,19 +2414,28 @@ async function enterStation(st,res){
   const setR=o=>{S.resume=Object.assign({sid:st.id},o);save()};
   if(st.nr===1&&!S.prolog){$("#stitle").textContent="Prolog";await cinema("hermes",PROLOG,prologScene(),1800);S.prolog=true;save();$("#stitle").textContent=PN(st)}
   if(!R0&&st.nr>1&&!S.bossWon[st.id]&&!(S.reise&&S.reise[st.id]))await reise(st);
-  const phase=R0?R0.phase:"talk";
-  if(phase==="talk"){const steps=[...st.intro,...st.lesson],i0=R0?Math.max(0,Math.min((R0.i||0)-1,steps.length-1)):0;dots(TRIALS,0,false);
-   if(!R0&&!S.read[st.id]&&st.id!=="s8"&&G[st.id]){await talk(st.host,st.intro,i=>setR({phase:"talk",i}));await vortest(st);await talk(st.host,st.lesson,i=>{setR({phase:"talk",i:st.intro.length+i});splitterGlint(st,st.intro.length+i)})}
-   else await talk(st.host,steps.slice(i0),i=>{setR({phase:"talk",i:i0+i});splitterGlint(st,i0+i)});
-   S.read[st.id]=true;save()}
-  if((phase==="talk"||phase==="siegel")&&SPIELE[st.id]&&!(S.siegel&&S.siegel[st.id])){setR({phase:"siegel"});await siegel(st);S.siegel=Object.assign({},S.siegel,{[st.id]:true});save()}
-  if(phase!=="ritual"){const g0=phase==="trials"?(R0.got||0):0;setR({phase:"trials",got:g0});await trials(st,TRIALS,g0)}
-  setR({phase:"ritual"});await ritual(st);
+  const PH=["talk","merk","uebung","trials","ritual","siegel2"];
+  let ph=R0?R0.phase:"talk";if(ph==="siegel")ph="uebung";let pi=Math.max(0,PH.indexOf(ph));
+  let lehre=true;
+  if(pi===0){const steps=[...st.intro,...st.lesson];dots(TRIALS,0,false);
+   if(!R0&&S.read[st.id])lehre=await waehle(st.host,"Willkommen zurück. Möchtest du die Lehre noch einmal hören – oder gleich üben?",[["Lehre noch einmal hören",true],["Gleich zur Übung",false]]);
+   if(lehre){const i0=R0?Math.max(0,Math.min((R0.i||0)-1,steps.length-1)):0;await talk(st.host,steps.slice(i0),i=>{setR({phase:"talk",i:i0+i});splitterGlint(st,i0+i)})}
+   S.read[st.id]=true;save();pi=1}
+  if(pi===1){if(lehre){setR({phase:"merk"});await merktafeln(st)}pi=2}
+  if(pi===2){const r0=R0&&R0.phase==="uebung"?(R0.runde||0):0;setR({phase:"uebung",runde:r0});
+   await talk(st.host,[{say:S.uebIntro?"Lass uns üben – ganz in Ruhe. Wenn du dich sicher fühlst, sag mir: Ich bin bereit.":"Jetzt üben wir – ganz in Ruhe. Hier zählt nichts, Fehler gehören zum Lernen. Bei jeder neuen Aufgabenart mache ich es dir einmal vor. Was danebengeht, notiere ich dir, und du bekommst eine zweite Chance."},
+    ...(S.uebIntro?[]:[{say:"Nach jeder Runde entscheidest du selbst: weiter üben – oder zur Prüfung. Sie beginnt erst, wenn du sagst: Ich bin bereit."}])]);
+   S.uebIntro=true;save();await uebung(st,r0);pi=3}
+  if(pi===3){const g0=R0&&R0.phase==="trials"?(R0.got||0):0;setR({phase:"trials",got:g0});
+   if(!g0)await talk(st.host,[{say:`Du fühlst dich bereit – dann beginnt die Prüfung. ${ZAHLW[TRIALS]} Aufgaben in drei Stufen, ohne Zeitdruck. Nach jeder Antwort zeige ich dir, worauf es ankommt.`}]);
+   await trials(st,TRIALS,g0);pi=4}
+  if(pi===4){setR({phase:"ritual"});await ritual(st);pi=5}
+  if(SPIELE[st.id]&&!(S.siegel&&S.siegel[st.id])){setR({phase:"siegel2"});await siegel(st);S.siegel=Object.assign({},S.siegel,{[st.id]:true});save()}
   S.resume=null;save();
   await lightUp(st);
   closeScene();
  }catch(e){if(e!==ABORT)throw e}}
-const resumeText=r=>r.phase==="talk"?"mitten im Gespräch":r.phase==="siegel"?"am Siegel des Portals":r.phase==="trials"?`bei den Prüfungen (${r.got||0} von ${TRIALS} geschafft)`:"beim Ritual";
+const resumeText=r=>r.phase==="talk"?"mitten in der Lehre":r.phase==="merk"?"bei den Merktafeln":r.phase==="uebung"||r.phase==="siegel"?"beim Üben":r.phase==="trials"?`bei der Prüfung (${r.got||0} von ${TRIALS} geschafft)`:r.phase==="siegel2"?"am Siegel des Portals":"beim Ritual";
 function resumeOffer(){const r=S.resume,st=r&&STB[r.sid];if(!st||!playable(st)||!unlocked(st))return;const c=HOSTS[st.host];
  const ov=h("div",{class:"modal mid"},h("div",{class:"panel center"},h("div",{style:"width:120px;margin:0 auto",html:wesen(st.host)}),h("h2",null,"Willkommen zurück"),h("p",null,`Du warst im ${PN(st)} – ${resumeText(r)}.`),
   h("div",{class:"row",style:"justify-content:center;margin-top:12px"},h("button",{class:"btn ghost",onclick:()=>ov.remove()},"Zur Karte"),h("button",{class:"btn gold",onclick:()=>{ov.remove();enterStation(st,S.resume)}},"✦ Weiter"))));
@@ -2739,23 +2928,6 @@ MINI.tiles=function(g,api,box){const W=UP(g.word),fixed=g.hint?1:0;let miss=0,ov
   info.textContent="Noch nicht ganz – du hast noch einen Versuch.";setTimeout(()=>{slots.forEach(s=>{if(!s.fix&&s.ch)back(s)});draw()},550)};
  draw();box.append(h("div",{class:"choices deep"},row,bank,info))};
 
-/* ---------------- Vortest: vor der Erklärung raten (Fehler ausdrücklich erwünscht) ---------------- */
-async function vortest(st){const me=SCN;const chk=()=>{if(!me||!me.alive||SCN!==me)throw ABORT};chk();
- const tasks=[];for(let k=0;k<30&&tasks.length<3;k++){const g=pick(G[st.id]||[()=>null])();if(g&&g.type==="tap"&&g.opts.length<=4&&!tasks.some(t=>t.prompt===g.prompt))tasks.push(g)}
- if(!tasks.length)return;
- await talk(st.host,[{say:"Bevor ich dir etwas erkläre: Rate einmal! Fehler sind hier ausdrücklich erwünscht – wer vorher rät, merkt sich die Antwort danach besser."}]);chk();
- const host=st.host;SB.className="sbody";SB.innerHTML="";
- const av=h("div",{class:"av",html:wesen(host)}),bub=h("div",{class:"bubble"}),tag=h("div",{class:"stufe vt"}),stage=h("div",{class:"vstage"});
- SB.append(h("div",{class:"trow"},av,bub),tag,stage);let hits=0;
- for(const [i,g] of tasks.entries()){chk();tag.textContent=`Vortest · Raten erwünscht · ${i+1} von ${tasks.length}`;bub.className="bubble";bub.textContent=g.prompt;stage.innerHTML="";
-  const c=h("div",{class:"dopts"});stage.append(c);
-  await new Promise(res=>g.opts.forEach(o=>c.append(h("button",{class:"choice",onclick:e=>{if(c.dataset.done)return;c.dataset.done=1;const b=e.currentTarget;
-   c.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(g.opts[k].ok)x.classList.add("hit")});if(!o.ok)b.classList.add("miss");else hits++;
-   (o.ok?sfx.ok:sfx.tap)();mood(av,o.ok?"happy":"think",1600);bub.className="bubble soft";bub.textContent=o.ok?"Gut geraten!":"Nicht schlimm – gleich erfährst du, warum.";
-   stage.append(h("div",{class:"tfb vfb"},h("div",{class:"why"},g.why),h("button",{class:"btn gold",onclick:res},i<tasks.length-1?"Nächste Frage ▸":"Weiter ▸")))}},o.sym?symSpan(o.sym):null,o.label))));
-  chk();sfx.tap()}
- me.pre=tasks.map(g=>({...g,opts:g.opts.map(o=>({...o}))}));
- await talk(host,[{say:hits===tasks.length?"Alles richtig geraten – du hast ein gutes Gespür. Jetzt schauen wir genau hin.":"Behalte deine Vermutungen im Kopf. Jetzt schauen wir genau hin – und nachher frage ich dich noch einmal."}])}
 /* =====================================================================
    NEUE SPIELE: Memory · Tierkreisrad legen · Sortier-Körbe · Was passt nicht?
    (Inhalte nur aus den vorhandenen Lerndaten)

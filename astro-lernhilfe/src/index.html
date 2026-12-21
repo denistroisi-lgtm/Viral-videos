@@ -174,6 +174,34 @@ details.tafd summary{cursor:pointer;color:var(--gold);font-size:.82em;letter-spa
 .ubox .heft{padding:0}.ubox .heft .q{font-weight:600}.ubox .heft .a{color:#d9cfe9;font-size:.92em;margin-top:3px}.ubox .heft .s{font-size:.8em;margin-top:3px}
 .ubox .row{justify-content:center;margin-top:12px}
 .mtafel{width:100%;max-width:440px;margin:8px auto 0}
+.lin{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;width:100%;max-width:460px}
+.lin button{position:relative;z-index:2;font:inherit;font-size:.92em;min-height:46px;padding:.5em .6em;border-radius:12px;border:1px solid var(--gold);background:rgba(60,42,98,.85);color:var(--txt);cursor:pointer;touch-action:none}
+.lin button.sel{background:rgba(201,169,92,.45);box-shadow:0 0 12px rgba(230,207,143,.5)}.lin button.ok{border-color:var(--ok);background:rgba(40,80,60,.85)}.lin button.no{border-color:var(--bad);background:rgba(154,61,80,.6)}
+.lin svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}.lin .lnok{stroke:#e6cf8f;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 4px #e6cf8f)}
+.lt{width:100%;max-width:480px;display:flex;flex-direction:column;gap:8px}
+.lt .satz{background:rgba(16,10,26,.78);border:1px solid rgba(201,169,92,.3);border-radius:12px;padding:.45em .8em;line-height:2.1}
+.gap{display:inline-block;min-width:4.5em;min-height:1.5em;vertical-align:middle;padding:0 .45em;margin:0 .15em;border:none;border-bottom:2px dashed var(--gold);background:rgba(201,169,92,.1);color:#ffe7a8;font:inherit;font-weight:600;cursor:pointer;border-radius:6px 6px 0 0;line-height:1.5}
+.gap.sel{background:rgba(201,169,92,.32)}.gap.no{border-bottom-color:var(--bad);color:#ffb3c0}.gap.ok{border-bottom-color:var(--ok);color:#bfe6cf}
+.ltiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:480px}
+.ltile{font:inherit;padding:.45em .85em;border-radius:999px;border:1px solid var(--gold);background:rgba(138,114,191,.28);color:var(--txt);cursor:pointer}.ltile:disabled{opacity:.22}
+.ws{display:grid;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,340px)}
+.ws .c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(60,42,98,.55);border:1px solid rgba(201,169,92,.22);font-weight:600;font-size:.95em;color:var(--txt)}
+.ws .c.pre{background:rgba(201,169,92,.4)}.ws .c.f{background:rgba(134,214,166,.32);border-color:var(--ok)}
+.wsl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:460px}
+.wsl span{font-size:.85em;padding:.25em .65em;border-radius:999px;border:1px solid rgba(201,169,92,.4);background:rgba(16,10,26,.7)}.wsl span.f{border-color:var(--ok);color:#bfe6cf}
+.drw{width:min(100%,330px)}.drw svg{width:100%;height:auto;touch-action:none;cursor:grab}
+.dr .so{font-size:13px;fill:#e6cf8f;text-anchor:middle}.dr .lo{font-size:7.5px;fill:#d9cfe9;text-anchor:middle}.dr .si{font-size:13px;fill:#fff6dc;text-anchor:middle}.dr .li{font-size:7.5px;fill:#fff6dc;text-anchor:middle;font-weight:600}
+.dr .so.k,.dr .si.k{font-size:11px}.dr .lo.k,.dr .li.k{font-size:6.2px}.dr .rc{font-size:9px;fill:#e6cf8f;text-anchor:middle;letter-spacing:.06em}
+.drw.okglow svg{filter:drop-shadow(0 0 14px rgba(134,214,166,.7))}.drb{display:flex;gap:10px;justify-content:center}.drb .btn{min-width:56px}
+.mehr{display:flex;gap:12px;width:100%;max-width:460px}
+.mehr button{flex:1;min-height:110px;font:inherit;font-size:1.05em;border-radius:18px;border:1px solid var(--gold);background:rgba(138,114,191,.22);color:var(--txt);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
+.mehr button .sym{font-size:1.6em}.mehr button.hit{border-color:var(--ok);background:rgba(134,214,166,.25)}.mehr button.miss{border-color:var(--bad);background:rgba(154,61,80,.45)}
+.pfad{width:100%;max-width:440px}.pfad svg{width:100%;height:auto;display:block}.pfad .st{fill:rgba(60,42,98,.95);stroke:#c9a95c;stroke-width:.8;transition:fill .4s}.pfad .st.on{fill:#e6cf8f}
+.pfad .mote{transition:transform .6s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 0 6px #fff6dc)}
+.dom{display:flex;flex-direction:column;gap:6px;width:100%;max-width:460px}
+.dk{display:flex;align-items:stretch;border:1px solid var(--gold);border-radius:12px;overflow:hidden;background:rgba(60,42,98,.8);font:inherit;color:var(--txt);width:100%;padding:0;cursor:pointer;text-align:left}
+.dk>span{flex:1;padding:.45em .7em;font-size:.9em;display:flex;align-items:center}.dk>span+span{border-left:2px dashed rgba(201,169,92,.6)}
+.dk.laid{border-color:rgba(134,214,166,.7);background:rgba(16,10,26,.85);cursor:default}.dk .open{color:#ffe7a8;font-weight:600;background:rgba(201,169,92,.14)}
 .mtafel .cardwrap{margin:8px auto}.mtafel .fcard{height:min(44vh,340px)}.mtafel .fcard .side{overflow:auto;justify-content:safe center}
 .stufe.neu{animation:stufeIn 1.2s ease}@keyframes stufeIn{0%{transform:scale(.6);opacity:0}50%{transform:scale(1.15);opacity:1;box-shadow:0 0 24px rgba(230,207,143,.6)}100%{transform:none}}
 .choices.deep{justify-content:flex-start;overflow:auto;gap:9px;padding:6px 4px 14px}
@@ -627,7 +655,7 @@ const G={
   ()=>{const e=pick(ELEMENTE);return {type:"catch",prompt:`Fang alle ${EZ(e)}!`,targets:ZEICHEN.filter(x=>x.el===e).map(zl),others:sample(ZEICHEN.filter(x=>x.el!==e),4).map(zl),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}},
   ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Männlich/aktiv oder weiblich/empfangend? Wisch!",dirs:{left:"männlich/aktiv",right:"weiblich/empfangend"},cards:zs.map(z=>({label:z.n,sym:z.s,dir:z.p==="m"?"left":"right"})),why:"Feuer & Luft: männlich/aktiv · Erde & Wasser: weiblich/empfangend."}},
   ()=>{const zs=sample(ZEICHEN,2);return {type:"swipe",prompt:"Welche Qualität? Wisch!",dirs:{left:"kardinal",up:"fix",right:"veränderlich"},cards:zs.map(z=>({label:z.n,sym:z.s,dir:{kardinal:"left",fix:"up","veränderlich":"right"}[z.q]})),why:zs.map(z=>`${z.n}: ${z.q}`).join(" · ")}},
-  ()=>{const z=pick(ZEICHEN);return {type:"wheel",prompt:`Dreh das ${QUAL[z.q].adj} ${z.el}zeichen nach oben!`,targets:[z.n],why:`Das ${QUAL[z.q].adj} ${z.el}zeichen ist ${z.n}.`}},
+  ()=>{const z=pick(ZEICHEN);return {type:"wheel",prompt:`Dreh das ${QUAL[z.q].adj} ${EZ(z.el)} nach oben!`,targets:[z.n],why:`Das ${QUAL[z.q].adj} ${EZ(z.el)} ist ${z.n}.`}},
   ()=>({type:"wheel",prompt:"Dreh den Frühlingspunkt (0° Widder) nach oben!",targets:["Widder"],why:"Der Frühlingspunkt ist 0° Widder."}),
   ()=>{if(Math.random()<.5){const e=pick(ELEMENTE);return {type:"star",prompt:`Verbinde alle ${EZ(e)}!`,targets:ZEICHEN.filter(x=>x.el===e).map(x=>x.n),why:`${e}: ${ZEICHEN.filter(x=>x.el===e).map(x=>x.n).join(", ")}.`}}
         const q=pick(Object.keys(QUAL));return {type:"star",prompt:`Verbinde alle ${QUAL[q].pl} Zeichen!`,targets:ZEICHEN.filter(x=>x.q===q).map(x=>x.n),why:`${QUAL[q].lang}: ${ZEICHEN.filter(x=>x.q===q).map(x=>x.n).join(", ")}.`}},
@@ -1951,7 +1979,7 @@ async function talk(host,steps,onStep){
 const STUFEN=[{n:"Stufe I · Erkennen",say:null},{n:"Stufe II · Verstehen",say:"Jetzt gehen wir tiefer. Nicht nur erkennen – verstehen."},{n:"Stufe III · Meistern",say:"Die letzte Stufe: Rätsel und Gedankenketten. Verbinde, was du weißt."}];
 const PER_STUFE=3,TRIALS=9;
 const stufeVon=got=>Math.min(2,Math.floor(got/PER_STUFE));
-function genFor(sid,lv){
+function genFor(sid,lv){if(Math.random()<.25){const n=neuPick(sid);if(n)return n}
  if(lv>=1&&Math.random()<.3)for(let k=0;k<8;k++){const t=toTiles(pick(G[sid])(),lv);if(t)return t}
  const pool=lv===2?G3[sid]:lv===1?G2[sid]:null;return pick(pool&&pool.length?pool:G[sid])()}
 async function trials(st,n=TRIALS,got0=0){
@@ -2260,8 +2288,15 @@ const SZENE={
  tiles:["Die Buchstaben eines Wortes sind zerstreut. Leg es wieder zusammen."],
  rad:["Aus dem Rad sind Steine herausgefallen. Setz sie wieder ein."],
  sort:["Die Lichter haben sich vermischt. Bring jedes in seinen Korb."],
- odd:["Vier Lichter stehen im Kreis – eines gehört nicht dazu."]};
-const ARTNAME={tap:"Licht wählen",tf:"Wahr oder falsch",scratch:"Freirubbeln",catch:"Lichter fangen",swipe:"Karten wischen",wheel:"Rad drehen",star:"Sterne verbinden",order:"Reihenfolge",pairs:"Paare",memory:"Memory",riddle:"Rätsel",chain:"Gedankenkette",fehler:"Fehler finden",tiles:"Buchstabenkacheln",rad:"Rad legen",sort:"Sortier-Körbe",odd:"Was passt nicht?"};
+ odd:["Vier Lichter stehen im Kreis – eines gehört nicht dazu."],
+ luecke:["Auf der Inschrift des Portals fehlen Wörter. Setz sie wieder ein."],
+ wort:["In einem Teppich aus Buchstaben verstecken sich Wörter."],
+ doppel:["Zwei Lichtringe haben sich gegeneinander verschoben. Bring sie wieder in Einklang."],
+ linien:["Lichtfäden wollen gespannt werden – von jedem Begriff zu seinem Partner."],
+ mehr:["Zwei Lichter treten vor dich. Welches trifft zu?"],
+ pfad:["Ein Sternenpfad führt durch die Nacht. Jeder Stern ist ein Schritt."],
+ domino:["Die Steine einer Lichtkette liegen verstreut. Leg sie aneinander."]};
+const ARTNAME={tap:"Licht wählen",tf:"Wahr oder falsch",scratch:"Freirubbeln",catch:"Lichter fangen",swipe:"Karten wischen",wheel:"Rad drehen",star:"Sterne verbinden",order:"Reihenfolge",pairs:"Paare",memory:"Memory",riddle:"Rätsel",chain:"Gedankenkette",fehler:"Fehler finden",tiles:"Buchstabenkacheln",rad:"Rad legen",sort:"Sortier-Körbe",odd:"Was passt nicht?",luecke:"Lückentext",wort:"Wortsuche",doppel:"Doppelrad",linien:"Linien ziehen",mehr:"Wer mehr?",pfad:"Sternenpfad",domino:"Domino-Kette"};
 const SO_GEHTS={
  tap:["Lies die Frage genau.","Schau dir alle Lichter an, bevor du wählst.","Tippe auf das eine Licht mit der richtigen Antwort."],
  tf:["Lies die Aussage Wort für Wort.","Stimmt sie ganz, tippe ✓. Ist auch nur ein Teil falsch, tippe ✗."],
@@ -2279,7 +2314,14 @@ const SO_GEHTS={
  tiles:["Tippe die Buchstaben-Kacheln in der richtigen Reihenfolge.","Vertippt? Tippe das Feld oben an, dann kommt die Kachel zurück."],
  rad:["Tippe eine Kachel unten an.","Dann tippe ihren Platz im Rad – oder zieh sie direkt hinein."],
  sort:["Tippe eine Karte an.","Dann tippe den passenden Korb – oder zieh sie hinein."],
- odd:["Drei gehören zusammen, eines nicht.","Finde, was die drei verbindet – und tippe das an, was nicht passt."]};
+ odd:["Drei gehören zusammen, eines nicht.","Finde, was die drei verbindet – und tippe das an, was nicht passt."],
+ luecke:["Lies die Sätze.","Tippe ein Wort unten – es wandert in die markierte Lücke.","Falsch gesetzt? Tippe die Lücke an, dann kommt das Wort zurück.","Zwei Wörter sind zu viel – sie gehören nirgends hin."],
+ wort:["Lies die Hinweise über dem Gitter.","Wisch über das gesuchte Wort – waagrecht, senkrecht oder schräg.","Oder tippe seinen ersten und dann seinen letzten Buchstaben."],
+ doppel:["Der äußere Ring steht fest.","Dreh den inneren Ring mit dem Finger oder mit den Pfeilen.","Passt jedes Paar zusammen, tippe „Prüfen“."],
+ linien:["Tippe links einen Begriff an.","Dann tippe rechts seinen Partner – oder zieh die Linie mit dem Finger hinüber."],
+ mehr:["Lies die Frage.","Tippe die Karte, die zutrifft.","Danach kommt das nächste Paar."],
+ pfad:["An jedem Stern wartet eine Frage.","Wähle die richtige Antwort – dann springt das Licht zum nächsten Stern.","Am letzten Stern bist du am Ziel."],
+ domino:["Der erste Stein liegt schon. Rechts ist seine offene Seite.","Such den Stein, dessen linke Hälfte dazu passt.","So entsteht Stein für Stein die Kette bis zum Ziel."]};
 // Lösung einer Aufgabe als Text (für das Vormachen)
 function loesung(g){try{switch(g.type){
  case"tap":case"riddle":{const o=g.opts.find(o=>o.ok);return o&&o.label}
@@ -2289,7 +2331,12 @@ function loesung(g){try{switch(g.type){
  case"swipe":return g.cards.map(c=>c.label+" → "+g.dirs[c.dir])
  case"order":return g.items.slice().sort((a,b)=>a.ci-b.ci).map(p=>p.n).join(" → ")
  case"pairs":case"memory":return g.pairs.map(p=>p.join(" – "))
- case"chain":return g.steps.map(s=>s.q+" → "+((s.opts.find(o=>o.ok)||{}).label||""))
+ case"linien":case"domino":return g.pairs.map(p=>p.join(" – "))
+ case"luecke":return g.lines.map(l=>l.map(x=>typeof x==="string"?x:x.gap).join(""))
+ case"wort":return g.words.map(w=>w.clue+" → "+w.w)
+ case"doppel":return g.why.split(" · ")
+ case"mehr":return g.rounds.map(r=>`${r.a.l} oder ${r.b.l}? → ${(r.ok?r.b:r.a).l}`)
+ case"chain":case"pfad":return g.steps.map(s=>s.q+" → "+((s.opts.find(o=>o.ok)||{}).label||""))
  case"fehler":{const p=g.parts.find(p=>p&&typeof p==="object"&&p.bad);return p&&("Falsch ist: "+p.t)}
  case"tiles":return g.word
  case"rad":return g.pieces.map(p=>p.txt||p.key).join(", ")
@@ -2297,6 +2344,8 @@ function loesung(g){try{switch(g.type){
  case"odd":{const o=g.items.find(i=>i.odd);return o&&o.label}}}catch(e){}return null}
 function beispielText(g){try{if(g.type==="tf"||g.type==="scratch")return "„"+g.text+"“";
  if(g.type==="fehler")return g.parts.map(p=>typeof p==="string"?p:p.t).join("");
+ if(g.type==="luecke")return g.lines.map(l=>l.map(x=>typeof x==="string"?x:"___").join("")).join(" ");
+ if(g.type==="mehr")return g.frage;
  if(g.type==="riddle")return g.clues.map((c,i)=>"Hinweis "+(i+1)+": "+c).join(" · ")}catch(e){}return null}
 // passende Tafel zur Aufgabe: die Tafel der Station mit den meisten gemeinsamen Wörtern
 const STPAN={},PTXT={},TSTOP=new Set("der die das den dem des und ist ein eine einer eines mit von vom zum zur für auf aus bei nur oder wie was wer hat sind als auch im in an es er sie wird nicht label true false prompt type".split(" "));
@@ -2347,7 +2396,8 @@ const UEB_PLAN=[0,0,"S",0,1,"S",1,1,2,"S",2,2];
 const cloneG=g=>{try{return structuredClone(g)}catch(e){return null}};
 function genUeb(sid,lv,last,seen){let g=null;
  for(let k=0;k<12;k++){let c;
-  if(lv==="S")c=pick(SPIELE[sid])();
+  if(lv==="S"){const L=[...(SPIELE[sid]||[]),...(NEU[sid]||[])];c=pick(L)();if(!c)continue}
+  else if(Math.random()<.25&&(c=neuPick(sid))){}
   else if(lv>=1&&Math.random()<.25){for(let j=0;j<8&&!c;j++)c=toTiles(pick(G[sid])(),lv);if(!c)continue}
   else{const pool=lv===2?G3[sid]:lv===1?G2[sid]:null;c=pick(pool&&pool.length?pool:G[sid])()}
   g=c;if(c.type!==last&&!seen.has(c.prompt+"|"+(c.text||"")))break}
@@ -3057,8 +3107,233 @@ const SPIELE={
   ()=>{let s,o;do{const n=pick([1,2,3,4,5,6,7,8,9,11]);s=NWORT.filter(w=>nred(nsumme(w))===n)}while(s.length<3);s=sample(s,3);const n=nred(nsumme(s[0]));o=pick(NWORT.filter(w=>nred(nsumme(w))!==n));
    return odd3("Was passt nicht?",s.map(t=>({label:t})),{label:o},`${s.join(", ")}: Namenszahl ${n}. ${o}: ${nred(nsumme(o))}.`,`${s.map(w=>`${w}: ${nweg(w)}`).join(" · ")} · ${o}: ${nweg(o)}`)}]};
 SPIELE.s8=[radZeichen,radHerrscher,sortWuerde,sortAspekt,oddElement];
+/* =====================================================================
+   SIEBEN NEUE MINI-SPIELE: Lückentext · Wortsuche · Doppelrad · Linien ziehen ·
+   Wer mehr? · Sternenpfad · Domino-Kette
+   Inhalte nur aus den vorhandenen Lerndaten – keine neuen Fakten.
+   ===================================================================== */
+// Paar-Sätze je Station: t = Titel, p = [[links, rechts], …], s = Satzvorlage ({l} und ___), h = Körper-/Salz-Hinweis
+const PS=(t,p,s,h)=>({t,p,s,h});
+const zP=f=>ZEICHEN.map(z=>[z.n,f(z)]);
+const posPaare=(n,f)=>{const out=[];for(let k=0;k<n;k++){const z=pick(ZEICHEN),d=dDeg();out.push([`${d}° ${z.n}`,f(z,d)])}return out};
+const PAARE={
+ s1:[()=>PS("Baustein und Frage",BAUSTEINE.map(b=>[b.k,b.frage]),"Der Baustein {l} zeigt, ___"),()=>PS("Bild und Baustein",BAUSTEINE.map(b=>[b.bild,b.k]),"Im Bild ist {l} der Baustein ___")],
+ s2:[()=>PS("Zeichen und Element",zP(z=>z.el),"{l} gehört zum Element ___"),()=>PS("Zeichen und Qualität",zP(z=>z.q),"{l} ist ___"),()=>PS("Zeichen und Stil",zP(z=>z.stil),"Der Stil von {l}: ___")],
+ s3:[()=>PS("Zeichen und Herrscher",zP(z=>herrscher(z.n).n),"{l} wird von ___ beherrscht"),()=>PS("Planet und Bedeutung",PLANETEN.map(p=>[p.n,p.bed]),"{l} steht für ___")],
+ s4:[()=>PS("Planet und Erhöhung",PLANETEN.map(p=>[p.n,p.erh]),"{l} ist erhöht in ___"),()=>PS("Planet und Fall",PLANETEN.map(p=>[p.n,p.fall]),"{l} steht im Fall in ___")],
+ s5:[()=>PS("Haus und Lebensbereich",HAEUSER.map((x,i)=>[(i+1)+". Haus",x]),"Das {l} steht für ___"),()=>PS("Achse und Haus",ACHSEN.map(a=>[a[1],a[2]+". Haus"]),"{l} – Spitze: ___")],
+ s6:[()=>PS("Aspekt und Winkel",ASPEKTE.map(a=>[a[0],a[1]]),"{l} hat ___"),()=>PS("Aspekt und Bedeutung",ASPEKTE.map(a=>[a[0],a[2]]),"{l} bedeutet ___")],
+ s7:[()=>PS("Aszendent und Chartherrscher",zP(z=>herrscher(z.n).n).map(([l,r])=>["AC "+l,r]),"Bei {l} ist ___ der Chartherrscher"),()=>PS("Zeichen und Herrscher",zP(z=>herrscher(z.n).n),"{l} wird von ___ beherrscht")],
+ s9:[()=>PS("Wort und Bedeutung",[["astron / astra","Stern"],["Logos","sammeln, Lehre"],["Astro-logia","die Lichtlehre"],["Hermes Trismegistos","Thoth, Enoch, Idris"]],"{l}: ___")],
+ s10:[()=>PS("Planet und Aufenthalt",AUF.map(a=>[a.n,a.t]),"{l} bleibt etwa ___ in einem Zeichen")],
+ s11:[()=>PS("Begriff und Bedeutung",BEGRIFFE.map(b=>[b[0],b[1]]),"{l} ist ___")],
+ s12:[()=>PS("Element und Jahreszeit",EL2.map(x=>[x.e,x.z]),"{l} gehört zum ___"),()=>PS("Element und Saft",EL2.map(x=>[x.e,x.sa]),"{l} – Saft: ___"),()=>PS("Element und Qualitäten",EL2.map(x=>[x.e,x.q]),"{l} ist ___")],
+ s14:[()=>PS("Grade und Ausdruck",GRADQ.map(g=>[g[0],g[1]]),"{l}: ___")],
+ s15:[0,1,2].map(k=>()=>PS(`Zeichen und ${k+1}. Dekan`,zP(z=>dekan(z.i,k).n),`Den ${k+1}. Dekan von {l} beherrscht ___`)),
+ s16:[()=>PS("Element und Tagherrscher",ELEMENTE.map(e=>[e,TRIP[e][0]]),"{l}: Am Tag herrscht ___"),()=>PS("Element und Nachtherrscher",ELEMENTE.map(e=>[e,TRIP[e][1]]),"{l}: In der Nacht herrscht ___")],
+ s17:[()=>PS("Grad und Dodekatemorion",posPaare(16,(z,d)=>dode(z.i,d).n),"{l} liegt im Dodekatemorion ___")],
+ s18:[()=>PS("Zeichen und Körperbereich",zP(z=>KOERPER[z.n]),"{l} wird zugeordnet: ___",1),()=>PS("Zeichen und Salz",zP(z=>SALZ[z.n]),"{l} – Salz: ___",1)],
+ s19:[()=>PS("Planet und Metall",PLANETEN.map(p=>[p.n,METALL[p.n]]),"Dem Planeten {l} gehört das Metall ___"),()=>PS("Wochentag und Stein",WTAG.map(w=>[w[0],w[1]]),"{l} – Stein: ___")],
+ s20:[()=>PS("Position und astrologische Zahl",[...Array(14)].map(()=>{const z=pick(ZEICHEN),g=1+rnd(30);return [`${z.n} ${g}`,String(azahl(z.i,g))]}),"{l} hat die astrologische Zahl ___"),
+  ()=>PS("Grad und Sabian-Grad",[...Array(14)].map(()=>{const z=pick(ZEICHEN),g=rnd(30),m=1+rnd(59);return [`${degStr(g,m)} ${z.n}`,`${z.n} ${aufrund(g,m)}`]}),"{l} wird zum Sabian-Grad ___")],
+ s21:[()=>PS("Kristall und Position",KBSP.map(k=>[k[0],`${k[1]} ${k[2]}`]),"{l} steht auf ___"),()=>PS("Sabian-Begriffe",[["Grad davor","karmische Bedingung"],["Grad der Sonne","Fokus"],["Grad danach","Suche"],["Sabian-Symbole","360 Bilder"]],"{l}: ___")],
+ s22:[()=>PS("Buchstabe und Zahlenwert",sample([...NUMT],14).map(c=>[c,String(nwert(c))]),"{l} hat den Wert ___"),()=>PS("Wort und Namenszahl",NWORT.map(w=>[w,String(nred(nsumme(w)))]),"{l} hat die Namenszahl ___")]};
+PAARE.s8=[...PAARE.s2.slice(0,1),...PAARE.s3,PAARE.s5[0],PAARE.s6[1]];
+function paarSample(s,n){const out=[],L=new Set(),R=new Set();for(const [l,r] of shuffle(s.p)){if(L.has(l)||R.has(r))continue;L.add(l);R.add(r);out.push([l,r]);if(out.length>=n)break}return out}
+const paarWhy=(ps,s)=>ps.map(p=>p.join(" – ")).join(" · ")+(s.h?". "+HINWEIS_K:"");
+const satzVon=(s,l,r)=>(s.s||"{l}: ___").replace("{l}",l).replace("___",r);
+// Linien ziehen
+function gLinien(sid){const s=pick(PAARE[sid])(),ps=paarSample(s,4);if(ps.length<3)return null;
+ return {type:"linien",prompt:`Linien ziehen: ${s.t} – verbinde, was zusammengehört!`,pairs:ps,why:paarWhy(ps,s)}}
+// Lückentext
+function gLuecke(sid){const s=pick(PAARE[sid])(),ps=paarSample(s,3);if(ps.length<3)return null;
+ const dec=sample([...new Set(s.p.map(x=>x[1]))].filter(r=>!ps.some(p=>p[1]===r)),2);
+ const lines=ps.map(([l,r])=>{const [a,b]=(s.s||"{l}: ___").replace("{l}",l).split("___");return [a,{gap:r},b+"."]});
+ return {type:"luecke",prompt:`Lückentext: ${s.t} – setz die richtigen Wörter ein!`,lines,tiles:shuffle([...ps.map(p=>p[1]),...dec]),why:ps.map(([l,r])=>satzVon(s,l,r)).join(" · ")+(s.h?". "+HINWEIS_K:"")}}
+// Domino-Kette
+function gDomino(sid){const s=pick(PAARE[sid])(),ps=paarSample(s,4);if(ps.length<4)return null;
+ return {type:"domino",prompt:`Domino-Kette: ${s.t} – leg an, was passt!`,pairs:ps,why:paarWhy(ps,s)}}
+// Wortsuche
+const WOK=/^[A-Za-zÄÖÜäöüß]{3,9}$/;
+const WORT_EXTRA={
+ s9:()=>({t:"Wörter der Lichtlehre",p:[["Stern (griechisch)","astron"],["Stern (lateinisch)","astra"],["sammeln, Lehre","Logos"],["Hermes Trismegistos: T…","Thoth"],["Hermes Trismegistos: E…","Enoch"],["Hermes Trismegistos: I…","Idris"]]}),
+ s13:()=>({t:"Hermetische Gesetze",p:GKURZ.filter(g=>WOK.test(g)).map(g=>[(g==="Rhythmus"?"Gesetz des ":"Gesetz der ")+g[0]+"…",g])})};
+function wortSets(sid){const out=[];(PAARE[sid]||[]).forEach(f=>{const s=f();
+  const fw=paarSample({p:s.p.filter(x=>WOK.test(x[1]))},4),eind=s.p.every(x=>s.p.filter(y=>y[1]===x[1]).length===1),rv=eind?paarSample({p:s.p.filter(x=>WOK.test(x[0])).map(([l,r])=>[r,l])},4):[];
+  if(fw.length>=3)out.push({t:s.t,p:fw,h:s.h});else if(rv.length>=3)out.push({t:s.t,p:rv,h:s.h})});
+ if(WORT_EXTRA[sid])out.push(WORT_EXTRA[sid]());return out}
+function wortGitter(words){const L=Math.max(...words.map(w=>w.length)),N=Math.max(7,Math.min(9,L+1));
+ for(let t=0;t<200;t++){const G=Array.from({length:N},()=>Array(N).fill(null));let ok=true;
+  for(const w of shuffle(words)){let placed=false;
+   for(let k=0;k<120&&!placed;k++){const [dr,dc]=pick([[0,1],[1,0],[1,1],[0,1],[1,0]]);const r=rnd(N-(dr?w.length-1:0)),c=rnd(N-(dc?w.length-1:0));
+    if(w.every((ch,i)=>{const x=G[r+dr*i][c+dc*i];return x===null||x===ch})){w.forEach((ch,i)=>G[r+dr*i][c+dc*i]=ch);placed=true}}
+   if(!placed){ok=false;break}}
+  if(ok){const F="EEEAAIINNRRSSTTLLUUDDHGOMBKFWZ";G.forEach(row=>row.forEach((x,i)=>{if(x===null)row[i]=F[rnd(F.length)]}));return {N,G}}}
+ return null}
+function gWort(sid){const sets=wortSets(sid);if(!sets.length)return null;const s=pick(sets),ws=sample(s.p,Math.min(4,s.p.length));if(ws.length<3)return null;
+ const words=ws.map(([clue,w])=>({clue,w:UP(w).join(""),a:UP(w)}));
+ if(words.some((x,i)=>words.some((y,j)=>i!==j&&y.w.includes(x.w))))return null;
+ const gr=wortGitter(words.map(x=>x.a));if(!gr)return null;
+ return {type:"wort",prompt:`Wortsuche: ${s.t} – finde die gesuchten Wörter im Gitter!`,size:gr.N,grid:gr.G,words:words.map(x=>({clue:x.clue,w:x.w})),why:ws.map(([c,w])=>`${c} → ${w}`).join(" · ")+(s.h?". "+HINWEIS_K:"")}}
+// Doppelrad
+const rZO=()=>ZEICHEN.map(z=>({s:z.s,l:z.n})),pV=p=>({s:p.s,l:p.n}),rPO=()=>PLANETEN.map(pV);
+const RING2={
+ s2:[()=>({t:"Zeichen und Element",o:rZO(),v:ZEICHEN.map(z=>({l:z.el})),c:"Element"}),()=>({t:"Zeichen und Qualität",o:rZO(),v:ZEICHEN.map(z=>({l:z.q==="veränderlich"?"veränderl.":z.q})),c:"Qualität"})],
+ s3:[()=>({t:"Zeichen und Herrscher",o:rZO(),v:ZEICHEN.map(z=>pV(herrscher(z.n))),c:"Herrscher"})],
+ s4:[()=>({t:"Planet und Erhöhung",o:rPO(),v:PLANETEN.map(p=>({s:Z[p.erh].s,l:p.erh})),c:"Erhöhung"}),()=>({t:"Planet und Fall",o:rPO(),v:PLANETEN.map(p=>({s:Z[p.fall].s,l:p.fall})),c:"Fall"})],
+ s5:[()=>({t:"Haus und Achse",o:HAEUSER.map((x,i)=>({l:(i+1)+". Haus"})),v:HAEUSER.map((x,i)=>({l:{0:"AC",3:"IC",6:"DC",9:"MC"}[i]||""})),c:"Achsen"})],
+ s12:[()=>({t:"Element und Jahreszeit",o:EL2.map(x=>({l:x.e})),v:EL2.map(x=>({l:x.z})),c:"Jahreszeit"})],
+ s15:[()=>({t:"Zeichen und 1. Dekan",o:rZO(),v:ZEICHEN.map(z=>pV(dekan(z.i,0))),c:"1. Dekan"})],
+ s16:[()=>({t:"Element und Tagherrscher",o:ELEMENTE.map(e=>({l:e})),v:ELEMENTE.map(e=>pV(P[TRIP[e][0]])),c:"am Tag"})],
+ s17:[()=>{const z=pick(ZEICHEN);return {t:`Die Dodekatemorien von ${z.n}`,o:[...Array(12).keys()].map(i=>({l:(i+1)+". Teil"})),v:[...Array(12).keys()].map(i=>{const w=ZEICHEN[(z.i+i)%12];return {s:w.s,l:w.n}}),c:z.n}}],
+ s19:[()=>({t:"Planet und Metall",o:rPO(),v:PLANETEN.map(p=>({l:METALL[p.n]})),c:"Metall"}),()=>({t:"Wochentag und Stein",o:WTAG.map(w=>({l:w[0]})),v:WTAG.map(w=>({l:w[1]})),c:"Stein"})]};
+RING2.s7=RING2.s3;RING2.s8=[RING2.s2[0],RING2.s3[0]];
+const vKey=v=>(v.s||"")+"|"+(v.l||"");
+const ringOk=(v,sh)=>v.every((x,i)=>vKey(v[((i-sh)%v.length+v.length)%v.length])===vKey(x));
+function gDoppel(sid){const R=pick(RING2[sid])(),N=R.o.length,c=[...Array(N-1).keys()].map(k=>k+1).filter(k=>!ringOk(R.v,k));if(!c.length)return null;
+ return {type:"doppel",prompt:`Doppelrad: ${R.t} – dreh den inneren Ring, bis alles passt!`,outer:R.o,inner:R.v,shift:pick(c),center:R.c,
+  why:R.o.map((o,i)=>R.v[i].l?`${o.l||o.s} – ${R.v[i].l}`:null).filter(Boolean).join(" · ")}}
+// Wer mehr?
+const mI=(l,v,w,s)=>({l,v,w,s});
+const posItems=()=>[...Array(14)].map(()=>{const z=pick(ZEICHEN),g=1+rnd(29);return mI(`${g}° ${z.n}`,z.i*30+g,`${g}° ${z.n} (${z.n}: ${z.i+1}. Zeichen)`,z.s)});
+const MEHR={
+ s2:()=>({frage:"Welches Zeichen kommt im Tierkreis zuerst?",items:ZEICHEN.map(z=>mI(z.n,-z.i,`${z.n}: ${z.i+1}. Zeichen`,z.s))}),
+ s3:()=>({frage:"Welcher Wandelstern ist langsamer?",items:PLANETEN.map(p=>mI(p.n,-p.ci,`${p.n}: ${p.ci+1}. der Reihe`,p.s)),note:"Chaldäische Reihe (langsam → schnell): "+PLANETEN.map(p=>p.n).join(", ")+"."}),
+ s6:()=>({frage:"Welcher Aspekt hat den größeren Winkel?",items:ASPEKTE.map(a=>mI(a[0],parseInt(a[1]),`${a[0]}: ${a[1]}`))}),
+ s10:()=>({frage:"Wer bleibt länger in einem Zeichen?",items:AUF.map((a,i)=>mI(a.n,-i,`${a.n}: ${a.t}`,P[a.n].s)),ex:(a,b)=>AUF_OV.includes(a.l)&&AUF_OV.includes(b.l)}),
+ s14:()=>({frage:"Welche Position liegt im Tierkreis weiter hinten – von Widder aus gezählt?",items:posItems()}),
+ s15:()=>{const z=pick(ZEICHEN);return {frage:`Welcher Grad liegt in einem späteren Dekan von ${z.n}?`,items:[...Array(29).keys()].map(g=>g+1).filter(g=>g%10).map(g=>mI(`${g}° ${z.n}`,Math.floor(g/10),`${g}°: ${Math.floor(g/10)+1}. Dekan`,z.s))}},
+ s20:()=>({frage:"Welche Position hat die größere astrologische Zahl?",items:[...Array(14)].map(()=>{const z=pick(ZEICHEN),g=1+rnd(30);return mI(`${z.n} ${g}`,azahl(z.i,g),`${z.n} ${g} = ${azahl(z.i,g)}`,z.s)})}),
+ s21:()=>({frage:"Welcher Kristall steht im Tierkreis weiter hinten?",items:KBSP.map(k=>mI(k[0],azahl(Z[k[1]].i,k[2]),`${k[0]}: ${k[1]} ${k[2]} = ${azahl(Z[k[1]].i,k[2])}`))}),
+ s22:()=>({frage:"Welches Wort hat die größere Namenssumme?",items:NWORT.map(w=>mI(w,nsumme(w),`${w}: ${[...w].map(nwert).join("+")} = ${nsumme(w)}`))})};
+MEHR.s17=MEHR.s14;MEHR.s8=()=>pick([MEHR.s2,MEHR.s3,MEHR.s6])();
+function gMehr(sid){const M=MEHR[sid](),rounds=[],seen=new Set();
+ for(let k=0;k<80&&rounds.length<4;k++){const [a,b]=sample(M.items,2);if(a.v===b.v||a.l===b.l||(M.ex&&M.ex(a,b)))continue;const key=[a.l,b.l].sort().join("|");if(seen.has(key))continue;seen.add(key);
+  rounds.push({a:{l:a.l,s:a.s},b:{l:b.l,s:b.s},ok:a.v>b.v?0:1,why:`${a.w} · ${b.w}`+(M.note?" — "+M.note:"")})}
+ if(rounds.length<3)return null;
+ return {type:"mehr",prompt:"Wer mehr? "+M.frage,frage:M.frage,rounds,why:M.note||rounds.map(r=>`${(r.ok?r.b:r.a).l}`).join(", ")+" – "+rounds.map(r=>r.why).join(" | ")}}
+// Sternenpfad
+function gPfad(sid){
+ if(Math.random()<.5||!PAARE[sid])for(const pool of [G3[sid],G2[sid],G[sid]]){if(!pool||!pool.length)continue;
+  for(let k=0;k<25;k++){const g=pick(pool)();if(g&&g.type==="chain"&&g.steps&&g.steps.length>=2)return {type:"pfad",prompt:"Sternenpfad: "+g.prompt.replace(/^[^:]{0,30}: /,""),steps:g.steps,why:g.why}}}
+ if(!PAARE[sid])return null;const s=pick(PAARE[sid])(),ps=paarSample(s,3);if(ps.length<3)return null;const R=[...new Set(s.p.map(x=>x[1]))];
+ const steps=ps.map(([l,r])=>{const w=sample(R.filter(x=>x!==r),2);return w.length<2?null:{q:`${l} → ?`,opts:optsOf(r,w),why:`${l} – ${r}.`}});if(steps.some(x=>!x))return null;
+ return {type:"pfad",prompt:`Sternenpfad: ${s.t} – geh von Stern zu Stern!`,steps,why:paarWhy(ps,s)}}
+// Register: nur Spielarten, die für die Station verlässlich gelingen
+const NEU={};
+function neuGen(sid){const L=[];const add=f=>{let ok=0;for(let k=0;k<6;k++){try{if(f())ok++}catch(e){}}if(ok>=4)L.push(()=>{for(let k=0;k<12;k++){try{const g=f();if(g)return g}catch(e){}}return null})};
+ if(PAARE[sid]){add(()=>gLinien(sid));add(()=>gLuecke(sid));add(()=>gDomino(sid))}
+ if(sid==="s13")add(()=>{const ix=sample([...GKURZ.keys()],3),dec=sample(GDECOY,2);return {type:"luecke",prompt:"Lückentext: Die hermetischen Gesetze – setz die richtigen Wörter ein!",lines:ix.map(i=>[GESETZE[i].replace(GKURZ[i],""),{gap:GKURZ[i]},"."]),tiles:shuffle([...ix.map(i=>GKURZ[i]),...dec]),why:ix.map(i=>GESETZE[i]).join(" · ")}});
+ add(()=>gWort(sid));if(RING2[sid])add(()=>gDoppel(sid));if(MEHR[sid])add(()=>gMehr(sid));add(()=>gPfad(sid));return L}
+STATIONEN.filter(playable).forEach(st=>{NEU[st.id]=neuGen(st.id)});
+const neuPick=sid=>{const L=NEU[sid];return L&&L.length?pick(L)():null};
+
+/* ---- Darstellung der neuen Spiele ---- */
+MINI.linien=function(g,api,box){let miss=0,left=g.pairs.length,sel=null,start=null;
+ const wrap=h("div",{class:"lin"}),svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),info=h("div",{class:"muted center tinfo"},"Tippe einen Begriff und dann seinen Partner – oder zieh eine Linie hinüber.");wrap.append(svg);
+ const L=shuffle(g.pairs.map((p,i)=>({t:p[0],i,side:0}))),R=shuffle(g.pairs.map((p,i)=>({t:p[1],i,side:1})));
+ const drawLine=(a,b)=>{const W=wrap.getBoundingClientRect(),ra=a.el.getBoundingClientRect(),rb=b.el.getBoundingClientRect();const ln=document.createElementNS(svg.namespaceURI,"line");
+  ln.setAttribute("x1",ra.right-W.left);ln.setAttribute("y1",ra.top+ra.height/2-W.top);ln.setAttribute("x2",rb.left-W.left);ln.setAttribute("y2",rb.top+rb.height/2-W.top);ln.setAttribute("class","lnok");svg.append(ln)};
+ const conn=(a,b)=>{const l0=a.side?b:a,r0=a.side?a:b;
+  if(l0.i===r0.i){l0.done=r0.done=true;l0.el.classList.add("ok");r0.el.classList.add("ok");drawLine(l0,r0);sfx.ok();if(--left===0)setTimeout(api.win,600)}
+  else{miss++;sfx.bad();[l0,r0].forEach(o=>{o.el.classList.add("no");setTimeout(()=>o.el.classList.remove("no"),450)});if(miss>=3)api.lose(g.why);else info.textContent=`Gehört nicht zusammen – ${3-miss===1?"ein Versuch":"zwei Versuche"} übrig.`}};
+ const setSel=o=>{if(sel)sel.el.classList.remove("sel");sel=o;if(o)o.el.classList.add("sel")};
+ const items=[];for(let k=0;k<L.length;k++)items.push(L[k],R[k]);
+ items.forEach(o=>{const b=h("button",null,o.t);o.el=b;b._o=o;wrap.append(b);b.addEventListener("pointerdown",()=>{if(!o.done)start=o})});
+ wrap.addEventListener("pointerup",e=>{const s0=start;start=null;const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest&&el.closest(".lin button"),o=t&&t._o;if(!o||o.done)return;
+  if(s0&&s0!==o&&!s0.done&&s0.side!==o.side){setSel(null);conn(s0,o);return}
+  if(!sel||sel.side===o.side){setSel(sel===o?null:o);sfx.tap();return}
+  const a=sel;setSel(null);conn(a,o)});
+ box.append(h("div",{class:"choices deep"},wrap,info))};
+MINI.luecke=function(g,api,box){let miss=0,over=false,sel=null;const gaps=[];
+ const lt=h("div",{class:"lt"}),tb=h("div",{class:"ltiles"}),info=h("div",{class:"muted center tinfo"},"Tippe ein Wort – es wandert in die markierte Lücke. Tippe eine gefüllte Lücke an, um sie zu leeren.");
+ const mark=()=>gaps.forEach(x=>x.el.classList.toggle("sel",x===sel));
+ const back=gp=>{gp.tile.used=false;gp.tile.el.disabled=false;gp.tile=null;gp.el.textContent=""};
+ g.lines.forEach(parts=>{const p=h("div",{class:"satz"});parts.forEach(x=>{if(typeof x==="string"){p.append(x);return}
+  const gp={ans:x.gap,tile:null,key:parts.map(y=>typeof y==="string"?y:"_").join("")};gp.el=h("button",{class:"gap",onclick:()=>{if(over)return;if(gp.tile)back(gp);sel=gp;mark();sfx.tap()}});gaps.push(gp);p.append(gp.el)});lt.append(p)});
+ const check=()=>{if(gaps.some(x=>!x.tile))return;const bad=gaps.filter(x=>x.tile.t!==x.ans&&!(gaps.some(y=>y.key===x.key&&y.ans===x.tile.t)&&gaps.filter(y=>y.key===x.key&&y.tile.t===x.tile.t).length===1));
+  if(!bad.length){over=true;gaps.forEach(x=>x.el.classList.add("ok"));sfx.ok();setTimeout(api.win,500);return}
+  miss++;sfx.bad();bad.forEach(x=>x.el.classList.add("no"));
+  if(miss>=2){over=true;setTimeout(()=>api.lose(g.why),600);return}
+  info.textContent="Noch nicht ganz – die rot markierten Lücken stimmen nicht. Ein Versuch bleibt.";
+  setTimeout(()=>{bad.forEach(x=>{x.el.classList.remove("no");back(x)});sel=bad[0];mark()},900)};
+ g.tiles.forEach(t0=>{const t={t:t0};t.el=h("button",{class:"ltile",onclick:()=>{if(over||t.used)return;const gp=sel&&!sel.tile?sel:gaps.find(x=>!x.tile);if(!gp)return;
+  gp.tile=t;t.used=true;t.el.disabled=true;gp.el.textContent=t.t;sfx.tap();sel=gaps.find(x=>!x.tile)||null;mark();check()}},t0);tb.append(t.el)});
+ sel=gaps[0];mark();box.append(h("div",{class:"choices deep"},lt,tb,info))};
+MINI.wort=function(g,api,box){const N=g.size;let miss=0,found=0,pending=null,start=null,over=false;
+ const grid=h("div",{class:"ws",style:`grid-template-columns:repeat(${N},1fr)`}),cells=[];
+ g.grid.forEach((row,r)=>row.forEach((ch,c)=>{const el=h("div",{class:"c"},ch);el.dataset.r=r;el.dataset.c=c;cells.push(el);grid.append(el)}));
+ const at=(r,c)=>cells[r*N+c];
+ const list=h("div",{class:"wsl"}),wl=g.words.map(w=>{const el=h("span",null,w.clue+" → ?");list.append(el);return {w,el,f:false}});
+ const info=h("div",{class:"muted center tinfo"},"Wisch über ein Wort – oder tippe seinen ersten und dann seinen letzten Buchstaben.");
+ const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest?el.closest(".ws .c"):null};
+ const line=(a,b)=>{const r0=+a.dataset.r,c0=+a.dataset.c,r1=+b.dataset.r,c1=+b.dataset.c;if(!(r0===r1||c0===c1||Math.abs(r1-r0)===Math.abs(c1-c0)))return null;
+  const dr=Math.sign(r1-r0),dc=Math.sign(c1-c0),n=Math.max(Math.abs(r1-r0),Math.abs(c1-c0)),out=[];for(let k=0;k<=n;k++)out.push(at(r0+dr*k,c0+dc*k));return out};
+ const clearPre=()=>cells.forEach(x=>x.classList.remove("pre"));
+ const pruefe=(a,b)=>{const ls=line(a,b);clearPre();if(!ls)return;const s=ls.map(x=>x.textContent).join(""),rs=[...s].reverse().join("");
+  const w=wl.find(x=>!x.f&&(x.w.w===s||x.w.w===rs));
+  if(w){w.f=true;ls.forEach(x=>x.classList.add("f"));w.el.textContent=w.w.clue+" → "+w.w.w;w.el.classList.add("f");sfx.ok();if(++found===wl.length){over=true;setTimeout(api.win,700)}}
+  else{miss++;sfx.bad();grid.classList.add("shake");setTimeout(()=>grid.classList.remove("shake"),400);if(miss>=6){over=true;api.lose(g.why)}else info.textContent=`Das ist keines der gesuchten Wörter – noch ${6-miss} Fehlversuche.`}};
+ grid.addEventListener("pointerdown",e=>{if(over)return;const c=cellAt(e);if(!c)return;e.preventDefault();start=c;try{grid.setPointerCapture(e.pointerId)}catch(x){}clearPre();c.classList.add("pre");if(pending)pending.classList.add("pre")});
+ grid.addEventListener("pointermove",e=>{if(!start)return;const c=cellAt(e);if(!c)return;clearPre();(line(start,c)||[start]).forEach(x=>x.classList.add("pre"))});
+ grid.addEventListener("pointerup",e=>{if(!start||over){start=null;return}const c=cellAt(e)||start,s0=start;start=null;
+  if(c!==s0){pending=null;pruefe(s0,c);return}
+  if(pending&&pending!==c){const p0=pending;pending=null;pruefe(p0,c);return}
+  if(pending===c){pending=null;clearPre();return}
+  pending=c;clearPre();c.classList.add("pre");sfx.tap()});
+ box.append(h("div",{class:"choices deep"},list,grid,info))};
+MINI.doppel=function(g,api,box){const N=g.outer.length,step=360/N,R1=100,R0=62;let rot=0,tgt=0,miss=0,over=false;
+ const ang=p=>(-90+p*step)*Math.PI/180,fs=N>7?" k":"";
+ const lab=(o,cs,cl)=>(o.s?`<text class="${cs}${fs}" y="${o.l?-1:4}">${o.s}${VS}</text>`:"")+(o.l?`<text class="${cl}${fs}" y="${o.s?9:3}">${o.l}</text>`:"");
+ let svg=`<svg viewBox="-122 -122 244 244" class="dr"><circle r="118" fill="rgba(60,42,98,.45)" stroke="#c9a95c" stroke-width="1.2"/><circle r="82" fill="rgba(30,20,50,.75)" stroke="#8a72bf"/><circle r="40" fill="rgba(13,9,18,.8)" stroke="#8a72bf"/>`;
+ for(let i=0;i<N;i++){const a=ang(i+.5);svg+=`<line x1="${(40*Math.cos(a)).toFixed(1)}" y1="${(40*Math.sin(a)).toFixed(1)}" x2="${(118*Math.cos(a)).toFixed(1)}" y2="${(118*Math.sin(a)).toFixed(1)}" stroke="rgba(201,169,92,.22)"/>`}
+ g.outer.forEach((o,i)=>{const a=ang(i);svg+=`<g transform="translate(${(R1*Math.cos(a)).toFixed(1)},${(R1*Math.sin(a)).toFixed(1)})">${lab(o,"so","lo")}</g>`});
+ svg+=g.inner.map((v,j)=>`<g class="iv">${lab(v,"si","li")}</g>`).join("")+`<text class="rc" y="3">${g.center||""}</text></svg>`;
+ const holder=h("div",{class:"drw",html:svg}),s=holder.querySelector("svg"),ivs=[...s.querySelectorAll(".iv")];
+ const draw=()=>ivs.forEach((el,j)=>{const a=ang(j+g.shift-rot);el.setAttribute("transform",`translate(${(R0*Math.cos(a)).toFixed(2)},${(R0*Math.sin(a)).toFixed(2)})`)});
+ const anim=t=>{tgt=t;const st=rot,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/240);rot=st+(t-st)*(1-(1-k)*(1-k));draw();if(k<1&&tgt===t)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ const isOk=()=>{const r=Math.round(tgt);return g.inner.every((v,i)=>vKey(g.inner[(((i-g.shift+r)%N)+N)%N])===vKey(v))};
+ let down=false,last=0;const angOf=e=>{const b=s.getBoundingClientRect();return Math.atan2(e.clientY-(b.top+b.height/2),e.clientX-(b.left+b.width/2))*180/Math.PI};
+ s.style.touchAction="none";
+ s.addEventListener("pointerdown",e=>{if(over)return;down=true;try{s.setPointerCapture(e.pointerId)}catch(x){}last=angOf(e);tgt=null});
+ s.addEventListener("pointermove",e=>{if(!down)return;const a=angOf(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;rot-=d/step;draw()});
+ s.addEventListener("pointerup",()=>{if(!down)return;down=false;anim(Math.round(rot));sfx.tap()});
+ const info=h("div",{class:"muted center tinfo"},"Dreh den inneren Ring – mit dem Finger oder den Pfeilen. Passt alles, tippe „Prüfen“.");
+ const turn=d=>{if(over)return;anim(Math.round(tgt==null?rot:tgt)+d);sfx.tap()};
+ const btns=h("div",{class:"drb"},h("button",{class:"btn ghost",onclick:()=>turn(1)},"⟲"),
+  h("button",{class:"btn gold",onclick:()=>{if(over||down)return;if(tgt==null)tgt=Math.round(rot);
+   if(isOk()){over=true;sfx.ok();holder.classList.add("okglow");setTimeout(api.win,600)}
+   else{miss++;sfx.bad();holder.classList.add("shake");setTimeout(()=>holder.classList.remove("shake"),400);if(miss>=2){over=true;api.lose(g.why)}else info.textContent="Noch nicht – dreh weiter. Ein Versuch bleibt."}}},"Prüfen ✓"),
+  h("button",{class:"btn ghost",onclick:()=>turn(-1)},"⟳"));
+ draw();box.append(h("div",{class:"choices deep"},holder,btns,info))};
+MINI.mehr=function(g,api,box){let k=0;const fr=h("div",{class:"statement small"}),row=h("div",{class:"mehr"}),tag=h("div",{class:"tag"});
+ const show=()=>{const r=g.rounds[k];tag.textContent=`Paar ${k+1} von ${g.rounds.length}`;fr.textContent=g.frage;row.innerHTML="";let done=false;
+  [r.a,r.b].forEach((it,j)=>row.append(h("button",{onclick:e=>{if(done)return;done=true;const b=e.currentTarget;
+   if(j===r.ok){b.classList.add("hit");sfx.ok();k++;setTimeout(()=>k<g.rounds.length?show():api.win(),600)}else{b.classList.add("miss");api.lose(r.why)}}},it.s?h("span",{class:"sym"},it.s+VS):null,h("span",null,it.l))))};
+ show();box.append(h("div",{class:"choices"},tag,fr,row))};
+const STERN5=[...Array(10).keys()].map(k=>{const r=k%2?3.6:9,a=(-90+k*36)*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1)}).join(" ");
+MINI.pfad=function(g,api,box){const n=g.steps.length,W=300,H=84;let i=0;const pts=[...Array(n+1).keys()].map(k=>[22+k*(W-44)/n,k%2?24:60]);
+ const svg=`<svg viewBox="0 0 ${W} ${H}"><polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="rgba(201,169,92,.35)" stroke-width="1.4" stroke-dasharray="3 4"/><polyline class="pz" fill="none" stroke="#e6cf8f" stroke-width="2.2" stroke-linecap="round"/>`+
+  pts.map(p=>`<polygon class="st" points="${STERN5}" transform="translate(${p[0]},${p[1]})"/>`).join("")+`<g class="mote"><circle r="5.5" fill="#fff6dc"/></g></svg>`;
+ const wrap=h("div",{class:"pfad",html:svg}),mote=wrap.querySelector(".mote"),pz=wrap.querySelector(".pz"),stars=[...wrap.querySelectorAll(".st")];
+ const mv=()=>{mote.style.transform=`translate(${pts[i][0]}px,${pts[i][1]}px)`;pz.setAttribute("points",pts.slice(0,i+1).map(p=>p.join(",")).join(" "));stars.forEach((s,k)=>s.classList.toggle("on",k<=i))};
+ const log=h("div",{class:"clues"}),qel=h("div",{class:"statement small"}),c=h("div",{class:"dopts"});
+ const step=()=>{const s=g.steps[i];qel.innerHTML="";qel.append(h("span",{class:"tag"},`Stern ${i+1} von ${n}`),h("div",{style:"margin-top:6px"},s.q));c.innerHTML="";
+  s.opts.forEach(o=>c.append(h("button",{class:"choice",onclick:e=>{const b=e.currentTarget;if(b.disabled)return;
+   if(o.ok){c.querySelectorAll("button").forEach(x=>x.disabled=true);b.classList.add("hit");log.append(h("div",{class:"clue ok"},"✦ "+s.q.replace(/ → \?$/,"")+" → ",h("b",null,o.label)));sfx.tap();i++;mv();setTimeout(()=>{if(i<n)step();else{qel.style.display="none";c.innerHTML="";sfx.ok();setTimeout(api.win,400)}},650)}
+   else{b.classList.add("miss");api.lose(s.why+(g.why&&g.why!==s.why?" — "+g.why:""))}}},o.sym?symSpan(o.sym):null,o.label)))};
+ mv();step();box.append(h("div",{class:"choices deep"},wrap,log,qel,c))};
+MINI.domino=function(g,api,box){const n=g.pairs.length;let k=0,miss=0;
+ const chain=h("div",{class:"dom"}),pool=h("div",{class:"dom dpool"}),info=h("div",{class:"muted center tinfo"},"Welcher Stein passt an die offene Seite? Tippe ihn an.");
+ const lay=(a,b)=>{chain.querySelectorAll(".open").forEach(x=>x.classList.remove("open"));const c=h("div",{class:"dk laid"},h("span",null,a),h("span",{class:"open"},b));chain.append(c)};
+ lay("✦ Start",g.pairs[0][0]);
+ shuffle(g.pairs.map((p,i)=>({a:p[1],b:i+1<n?g.pairs[i+1][0]:"✦ Ziel",i}))).forEach(st=>{const el=h("button",{class:"dk"},h("span",null,st.a),h("span",null,st.b));
+  el.onclick=()=>{if(st.done||k>=n)return;
+   if(st.i===k){st.done=true;el.remove();lay(st.a,st.b);sfx.ok();k++;if(k===n){chain.querySelectorAll(".open").forEach(x=>x.classList.remove("open"));setTimeout(api.win,600)}}
+   else{miss++;sfx.bad();el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400);if(miss>=3)api.lose(g.why);else info.textContent=`Passt nicht an „${g.pairs[k][0]}“ – ${3-miss===1?"ein Versuch":"zwei Versuche"} übrig.`}};pool.append(el)});
+ box.append(h("div",{class:"choices deep"},chain,h("div",{class:"tag"},"Deine Steine"),pool,info))};
 /* ---------------- Start ---------------- */
-window.__w=wesen;window.PS_DEBUG={G,G2,G3,SPIELE,RITUAL,MINI,STATIONEN,get R(){return R},get SCN(){return SCN},enterStation,startRun};
+window.__w=wesen;window.PS_DEBUG={G,G2,G3,SPIELE,NEU,RITUAL,MINI,STATIONEN,get R(){return R},get SCN(){return SCN},enterStation,startRun};
 go("home");
 </script>
 </body>

@@ -6,164 +6,129 @@
 @untertitel Das dritte Geheimnis: Alles schwingt.
 @fig noten
 
-@seite comic
-@layout 3a
+@seite buch
 == wiese
-erz Am dritten Tag hörten sie schon von Weitem Musik. Die Summwiese! Hier summen die Bienen, es zirpen die Grillen, und sogar die Blumen klingen.
-fig brummel@30^40*1.4
-fx noten 52 36 16
-fx noten 80 50 12
-fig fee:lacht@76^60
-== wiese
-fig fee:froh@50^70*1.6
-sag fee: Heute Abend ist das große Wiesenkonzert!
-== wiese
-fig fee:verschmitzt@30^70*1.6
-prop schluessel@72^60*36 gelb
-fx funken 72 50 30 gold
-sag fee: Und für das schönste Lied gibt es den gelben Schlüssel!
+fig brummel@20^40*1.4
+fx noten 40 30 14
+fig fee:lacht@74^64*1.6
+prop schluessel@50^76*16 gelb
+fx funken 50 70 20 gold
+--
+Am dritten Tag hörten wir schon von Weitem Musik. Die Summwiese! Hier summen die Bienen, es zirpen die Grillen, und sogar die Blumen klingen.
 
-@seite comic
-@layout 4
+„Heute Abend ist das große Wiesenkonzert!“, rief Fee Flimmeria. „Und für das schönste Lied gibt es den gelben Schlüssel!“
+
+@seite buch
 == wiese
-fig fips:jubel@50
-fx laut 50 30 15 -8 LAAAA!
-fx laut 76 56 9 10 (schief)
-== wiese
+fig fips:jubel@20
 fig lotti:lacht@50
-fx noten 74 40 26
-sag lotti: Fü-fü-füdelüüü!
+fig pupsi:traurig@80
+fx laut 20 26 12 -8 LAAAA!
+fx noten 62 30 16
+--
+Alle übten. Fips sang so laut und so schief, dass die Grillen sich die Ohren zuhielten. **LAAAA!** Lotti pfiff: „Fü-fü-füdelüüü!“
+
+Nur Pupsi stand stumm daneben. „Ich kann nicht singen“, sagte sie leise. „Ich kann nur … pupsen.“
+
+@seite buch
 == wiese
-fig pupsi:traurig@50
-sag pupsi: Ich kann nicht singen. Ich kann nur … pupsen.
+fig fips:lacht@30
+fig pupsi:traurig@74
+fx pups 54 74 14 grau
+--
+„Pups-Musik?“, prustete Fips. „Das ist doch keine Musik! Hahaha!“
+
+Da lief Pupsi weg. **Pffft**, machte es hinter ihr, ganz leise. Und es roch nach alten Socken.
+
+@seite buch
 == wiese
-fig fips:lacht@50
-ruf fips: Pups-Musik? Das ist doch keine Musik! Hahaha!
+fig lotti:wuetend@30
+fig fips:traurig@70
+--
+„Fips! Das war gemein“, sagte Lotti. „War doch nur Spaß …“, murmelte Fips.
 
-@seite comic
-@layout 3b
-== wiese
-fig pupsi:traurig@60
-fx pups 24 66 16 grau
-erz Pupsi lief weg. Pffft, machte es. Ganz leise. Und es roch nach alten Socken.
-== wiese
-fig lotti:wuetend@50
-sag lotti: Fips! Das war gemein.
-== wiese
-erz Ein Wort kann pieksen wie eine Distel. Das wusste Fips eigentlich. Aber jetzt war es schon draußen.
-fig fips:traurig@50*1.2
-sag fips: War doch nur Spaß …
+Weißt du, ein Wort kann pieksen wie eine Distel. Das wusste Fips eigentlich. Aber jetzt war es schon draußen.
 
-@seite comic
-@layout 2h
-== nacht
-erz Am Abend begann das Konzert. Die Grillen geigten, die Frösche quakten im Takt. Doch da …
-fx noten 26 50 20
-fx noten 70 44 20
-fig fee:lacht@50^60
-== sturm
-fig wolke:wuetend@50^84*1.1
-fx regen
-ruf wolke: Ich HASSE fröhliche Musik!
-
-@seite comic
-@layout 3a
-== nacht sat=0.3
-erz Grauer Regen! Und alle Lieder wurden kratzig und schief. Die Grillen kreischten, die Frösche rülpsten, und alle schimpften.
-fx regen
-fx laut 24 68 11 -8 KRRCHZZ!
-fx laut 72 76 11 6 QUÄRRK!
-== nacht sat=0.3
-fig lotti:angst@50
-sag lotti: Hermes! Was sollen wir tun?
-fx regen
-== nacht sat=0.3
-fig hermes:froh@50
-sag hermes: Alles schwingt. Grauer Regen macht graue Lieder. Nur das hellste Lied vertreibt ihn.
-
-@seite comic
-@layout 2a
-== nacht sat=0.3
-fig lotti:staunt@24
-fig hermes:verschmitzt@72
-sag lotti: Und welches ist das hellste Lied?
-sag hermes: Es hat nur zwei Wörter: Danke. Und: Entschuldigung.
-== nacht sat=0.3
-fig fips:traurig@50*1.2
-denk fips: Entschuldigung …
-
-@seite comic
-@layout 4
-== wald sat=0.4
-erz Fips fand Pupsi unter einem Farn.
-prop farn@60^100*80
-fig pupsi:traurig@60
-== wald sat=0.4
-fig fips:traurig@50
-sag fips: Pupsi … es tut mir leid. Das war gemein von mir.
-== wald sat=0.4
-fig fips:froh@50
-sag fips: Deine Püpse sind die lustigste Musik der Welt. Ehrenwort mit Ohrenspitzen!
-== wald sat=0.5
-fig pupsi:froh@50
-fx herzen 76 30 5
-sag pupsi: Echt? Dann … danke.
-
-@seite comic
-@layout 2b
+@seite buch
 == nacht sat=0.4
-fig fips:stolz@26
-fig lotti:lacht@50
-fig pupsi:verschmitzt@76
-ruf fips: Wir spielen das DANKE-LIED!
+fig wolke:wuetend@50^50*.9
 fx regen
+fx laut 22 76 10 -8 KRRCHZZ!
+fx laut 80 80 10 6 QUÄRRK!
+--
+Am Abend begann das Konzert. Die Grillen geigten, die Frösche quakten im Takt. Doch da kam der Graugrummel. „Ich HASSE fröhliche Musik!“
+
+Grauer Regen fiel. Und alle Lieder wurden kratzig und schief. Die Grillen kreischten, die Frösche rülpsten, und alle schimpften durcheinander.
+
+@seite buch
+== nacht sat=0.3
+fig lotti:angst@22
+fig hermes:froh@50
+fig fips:traurig@78
+fx regen
+--
+„Hermes! Was sollen wir tun?“, rief Lotti. „Alles schwingt“, sagte Hermes. „Grauer Regen macht graue Lieder. Nur das hellste Lied vertreibt ihn.“
+
+„Und welches ist das hellste Lied?“ – „Es hat nur zwei Wörter“, sagte Hermes. „Danke. Und Entschuldigung.“ Fips wurde ganz still.
+
+@seite buch
+== wald sat=0.5
+prop farn@70^100*50
+fig pupsi:froh@70
+fig fips:traurig@28
+fx herzen 50 26 5
+--
+Fips fand Pupsi unter einem Farn. „Pupsi … es tut mir leid. Das war gemein von mir. Deine Püpse sind die lustigste Musik der Welt. Ehrenwort mit Ohrenspitzen!“
+
+Pupsi hob den Kopf. „Echt?“ – „Echt.“ Da lächelte Pupsi. „Dann … danke.“
+
+@seite buch
 == nacht sat=0.5
-erz Lotti sang. Fips trommelte auf einem Pilz. Und Pupsi … Pupsi spielte die Pups-Trompete. Ganz genau im Takt!
-prop pilz@36^100*20
+prop pilz@40^100*14
 fig lotti:lacht@14
-fig fips:jubel@36^84
+fig fips:jubel@40^86
 fig pupsi:lacht@74
-fx laut 54 50 11 -10 PÖÖT – PÖT!
-fx laut 88 50 11 8 PFRRRT!
-fx noten 20 52 14
+fx laut 58 30 11 -10 PÖÖT – PÖT!
+fx laut 84 46 10 8 PFRRT!
+fx noten 18 24 12
+--
+„Wir spielen das DANKE-LIED!“, rief Fips. Lotti sang. Fips trommelte auf einem Pilz. Und Pupsi … Pupsi spielte die Pups-Trompete.
 
-@seite comic
-@layout 3b
-== nacht sat=0.6
-prop tropfen@50^96*50
-erz Und siehe da: Die grauen Tropfen fingen an zu zittern …
+**PÖÖT – PÖT – PFRRT!** Ganz genau im Takt!
+
+@seite buch
 == nacht sat=0.8
-fx funken 30 40 26 gold
-fx funken 70 60 30 gold
-erz … und wurden zu goldenen Funken!
-== sturm sat=0.8
-fig wolke:staunt@50^84*1.1
-sag wolke: Was … was ist das für ein Kribbeln? So warm. Mitten in meinem Bauch …
+fig wolke:staunt@50^60*.9
+fx funken 22 50 22 gold
+fx funken 80 46 22 gold
+fx funken 50 86 18 gold
+--
+Und siehe da: Die grauen Tropfen fingen an zu zittern. Und dann wurden sie zu goldenen Funken!
 
-@seite comic
-@layout 1
-== burst:gelb
-erz Die ganze Wiese sang mit. Die Bienen, die Grillen, die Blumen. Danke, danke, danke! Und aus der größten Sonnenblume kullerte …
-prop schluessel@58^50*28 gelb
-fx funken 58 44 36 gold
-fx burst 24 38 TÄTÄRÄÄÄ!
-fig fips:jubel@20*.8
-fig pupsi:jubel@50*.7
-fig lotti:jubel@82*.8
-fx noten 30 36 12
-erzu … der gelbe Funkelschlüssel! Und Sinkis dritte Speiche fing an zu leuchten.
+Der Graugrummel staunte. „Was … was ist das für ein Kribbeln?“, murmelte er. „So warm. Mitten in meinem Bauch …“
 
-@seite comic
-@layout 2a
+@seite buch
 == burst:gelb
-erz Und jetzt du! Leg deine Hand an deinen Hals und summe: Mmmmmm. Spürst du das Kribbeln? So schwingt alles. Die Bienen, das Licht, die Sterne und du.
-fig sinki:lacht@50^94*1.8
+prop schluessel@68^52*22 gelb
+fx funken 68 46 30 gold
+fig fips:jubel@16*.8
+fig pupsi:jubel@40*.7
+fig lotti:jubel@86*.8
+fx burst 30 22 TÄTÄRÄÄÄ!
+--
+Die ganze Wiese sang mit. Danke, danke, danke! Und aus der größten Sonnenblume kullerte etwas Gelbes heraus: der gelbe Funkelschlüssel!
+
+**KLING!** Meine dritte Speiche leuchtete. Und der Graugrummel? Der zog leise weiter. Aber er brummte dabei mit. Ich hab’s genau gehört.
+
+@seite buch
+== burst:gelb
+fig sinki:lacht@50^94*2
 fx noten 20 50 16
 fx noten 82 56 14
-== wiese
-erz Und ganz leise, kaum zu hören, brummte der Graugrummel beim Wegfliegen mit. Hast du es gehört?
-fig wolke:froh@70^70*.7
-fx noten 40 30 10
+--
+Und jetzt du! Leg deine Hand an deinen Hals und summe: Mmmmmm. Spürst du das Kribbeln? So schwingt alles. Die Bienen, das Licht, die Sterne und du.
+
+Und weißt du noch, welches das hellste Lied ist? Genau: Danke. Wem möchtest du heute Danke sagen?
 
 @seite spruch
 @titel Der Summ-Spruch

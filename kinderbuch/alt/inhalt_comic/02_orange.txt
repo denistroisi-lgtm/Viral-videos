@@ -1,0 +1,202 @@
+# ================================================================ KAPITEL 2 – ORANGE
+@seite kapitel
+@nr 2
+@farbe orange
+@titel Der Spiegelteich
+@untertitel Das zweite Geheimnis: Wie innen, so außen.
+@fig fisch
+
+@seite comic
+@layout 3a
+== teich
+erz Am zweiten Tag kamen sie an den Spiegelteich. Das Wasser war so glatt, dass sich die Wolken darin kämmen konnten.
+fig lotti:staunt@18
+fig hermes:froh@40
+fig pupsi:froh@76
+sag hermes: Der orange Schlüssel liegt auf der großen Seerose. Dort, in der Mitte.
+== teich
+fig fips:verschmitzt@40
+prop seerose@80^96*30
+sag fips: Pillepalle! Ich hüpf einfach rüber!
+== teich
+fig fips:staunt@50^92
+prop seerose@50^98*50
+fx speed
+fx burst 50 30 PLATSCH!
+
+@seite comic
+@layout 2a
+== teich
+erz Die Seerose ging unter wie ein nasser Keks. Und Fips gleich mit.
+fig fips:wuetend@30^96
+fig fisch@76^86*1.4
+fx laut 52 66 9 -6 blubb
+sag fips: Blöde Seerose! Blöder Teich!
+sag fisch: Blubb. Die Seerosen tragen nur den, der innen leuchtet.
+== teich
+fig fips:wuetend@50^72*1.3~
+sag fips: Innen leuchten? Was soll DAS denn heißen?
+
+@seite comic
+@layout 3b
+== teich
+fig fips:wuetend@50~
+ruf fips: He, du da im Wasser! Was guckst du so blöd?
+== teich
+fig fips:wuetend@50~
+sag lotti: Fips … das bist doch DU!
+== teich
+erz Fips schaute genauer hin. Wenn er die Zunge rausstreckte, streckte der im Wasser auch die Zunge raus. Wenn er die Faust ballte … du weißt schon.
+fig fips:staunt@30~
+fig lotti:lacht@70~
+
+@seite comic
+@layout 4
+== teich
+fig lotti:angst@50^66*1.1~
+denk lotti: Hoffentlich falle ich nicht rein …
+== teich
+prop seerose@50^92*60
+fx laut 50 50 12 -6 wackel …
+fx laut 50 72 12 6 wackel …
+== teich
+fig sinki:verschmitzt@50^90*2
+sag sinki: Wie innen, so außen. Der Teich zeigt, wie es in euch aussieht.
+== teich
+fig pupsi:verschmitzt@50~
+sag pupsi: Dann müssen wir innen lustig werden! Ich weiß einen Witz!
+
+@seite comic
+@layout 2h
+== teich
+fig pupsi:lacht@30
+fig fips:froh@74
+sag pupsi: Was ist grün und klopft an die Tür?
+sag fips: Hm?
+== teich
+fig pupsi:jubel@30
+fig fips:lacht@74
+fx herzen 50 30 5
+ruf pupsi: Ein KLOPFSALAT!
+sag fips: Hahaha! Klopfsalat!
+
+@seite comic
+@layout 3a
+== teich
+erz Fips lachte so sehr, dass er Schluckauf bekam. Und sein Spiegelbild lachte mit. Da fingen die Seerosen an zu leuchten!
+prop seerose@20^98*24
+prop seerose@50^98*24
+prop seerose@80^98*24
+fx glow 20 80 18 #ffb347
+fx glow 50 80 18 #ffb347
+fx glow 80 80 18 #ffb347
+== teich
+fig fips:lacht@50^84
+prop seerose@50^98*60
+fx glow 50 88 30 #ffb347
+sag fips: Hihi – hicks! Sie trägt mich!
+== teich
+fig lotti:jubel@30^84
+fig pupsi:lacht@76^84
+prop seerose@28^98*44
+prop seerose@76^98*44
+ruf lotti: Uns auch!
+
+@seite comic
+@layout 2b
+== sturm sat=0.5
+fig wolke:wuetend@50^80*1.2
+ruf wolke: Lachen? Hier wird nicht gelacht!
+fx regen
+== teich sat=0.3
+erz Grauer Regen prasselte auf Fips. Plitsch, platsch. Und sofort war er wieder grummelig. Seine Seerose fing an zu sinken!
+fx regen
+fig fips:wuetend@50^90
+prop seerose@50^98*44
+fx laut 80 74 10 8 gluck!
+
+@seite comic
+@layout 3b
+== teich sat=0.3
+fig fips:traurig@50^94
+sag fips: Ich bin eben ein Versager. Ich geh unter.
+fx regen
+== teich sat=0.5
+fig lotti:angst@50
+fig sinki:froh@50^46*1.2
+ruf lotti: Fips! Denk an was Schönes! SCHNELL!
+== teich sat=0.5
+erz Fips dachte nach. Das ist schwer, wenn einem das Wasser bis zum Bauch steht.
+fig fips:traurig@30^94
+denk fips: Was Schönes … Brummel! Wie sie immer gegen Bäume brummt. BONK!
+fig brummel@80^40
+
+@seite comic
+@layout 3a
+== teich
+fig fips:lacht@50^84
+prop seerose@50^98*30
+fx glow 50 88 30 #ffb347
+fx burst 82 36 HIHI!
+ruf fips: Hihihi! BONK!
+== teich
+fig hermes:froh@50^84
+prop seerose@50^98*50
+sag hermes: Seht ihr? Im kleinsten Tropfen spiegelt sich der ganze Himmel.
+== teich
+prop tropfen@50^94*60
+erz Im Tautropfen spiegelte sich der ganze Himmel. Wie oben, so unten. Wie innen, so außen.
+
+@seite comic
+@layout 1
+== burst:orange
+erz Und dann standen alle zusammen auf der großen Seerose. Sie leuchtete wie ein Sonnenuntergang. Und in ihrer Mitte …
+prop seerose@50^98*80
+prop schluessel@50^62*30 orange
+fx funken 50 56 40 gold
+fig fips:jubel@20^90*.8
+fig lotti:jubel@82^90*.8
+fig pupsi:lacht@62^90*.6
+fx burst 22 40 KLING!
+erzu Der orange Funkelschlüssel! Und Sinkis zweite goldene Speiche leuchtete.
+
+@seite comic
+@layout 2a
+== burst:orange
+erz Und jetzt du! Geh mal zu einem Spiegel. Mach dein grummeligstes Gesicht. Grrrr! Und jetzt dein lachendstes!
+fig sinki:lacht@50^94*1.8
+fx funken 22 46 14 gold
+== teich
+erz Welches Gesicht macht der Spiegel lieber? Und was meinst du: Welches Gesicht macht die Welt lieber zurück?
+fig fips:wuetend@26~
+fig fips:lacht@74~
+
+@seite spruch
+@titel Der Spiegelteich-Spruch
+Wie innen, so außen,
+wie oben, so unten,
+im Tropfen hab ich
+den Himmel gefunden.
+Ich lache nach innen,
+dann lacht es nach draußen –
+die Welt ist mein Spiegel,
+von drinnen nach außen!
+
+@seite lehre
+@titel Wie innen, so außen
+Die Welt ist wie ein Spiegel. Bist du innen fröhlich, siehst du außen viel Fröhliches. Bist du innen grummelig, sieht alles grummelig aus.
+
+Und das Kleine sieht aus wie das Große: Ein Blatt sieht aus wie ein Baum. Ein Schneckenhaus dreht sich wie die Milchstraße. Und in einem Tautropfen wohnt der ganze Himmel.
+
+! Du bist wie ein kleines Universum. Alles ist miteinander verbunden – die Bäume, die Tiere, die Sterne und du.
+
+@seite mitmach
+@titel Das Spiegel-Spiel
+- Spielt zu zweit: Einer macht lustige Gesichter. Der andere ist der Spiegel und macht alles genau nach.
+- Hol dir ein Blatt von draußen. Schau dir die Äderchen an. Findest du den kleinen Baum darin?
+- Das Lächel-Experiment: Lächle heute fünf Menschen an. Zähle mit den Fingern, wie viele zurücklächeln!
+@fig fips:lacht
+
+@seite malen
+@titel Male dich im Spiegelteich – einmal grummelig und einmal fröhlich.
+@fig pupsi:verschmitzt

@@ -1,6 +1,6 @@
-# Lotti, Pupsi und die sieben Funkelschlüssel – Comic-Fassung
+# Lotti, Pupsi und die sieben Funkelschlüssel – Bilderbuch-Fassung
 #
-# @seite comic          Comicseite
+# @seite buch           Bilderbuchseite: Bild (== bg, fig, prop, fx), dann -- und Erzähltext
 # @layout 3a            Panel-Raster: 1, 2h, 2v, 2a, 2b, 3a, 3b, 3h, 4
 # == hintergrund [sat=1] neues Panel
 #   erz / erzu TEXT     Erzählerkasten oben / unten (Sinki erzählt)
@@ -12,15 +12,17 @@
 
 @seite titel
 
-@seite comic
-@layout 1
+@seite buch
 == burst:lila
-erz Psst! Hallo, du! Ja, genau du mit den neugierigen Augen. Ich bin Sinki, ein Zauberschirm.
-fig sinki:lacht@50^82*1.9
-fx funken 22 40 14 gold
-fx funken 80 46 12 gold
-sag sinki: Wenn es draußen regnet, kuschelt man sich unter einen Schirm und erzählt sich Geschichten. Und ich kenne die allerbeste!
-erzu Bist du bereit? Dann halt dich gut an meinem Griff fest … und los geht’s!
+fig sinki:lacht@50^94*2.2
+fx funken 20 40 16 gold
+fx funken 82 50 12 gold
+--
+Psst! Hallo, du! Ja, genau du mit den neugierigen Augen. Ich bin Sinki, ein Zauberschirm.
+
+Wenn es draußen regnet, kuschelt man sich unter einen Schirm und erzählt sich Geschichten. Und ich kenne die allerbeste. Sie ist lustig, ein kleines bisschen gruselig, und es kommen ziemlich viele Püpse darin vor.
+
+Halt dich gut an meinem Griff fest. Los geht’s!
 
 @seite widmung
 Für alle Kinder, die Fragen stellen.
@@ -32,7 +34,7 @@ Male hier ein Bild von dir!
 
 @seite vorwort
 @titel Liebe Große,
-in diesem Comic erleben Lotti, Pupsi und Fips sieben Abenteuer. In jedem steckt eines der sieben uralten *hermetischen Prinzipien*, erzählt so, dass es in ein Kinderherz passt.
+in diesem Buch erleben Lotti, Pupsi und Fips sieben Abenteuer. In jedem steckt eines der sieben uralten *hermetischen Prinzipien*, erzählt so, dass es in ein Kinderherz passt.
 
 Lesen Sie ein Kapitel pro Abend und geben Sie den Figuren verschiedene Stimmen. Lachen Sie über die Püpse, sprechen Sie die Zaubersprüche gemeinsam und beantworten Sie Sinkis Fragen an das Kind.
 
@@ -60,144 +62,97 @@ Hinten im Buch finden Sie Erklärungen und Fragen zum Gespräch.
 @untertitel Wie alles anfing
 @fig wolke:wuetend
 
-@seite comic
-@layout 3a
+@seite buch
 == schloss sat=1 fokus=oben
-erz Es war einmal – und es ist noch gar nicht lange her – ein Schloss mit sieben schiefen Türmen. Warum schief? Weil König Kunibert so laut schnarchte!
-fx laut 70 82 12 -6 CHRRR … PFÜÜÜ …
-== zimmer sat=1
-erz Hier wohnte Prinzessin Lotti.
-fig lotti:froh@50
-sag lotti: In Gummistiefeln springt man besser in Pfützen!
-== zimmer sat=1
-fig lotti:jubel@50
-fx funken 50 40 30 gold
-ruf lotti: Nur noch sieben Tage bis zum Regenbogenfest!
+fig lotti:jubel@74*.8
+fx funken 74 40 24 gold
+--
+Es war einmal – und es ist noch gar nicht lange her – ein Schloss mit sieben schiefen Türmen. Warum schief? Weil König Kunibert so laut schnarchte! **CHRRR … PFÜÜÜ …**
 
-@seite comic
-@layout 2a
+Dort wohnte Prinzessin Lotti. Ihre Krone saß immer schief, und ihre Gummistiefel zog sie nicht mal zum Schlafen aus. „Nur noch sieben Tage bis zum Regenbogenfest!“, jubelte sie.
+
+@seite buch
 == sturm sat=0.6
-erz Einmal im Jahr malt der Himmel über dem Flüsterwald den größten Regenbogen der Welt. Doch in dieser Nacht kam eine riesige graue Wolke: der Graugrummel.
-fig wolke:wuetend@50^78*1.2
+fig wolke:wuetend@50^82*1.15
 fx regen
-ruf wolke: Wenn ich nicht bunt sein darf, dann soll KEINER bunt sein!
-== wald sat=0.1
-erz Er ließ grauen Regen fallen. Plitsch – grau. Platsch – grau. Und wer nass wurde, wurde ganz grummelig.
-fx regen
-fx laut 30 70 9 -6 plitsch!
-fx laut 72 62 9 8 platsch!
+--
+Einmal im Jahr malt der Himmel über dem Flüsterwald den größten Regenbogen der Welt. Doch in dieser Nacht zog eine riesige graue Wolke heran: der Graugrummel.
 
-@seite comic
-@layout 3b
+„Wenn ich nicht bunt sein darf“, grollte er, „dann soll KEINER bunt sein!“ Und er ließ grauen Regen fallen. Plitsch – grau. Platsch – grau. Und wer nass wurde, wurde ganz grummelig.
+
+@seite buch
 == zimmer sat=0.15
-erz Am Morgen schaute Lotti aus dem Fenster.
 fig lotti:staunt@30
-ruf lotti: Ach du dicke Grießsuppe! Alles ist GRAU!
-== farbe:#9aa0aa
-fig lotti:traurig@50
-sag lotti: Und Papa meckert sogar seinen Pudding an!
+--
+Am Morgen schaute Lotti aus dem Fenster. „Ach du dicke Grießsuppe!“ Alles war grau: die Blumen, die Bäume, sogar der Himmel.
+
+Und Papa, der König, saß am Frühstückstisch und meckerte seinen Pudding an. „Du bist mir zu wackelig!“, schimpfte er. Da wusste Lotti: Hier stimmt etwas ganz und gar nicht.
+
+@seite buch
 == dachboden
-erz Lotti wollte in den Wald. Aber draußen regnete es grau. Sie brauchte einen Schirm! Also stieg sie hinauf auf den staubigen Dachboden …
 fig lotti:froh@30
-fig sinki:schlaeft@72^92*1.1
+fig sinki:schlaeft@72^92*1.2
+--
+Lotti wollte in den Wald, um nachzusehen. Aber draußen regnete es grau, und grummelig werden wollte sie auf keinen Fall. Sie brauchte einen Schirm!
 
-@seite comic
-@layout 4
-== dachboden
-fig lotti:staunt@35
-fig sinki:schlaeft@72^92
-sag lotti: Oh! Ein lila Schirm!
-== burst:gold
-erz Lotti pustete den Staub weg …
-fig sinki:staunt@50^90*1.4
-fx burst 50 28 HATSCHI! #ff9ec7
-== dachboden
-fig sinki:froh@68^90
-fig lotti:staunt@26
-sag sinki: Na endlich weckt mich jemand! Hundert Jahre hab ich hier geschlafen!
-== dachboden
-fig sinki:lacht@68^90
-fig lotti:lacht@26
-sag sinki: Ich bin Sinki! Gegen grauen Regen gibt es keinen besseren Schirm.
-sag lotti: Dann komm mit!
+Also stieg sie hinauf auf den staubigen Dachboden. Und dort, zwischen Spinnweben und alten Kisten, lag … ich.
 
-@seite comic
-@layout 2h
-== wald sat=0.12
-erz Unter Sinki blieb Lotti trocken und bunt. Der graue Regen prasselte auf den Schirm: ping, ping, ping!
-fx regen
-fig lotti:lacht@38
-fig sinki:froh@38^50*1.9
-fx laut 70 40 10 8 ping!
-fx laut 84 58 8 -6 ping!
-== wald sat=0.12
-erz Unter einem Farn lag ein kleines Einhorn mit krummem Horn. Ganz grau. Ganz nass.
-prop farn@68^100*46
-fig lotti:staunt@20
-fig pupsigrau:traurig@68
-fx pups 44 70 12 grau
-sag pupsigrau: Ups – Pups. Entschuldigung. Wenn ich traurig bin, riecht es nach alten Socken.
+@seite buch
+== dachboden
+fig lotti:staunt@28
+fig sinki:staunt@68^92*1.4
+fx burst 72 22 HATSCHI! #ff9ec7
+--
+Lotti pustete mir den Staub vom Stoff. Das kitzelte so sehr, dass ich niesen musste. **HATSCHI!**
 
-@seite comic
-@layout 3a
+„Huch! Ein Schirm mit Gesicht!“, rief Lotti. „Na endlich weckt mich jemand“, sagte ich. „Hundert Jahre hab ich hier geschlafen. Ich bin Sinki. Gegen grauen Regen gibt es keinen besseren Schirm.“ – „Dann komm mit!“, sagte Lotti.
+
+@seite buch
 == wald sat=0.12
-erz Lotti hielt Sinki schützend über das Einhorn. Es hieß Pupsi.
 fig lotti:froh@22
-fig sinki:froh@62^62*1.3
-fig pupsigrau:staunt@72
-sag pupsigrau: Wenn ich fröhlich bin, riecht es nach Erdbeeren. Aber das ist lange her.
-== burst:gruen
-erz Da kam etwas angeschossen!
-fx speed
-fig fips:angst@50^85*1.3
-fig brummel@24^40*2
-fx burst 74 86 PLONK!
+fig sinki:froh@24^54*1.4
+prop farn@70^100*50
+fig pupsigrau:traurig@70
+fx regen
+fx pups 50 72 12 grau
+--
+Unter mir blieb Lotti trocken und bunt. Der graue Regen prasselte nur auf meinen Stoff: ping, ping, ping!
+
+Im Wald lag unter einem Farn ein kleines Einhorn mit krummem Horn. Ganz grau. Ganz nass. Es seufzte, und dann machte es leise: **Pffft.** „Ups – Pups“, schniefte das Einhorn. „Entschuldigung. Wenn ich traurig bin, riecht es nach alten Socken.“
+
+@seite buch
 == wald sat=0.12
-prop pilz@40^100*22
-fig fips:verschmitzt@62
-sag fips: Bei meinen Ohrenspitzen! Ich bin Fips Funkelohr. Und das war Brummel, meine Hummel. Sie bremst nicht so gut.
-
-@seite comic
-@layout 3a
-== hoehle sat=0.2
-erz Fee Flimmeria führte die drei zu Hermes, dem weisen Hermelin. Es wohnte unter der uralten Eiche.
 fig lotti:staunt@16
-fig hermes:froh@42
-fig pupsigrau:froh@74
-fig fee:froh@88^40
-sag hermes: Hmm-hmm. Ich habe euch schon erwartet.
-== hoehle sat=0.2
-fig hermes:froh@50*1.2
-sag hermes: Der Graugrummel hat die Farben fortgeregnet. Zurückholen kann sie nur, wer die sieben Funkelschlüssel findet.
-== hoehle sat=0.2
-fig hermes:verschmitzt@50*1.2
-sag hermes: Jeder Schlüssel liegt an einem anderen Ort. Und jeden bewacht eine Prüfung.
+fig pupsigrau:staunt@44
+fig fips:angst@78^70
+fig brummel@64^40*1.6
+fx speed
+fx burst 86 24 PLONK!
+--
+Lotti hielt mich über das Einhorn. Es hieß Pupsi. „Wenn ich fröhlich bin, riecht es nach Erdbeeren mit Sahne“, sagte Pupsi. „Aber das ist lange her.“
 
-@seite comic
-@layout 3b
-== hoehle sat=0.2
-fig fips:angst@50*1.5
-ruf fips: P-p-prüfung? Mit Drachen?
-== hoehle sat=0.2
-fig hermes:lacht@50*1.2
-sag hermes: Nein. Schwerer. Ihr müsst ein Geheimnis verstehen – nicht mit dem Kopf, mit dem Herzen.
-== hoehle sat=0.2
-erz Sieben Schlüssel. Sieben Farben. Sieben Tage bis zum Regenbogenfest. Und wenn die Farben bis dahin nicht zurück sind …
-fig lotti:angst@14
-fig fips:angst@32
-fig hermes:traurig@56
-fig pupsigrau:angst@84
-sag hermes: … dann bleibt der Himmel für immer grau.
+Da kam etwas angeschossen! **BRRSSS – PLONK!** Ein Elf, so groß wie ein Daumen, purzelte von einer Hummel. „Bei meinen Ohrenspitzen! Ich bin Fips Funkelohr. Und das war Brummel. Sie bremst nicht so gut.“
 
-@seite comic
-@layout 1
+@seite buch
+== hoehle sat=0.2
+fig lotti:staunt@14
+fig fips:staunt@32
+fig hermes:froh@54
+fig pupsigrau:froh@80
+fig fee:froh@90^40
+--
+Fee Flimmeria führte die drei zu Hermes, dem weisen Hermelin mit der runden Brille. „Hmm-hmm“, sagte Hermes. „Der Graugrummel hat die Farben fortgeregnet. Zurückholen kann sie nur, wer die sieben Funkelschlüssel findet. Und jeden Schlüssel bewacht eine Prüfung.“
+
+„Mit D-D-Drachen?“, fragte Fips. „Nein“, sagte Hermes. „Schwerer. Ihr müsst ein Geheimnis verstehen. Mit dem Herzen.“
+
+@seite buch
 == burst:lila
-erz Kannst du dir das vorstellen? Ein Himmel ohne Regenbogen? Unsere Freunde wollten das auf keinen Fall!
 fig lotti:jubel@22*.8
-fig fips:jubel@46*.9
+fig fips:jubel@44*.9
 fig pupsigrau:lacht@74*.8
-fig sinki:lacht@50^46*.9
-ruf lotti: Wir schaffen das!
-ruf fips: Jawoll!
-sag pupsigrau: Pfrrt!
-erzu Pupsis Pups hieß auch ja. Und so begann das größte Abenteuer, das der Flüsterwald je erlebt hat.
+fig sinki:lacht@48^46*.9
+--
+Sieben Schlüssel. Sieben Farben. Sieben Tage bis zum Fest. Und wenn die Farben bis dahin nicht zurück sind, bleibt der Himmel für immer grau.
+
+„Wir schaffen das!“, rief Lotti. „Jawoll!“, rief Fips. Und Pupsi sagte: **Pfrrt!** Das hieß auch ja. So begann das größte Abenteuer, das der Flüsterwald je erlebt hat.
+

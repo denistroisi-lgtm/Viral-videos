@@ -1,0 +1,197 @@
+# ================================================================ KAPITEL 3 – GELB
+@seite kapitel
+@nr 3
+@farbe gelb
+@titel Das große Pups-Konzert
+@untertitel Das dritte Geheimnis: Alles schwingt.
+@fig noten
+
+@seite comic
+@layout 3a
+== wiese
+erz Am dritten Tag hörten sie schon von Weitem Musik. Die Summwiese! Hier summen die Bienen, es zirpen die Grillen, und sogar die Blumen klingen.
+fig brummel@30^40*1.4
+fx noten 52 36 16
+fx noten 80 50 12
+fig fee:lacht@76^60
+== wiese
+fig fee:froh@50^70*1.6
+sag fee: Heute Abend ist das große Wiesenkonzert!
+== wiese
+fig fee:verschmitzt@30^70*1.6
+prop schluessel@72^60*36 gelb
+fx funken 72 50 30 gold
+sag fee: Und für das schönste Lied gibt es den gelben Schlüssel!
+
+@seite comic
+@layout 4
+== wiese
+fig fips:jubel@50
+fx laut 50 30 15 -8 LAAAA!
+fx laut 76 56 9 10 (schief)
+== wiese
+fig lotti:lacht@50
+fx noten 74 40 26
+sag lotti: Fü-fü-füdelüüü!
+== wiese
+fig pupsi:traurig@50
+sag pupsi: Ich kann nicht singen. Ich kann nur … pupsen.
+== wiese
+fig fips:lacht@50
+ruf fips: Pups-Musik? Das ist doch keine Musik! Hahaha!
+
+@seite comic
+@layout 3b
+== wiese
+fig pupsi:traurig@60
+fx pups 24 66 16 grau
+erz Pupsi lief weg. Pffft, machte es. Ganz leise. Und es roch nach alten Socken.
+== wiese
+fig lotti:wuetend@50
+sag lotti: Fips! Das war gemein.
+== wiese
+erz Ein Wort kann pieksen wie eine Distel. Das wusste Fips eigentlich. Aber jetzt war es schon draußen.
+fig fips:traurig@50*1.2
+sag fips: War doch nur Spaß …
+
+@seite comic
+@layout 2h
+== nacht
+erz Am Abend begann das Konzert. Die Grillen geigten, die Frösche quakten im Takt. Doch da …
+fx noten 26 50 20
+fx noten 70 44 20
+fig fee:lacht@50^60
+== sturm
+fig wolke:wuetend@50^84*1.1
+fx regen
+ruf wolke: Ich HASSE fröhliche Musik!
+
+@seite comic
+@layout 3a
+== nacht sat=0.3
+erz Grauer Regen! Und alle Lieder wurden kratzig und schief. Die Grillen kreischten, die Frösche rülpsten, und alle schimpften.
+fx regen
+fx laut 24 68 11 -8 KRRCHZZ!
+fx laut 72 76 11 6 QUÄRRK!
+== nacht sat=0.3
+fig lotti:angst@50
+sag lotti: Hermes! Was sollen wir tun?
+fx regen
+== nacht sat=0.3
+fig hermes:froh@50
+sag hermes: Alles schwingt. Grauer Regen macht graue Lieder. Nur das hellste Lied vertreibt ihn.
+
+@seite comic
+@layout 2a
+== nacht sat=0.3
+fig lotti:staunt@24
+fig hermes:verschmitzt@72
+sag lotti: Und welches ist das hellste Lied?
+sag hermes: Es hat nur zwei Wörter: Danke. Und: Entschuldigung.
+== nacht sat=0.3
+fig fips:traurig@50*1.2
+denk fips: Entschuldigung …
+
+@seite comic
+@layout 4
+== wald sat=0.4
+erz Fips fand Pupsi unter einem Farn.
+prop farn@60^100*80
+fig pupsi:traurig@60
+== wald sat=0.4
+fig fips:traurig@50
+sag fips: Pupsi … es tut mir leid. Das war gemein von mir.
+== wald sat=0.4
+fig fips:froh@50
+sag fips: Deine Püpse sind die lustigste Musik der Welt. Ehrenwort mit Ohrenspitzen!
+== wald sat=0.5
+fig pupsi:froh@50
+fx herzen 76 30 5
+sag pupsi: Echt? Dann … danke.
+
+@seite comic
+@layout 2b
+== nacht sat=0.4
+fig fips:stolz@26
+fig lotti:lacht@50
+fig pupsi:verschmitzt@76
+ruf fips: Wir spielen das DANKE-LIED!
+fx regen
+== nacht sat=0.5
+erz Lotti sang. Fips trommelte auf einem Pilz. Und Pupsi … Pupsi spielte die Pups-Trompete. Ganz genau im Takt!
+prop pilz@36^100*20
+fig lotti:lacht@14
+fig fips:jubel@36^84
+fig pupsi:lacht@74
+fx laut 54 50 11 -10 PÖÖT – PÖT!
+fx laut 88 50 11 8 PFRRRT!
+fx noten 20 52 14
+
+@seite comic
+@layout 3b
+== nacht sat=0.6
+prop tropfen@50^96*50
+erz Und siehe da: Die grauen Tropfen fingen an zu zittern …
+== nacht sat=0.8
+fx funken 30 40 26 gold
+fx funken 70 60 30 gold
+erz … und wurden zu goldenen Funken!
+== sturm sat=0.8
+fig wolke:staunt@50^84*1.1
+sag wolke: Was … was ist das für ein Kribbeln? So warm. Mitten in meinem Bauch …
+
+@seite comic
+@layout 1
+== burst:gelb
+erz Die ganze Wiese sang mit. Die Bienen, die Grillen, die Blumen. Danke, danke, danke! Und aus der größten Sonnenblume kullerte …
+prop schluessel@58^50*28 gelb
+fx funken 58 44 36 gold
+fx burst 24 38 TÄTÄRÄÄÄ!
+fig fips:jubel@20*.8
+fig pupsi:jubel@50*.7
+fig lotti:jubel@82*.8
+fx noten 30 36 12
+erzu … der gelbe Funkelschlüssel! Und Sinkis dritte Speiche fing an zu leuchten.
+
+@seite comic
+@layout 2a
+== burst:gelb
+erz Und jetzt du! Leg deine Hand an deinen Hals und summe: Mmmmmm. Spürst du das Kribbeln? So schwingt alles. Die Bienen, das Licht, die Sterne und du.
+fig sinki:lacht@50^94*1.8
+fx noten 20 50 16
+fx noten 82 56 14
+== wiese
+erz Und ganz leise, kaum zu hören, brummte der Graugrummel beim Wegfliegen mit. Hast du es gehört?
+fig wolke:froh@70^70*.7
+fx noten 40 30 10
+
+@seite spruch
+@titel Der Summ-Spruch
+Alles summt
+und alles klingt,
+alles tanzt
+und alles schwingt.
+Ist mein Lied
+mal grau und schwer,
+sing ich Danke –
+bitte sehr!
+
+@seite lehre
+@titel Alles schwingt
+Nichts steht still. Alles bewegt sich, auch wenn wir es nicht sehen – der Stein, das Wasser, das Licht und du.
+
+Gefühle sind wie Lieder. Wut klingt kratzig. Traurigkeit klingt leise und schwer. Freude klingt hell. Und du kannst dein Lied ändern, wenn du an etwas denkst, das du lieb hast.
+
+! Danke und Entschuldigung sind die hellsten Lieder im ganzen Universum. Wenn du sie singst, klingt die Welt mit.
+
+@seite mitmach
+@titel Das Summ-Experiment
+- Leg deine Hand an den Hals. Summe tief wie ein Bär: Brrrummm. Spürst du das Kribbeln?
+- Jetzt summe hoch wie eine Biene: Ssssss. Kribbelt es anders?
+- Wie klingt Wut? Stampfe! Wie klingt Freude? Hüpfe und klatsche!
+- Denk an etwas, wofür du dankbar bist, und summe dreimal ganz hell.
+@fig fee:lacht
+
+@seite malen
+@titel Male das große Pups-Konzert! Welches Instrument spielst du?
+@fig pupsi:lacht

@@ -6,152 +6,120 @@
 @untertitel Das vierte Geheimnis: Alles hat zwei Seiten.
 @fig knurz:wuetend
 
-@seite comic
-@layout 3a
+@seite buch
 == fluss
-erz Am vierten Tag standen sie vor einer tiefen Schlucht. Darüber hing eine alte Brücke. Und mitten in der Brücke war ein Loch.
-prop bretter@26^60*40
-prop bretter@76^60*40
-fx laut 50 80 10 0 tief …
-== fluss
-fig knurz:wuetend@50
-ruf knurz: Hier kommt keiner rüber! Die Brücke ist kaputt. Und ich bin schlecht gelaunt!
-== fluss
-fig hermes:froh@30
-sag hermes: Das ist Troll Knurz. Der grüne Schlüssel liegt drüben, bei seiner Höhle.
+prop bretter@24^62*34
+prop bretter@78^62*34
+fig knurz:wuetend@78^62*.6
+fig lotti:staunt@14
+fig hermes:froh@34*.9
+--
+Am vierten Tag standen wir vor einer tiefen Schlucht. Darüber hing eine alte Brücke, und mitten in der Brücke war ein Loch.
 
-@seite comic
-@layout 2a
+Auf der anderen Seite stand ein Troll mit verschränkten Armen. „Hier kommt keiner rüber!“, brüllte er. „Die Brücke ist kaputt. Und ich bin schlecht gelaunt!“ – „Das ist Troll Knurz“, flüsterte Hermes.
+
+@seite buch
 == sturm sat=0.5
-erz Und dann kam auch noch Sturm. Der Graugrummel blies, was das Zeug hielt. HUIII!
-fig wolke:wuetend@76^60*.8
+fig wolke:wuetend@76^50*.7
+fig fips:angst@24
+fig lotti:angst@44*.9
 fx speed
-fx laut 30 66 14 -10 HUIIII!
-== fluss sat=0.5
-fig lotti:angst@26
-fig fips:angst@70
-sag lotti: Jemand muss das Seil rüberbringen. Und der Leichteste ist …
-sag fips: … ich?! Aber ich hab Angst vor Höhe!
+fx laut 50 30 13 -8 HUIIII!
+--
+Dann kam auch noch Sturm. Der Graugrummel blies, was das Zeug hielt. **HUIIII!**
 
-@seite comic
-@layout 3b
-== fluss sat=0.5
-fig fips:angst@50*1.2
-sag fips: Meine Knie sind wie Wackelpudding!
-== fluss sat=0.5
-fig sinki:froh@50^90*2
-sag sinki: Angst und Mut sind Geschwister. Wie die zwei Enden einer Rutsche.
-== fluss sat=0.5
-fig fips:staunt@26
-fig sinki:verschmitzt@74^90*1.6
-sag fips: Und wie rutsche ich zum Mut-Ende?
-sag sinki: Mit einem ganz kleinen Schritt.
+„Jemand muss das Seil rüberbringen“, sagte Lotti. „Und der Leichteste ist …“ Alle schauten Fips an. „Ich?!“, quiekte Fips. „Aber ich hab Angst vor Höhe!“
 
-@seite comic
-@layout 4
+@seite buch
 == fluss sat=0.5
-fig fips:angst@50^70
-prop bretter@50^78*70
-sag fips: Ein Schritt …
-== fluss sat=0.5
-fig fips:angst@50^70
-prop bretter@50^78*70
-fx speed
-sag fips: Noch einer …
-== fluss sat=0.5
-fig fips:angst@50^70
-fx laut 76 66 11 -8 HUIII!
-sag fips: Nicht nach unten gucken!
-== fluss sat=0.5
-fig fips:staunt@50^70
-prop bretter@50^78*70
-denk fips: Ich bin schon in der Mitte!
+fig fips:angst@30*1.2
+fig sinki:froh@72^94*1.9
+--
+„Meine Knie sind wie Wackelpudding“, flüsterte Fips. Ich beugte mich zu ihm hinunter. „Angst und Mut sind Geschwister“, sagte ich. „Wie die zwei Enden einer Rutsche.“
 
-@seite comic
-@layout 2h
-== fluss sat=0.6
-erz Plötzlich rutschte Fips aus! Doch wer kam da angebrummt?
-fig fips:angst@40^60
-fig brummel@68^56*1.6
-fx burst 86 30 BRUMMM!
+„Und wie rutsche ich zum Mut-Ende?“, fragte Fips. „Mit einem ganz kleinen Schritt.“
+
+@seite buch
+== fluss sat=0.5
+prop bretter@50^74*60
+fig fips:angst@50^68*1.2
+fx laut 82 50 11 8 HUIII!
+--
+Fips nahm das Seil. Er machte einen Schritt. Dann noch einen. „Nicht nach unten gucken“, murmelte er. „Nicht nach unten gucken …“
+
+Der Wind zerrte an seiner Mütze. Die Brücke wackelte. Aber Fips ging weiter. Schritt für Schritt. Und plötzlich war er schon in der Mitte!
+
+@seite buch
 == fluss sat=0.6
 fig fips:jubel@50*1.2
-fx funken 50 40 40 gold
-ruf fips: ICH HAB’S GESCHAFFT! Ich bin der mutigste Elf der Welt!
+fig brummel@80^40*1.4
+fx funken 50 30 40 gold
+--
+Da rutschte Fips aus! Doch wer kam da angebrummt? Brummel! Sie fing ihn auf und setzte ihn drüben ab. **BRUMMM!**
 
-@seite comic
-@layout 3a
-== fluss sat=0.6
-erz Alle kletterten am Seil hinüber. Doch drüben wartete schon Knurz.
-fig knurz:wuetend@70
-fig lotti:angst@20
-ruf knurz: Ich brüll euch weg! ROOOAAAR!
-== fluss sat=0.6
-fig pupsi:angst@50
-fx pups 18 60 16 grau
-sag pupsi: Ups – Pups.
-== fluss sat=0.6
-fig lotti:froh@24
-fig knurz:traurig@70
-sag lotti: Warum bist du denn so grummelig?
-sag knurz: Weil mich keiner mag. Alle laufen weg, wenn sie mich sehen.
+„ICH HAB’S GESCHAFFT!“, schrie Fips. „Ich bin der mutigste Elf der Welt!“ Er knotete das Seil fest, und alle kletterten hinüber.
 
-@seite comic
-@layout 2b
+@seite buch
 == fluss sat=0.6
-fig lotti:froh@50*1.1
-sag lotti: Wir laufen nicht weg.
+fig lotti:froh@20
+fig pupsi:angst@48*.9
+fig knurz:wuetend@80
+fx pups 30 70 12 grau
+--
+Drüben wartete Knurz. „ROOOAAAR!“, brüllte er. „Ich brüll euch weg!“ – „Ups – Pups“, machte Pupsi.
+
+Aber Lotti blieb stehen. „Warum bist du denn so grummelig?“, fragte sie. Knurz ließ die Schultern hängen. „Weil mich keiner mag. Alle laufen weg, wenn sie mich sehen.“
+
+@seite buch
 == fluss sat=0.6
 fig fips:verschmitzt@24
-fig knurz:wuetend@66
-sag fips: Ich wette, du bist kitzelig!
-ruf knurz: Bin ich NICHT!
-fx burst 86 82 KILLE KILLE!
+fig knurz:wuetend@70
+fx burst 34 18 KILLE KILLE!
+--
+„Wir laufen nicht weg“, sagte Lotti. Fips grinste. „Ich wette, du bist kitzelig!“ – „Bin ich NICHT!“, brummte Knurz.
 
-@seite comic
-@layout 3b
+Fips flitzte los und kitzelte Knurz an den großen, grünen Zehen. **KILLE, KILLE!**
+
+@seite buch
 == fluss sat=0.7
-fig knurz:lacht@50
-fx laut 50 22 13 -6 HOHOHO!
-== fluss sat=0.7
-fig knurz:jubel@50
-ruf knurz: Hör auf! Haha! Hör NICHT auf!
-== fluss sat=0.7
-erz Knurz lachte, dass die Berge wackelten. Siehst du? Grummelig und fröhlich sind auch zwei Enden derselben Rutsche.
 fig fips:lacht@24
-fig knurz:lacht@70
+fig knurz:lacht@70*1.1
+fx laut 66 18 13 -6 HOHOHO!
+--
+„Hör auf! Hahaha!“, prustete Knurz. „Hör NICHT auf! Hohoho!“ Er lachte, dass die Berge wackelten.
 
-@seite comic
-@layout 1
+Siehst du? Grummelig und fröhlich sind auch zwei Enden derselben Rutsche. Manchmal braucht man nur einen kleinen Schubs.
+
+@seite buch
 == burst:gruen
-erz Vor lauter Lachen purzelte etwas Grünes aus Knurz’ Bart.
-prop schluessel@24^56*30 gruen
-fx funken 24 50 36 gold
-fig knurz:staunt@64*.8
-sag knurz: Ach DEN hab ich vor lauter Grummeln ganz vergessen!
-fx burst 22 30 KLING!
-erzu Der grüne Funkelschlüssel! Und Sinkis vierte Speiche leuchtete.
+prop schluessel@24^56*22 gruen
+fx funken 24 50 30 gold
+fig knurz:staunt@66
+fx burst 24 22 KLING!
+--
+Vor lauter Lachen purzelte etwas Grünes aus Knurz’ Bart. „Ach, DEN hab ich vor lauter Grummeln ganz vergessen!“
 
-@seite comic
-@layout 2h
+Es war der grüne Funkelschlüssel! **KLING!** Meine vierte Speiche leuchtete.
+
+@seite buch
 == fluss
-fig knurz:froh@30
-fig lotti:lacht@72
-sag knurz: Darf ich mitkommen? Ich kann gut Brücken bauen.
-sag lotti: Na klar!
-== sturm sat=0.6
-erz Hoch oben schaute der Graugrummel zu. Er war gar nicht mehr so wütend. Eher … traurig.
-fig wolke:traurig@50^84*1.1
-denk wolke: Vier Schlüssel. Und mich mag immer noch keiner.
+fig knurz:froh@26
+fig lotti:lacht@54
+fig fips:jubel@72
+fig pupsi:lacht@90*.7
+fig wolke:traurig@80^30*.45
+--
+„Darf ich mitkommen?“, fragte Knurz. „Ich kann gut Brücken bauen.“ – „Na klar!“, riefen alle.
 
-@seite comic
-@layout 2a
+Hoch oben schaute der Graugrummel zu. Er war gar nicht mehr so wütend. Eher … traurig. „Vier Schlüssel“, dachte er. „Und mich mag immer noch keiner.“
+
+@seite buch
 == burst:gruen
-erz Und jetzt du! Mach dich ganz klein und rund wie ein ängstlicher Igel. Und jetzt wachse, Stück für Stück, bis du ganz groß bist. Arme hoch! ICH BIN MUTIG!
-fig fips:jubel@50*1.4
-== fluss
-erz Wann warst du schon einmal mutig, obwohl du Angst hattest? Erzähl es deinen Großen!
-fig sinki:lacht@50^90*1.6
+fig fips:jubel@50*1.5
+--
+Und jetzt du! Mach dich ganz klein und rund wie ein ängstlicher Igel. Und jetzt wachse, Stück für Stück, bis du ganz groß bist. Arme hoch! Ruf laut: ICH BIN MUTIG!
+
+Wann warst du schon einmal mutig, obwohl du Angst hattest? Erzähl es deinen Großen!
 
 @seite spruch
 @titel Der Mut-Spruch

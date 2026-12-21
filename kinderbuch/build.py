@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Baut den Comic „Lotti, Pupsi und die sieben Funkelschlüssel“ im PurpleSync-Design.
+"""Baut das Bilderbuch „Lotti, Pupsi und die sieben Funkelschlüssel“ im PurpleSync-Design.
 
 Liest inhalt/*.txt, setzt 144 Seiten (20 x 20 cm) als HTML und schreibt
 buch.html und Manuskript.md. render.js macht daraus das PDF.
 """
 import base64
 import html
+import math
 import pathlib
 import re
 
@@ -14,7 +15,7 @@ from svg_lib import AMEISE, BAER, BRUMMEL, FARBEN, PROPS, SCHNECKE, VB, figur, s
 
 HIER = pathlib.Path(__file__).parent
 TITEL = "Lotti, Pupsi und die sieben Funkelschlüssel"
-UNTERTITEL = "Ein Comic-Abenteuer zu den sieben Geheimnissen der Welt"
+UNTERTITEL = "Ein Bilderbuch-Abenteuer zu den sieben Geheimnissen der Welt"
 SOLL_SEITEN = 144
 SAETTIGUNG = {0: .12, 1: .22, 2: .34, 3: .46, 4: .58, 5: .7, 6: .82, 7: .92, 8: 1}
 KAPITEL_NAME = {0: "Prolog", 8: "Finale"}
@@ -41,15 +42,17 @@ def lies_seiten():
             if zeile.startswith("#"):
                 continue
             if zeile.startswith("@seite "):
-                s = {"typ": zeile.split()[1], "zeilen": [], "panels": []}
+                s = {"typ": zeile.split()[1], "zeilen": [], "panels": [], "_txt": False}
                 seiten.append(s)
             elif s is None:
                 continue
-            elif s["typ"] == "comic" and zeile.startswith("=="):
+            elif s["typ"] == "buch" and zeile.strip() == "--":
+                s["_txt"] = True
+            elif s["typ"] in ("comic", "buch") and not s["_txt"] and zeile.startswith("=="):
                 t = zeile[2:].split()
                 p = {"bg": t[0] if t else "wiese", "opts": dict(x.split("=") for x in t[1:] if "=" in x), "z": []}
                 s["panels"].append(p)
-            elif s["typ"] == "comic" and s["panels"] and not zeile.startswith("@"):
+            elif s["typ"] in ("comic", "buch") and not s["_txt"] and s["panels"] and not zeile.startswith("@"):
                 if zeile.strip():
                     s["panels"][-1]["z"].append(zeile.strip())
             elif zeile.startswith("@"):
@@ -141,7 +144,7 @@ def hintergrund(name, sat):
     return f'<g{filt}>{bg}</g>'
 
 
-def panel_html(p, box, kap, pid):
+def panel_html(p, box, kap, pid, kl="panel"):
     x, y, W, H = box
     nr = kap["nr"]
     sat = float(p["opts"].get("sat", SAETTIGUNG.get(nr, 1) if nr is not None else 1))
@@ -256,7 +259,7 @@ def panel_html(p, box, kap, pid):
               f'<rect width="200" height="200" fill="url(#rasterpunkte)"/></svg>')
     svg_ov = (f'<svg class="pov" viewBox="0 0 {W:.2f} {H:.2f}">{"".join(f for f in fxs if "speed" in f or "radialGradient" in f)}'
               f'{"".join(props)}{"".join(figs)}{"".join(f for f in fxs if not ("radialGradient" in f))}</svg>')
-    return (f'<div class="panel" id="{pid}" style="left:{x:.2f}mm;top:{y:.2f}mm;width:{W:.2f}mm;height:{H:.2f}mm" '
+    return (f'<div class="{kl}" id="{pid}" style="left:{x:.2f}mm;top:{y:.2f}mm;width:{W:.2f}mm;height:{H:.2f}mm" '
             f'data-w="{W:.2f}" data-h="{H:.2f}">{svg_bg}{svg_ov}<svg class="tails" viewBox="0 0 {W:.2f} {H:.2f}"></svg>'
             f'{"".join(texte)}</div>'), unbenannt
 
@@ -273,6 +276,19 @@ def seite_comic(s):
             print(f"Hinweis S.{s['nr_seite']}: Sprecher ohne Figur im Panel: {fehl}")
         teile.append(h)
     return "".join(teile)
+
+
+def seite_buch(s):
+    absz = [a.strip().replace("\n", " ") for a in re.split(r"\n\s*\n", s["text"]) if a.strip()]
+    zeilen = sum(math.ceil(len(re.sub(r"\*", "", a)) / 52) for a in absz)
+    text_h = zeilen * 6.7 * 1.42 + max(0, len(absz) - 1) * 3.2
+    H = max(78, min(134, 200 - 15 - 9 - text_h))
+    bild, _ = panel_html(s["panels"][0], (0, 0, 200, H), s["kap"], f"s{s['nr_seite']}p0", "illu")
+    welle = (f'<svg class="welle" viewBox="0 0 200 10" preserveAspectRatio="none" style="top:{H - 6:.2f}mm">'
+             f'<path d="M0 6 Q25 0 50 5 T100 5 T150 5 T200 4 V10 H0Z" fill="#fffdf9"/>'
+             f'<path d="M0 6 Q25 0 50 5 T100 5 T150 5 T200 4" fill="none" stroke="var(--gold)" stroke-width=".9"/></svg>')
+    txt = "".join(f"<p>{inline(a)}</p>" for a in absz)
+    return f'{bild}{welle}<div class="buchtext fit" style="top:{H + 5:.2f}mm">{txt}</div>'
 
 
 def schluessel_reihe(bis, aktuell=None):
@@ -355,7 +371,7 @@ def seite_titel(s):
 def seite_widmung(s):
     zeilen = "".join(f"<div>{inline(z)}</div>" for z in s["text"].splitlines())
     return (f'<div class="widmung-text">{mini("herz")}{zeilen}</div>'
-            f'<div class="impressum">{logo_img("logo-klein")}<div>Ein Comic-Kinderbuch aus der Welt von PurpleSync</div></div>')
+            f'<div class="impressum">{logo_img("logo-klein")}<div>Ein Bilderbuch aus der Welt von PurpleSync</div></div>')
 
 
 def seite_gehoert(s):
@@ -457,7 +473,7 @@ def baue():
         s["nr_seite"] = i
     if len(seiten) != SOLL_SEITEN:
         print(f"ACHTUNG: {len(seiten)} Seiten statt {SOLL_SEITEN}")
-    render = {"comic": seite_comic, "kapitel": seite_kapitel, "spruch": seite_spruch, "lehre": seite_lehre,
+    render = {"comic": seite_comic, "buch": seite_buch, "kapitel": seite_kapitel, "spruch": seite_spruch, "lehre": seite_lehre,
               "mitmach": seite_mitmach, "malen": seite_malen, "titel": seite_titel, "widmung": seite_widmung,
               "gehoert": seite_gehoert, "vorwort": seite_vorwort, "figuren": seite_figuren,
               "schatzkarte": seite_schatzkarte, "urkunde": seite_urkunde, "erwachsene": seite_erwachsene, "ende": seite_ende}
@@ -477,7 +493,7 @@ def baue():
 
 
 def manuskript(seiten):
-    out = [f"# {TITEL}", f"*{UNTERTITEL}*", "", "Comic-Bilderbuch für Kinder ab 6 Jahren · 144 Seiten · 20 × 20 cm · Design: PurpleSync", ""]
+    out = [f"# {TITEL}", f"*{UNTERTITEL}*", "", "Bilderbuch mit Cartoon-Illustrationen für Kinder ab 6 Jahren · 144 Seiten · 20 × 20 cm · Design: PurpleSync", ""]
     for s in seiten:
         n, t = s["nr_seite"], s["typ"]
         if t == "kapitel":
@@ -499,6 +515,14 @@ def manuskript(seiten):
                         out.append(f"  - {wer.strip().replace('pupsigrau', 'pupsi').capitalize()} {verb}: „{txt.strip()}“")
                     elif z.startswith("fx burst"):
                         out.append(f"  - Geräusch: {' '.join(w for w in z.split()[4:] if not w.startswith('#'))}")
+            out.append("")
+            continue
+        if t == "buch":
+            p = s["panels"][0]
+            figs = [z[4:].split("@")[0].split(":")[0] for z in p["z"] if z.startswith("fig ")]
+            out.append(f"**Seite {n}** · *Bild: {p['bg']}; {', '.join(dict.fromkeys(figs)) or 'ohne Figuren'}*")
+            out.append("")
+            out.append(s["text"].strip())
             out.append("")
             continue
         label = {"spruch": "Zauberspruch", "lehre": "Sinki flüstert dir", "mitmach": "Mach mit!", "malen": "Malseite"}.get(t, t.capitalize())

@@ -1,16 +1,18 @@
 # Lotti, Pupsi und die sieben Funkelschlüssel
-*Ein Comic-Abenteuer zu den sieben Geheimnissen der Welt*
+*Ein Bilderbuch-Abenteuer zu den sieben Geheimnissen der Welt*
 
-Comic-Bilderbuch für Kinder ab 6 Jahren · 144 Seiten · 20 × 20 cm · Design: PurpleSync
+Bilderbuch mit Cartoon-Illustrationen für Kinder ab 6 Jahren · 144 Seiten · 20 × 20 cm · Design: PurpleSync
 
 **Seite 1** – Titel
 
 
-**Seite 2** – Comic (1 Bilder)
-- *Bild 1* (burst:lila; sinki:lacht)
-  - Erzähler: Psst! Hallo, du! Ja, genau du mit den neugierigen Augen. Ich bin Sinki, ein Zauberschirm.
-  - Sinki sagt: „Wenn es draußen regnet, kuschelt man sich unter einen Schirm und erzählt sich Geschichten. Und ich kenne die allerbeste!“
-  - Erzähler: Bist du bereit? Dann halt dich gut an meinem Griff fest … und los geht’s!
+**Seite 2** · *Bild: burst:lila; sinki*
+
+Psst! Hallo, du! Ja, genau du mit den neugierigen Augen. Ich bin Sinki, ein Zauberschirm.
+
+Wenn es draußen regnet, kuschelt man sich unter einen Schirm und erzählt sich Geschichten. Und ich kenne die allerbeste. Sie ist lustig, ein kleines bisschen gruselig, und es kommen ziemlich viele Püpse darin vor.
+
+Halt dich gut an meinem Griff fest. Los geht’s!
 
 **Seite 3** – Widmung
 
@@ -23,7 +25,7 @@ Male hier ein Bild von dir!
 
 **Seite 5** – Vorwort: Liebe Große,
 
-in diesem Comic erleben Lotti, Pupsi und Fips sieben Abenteuer. In jedem steckt eines der sieben uralten *hermetischen Prinzipien*, erzählt so, dass es in ein Kinderherz passt.
+in diesem Buch erleben Lotti, Pupsi und Fips sieben Abenteuer. In jedem steckt eines der sieben uralten *hermetischen Prinzipien*, erzählt so, dass es in ein Kinderherz passt.
 
 Lesen Sie ein Kapitel pro Abend und geben Sie den Figuren verschiedene Stimmen. Lachen Sie über die Püpse, sprechen Sie die Zaubersprüche gemeinsam und beantworten Sie Sinkis Fragen an das Kind.
 
@@ -50,85 +52,59 @@ sinki:froh | Sinki, der Zauberschirm | Lila, mit goldenen Speichen. Er erzählt 
 ## Prolog: Als der graue Regen kam
 *Wie alles anfing*
 
-**Seite 10** – Comic (3 Bilder)
-- *Bild 1* (schloss; ohne Figuren)
-  - Erzähler: Es war einmal – und es ist noch gar nicht lange her – ein Schloss mit sieben schiefen Türmen. Warum schief? Weil König Kunibert so laut schnarchte!
-- *Bild 2* (zimmer; lotti:froh)
-  - Erzähler: Hier wohnte Prinzessin Lotti.
-  - Lotti sagt: „In Gummistiefeln springt man besser in Pfützen!“
-- *Bild 3* (zimmer; lotti:jubel)
-  - Lotti ruft: „Nur noch sieben Tage bis zum Regenbogenfest!“
+**Seite 10** · *Bild: schloss; lotti*
 
-**Seite 11** – Comic (2 Bilder)
-- *Bild 1* (sturm; wolke:wuetend)
-  - Erzähler: Einmal im Jahr malt der Himmel über dem Flüsterwald den größten Regenbogen der Welt. Doch in dieser Nacht kam eine riesige graue Wolke: der Graugrummel.
-  - Wolke ruft: „Wenn ich nicht bunt sein darf, dann soll KEINER bunt sein!“
-- *Bild 2* (wald; ohne Figuren)
-  - Erzähler: Er ließ grauen Regen fallen. Plitsch – grau. Platsch – grau. Und wer nass wurde, wurde ganz grummelig.
+Es war einmal – und es ist noch gar nicht lange her – ein Schloss mit sieben schiefen Türmen. Warum schief? Weil König Kunibert so laut schnarchte! **CHRRR … PFÜÜÜ …**
 
-**Seite 12** – Comic (3 Bilder)
-- *Bild 1* (zimmer; lotti:staunt)
-  - Erzähler: Am Morgen schaute Lotti aus dem Fenster.
-  - Lotti ruft: „Ach du dicke Grießsuppe! Alles ist GRAU!“
-- *Bild 2* (farbe:#9aa0aa; lotti:traurig)
-  - Lotti sagt: „Und Papa meckert sogar seinen Pudding an!“
-- *Bild 3* (dachboden; lotti:froh, sinki:schlaeft)
-  - Erzähler: Lotti wollte in den Wald. Aber draußen regnete es grau. Sie brauchte einen Schirm! Also stieg sie hinauf auf den staubigen Dachboden …
+Dort wohnte Prinzessin Lotti. Ihre Krone saß immer schief, und ihre Gummistiefel zog sie nicht mal zum Schlafen aus. „Nur noch sieben Tage bis zum Regenbogenfest!“, jubelte sie.
 
-**Seite 13** – Comic (4 Bilder)
-- *Bild 1* (dachboden; lotti:staunt, sinki:schlaeft)
-  - Lotti sagt: „Oh! Ein lila Schirm!“
-- *Bild 2* (burst:gold; sinki:staunt)
-  - Erzähler: Lotti pustete den Staub weg …
-  - Geräusch: HATSCHI!
-- *Bild 3* (dachboden; sinki:froh, lotti:staunt)
-  - Sinki sagt: „Na endlich weckt mich jemand! Hundert Jahre hab ich hier geschlafen!“
-- *Bild 4* (dachboden; sinki:lacht, lotti:lacht)
-  - Sinki sagt: „Ich bin Sinki! Gegen grauen Regen gibt es keinen besseren Schirm.“
-  - Lotti sagt: „Dann komm mit!“
+**Seite 11** · *Bild: sturm; wolke*
 
-**Seite 14** – Comic (2 Bilder)
-- *Bild 1* (wald; lotti:lacht, sinki:froh)
-  - Erzähler: Unter Sinki blieb Lotti trocken und bunt. Der graue Regen prasselte auf den Schirm: ping, ping, ping!
-- *Bild 2* (wald; lotti:staunt, pupsigrau:traurig)
-  - Erzähler: Unter einem Farn lag ein kleines Einhorn mit krummem Horn. Ganz grau. Ganz nass.
-  - Pupsi sagt: „Ups – Pups. Entschuldigung. Wenn ich traurig bin, riecht es nach alten Socken.“
+Einmal im Jahr malt der Himmel über dem Flüsterwald den größten Regenbogen der Welt. Doch in dieser Nacht zog eine riesige graue Wolke heran: der Graugrummel.
 
-**Seite 15** – Comic (3 Bilder)
-- *Bild 1* (wald; lotti:froh, sinki:froh, pupsigrau:staunt)
-  - Erzähler: Lotti hielt Sinki schützend über das Einhorn. Es hieß Pupsi.
-  - Pupsi sagt: „Wenn ich fröhlich bin, riecht es nach Erdbeeren. Aber das ist lange her.“
-- *Bild 2* (burst:gruen; fips:angst, brummel)
-  - Erzähler: Da kam etwas angeschossen!
-  - Geräusch: PLONK!
-- *Bild 3* (wald; fips:verschmitzt)
-  - Fips sagt: „Bei meinen Ohrenspitzen! Ich bin Fips Funkelohr. Und das war Brummel, meine Hummel. Sie bremst nicht so gut.“
+„Wenn ich nicht bunt sein darf“, grollte er, „dann soll KEINER bunt sein!“ Und er ließ grauen Regen fallen. Plitsch – grau. Platsch – grau. Und wer nass wurde, wurde ganz grummelig.
 
-**Seite 16** – Comic (3 Bilder)
-- *Bild 1* (hoehle; lotti:staunt, hermes:froh, pupsigrau:froh, fee:froh)
-  - Erzähler: Fee Flimmeria führte die drei zu Hermes, dem weisen Hermelin. Es wohnte unter der uralten Eiche.
-  - Hermes sagt: „Hmm-hmm. Ich habe euch schon erwartet.“
-- *Bild 2* (hoehle; hermes:froh)
-  - Hermes sagt: „Der Graugrummel hat die Farben fortgeregnet. Zurückholen kann sie nur, wer die sieben Funkelschlüssel findet.“
-- *Bild 3* (hoehle; hermes:verschmitzt)
-  - Hermes sagt: „Jeder Schlüssel liegt an einem anderen Ort. Und jeden bewacht eine Prüfung.“
+**Seite 12** · *Bild: zimmer; lotti*
 
-**Seite 17** – Comic (3 Bilder)
-- *Bild 1* (hoehle; fips:angst)
-  - Fips ruft: „P-p-prüfung? Mit Drachen?“
-- *Bild 2* (hoehle; hermes:lacht)
-  - Hermes sagt: „Nein. Schwerer. Ihr müsst ein Geheimnis verstehen – nicht mit dem Kopf, mit dem Herzen.“
-- *Bild 3* (hoehle; lotti:angst, fips:angst, hermes:traurig, pupsigrau:angst)
-  - Erzähler: Sieben Schlüssel. Sieben Farben. Sieben Tage bis zum Regenbogenfest. Und wenn die Farben bis dahin nicht zurück sind …
-  - Hermes sagt: „… dann bleibt der Himmel für immer grau.“
+Am Morgen schaute Lotti aus dem Fenster. „Ach du dicke Grießsuppe!“ Alles war grau: die Blumen, die Bäume, sogar der Himmel.
 
-**Seite 18** – Comic (1 Bilder)
-- *Bild 1* (burst:lila; lotti:jubel, fips:jubel, pupsigrau:lacht, sinki:lacht)
-  - Erzähler: Kannst du dir das vorstellen? Ein Himmel ohne Regenbogen? Unsere Freunde wollten das auf keinen Fall!
-  - Lotti ruft: „Wir schaffen das!“
-  - Fips ruft: „Jawoll!“
-  - Pupsi sagt: „Pfrrt!“
-  - Erzähler: Pupsis Pups hieß auch ja. Und so begann das größte Abenteuer, das der Flüsterwald je erlebt hat.
+Und Papa, der König, saß am Frühstückstisch und meckerte seinen Pudding an. „Du bist mir zu wackelig!“, schimpfte er. Da wusste Lotti: Hier stimmt etwas ganz und gar nicht.
+
+**Seite 13** · *Bild: dachboden; lotti, sinki*
+
+Lotti wollte in den Wald, um nachzusehen. Aber draußen regnete es grau, und grummelig werden wollte sie auf keinen Fall. Sie brauchte einen Schirm!
+
+Also stieg sie hinauf auf den staubigen Dachboden. Und dort, zwischen Spinnweben und alten Kisten, lag … ich.
+
+**Seite 14** · *Bild: dachboden; lotti, sinki*
+
+Lotti pustete mir den Staub vom Stoff. Das kitzelte so sehr, dass ich niesen musste. **HATSCHI!**
+
+„Huch! Ein Schirm mit Gesicht!“, rief Lotti. „Na endlich weckt mich jemand“, sagte ich. „Hundert Jahre hab ich hier geschlafen. Ich bin Sinki. Gegen grauen Regen gibt es keinen besseren Schirm.“ – „Dann komm mit!“, sagte Lotti.
+
+**Seite 15** · *Bild: wald; lotti, sinki, pupsigrau*
+
+Unter mir blieb Lotti trocken und bunt. Der graue Regen prasselte nur auf meinen Stoff: ping, ping, ping!
+
+Im Wald lag unter einem Farn ein kleines Einhorn mit krummem Horn. Ganz grau. Ganz nass. Es seufzte, und dann machte es leise: **Pffft.** „Ups – Pups“, schniefte das Einhorn. „Entschuldigung. Wenn ich traurig bin, riecht es nach alten Socken.“
+
+**Seite 16** · *Bild: wald; lotti, pupsigrau, fips, brummel*
+
+Lotti hielt mich über das Einhorn. Es hieß Pupsi. „Wenn ich fröhlich bin, riecht es nach Erdbeeren mit Sahne“, sagte Pupsi. „Aber das ist lange her.“
+
+Da kam etwas angeschossen! **BRRSSS – PLONK!** Ein Elf, so groß wie ein Daumen, purzelte von einer Hummel. „Bei meinen Ohrenspitzen! Ich bin Fips Funkelohr. Und das war Brummel. Sie bremst nicht so gut.“
+
+**Seite 17** · *Bild: hoehle; lotti, fips, hermes, pupsigrau, fee*
+
+Fee Flimmeria führte die drei zu Hermes, dem weisen Hermelin mit der runden Brille. „Hmm-hmm“, sagte Hermes. „Der Graugrummel hat die Farben fortgeregnet. Zurückholen kann sie nur, wer die sieben Funkelschlüssel findet. Und jeden Schlüssel bewacht eine Prüfung.“
+
+„Mit D-D-Drachen?“, fragte Fips. „Nein“, sagte Hermes. „Schwerer. Ihr müsst ein Geheimnis verstehen. Mit dem Herzen.“
+
+**Seite 18** · *Bild: burst:lila; lotti, fips, pupsigrau, sinki*
+
+Sieben Schlüssel. Sieben Farben. Sieben Tage bis zum Fest. Und wenn die Farben bis dahin nicht zurück sind, bleibt der Himmel für immer grau.
+
+„Wir schaffen das!“, rief Lotti. „Jawoll!“, rief Fips. Und Pupsi sagte: **Pfrrt!** Das hieß auch ja. So begann das größte Abenteuer, das der Flüsterwald je erlebt hat.
 
 
 ---
@@ -136,93 +112,73 @@ sinki:froh | Sinki, der Zauberschirm | Lila, mit goldenen Speichen. Er erzählt 
 ## Kapitel 1: Das Dornen-Labyrinth
 *Das erste Geheimnis: Alles beginnt mit einem Gedanken.*
 
-**Seite 20** – Comic (3 Bilder)
-- *Bild 1* (garten; lotti:staunt, fips:staunt, pupsigrau:froh)
-  - Erzähler: Am ersten Tag kamen unsere Freunde zum Gedankengarten. Hier wächst alles, was man denkt. Wirklich ALLES!
-  - Fips sagt: „Alles? Auch Schokopudding?“
-- *Bild 2* (garten; fips:verschmitzt)
-  - Geräusch: PLOPP!
-  - Fips denkt: „Ein Pilz mit Punkten!“
-- *Bild 3* (garten; lotti:lacht)
-  - Lotti denkt: „Eine Blume für Pupsi!“
+**Seite 20** · *Bild: garten; lotti, fips, pupsigrau*
 
-**Seite 21** – Comic (2 Bilder)
-- *Bild 1* (garten; pupsigrau:traurig)
-  - Erzähler: Pupsi wollte auch etwas wachsen lassen. Aber sie dachte …
-  - Geräusch: ZACK!
-  - Pupsi denkt: „Ich kann das sowieso nicht.“
-- *Bild 2* (garten; fips:angst)
-  - Erzähler: Eine Distel! Denn auch traurige Gedanken wachsen hier. Und die wachsen besonders schnell.
-  - Fips sagt: „Mach das weg!“
+Am ersten Tag kamen wir zum Gedankengarten. Hier wächst alles, was man denkt. Wirklich ALLES!
 
-**Seite 22** – Comic (3 Bilder)
-- *Bild 1* (dornen; fips:angst)
-  - Fips ruft: „Hilfe! Die Dornen kesseln uns ein!“
-- *Bild 2* (dornen; lotti:angst)
-  - Lotti sagt: „Und wenn wir hier nie wieder rauskommen?“
-- *Bild 3* (dornen; lotti:angst, fips:angst, pupsigrau:angst, sinki:staunt)
-  - Erzähler: Und was glaubst du, passierte mit diesem Gedanken? Richtig: RATSCH! Noch mehr Dornen!
-  - Geräusch: RATSCH!
+„Auch Schokopudding?“, fragte Fips. Er dachte ganz fest an einen Pilz mit Punkten – und **PLOPP!** stand einer vor ihm. Lotti dachte an eine Blume für Pupsi, und schwupp, wuchs eine rote Tulpe.
 
-**Seite 23** – Comic (2 Bilder)
-- *Bild 1* (dornen; sinki:wuetend)
-  - Sinki ruft: „Halt! Jeder Angst-Gedanke ist ein Samen. Ihr gießt gerade die Dornen!“
-- *Bild 2* (dornen; fips:wuetend, sinki:verschmitzt)
-  - Fips sagt: „Wir gießen gar nichts! Wir haben ja nicht mal eine Gießkanne!“
-  - Sinki sagt: „Doch. Eure Gedanken SIND die Gießkanne.“
+**Seite 21** · *Bild: garten; pupsigrau, fips*
 
-**Seite 24** – Comic (3 Bilder)
-- *Bild 1* (dornen; lotti:schlaeft)
-  - Erzähler: Lotti machte die Augen zu. Das war gar nicht leicht, denn die Dornen piksten.
-  - Lotti denkt: „Wir finden einen Weg. Ganz bestimmt.“
-- *Bild 2* (dornen; ohne Figuren)
-  - Geräusch: PLING!
-- *Bild 3* (dornen; fips:staunt)
-  - Fips sagt: „Oha! Eine Rose! Mitten im Gepiekse!“
+Pupsi wollte auch etwas wachsen lassen. Sie kniff die Augen zu. Aber dann dachte sie: „Ich kann das sowieso nicht.“
 
-**Seite 25** – Comic (4 Bilder)
-- *Bild 1* (dornen; fips:stolz)
-  - Fips sagt: „Ich bin klein, aber flink!“
-- *Bild 2* (dornen; lotti:stolz)
-  - Lotti sagt: „Ich bin mutig, auch mit Angst!“
-- *Bild 3* (dornen; pupsigrau:traurig)
-  - Pupsi sagt: „Mir fällt nichts Gutes über mich ein …“
-- *Bild 4* (dornen; lotti:froh)
-  - Lotti sagt: „Dann sag ich es dir: Du bist lieb. Und du hast das schönste krumme Horn der Welt!“
+**ZACK!** Eine Distel schoss aus dem Boden. Und noch eine. Und noch eine! Denn auch traurige Gedanken wachsen im Gedankengarten. Und die wachsen leider besonders schnell.
 
-**Seite 26** – Comic (2 Bilder)
-- *Bild 1* (dornen; pupsigrau:staunt)
-  - Pupsi sagt: „Wirklich? Das schönste?“
-- *Bild 2* (garten; lotti:lacht, fips:jubel, pupsigrau:froh)
-  - Erzähler: Pupsi lächelte. Nur ein winziges bisschen. Aber das reichte! Rosen sprangen auf, eine nach der anderen. Und die Dornen machten Platz.
-  - Geräusch: PLING! PLING!
+**Seite 22** · *Bild: dornen; lotti, fips, pupsigrau, sinki*
 
-**Seite 27** – Comic (3 Bilder)
-- *Bild 1* (dornen; ohne Figuren)
-  - Erzähler: Doch in der Mitte stand die Riesendistel. Und die konnte sprechen!
-- *Bild 2* (dornen; lotti:verschmitzt)
-  - Lotti sagt: „Danke, liebe Distel. Du darfst jetzt weiterfliegen!“
-- *Bild 3* (dornen; lotti:lacht, fips:lacht, pupsigrau:lacht)
-  - Geräusch: PUUUSTE!
+Aus den Disteln wurden Dornenranken, und aus den Ranken wurde ein Labyrinth. „Hilfe! Die Dornen kesseln uns ein!“, rief Fips. „Und wenn wir hier nie wieder rauskommen?“, jammerte Lotti.
 
-**Seite 28** – Comic (1 Bilder)
-- *Bild 1* (burst:rot; lotti:jubel)
-  - Erzähler: Die Riesendistel flog davon wie eine Pusteblume. Und wo sie gestanden hatte, wuchs eine leuchtend rote Rose. Mitten darin lag …
-  - Geräusch: KLING!
-  - Erzähler: … und eine goldene Speiche von Sinki fing an zu leuchten. Kling!
+Und was glaubst du, passierte mit diesem Gedanken? Richtig: **RATSCH!** Noch mehr Dornen!
 
-**Seite 29** – Comic (2 Bilder)
-- *Bild 1* (garten; pupsigrau:lacht)
-  - Erzähler: Da lachte Pupsi. Endlich! Sie lachte so sehr, dass …
-  - Geräusch: PFFRRT!
-- *Bild 2* (garten; pupsi:jubel, fips:staunt)
-  - Fips sagt: „Riecht nach Erdbeeren mit Sahne! Und du … du bist ja wieder ein bisschen BUNT!“
+**Seite 23** · *Bild: dornen; fips, sinki*
 
-**Seite 30** – Comic (2 Bilder)
-- *Bild 1* (burst:rot; sinki:lacht)
-  - Erzähler: Und jetzt du! Mach mal die Augen zu. Denk einen guten Gedanken über dich. Hast du ihn? Dann sag laut: PLING!
-- *Bild 2* (garten; ohne Figuren)
-  - Erzähler: Hast du es gehört? Ich glaube, gerade ist irgendwo eine Rose gewachsen.
+„Halt!“, rief ich so laut, dass meine Speichen klapperten. „Jeder Angst-Gedanke ist ein Samen. Ihr gießt gerade die Dornen!“
+
+„Wir gießen gar nichts!“, schimpfte Fips. „Wir haben ja nicht mal eine Gießkanne!“ – „Doch“, sagte ich. „Eure Gedanken SIND die Gießkanne.“
+
+**Seite 24** · *Bild: dornen; lotti*
+
+Lotti machte die Augen zu. Das war gar nicht leicht, denn die Dornen piksten. Aber sie dachte ganz fest: „Wir finden einen Weg. Ganz bestimmt.“
+
+**PLING!** Mitten im Gepiekse sprang eine rote Rose auf. „Oha!“, staunte Fips. „Das funktioniert ja!“
+
+**Seite 25** · *Bild: dornen; fips, lotti, pupsigrau*
+
+Jetzt wollten alle gute Gedanken denken. „Ich bin klein, aber flink!“, rief Fips. **PLING!** „Ich bin mutig, auch wenn ich Angst habe!“, rief Lotti. **PLING!**
+
+Nur Pupsi ließ die Ohren hängen. „Mir fällt nichts Gutes über mich ein“, flüsterte sie.
+
+**Seite 26** · *Bild: garten; lotti, pupsigrau*
+
+Da nahm Lotti Pupsis Kopf in beide Hände. „Dann sag ich es dir: Du bist lieb. Du bist lustig. Und du hast das schönste krumme Horn der ganzen Welt.“
+
+„Wirklich? Das schönste?“ Pupsi lächelte. Nur ein winziges bisschen. Aber das reichte! Rosen sprangen auf, eine nach der anderen, und die Dornen machten Platz.
+
+**Seite 27** · *Bild: dornen; lotti, fips*
+
+In der Mitte des Labyrinths stand die Riesendistel. Und die konnte sprechen! „Das schafft ihr NIE!“, kreischte sie. „NIE! NIE! NIE!“
+
+Lotti stemmte die Hände in die Hüften. „Danke, liebe Distel“, sagte sie freundlich. „Du darfst jetzt weiterfliegen.“ Und alle holten tief Luft und pusteten: **PUUUSTE!**
+
+**Seite 28** · *Bild: burst:rot; lotti*
+
+Die Riesendistel flog davon wie eine Pusteblume. Und wo sie gestanden hatte, wuchs eine leuchtend rote Rose. Mitten in der Blüte lag etwas, das funkelte: der rote Funkelschlüssel!
+
+**KLING!** Eine meiner sieben goldenen Speichen fing an zu leuchten. Das kitzelte!
+
+**Seite 29** · *Bild: garten; pupsi, fips*
+
+Da lachte Pupsi. Endlich! Sie lachte so sehr, dass es knatterte: **PFFRRT!** Fips schnupperte. „Erdbeeren mit Sahne!“
+
+Dann blieb ihm der Mund offen stehen. „Pupsi … du bist ja wieder BUNT!“ Und wirklich: Pupsis Mähne leuchtete in allen Farben.
+
+**Seite 30** · *Bild: burst:rot; sinki*
+
+Und jetzt du! Mach mal die Augen zu. Denk einen guten Gedanken über dich. Zum Beispiel: „Ich bin mutig.“ Oder: „Ich bin lieb.“
+
+Hast du ihn? Dann sag laut: PLING!
+
+Hast du es gehört? Ich glaube, gerade ist irgendwo eine Rose gewachsen.
 
 **Seite 31** – Zauberspruch: Der Gedankengarten-Spruch
 
@@ -262,91 +218,71 @@ Angst-Gedanken sind auch Samen. Du musst sie aber nicht gießen.
 ## Kapitel 2: Der Spiegelteich
 *Das zweite Geheimnis: Wie innen, so außen.*
 
-**Seite 36** – Comic (3 Bilder)
-- *Bild 1* (teich; lotti:staunt, hermes:froh, pupsi:froh)
-  - Erzähler: Am zweiten Tag kamen sie an den Spiegelteich. Das Wasser war so glatt, dass sich die Wolken darin kämmen konnten.
-  - Hermes sagt: „Der orange Schlüssel liegt auf der großen Seerose. Dort, in der Mitte.“
-- *Bild 2* (teich; fips:verschmitzt)
-  - Fips sagt: „Pillepalle! Ich hüpf einfach rüber!“
-- *Bild 3* (teich; fips:staunt)
-  - Geräusch: PLATSCH!
+**Seite 36** · *Bild: teich; lotti, hermes, fips, pupsi*
 
-**Seite 37** – Comic (2 Bilder)
-- *Bild 1* (teich; fips:wuetend, fisch)
-  - Erzähler: Die Seerose ging unter wie ein nasser Keks. Und Fips gleich mit.
-  - Fips sagt: „Blöde Seerose! Blöder Teich!“
-  - Fisch sagt: „Blubb. Die Seerosen tragen nur den, der innen leuchtet.“
-- *Bild 2* (teich; fips:wuetend)
-  - Fips sagt: „Innen leuchten? Was soll DAS denn heißen?“
+Am zweiten Tag kamen wir an den Spiegelteich. Das Wasser war so glatt, dass sich die Wolken darin kämmen konnten.
 
-**Seite 38** – Comic (3 Bilder)
-- *Bild 1* (teich; fips:wuetend)
-  - Fips ruft: „He, du da im Wasser! Was guckst du so blöd?“
-- *Bild 2* (teich; fips:wuetend)
-  - Lotti sagt: „Fips … das bist doch DU!“
-- *Bild 3* (teich; fips:staunt, lotti:lacht)
-  - Erzähler: Fips schaute genauer hin. Wenn er die Zunge rausstreckte, streckte der im Wasser auch die Zunge raus. Wenn er die Faust ballte … du weißt schon.
+„Der orange Schlüssel liegt auf der großen Seerose in der Mitte“, sagte Hermes. „Pillepalle!“, rief Fips. „Da hüpf ich einfach rüber!“
 
-**Seite 39** – Comic (4 Bilder)
-- *Bild 1* (teich; lotti:angst)
-  - Lotti denkt: „Hoffentlich falle ich nicht rein …“
-- *Bild 2* (teich; ohne Figuren)
-- *Bild 3* (teich; sinki:verschmitzt)
-  - Sinki sagt: „Wie innen, so außen. Der Teich zeigt, wie es in euch aussieht.“
-- *Bild 4* (teich; pupsi:verschmitzt)
-  - Pupsi sagt: „Dann müssen wir innen lustig werden! Ich weiß einen Witz!“
+**Seite 37** · *Bild: teich; fips, fisch*
 
-**Seite 40** – Comic (2 Bilder)
-- *Bild 1* (teich; pupsi:lacht, fips:froh)
-  - Pupsi sagt: „Was ist grün und klopft an die Tür?“
-  - Fips sagt: „Hm?“
-- *Bild 2* (teich; pupsi:jubel, fips:lacht)
-  - Pupsi ruft: „Ein KLOPFSALAT!“
-  - Fips sagt: „Hahaha! Klopfsalat!“
+Fips hüpfte auf die erste Seerose. Die ging unter wie ein nasser Keks. **PLATSCH!** Und Fips gleich mit.
 
-**Seite 41** – Comic (3 Bilder)
-- *Bild 1* (teich; ohne Figuren)
-  - Erzähler: Fips lachte so sehr, dass er Schluckauf bekam. Und sein Spiegelbild lachte mit. Da fingen die Seerosen an zu leuchten!
-- *Bild 2* (teich; fips:lacht)
-  - Fips sagt: „Hihi – hicks! Sie trägt mich!“
-- *Bild 3* (teich; lotti:jubel, pupsi:lacht)
-  - Lotti ruft: „Uns auch!“
+Prustend tauchte er wieder auf. „Blöde Seerose! Blöder Teich!“ Ein Fisch streckte den Kopf aus dem Wasser. „Blubb“, sagte er. „Die Seerosen tragen nur den, der innen leuchtet.“
 
-**Seite 42** – Comic (2 Bilder)
-- *Bild 1* (sturm; wolke:wuetend)
-  - Wolke ruft: „Lachen? Hier wird nicht gelacht!“
-- *Bild 2* (teich; fips:wuetend)
-  - Erzähler: Grauer Regen prasselte auf Fips. Plitsch, platsch. Und sofort war er wieder grummelig. Seine Seerose fing an zu sinken!
+**Seite 38** · *Bild: teich; fips, lotti*
 
-**Seite 43** – Comic (3 Bilder)
-- *Bild 1* (teich; fips:traurig)
-  - Fips sagt: „Ich bin eben ein Versager. Ich geh unter.“
-- *Bild 2* (teich; lotti:angst, sinki:froh)
-  - Lotti ruft: „Fips! Denk an was Schönes! SCHNELL!“
-- *Bild 3* (teich; fips:traurig, brummel)
-  - Erzähler: Fips dachte nach. Das ist schwer, wenn einem das Wasser bis zum Bauch steht.
-  - Fips denkt: „Was Schönes … Brummel! Wie sie immer gegen Bäume brummt. BONK!“
+„Innen leuchten? Was soll DAS denn heißen?“, schimpfte Fips. Er beugte sich über das Wasser. „He, du da unten! Was guckst du so blöd?“
 
-**Seite 44** – Comic (3 Bilder)
-- *Bild 1* (teich; fips:lacht)
-  - Geräusch: HIHI!
-  - Fips ruft: „Hihihi! BONK!“
-- *Bild 2* (teich; hermes:froh)
-  - Hermes sagt: „Seht ihr? Im kleinsten Tropfen spiegelt sich der ganze Himmel.“
-- *Bild 3* (teich; ohne Figuren)
-  - Erzähler: Im Tautropfen spiegelte sich der ganze Himmel. Wie oben, so unten. Wie innen, so außen.
+Lotti kicherte. „Fips, das bist doch DU!“ Fips streckte die Zunge raus – der im Wasser auch. Fips ballte die Faust – der im Wasser auch. Hm.
 
-**Seite 45** – Comic (1 Bilder)
-- *Bild 1* (burst:orange; fips:jubel, lotti:jubel, pupsi:lacht)
-  - Erzähler: Und dann standen alle zusammen auf der großen Seerose. Sie leuchtete wie ein Sonnenuntergang. Und in ihrer Mitte …
-  - Geräusch: KLING!
-  - Erzähler: Der orange Funkelschlüssel! Und Sinkis zweite goldene Speiche leuchtete.
+**Seite 39** · *Bild: teich; lotti, sinki*
 
-**Seite 46** – Comic (2 Bilder)
-- *Bild 1* (burst:orange; sinki:lacht)
-  - Erzähler: Und jetzt du! Geh mal zu einem Spiegel. Mach dein grummeligstes Gesicht. Grrrr! Und jetzt dein lachendstes!
-- *Bild 2* (teich; fips:wuetend, fips:lacht)
-  - Erzähler: Welches Gesicht macht der Spiegel lieber? Und was meinst du: Welches Gesicht macht die Welt lieber zurück?
+Jetzt versuchte es Lotti. Aber sie dachte: „Hoffentlich falle ich nicht rein!“ Und ihr Spiegelbild schaute ganz ängstlich. Die Seerose wackelte. **WACKEL, WACKEL …**
+
+„Wie innen, so außen“, flüsterte ich. „Der Teich zeigt, wie es in euch aussieht.“
+
+**Seite 40** · *Bild: teich; pupsi, fips*
+
+Da hatte Pupsi eine Idee. „Dann müssen wir innen lustig werden! Ich weiß einen Witz: Was ist grün und klopft an die Tür?“ – „Hm?“, machte Fips.
+
+„Ein KLOPFSALAT!“ Fips prustete los. Er lachte, bis er Schluckauf bekam. Hicks! Und sein Spiegelbild lachte mit.
+
+**Seite 41** · *Bild: teich; fips, lotti, pupsi*
+
+Da fingen die Seerosen an zu leuchten, orange wie kleine Sonnenuntergänge. „Hihi – hicks! Sie trägt mich!“, rief Fips. „Uns auch!“, jubelte Lotti.
+
+Und so hüpften sie lachend von Seerose zu Seerose, immer weiter hinaus auf den Teich.
+
+**Seite 42** · *Bild: teich; wolke, fips*
+
+Doch da zog der Graugrummel über den Teich. „Lachen? Hier wird nicht gelacht!“ Grauer Regen prasselte auf Fips. Plitsch, platsch.
+
+Und sofort war Fips wieder grummelig. Seine Seerose fing an zu sinken. **Gluck!**
+
+**Seite 43** · *Bild: teich; fips, lotti, sinki*
+
+„Ich bin eben ein Versager“, schniefte Fips. „Ich geh unter.“ Das Wasser stand ihm schon bis zum Bauch.
+
+„Fips!“, rief Lotti. „Denk an was Schönes! SCHNELL!“ Fips dachte nach. Das ist schwer, wenn einem das Wasser bis zum Bauch steht. Und dann fiel ihm Brummel ein, wie sie immer gegen Bäume brummt. **BONK!**
+
+**Seite 44** · *Bild: teich; fips*
+
+Fips musste so lachen, dass er sich den Bauch hielt. Und schwupp – die Seerose hob ihn aus dem Wasser.
+
+„Seht ihr?“, sagte Hermes und zeigte auf einen Tautropfen. „Im kleinsten Tropfen spiegelt sich der ganze Himmel. Wie oben, so unten. Wie innen, so außen.“
+
+**Seite 45** · *Bild: burst:orange; fips, lotti*
+
+Und dann standen alle zusammen auf der großen Seerose in der Mitte. Sie leuchtete wie die Sonne. Und in ihrer Mitte lag der orange Funkelschlüssel!
+
+**KLING!** Meine zweite goldene Speiche leuchtete auf.
+
+**Seite 46** · *Bild: teich; fips*
+
+Und jetzt du! Geh mal zu einem Spiegel. Mach dein grummeligstes Gesicht. Grrrr! Und jetzt dein lachendstes!
+
+Welches Gesicht macht der Spiegel lieber? Und was meinst du: Welches Gesicht macht die ganze Welt lieber zurück?
 
 **Seite 47** – Zauberspruch: Der Spiegelteich-Spruch
 
@@ -383,88 +319,71 @@ Und das Kleine sieht aus wie das Große: Ein Blatt sieht aus wie ein Baum. Ein S
 ## Kapitel 3: Das große Pups-Konzert
 *Das dritte Geheimnis: Alles schwingt.*
 
-**Seite 52** – Comic (3 Bilder)
-- *Bild 1* (wiese; brummel, fee:lacht)
-  - Erzähler: Am dritten Tag hörten sie schon von Weitem Musik. Die Summwiese! Hier summen die Bienen, es zirpen die Grillen, und sogar die Blumen klingen.
-- *Bild 2* (wiese; fee:froh)
-  - Fee sagt: „Heute Abend ist das große Wiesenkonzert!“
-- *Bild 3* (wiese; fee:verschmitzt)
-  - Fee sagt: „Und für das schönste Lied gibt es den gelben Schlüssel!“
+**Seite 52** · *Bild: wiese; brummel, fee*
 
-**Seite 53** – Comic (4 Bilder)
-- *Bild 1* (wiese; fips:jubel)
-- *Bild 2* (wiese; lotti:lacht)
-  - Lotti sagt: „Fü-fü-füdelüüü!“
-- *Bild 3* (wiese; pupsi:traurig)
-  - Pupsi sagt: „Ich kann nicht singen. Ich kann nur … pupsen.“
-- *Bild 4* (wiese; fips:lacht)
-  - Fips ruft: „Pups-Musik? Das ist doch keine Musik! Hahaha!“
+Am dritten Tag hörten wir schon von Weitem Musik. Die Summwiese! Hier summen die Bienen, es zirpen die Grillen, und sogar die Blumen klingen.
 
-**Seite 54** – Comic (3 Bilder)
-- *Bild 1* (wiese; pupsi:traurig)
-  - Erzähler: Pupsi lief weg. Pffft, machte es. Ganz leise. Und es roch nach alten Socken.
-- *Bild 2* (wiese; lotti:wuetend)
-  - Lotti sagt: „Fips! Das war gemein.“
-- *Bild 3* (wiese; fips:traurig)
-  - Erzähler: Ein Wort kann pieksen wie eine Distel. Das wusste Fips eigentlich. Aber jetzt war es schon draußen.
-  - Fips sagt: „War doch nur Spaß …“
+„Heute Abend ist das große Wiesenkonzert!“, rief Fee Flimmeria. „Und für das schönste Lied gibt es den gelben Schlüssel!“
 
-**Seite 55** – Comic (2 Bilder)
-- *Bild 1* (nacht; fee:lacht)
-  - Erzähler: Am Abend begann das Konzert. Die Grillen geigten, die Frösche quakten im Takt. Doch da …
-- *Bild 2* (sturm; wolke:wuetend)
-  - Wolke ruft: „Ich HASSE fröhliche Musik!“
+**Seite 53** · *Bild: wiese; fips, lotti, pupsi*
 
-**Seite 56** – Comic (3 Bilder)
-- *Bild 1* (nacht; ohne Figuren)
-  - Erzähler: Grauer Regen! Und alle Lieder wurden kratzig und schief. Die Grillen kreischten, die Frösche rülpsten, und alle schimpften.
-- *Bild 2* (nacht; lotti:angst)
-  - Lotti sagt: „Hermes! Was sollen wir tun?“
-- *Bild 3* (nacht; hermes:froh)
-  - Hermes sagt: „Alles schwingt. Grauer Regen macht graue Lieder. Nur das hellste Lied vertreibt ihn.“
+Alle übten. Fips sang so laut und so schief, dass die Grillen sich die Ohren zuhielten. **LAAAA!** Lotti pfiff: „Fü-fü-füdelüüü!“
 
-**Seite 57** – Comic (2 Bilder)
-- *Bild 1* (nacht; lotti:staunt, hermes:verschmitzt)
-  - Lotti sagt: „Und welches ist das hellste Lied?“
-  - Hermes sagt: „Es hat nur zwei Wörter: Danke. Und: Entschuldigung.“
-- *Bild 2* (nacht; fips:traurig)
-  - Fips denkt: „Entschuldigung …“
+Nur Pupsi stand stumm daneben. „Ich kann nicht singen“, sagte sie leise. „Ich kann nur … pupsen.“
 
-**Seite 58** – Comic (4 Bilder)
-- *Bild 1* (wald; pupsi:traurig)
-  - Erzähler: Fips fand Pupsi unter einem Farn.
-- *Bild 2* (wald; fips:traurig)
-  - Fips sagt: „Pupsi … es tut mir leid. Das war gemein von mir.“
-- *Bild 3* (wald; fips:froh)
-  - Fips sagt: „Deine Püpse sind die lustigste Musik der Welt. Ehrenwort mit Ohrenspitzen!“
-- *Bild 4* (wald; pupsi:froh)
-  - Pupsi sagt: „Echt? Dann … danke.“
+**Seite 54** · *Bild: wiese; fips, pupsi*
 
-**Seite 59** – Comic (2 Bilder)
-- *Bild 1* (nacht; fips:stolz, lotti:lacht, pupsi:verschmitzt)
-  - Fips ruft: „Wir spielen das DANKE-LIED!“
-- *Bild 2* (nacht; lotti:lacht, fips:jubel, pupsi:lacht)
-  - Erzähler: Lotti sang. Fips trommelte auf einem Pilz. Und Pupsi … Pupsi spielte die Pups-Trompete. Ganz genau im Takt!
+„Pups-Musik?“, prustete Fips. „Das ist doch keine Musik! Hahaha!“
 
-**Seite 60** – Comic (3 Bilder)
-- *Bild 1* (nacht; ohne Figuren)
-  - Erzähler: Und siehe da: Die grauen Tropfen fingen an zu zittern …
-- *Bild 2* (nacht; ohne Figuren)
-  - Erzähler: … und wurden zu goldenen Funken!
-- *Bild 3* (sturm; wolke:staunt)
-  - Wolke sagt: „Was … was ist das für ein Kribbeln? So warm. Mitten in meinem Bauch …“
+Da lief Pupsi weg. **Pffft**, machte es hinter ihr, ganz leise. Und es roch nach alten Socken.
 
-**Seite 61** – Comic (1 Bilder)
-- *Bild 1* (burst:gelb; fips:jubel, pupsi:jubel, lotti:jubel)
-  - Erzähler: Die ganze Wiese sang mit. Die Bienen, die Grillen, die Blumen. Danke, danke, danke! Und aus der größten Sonnenblume kullerte …
-  - Geräusch: TÄTÄRÄÄÄ!
-  - Erzähler: … der gelbe Funkelschlüssel! Und Sinkis dritte Speiche fing an zu leuchten.
+**Seite 55** · *Bild: wiese; lotti, fips*
 
-**Seite 62** – Comic (2 Bilder)
-- *Bild 1* (burst:gelb; sinki:lacht)
-  - Erzähler: Und jetzt du! Leg deine Hand an deinen Hals und summe: Mmmmmm. Spürst du das Kribbeln? So schwingt alles. Die Bienen, das Licht, die Sterne und du.
-- *Bild 2* (wiese; wolke:froh)
-  - Erzähler: Und ganz leise, kaum zu hören, brummte der Graugrummel beim Wegfliegen mit. Hast du es gehört?
+„Fips! Das war gemein“, sagte Lotti. „War doch nur Spaß …“, murmelte Fips.
+
+Weißt du, ein Wort kann pieksen wie eine Distel. Das wusste Fips eigentlich. Aber jetzt war es schon draußen.
+
+**Seite 56** · *Bild: nacht; wolke*
+
+Am Abend begann das Konzert. Die Grillen geigten, die Frösche quakten im Takt. Doch da kam der Graugrummel. „Ich HASSE fröhliche Musik!“
+
+Grauer Regen fiel. Und alle Lieder wurden kratzig und schief. Die Grillen kreischten, die Frösche rülpsten, und alle schimpften durcheinander.
+
+**Seite 57** · *Bild: nacht; lotti, hermes, fips*
+
+„Hermes! Was sollen wir tun?“, rief Lotti. „Alles schwingt“, sagte Hermes. „Grauer Regen macht graue Lieder. Nur das hellste Lied vertreibt ihn.“
+
+„Und welches ist das hellste Lied?“ – „Es hat nur zwei Wörter“, sagte Hermes. „Danke. Und Entschuldigung.“ Fips wurde ganz still.
+
+**Seite 58** · *Bild: wald; pupsi, fips*
+
+Fips fand Pupsi unter einem Farn. „Pupsi … es tut mir leid. Das war gemein von mir. Deine Püpse sind die lustigste Musik der Welt. Ehrenwort mit Ohrenspitzen!“
+
+Pupsi hob den Kopf. „Echt?“ – „Echt.“ Da lächelte Pupsi. „Dann … danke.“
+
+**Seite 59** · *Bild: nacht; lotti, fips, pupsi*
+
+„Wir spielen das DANKE-LIED!“, rief Fips. Lotti sang. Fips trommelte auf einem Pilz. Und Pupsi … Pupsi spielte die Pups-Trompete.
+
+**PÖÖT – PÖT – PFRRT!** Ganz genau im Takt!
+
+**Seite 60** · *Bild: nacht; wolke*
+
+Und siehe da: Die grauen Tropfen fingen an zu zittern. Und dann wurden sie zu goldenen Funken!
+
+Der Graugrummel staunte. „Was … was ist das für ein Kribbeln?“, murmelte er. „So warm. Mitten in meinem Bauch …“
+
+**Seite 61** · *Bild: burst:gelb; fips, pupsi, lotti*
+
+Die ganze Wiese sang mit. Danke, danke, danke! Und aus der größten Sonnenblume kullerte etwas Gelbes heraus: der gelbe Funkelschlüssel!
+
+**KLING!** Meine dritte Speiche leuchtete. Und der Graugrummel? Der zog leise weiter. Aber er brummte dabei mit. Ich hab’s genau gehört.
+
+**Seite 62** · *Bild: burst:gelb; sinki*
+
+Und jetzt du! Leg deine Hand an deinen Hals und summe: Mmmmmm. Spürst du das Kribbeln? So schwingt alles. Die Bienen, das Licht, die Sterne und du.
+
+Und weißt du noch, welches das hellste Lied ist? Genau: Danke. Wem möchtest du heute Danke sagen?
 
 **Seite 63** – Zauberspruch: Der Summ-Spruch
 
@@ -502,92 +421,71 @@ Gefühle sind wie Lieder. Wut klingt kratzig. Traurigkeit klingt leise und schwe
 ## Kapitel 4: Die Wackelbrücke von Troll Knurz
 *Das vierte Geheimnis: Alles hat zwei Seiten.*
 
-**Seite 68** – Comic (3 Bilder)
-- *Bild 1* (fluss; ohne Figuren)
-  - Erzähler: Am vierten Tag standen sie vor einer tiefen Schlucht. Darüber hing eine alte Brücke. Und mitten in der Brücke war ein Loch.
-- *Bild 2* (fluss; knurz:wuetend)
-  - Knurz ruft: „Hier kommt keiner rüber! Die Brücke ist kaputt. Und ich bin schlecht gelaunt!“
-- *Bild 3* (fluss; hermes:froh)
-  - Hermes sagt: „Das ist Troll Knurz. Der grüne Schlüssel liegt drüben, bei seiner Höhle.“
+**Seite 68** · *Bild: fluss; knurz, lotti, hermes*
 
-**Seite 69** – Comic (2 Bilder)
-- *Bild 1* (sturm; wolke:wuetend)
-  - Erzähler: Und dann kam auch noch Sturm. Der Graugrummel blies, was das Zeug hielt. HUIII!
-- *Bild 2* (fluss; lotti:angst, fips:angst)
-  - Lotti sagt: „Jemand muss das Seil rüberbringen. Und der Leichteste ist …“
-  - Fips sagt: „… ich?! Aber ich hab Angst vor Höhe!“
+Am vierten Tag standen wir vor einer tiefen Schlucht. Darüber hing eine alte Brücke, und mitten in der Brücke war ein Loch.
 
-**Seite 70** – Comic (3 Bilder)
-- *Bild 1* (fluss; fips:angst)
-  - Fips sagt: „Meine Knie sind wie Wackelpudding!“
-- *Bild 2* (fluss; sinki:froh)
-  - Sinki sagt: „Angst und Mut sind Geschwister. Wie die zwei Enden einer Rutsche.“
-- *Bild 3* (fluss; fips:staunt, sinki:verschmitzt)
-  - Fips sagt: „Und wie rutsche ich zum Mut-Ende?“
-  - Sinki sagt: „Mit einem ganz kleinen Schritt.“
+Auf der anderen Seite stand ein Troll mit verschränkten Armen. „Hier kommt keiner rüber!“, brüllte er. „Die Brücke ist kaputt. Und ich bin schlecht gelaunt!“ – „Das ist Troll Knurz“, flüsterte Hermes.
 
-**Seite 71** – Comic (4 Bilder)
-- *Bild 1* (fluss; fips:angst)
-  - Fips sagt: „Ein Schritt …“
-- *Bild 2* (fluss; fips:angst)
-  - Fips sagt: „Noch einer …“
-- *Bild 3* (fluss; fips:angst)
-  - Fips sagt: „Nicht nach unten gucken!“
-- *Bild 4* (fluss; fips:staunt)
-  - Fips denkt: „Ich bin schon in der Mitte!“
+**Seite 69** · *Bild: sturm; wolke, fips, lotti*
 
-**Seite 72** – Comic (2 Bilder)
-- *Bild 1* (fluss; fips:angst, brummel)
-  - Erzähler: Plötzlich rutschte Fips aus! Doch wer kam da angebrummt?
-  - Geräusch: BRUMMM!
-- *Bild 2* (fluss; fips:jubel)
-  - Fips ruft: „ICH HAB’S GESCHAFFT! Ich bin der mutigste Elf der Welt!“
+Dann kam auch noch Sturm. Der Graugrummel blies, was das Zeug hielt. **HUIIII!**
 
-**Seite 73** – Comic (3 Bilder)
-- *Bild 1* (fluss; knurz:wuetend, lotti:angst)
-  - Erzähler: Alle kletterten am Seil hinüber. Doch drüben wartete schon Knurz.
-  - Knurz ruft: „Ich brüll euch weg! ROOOAAAR!“
-- *Bild 2* (fluss; pupsi:angst)
-  - Pupsi sagt: „Ups – Pups.“
-- *Bild 3* (fluss; lotti:froh, knurz:traurig)
-  - Lotti sagt: „Warum bist du denn so grummelig?“
-  - Knurz sagt: „Weil mich keiner mag. Alle laufen weg, wenn sie mich sehen.“
+„Jemand muss das Seil rüberbringen“, sagte Lotti. „Und der Leichteste ist …“ Alle schauten Fips an. „Ich?!“, quiekte Fips. „Aber ich hab Angst vor Höhe!“
 
-**Seite 74** – Comic (2 Bilder)
-- *Bild 1* (fluss; lotti:froh)
-  - Lotti sagt: „Wir laufen nicht weg.“
-- *Bild 2* (fluss; fips:verschmitzt, knurz:wuetend)
-  - Fips sagt: „Ich wette, du bist kitzelig!“
-  - Knurz ruft: „Bin ich NICHT!“
-  - Geräusch: KILLE KILLE!
+**Seite 70** · *Bild: fluss; fips, sinki*
 
-**Seite 75** – Comic (3 Bilder)
-- *Bild 1* (fluss; knurz:lacht)
-- *Bild 2* (fluss; knurz:jubel)
-  - Knurz ruft: „Hör auf! Haha! Hör NICHT auf!“
-- *Bild 3* (fluss; fips:lacht, knurz:lacht)
-  - Erzähler: Knurz lachte, dass die Berge wackelten. Siehst du? Grummelig und fröhlich sind auch zwei Enden derselben Rutsche.
+„Meine Knie sind wie Wackelpudding“, flüsterte Fips. Ich beugte mich zu ihm hinunter. „Angst und Mut sind Geschwister“, sagte ich. „Wie die zwei Enden einer Rutsche.“
 
-**Seite 76** – Comic (1 Bilder)
-- *Bild 1* (burst:gruen; knurz:staunt)
-  - Erzähler: Vor lauter Lachen purzelte etwas Grünes aus Knurz’ Bart.
-  - Knurz sagt: „Ach DEN hab ich vor lauter Grummeln ganz vergessen!“
-  - Geräusch: KLING!
-  - Erzähler: Der grüne Funkelschlüssel! Und Sinkis vierte Speiche leuchtete.
+„Und wie rutsche ich zum Mut-Ende?“, fragte Fips. „Mit einem ganz kleinen Schritt.“
 
-**Seite 77** – Comic (2 Bilder)
-- *Bild 1* (fluss; knurz:froh, lotti:lacht)
-  - Knurz sagt: „Darf ich mitkommen? Ich kann gut Brücken bauen.“
-  - Lotti sagt: „Na klar!“
-- *Bild 2* (sturm; wolke:traurig)
-  - Erzähler: Hoch oben schaute der Graugrummel zu. Er war gar nicht mehr so wütend. Eher … traurig.
-  - Wolke denkt: „Vier Schlüssel. Und mich mag immer noch keiner.“
+**Seite 71** · *Bild: fluss; fips*
 
-**Seite 78** – Comic (2 Bilder)
-- *Bild 1* (burst:gruen; fips:jubel)
-  - Erzähler: Und jetzt du! Mach dich ganz klein und rund wie ein ängstlicher Igel. Und jetzt wachse, Stück für Stück, bis du ganz groß bist. Arme hoch! ICH BIN MUTIG!
-- *Bild 2* (fluss; sinki:lacht)
-  - Erzähler: Wann warst du schon einmal mutig, obwohl du Angst hattest? Erzähl es deinen Großen!
+Fips nahm das Seil. Er machte einen Schritt. Dann noch einen. „Nicht nach unten gucken“, murmelte er. „Nicht nach unten gucken …“
+
+Der Wind zerrte an seiner Mütze. Die Brücke wackelte. Aber Fips ging weiter. Schritt für Schritt. Und plötzlich war er schon in der Mitte!
+
+**Seite 72** · *Bild: fluss; fips, brummel*
+
+Da rutschte Fips aus! Doch wer kam da angebrummt? Brummel! Sie fing ihn auf und setzte ihn drüben ab. **BRUMMM!**
+
+„ICH HAB’S GESCHAFFT!“, schrie Fips. „Ich bin der mutigste Elf der Welt!“ Er knotete das Seil fest, und alle kletterten hinüber.
+
+**Seite 73** · *Bild: fluss; lotti, pupsi, knurz*
+
+Drüben wartete Knurz. „ROOOAAAR!“, brüllte er. „Ich brüll euch weg!“ – „Ups – Pups“, machte Pupsi.
+
+Aber Lotti blieb stehen. „Warum bist du denn so grummelig?“, fragte sie. Knurz ließ die Schultern hängen. „Weil mich keiner mag. Alle laufen weg, wenn sie mich sehen.“
+
+**Seite 74** · *Bild: fluss; fips, knurz*
+
+„Wir laufen nicht weg“, sagte Lotti. Fips grinste. „Ich wette, du bist kitzelig!“ – „Bin ich NICHT!“, brummte Knurz.
+
+Fips flitzte los und kitzelte Knurz an den großen, grünen Zehen. **KILLE, KILLE!**
+
+**Seite 75** · *Bild: fluss; fips, knurz*
+
+„Hör auf! Hahaha!“, prustete Knurz. „Hör NICHT auf! Hohoho!“ Er lachte, dass die Berge wackelten.
+
+Siehst du? Grummelig und fröhlich sind auch zwei Enden derselben Rutsche. Manchmal braucht man nur einen kleinen Schubs.
+
+**Seite 76** · *Bild: burst:gruen; knurz*
+
+Vor lauter Lachen purzelte etwas Grünes aus Knurz’ Bart. „Ach, DEN hab ich vor lauter Grummeln ganz vergessen!“
+
+Es war der grüne Funkelschlüssel! **KLING!** Meine vierte Speiche leuchtete.
+
+**Seite 77** · *Bild: fluss; knurz, lotti, fips, pupsi, wolke*
+
+„Darf ich mitkommen?“, fragte Knurz. „Ich kann gut Brücken bauen.“ – „Na klar!“, riefen alle.
+
+Hoch oben schaute der Graugrummel zu. Er war gar nicht mehr so wütend. Eher … traurig. „Vier Schlüssel“, dachte er. „Und mich mag immer noch keiner.“
+
+**Seite 78** · *Bild: burst:gruen; fips*
+
+Und jetzt du! Mach dich ganz klein und rund wie ein ängstlicher Igel. Und jetzt wachse, Stück für Stück, bis du ganz groß bist. Arme hoch! Ruf laut: ICH BIN MUTIG!
+
+Wann warst du schon einmal mutig, obwohl du Angst hattest? Erzähl es deinen Großen!
 
 **Seite 79** – Zauberspruch: Der Mut-Spruch
 
@@ -625,85 +523,71 @@ Und Angst und Mut sind Geschwister. Darum kannst du rutschen: von traurig zu fro
 ## Kapitel 5: Lotti im Nebel
 *Das fünfte Geheimnis: Alles hat seinen Takt.*
 
-**Seite 84** – Comic (3 Bilder)
-- *Bild 1* (see; lotti:wuetend, knurz:froh)
-  - Erzähler: Am fünften Tag hatte Lotti es eilig. Sehr eilig. Nur noch drei Tage bis zum Regenbogenfest!
-  - Lotti ruft: „Schneller! Schneller! Wir haben keine Zeit!“
-- *Bild 2* (see; schnecke)
-  - Schnecke sagt: „Laaaangsam … laaaangsam … Ich bin Schnecke Gemach.“
-- *Bild 3* (see; lotti:wuetend)
-  - Lotti sagt: „Langsam? Wir haben aber keine Zeit für langsam!“
+**Seite 84** · *Bild: see; lotti, knurz, schnecke*
 
-**Seite 85** – Comic (2 Bilder)
-- *Bild 1* (see; lotti:wuetend)
-  - Lotti ruft: „Ich hole den blauen Schlüssel eben allein!“
-- *Bild 2* (see; fips:angst, pupsi:angst)
-  - Fips sagt: „Lotti, warte!“
-  - Pupsi sagt: „Ohne Sinki wirst du nass!“
+Am fünften Tag hatte Lotti es eilig. Sehr eilig. „Nur noch drei Tage bis zum Fest! Schneller! Schneller!“
 
-**Seite 86** – Comic (2 Bilder)
-- *Bild 1* (nebel; lotti:angst)
-  - Erzähler: Lotti rannte. Und rannte. Bis sie mitten im dicken Nebel stand. Wo war vorne? Wo war hinten? Und dann fing es an zu regnen. Grau.
-- *Bild 2* (nebel; lotti:traurig)
-  - Lotti sagt: „Hallo? Wo seid ihr denn?“
+Am Wegrand kroch eine Schnecke. „Laaangsam … laaangsam“, sagte sie. „Ich bin Schnecke Gemach.“ – „Langsam?“, rief Lotti. „Für langsam haben wir keine Zeit!“
 
-**Seite 87** – Comic (3 Bilder)
-- *Bild 1* (nebel; lotti:traurig)
-  - Lotti denkt: „Jetzt ist alles kaputt. Wegen mir.“
-- *Bild 2* (nebel; ohne Figuren)
-  - Erzähler: Da hörte sie etwas. Ganz leise.
-- *Bild 3* (nebel; lotti:staunt, schnecke)
-  - Lotti sagt: „DU hast mich gefunden? Ausgerechnet du?“
-  - Schnecke sagt: „Wer langsam geht, sieht mehr. Ich habe deine Stiefelspuren gesehen.“
+**Seite 85** · *Bild: see; lotti, fips, pupsi*
 
-**Seite 88** – Comic (2 Bilder)
-- *Bild 1* (nebel; schnecke)
-  - Schnecke sagt: „Dein Atem ist schnell wie ein Kaninchen. Komm, wir atmen wie die Wellen.“
-- *Bild 2* (see; lotti:schlaeft, schnecke)
-  - Erzähler: Ein – wie eine Welle, die kommt. Aus – wie eine Welle, die geht.
+„Ich hole den blauen Schlüssel eben allein!“, rief Lotti und rannte los. „Lotti, warte!“, rief Fips. „Ohne Sinki wirst du nass!“, rief Pupsi.
 
-**Seite 89** – Comic (3 Bilder)
-- *Bild 1* (see; lotti:froh)
-  - Erzähler: Lottis Herz wurde ruhig. Der Nebel wurde dünner. Und dann hörte sie ihre Freunde rufen.
-- *Bild 2* (see; sinki:froh)
-  - Sinki sagt: „Da bist du ja! Schnell, unter mich!“
-- *Bild 3* (see; lotti:lacht, fips:jubel, pupsi:lacht)
+Aber Lotti hörte nicht. Sie war schon weg.
 
-**Seite 90** – Comic (2 Bilder)
-- *Bild 1* (see; lotti:traurig)
-  - Lotti sagt: „Entschuldigung. Ich wollte zu schnell zu viel.“
-- *Bild 2* (see; sinki:froh, hermes:froh)
-  - Sinki sagt: „Alles hat seinen Takt. Ein und aus. Tag und Nacht. Ebbe und Flut.“
-  - Hermes sagt: „Auch Ausruhen gehört dazu. Hmm-hmm.“
+**Seite 86** · *Bild: nebel; lotti*
 
-**Seite 91** – Comic (4 Bilder)
-- *Bild 1* (see; sinki:lacht, schnecke)
-  - Schnecke sagt: „Huiii! So schnell war ich noch nie!“
-- *Bild 2* (nacht; pupsi:schlaeft)
-  - Erzähler: Am Abend machten sie ein Lager am See.
-- *Bild 3* (nacht; lotti:froh)
-  - Lotti denkt: „Ausruhen ist auch wichtig. Morgen geht’s weiter.“
-- *Bild 4* (nacht; fips:schlaeft)
-  - Fips sagt: „Chrrr … pfüüü …“
+Lotti rannte und rannte. Bis sie mitten im dicken Nebel stand. Wo war vorne? Wo war hinten? Und dann fing es an zu regnen. Grau.
 
-**Seite 92** – Comic (2 Bilder)
-- *Bild 1* (see; lotti:froh, schnecke)
-  - Erzähler: Am Morgen war der See ganz ruhig. Die Wellen kamen und gingen. Eine, zwei, drei …
-- *Bild 2* (see; ohne Figuren)
-  - Erzähler: … vier, fünf, sechs … Und mit der siebten Welle kam etwas angeschwommen.
+„Hallo?“, rief Lotti. „Wo seid ihr denn?“ Niemand antwortete.
 
-**Seite 93** – Comic (1 Bilder)
-- *Bild 1* (burst:blau; lotti:jubel, schnecke)
-  - Erzähler: Der blaue Funkelschlüssel! Er kam ganz von allein. Genau zur richtigen Zeit.
-  - Schnecke sagt: „Siehst du? Alles kommt zu seiner Zeit.“
-  - Geräusch: KLING!
-  - Erzähler: Sinkis fünfte Speiche leuchtete. Nur noch zwei!
+**Seite 87** · *Bild: nebel; lotti*
 
-**Seite 94** – Comic (2 Bilder)
-- *Bild 1* (burst:blau; sinki:schlaeft)
-  - Erzähler: Und jetzt du! Leg dich hin und setz dein Kuscheltier auf deinen Bauch. Atme ein: Schwaaapp. Das Kuscheltier fährt hoch. Atme aus: Schhhhh. Es fährt runter.
-- *Bild 2* (see; ohne Figuren)
-  - Erzähler: Weißt du was? Gefühle sind wie Wellen. Wenn eine traurige Welle kommt, geht sie auch wieder. Nach unten kommt immer wieder oben.
+Lotti setzte sich auf einen nassen Stein. Der graue Regen tropfte ihr in den Kragen, und sie fühlte sich ganz grummelig und klein. „Jetzt ist alles kaputt“, schniefte sie. „Wegen mir.“
+
+Da hörte sie etwas. Ganz leise. **laaangsam … laaangsam …**
+
+**Seite 88** · *Bild: nebel; lotti, schnecke*
+
+„DU hast mich gefunden?“, staunte Lotti. „Ausgerechnet du?“
+
+„Wer langsam geht, sieht mehr“, sagte Schnecke Gemach. „Ich habe deine Stiefelspuren gesehen. Du hast Angst, nicht wahr? Dein Atem ist schnell wie ein Kaninchen. Komm, wir atmen wie die Wellen.“
+
+**Seite 89** · *Bild: see; lotti, schnecke*
+
+Ein – wie eine Welle, die kommt: **schwaaapp …** Aus – wie eine Welle, die geht: **schhhhh …**
+
+Lotti atmete. Ein und aus. Ein und aus. Ihr Herz wurde ruhig. Der Nebel wurde dünner. Und dann hörte sie ihre Freunde rufen: „LOTTI!“
+
+**Seite 90** · *Bild: see; lotti, fips, pupsi, sinki*
+
+„Da bist du ja!“, rief ich. „Schnell, unter mich!“ Und dann umarmten sich alle so fest, dass Pupsi ein kleiner Erdbeer-Pups entwischte.
+
+„Entschuldigung“, sagte Lotti. „Ich wollte zu schnell zu viel.“
+
+**Seite 91** · *Bild: see; hermes, sinki*
+
+„Alles hat seinen Takt“, sagte ich. „Ein und aus. Tag und Nacht. Ebbe und Flut. Sogar dein Herz klopft im Takt.“
+
+„Und Ausruhen gehört auch dazu“, sagte Hermes. „Hmm-hmm.“
+
+**Seite 92** · *Bild: nacht; lotti, pupsi, fips, schnecke*
+
+Diesmal nahmen wir Schnecke Gemach mit. Sie ritt auf meinem Griff und rief: „Huiii! So schnell war ich noch nie!“
+
+Am Abend machten wir ein Lager am See. Lotti gähnte. „Ausruhen ist auch wichtig“, murmelte sie. Fips schnarchte schon: **Chrrr … pfüüü …**
+
+**Seite 93** · *Bild: burst:blau; lotti, schnecke*
+
+Am Morgen zählte Lotti die Wellen. Eine, zwei, drei … sechs … und mit der siebten Welle schwamm er heran: der blaue Funkelschlüssel! Ganz von allein. Genau zur richtigen Zeit. „Siehst du?“, sagte Schnecke Gemach. „Alles kommt zu seiner Zeit.“
+
+**KLING!** Meine fünfte Speiche leuchtete. Nur noch zwei!
+
+**Seite 94** · *Bild: burst:blau; sinki*
+
+Und jetzt du! Leg dich hin und setz dein Kuscheltier auf deinen Bauch. Atme ein: Schwaaapp. Das Kuscheltier fährt hoch. Atme aus: Schhhhh. Es fährt runter.
+
+Weißt du was? Gefühle sind wie Wellen. Wenn eine traurige Welle kommt, geht sie auch wieder. Nach unten kommt immer wieder oben.
 
 **Seite 95** – Zauberspruch: Das Wellenlied
 
@@ -743,89 +627,71 @@ Auch Gefühle kommen und gehen wie Wellen. Und Ausruhen ist genauso wichtig wie 
 ## Kapitel 6: Zwölf Zauberbohnen
 *Das sechste Geheimnis: Jede Tat hat eine Folge.*
 
-**Seite 100** – Comic (3 Bilder)
-- *Bild 1* (wald; fips:staunt)
-  - Erzähler: Am sechsten Tag fand Fips im Wald ein kleines Säckchen. Darin: zwölf glitzernde Bohnen.
-- *Bild 2* (wald; hermes:froh)
-  - Hermes sagt: „Zauberbohnen! Eine Bohne gibt Kraft. Zwei geben Mut. Und mehr … das weiß niemand.“
-- *Bild 3* (wald; fips:verschmitzt)
-  - Fips sagt: „Mjam! Mjam! Mjam! … Ups. Alle zwölf.“
+**Seite 100** · *Bild: wiese; fips, pupsi*
 
-**Seite 101** – Comic (2 Bilder)
-- *Bild 1* (wald; fips:staunt)
-  - Pupsi sagt: „Oh-oh. Das Geräusch kenne ich.“
-- *Bild 2* (burst:indigo; fips:angst)
-  - Geräusch: PFFFRRRUUUMMM!
+Am sechsten Tag fand Fips am Wegrand zwölf glänzende Bohnen. „Zauberbohnen!“, flüsterte er. „Die esse ich alle. Ganz allein.“
 
-**Seite 102** – Comic (3 Bilder)
-- *Bild 1* (wald; baer, fips:angst)
-  - Geräusch: PLATSCH!
-- *Bild 2* (wald; baer)
-  - Baer ruft: „MEIN HONIG!“
-- *Bild 3* (wald; fips:traurig, hermes:froh)
-  - Erzähler: Fips war mitten im Honigtopf von Bär Bruno gelandet. Jetzt war er klebrig. Und der Honig war futsch.
-  - Fips sagt: „Das waren die Bohnen! Nicht ich!“
-  - Hermes sagt: „Wer hat die Bohnen gegessen?“
+„Fips“, sagte Pupsi, „das sind PUPS-Bohnen. Davon darf man höchstens eine …“ – Aber da hatte Fips schon alle zwölf in den Mund gestopft. Mampf, mampf, mampf.
 
-**Seite 103** – Comic (4 Bilder)
-- *Bild 1* (wald; fips:traurig)
-  - Fips sagt: „… ich. Entschuldigung, Bruno.“
-- *Bild 2* (wiese; fips:froh)
-  - Erzähler: Fips half. Er sammelte Beeren und pflückte Blumen für Bruno.
-- *Bild 3* (wiese; baer)
-  - Baer sagt: „Na gut. Du bist ein ehrlicher Elf.“
-- *Bild 4* (wiese; baer)
-  - Baer sagt: „Darum verrat ich dir was: Der Schlüssel liegt hinter dem Nachtfluss.“
+**Seite 101** · *Bild: wiese; fips*
 
-**Seite 104** – Comic (2 Bilder)
-- *Bild 1* (fluss; knurz:traurig)
-  - Erzähler: Doch der Nachtfluss war über die Ufer getreten. Keine Brücke weit und breit.
-  - Knurz sagt: „Ich könnte eine Brücke bauen. Aber meine Bretter sind auf der anderen Seite.“
-- *Bild 2* (fluss; ameise, ameise, ameise)
-  - Lotti sagt: „Hört ihr das? Da ruft jemand!“
+Zuerst passierte gar nichts. Dann machte es in Fips’ Bauch ganz leise **BLUBB**. Dann lauter: **BLUBB-BLUBB**. Und dann grollte es wie ein Gewitter: **BRUUUM!**
 
-**Seite 105** – Comic (3 Bilder)
-- *Bild 1* (fluss; lotti:froh, sinki:lacht, ameise, ameise)
-  - Erzähler: Die Ameisen! Ihr Haufen war überschwemmt. Ohne zu überlegen, drehte Lotti Sinki um. Jetzt war er ein Boot.
-- *Bild 2* (fluss; ameise)
-  - Ameise sagt: „Danke! Danke! Danke! Danke! Danke! Danke! Danke!“
-- *Bild 3* (fluss; fips:wuetend, sinki:verschmitzt)
-  - Fips sagt: „Toll. Jetzt haben wir Zeit verloren. Und der Fluss ist immer noch da.“
-  - Sinki sagt: „Hast du schon mal einen Bumerang geworfen?“
+„Oh-oh“, sagte Fips. „Ich glaube, da will was raus.“
 
-**Seite 106** – Comic (2 Bilder)
-- *Bild 1* (fluss; fips:staunt)
-  - Fips sagt: „Einen Bume-was?“
-- *Bild 2* (fluss; ameise, ameise, ameise, ameise, ameise, ameise, ameise)
-  - Erzähler: Da wimmelte es plötzlich am Ufer. Tausende Ameisen! Und sie fassten sich an den Beinchen, eine an die andere …
+**Seite 102** · *Bild: wald; fips, baer*
 
-**Seite 107** – Comic (1 Bilder)
-- *Bild 1* (fluss; lotti:staunt, pupsi:lacht, fips:jubel)
-  - Erzähler: … und bauten eine Brücke! Eine lebendige Ameisen-Brücke über den ganzen Nachtfluss.
-  - Ameise sagt: „Ihr habt uns geholfen. Jetzt helfen wir euch!“
-  - Erzähler: Siehst du? Das Gute, das du losschickst, fliegt zurück. Wie ein Bumerang.
+**PRRRRRUMMS!** Fips schoss in die Luft wie eine Rakete. Über die Wiese, über den Bach, über die Bäume …
 
-**Seite 108** – Comic (3 Bilder)
-- *Bild 1* (wald; baer, fips:froh)
-  - Erzähler: Drüben wartete schon Bär Bruno. Er zeigte auf einen hohlen Baum.
-  - Baer sagt: „Da drin. Ich hab ihn für dich bewacht.“
-- *Bild 2* (burst:indigo; ohne Figuren)
-  - Geräusch: KLING!
-- *Bild 3* (wald; fips:stolz)
-  - Fips sagt: „Erst hab ich Mist gebaut. Dann hab ich es wiedergutgemacht. Und dann kam das Gute zurück!“
+… und mitten hinein in den Honigtopf von Bär Bruno. **PLATSCH!** Honig spritzte bis in den Himmel.
 
-**Seite 109** – Comic (2 Bilder)
-- *Bild 1* (burst:indigo; sinki:jubel)
-  - Erzähler: Sinkis sechste Speiche leuchtete. Nur noch ein einziger Schlüssel!
-- *Bild 2* (sturm; pupsi:staunt, wolke:traurig)
-  - Erzähler: Da hörte Pupsi etwas. Von ganz oben, vom Himmel.
-  - Pupsi sagt: „Hört ihr das? Weint da … der Himmel?“
+**Seite 103** · *Bild: wald; baer, fips, hermes*
 
-**Seite 110** – Comic (2 Bilder)
-- *Bild 1* (burst:indigo; sinki:lacht)
-  - Erzähler: Und jetzt du! Bau eine Reihe aus Bausteinen. Stups den ersten an. Klack-klack-klack! Ein kleiner Stups – und alle fallen um!
-- *Bild 2* (wald; ohne Figuren)
-  - Erzähler: So ist es mit allem, was du tust. Was hast du heute Gutes losgeschickt? Ich wette, es fliegt schon zu dir zurück.
+„MEIN HONIG!“, brummte Bär Bruno. Fips klebte von der Mütze bis zu den Zehen. „Das war ich nicht“, piepste er. „Das waren die Bohnen.“
+
+Hermes zog eine Augenbraue hoch. „Und wer hat die Bohnen gegessen, Fips?“ Fips wurde rot bis zu den Ohrenspitzen. „Ich“, flüsterte er.
+
+**Seite 104** · *Bild: wald; fips, baer*
+
+„Es tut mir leid, Bruno“, sagte Fips. „Ich helfe dir, neuen Honig zu sammeln.“ Und das tat er. Den ganzen Vormittag.
+
+Bär Bruno brummte zufrieden. „Du bist ein guter Elf, Fips. Darum verrate ich euch was: Der indigo Schlüssel liegt hinter dem Nachtfluss.“
+
+**Seite 105** · *Bild: fluss; knurz, lotti*
+
+Am Nachtfluss aber war Hochwasser. Das Wasser rauschte und gurgelte. Und Knurz’ Bretter für eine Brücke lagen – ausgerechnet – auf der anderen Seite.
+
+„Hilfe!“, piepste es da. Am Ufer stand ein Ameisenhügel, und das Wasser stieg und stieg. Die Ameisen hatten keinen Platz mehr!
+
+**Seite 106** · *Bild: fluss; sinki, lotti, ameise*
+
+Lotti überlegte nicht lange. „Sinki, darf ich dich umdrehen?“ – „Aber gern!“, sagte ich. Und schwupps, war ich ein Boot.
+
+Wir fuhren hin und her, bis alle Ameisen in Sicherheit waren. „Danke! Danke! Danke! Danke! Danke! Danke! Danke!“, riefen sie. Ameisen sind sehr höflich.
+
+**Seite 107** · *Bild: fluss; fips, sinki*
+
+„Jetzt haben wir so viel Zeit verloren“, maulte Fips. „Und rüber kommen wir trotzdem nicht.“
+
+Ich lächelte. „Fips, erinnerst du dich an den Bumerang? Was du in die Welt wirfst …“ – „… kommt zu dir zurück“, sagte Fips. „Aber was soll denn jetzt zurückkommen?“
+
+**Seite 108** · *Bild: fluss; lotti, fips*
+
+Da kamen sie. Tausend Ameisen. Zehntausend Ameisen! Sie hielten sich an den Beinchen fest und bauten eine lebendige Brücke über den Fluss.
+
+„Ihr habt uns geholfen“, riefen sie. „Jetzt helfen wir euch!“ Und wir liefen hinüber, ganz vorsichtig, auf Zehenspitzen.
+
+**Seite 109** · *Bild: burst:indigo; fips, baer*
+
+Drüben wartete Bär Bruno in einem hohlen Baum. Er hielt etwas Dunkelblaues in der Tatze. „Ich habe ihn für euch bewacht“, brummte er. Der indigo Funkelschlüssel! **KLING!** Meine sechste Speiche leuchtete.
+
+„Erst Mist gebaut, dann wiedergutgemacht“, sagte Fips stolz. „Und das Gute ist zurückgekommen!“
+
+**Seite 110** · *Bild: burst:indigo; pupsi*
+
+Und jetzt du! Stellt Bauklötze oder Dominosteine in eine lange Reihe. Stups den ersten an. Was passiert? Jeder schubst den nächsten!
+
+So ist es auch mit dem, was wir tun. Ein Lächeln macht ein Lächeln. Eine Hilfe macht eine Hilfe. Was hast du heute angestoßen?
 
 **Seite 111** – Zauberspruch: Der Bumerang-Spruch
 
@@ -863,84 +729,71 @@ Jede Tat ist wie ein Steinchen im Wasser: Sie macht Kreise. Und vieles kommt zu 
 ## Kapitel 7: Das Sternenboot
 *Das siebte Geheimnis: Zusammen entsteht Neues.*
 
-**Seite 116** – Comic (3 Bilder)
-- *Bild 1* (sterne; lotti:staunt, hermes:froh)
-  - Erzähler: Am siebten Tag – es war schon Abend – fehlte nur noch ein einziger Schlüssel. Und morgen war das Fest!
-  - Hermes sagt: „Der violette Schlüssel liegt auf dem Mond.“
-- *Bild 2* (sterne; fips:staunt)
-  - Fips ruft: „Auf dem MOND?!“
-- *Bild 3* (sterne; knurz:verschmitzt)
-  - Knurz sagt: „Kein Problem. Wir bauen ein Boot. Ein Sternenboot!“
+**Seite 116** · *Bild: nacht; lotti, hermes, knurz*
 
-**Seite 117** – Comic (2 Bilder)
-- *Bild 1* (wiese; knurz:froh, fips:jubel, pupsi:froh)
-  - Erzähler: Knurz sägte. Fips hämmerte. Lotti malte den Plan. Und Pupsi hielt die Bretter fest. Mit den Zähnen.
-- *Bild 2* (wiese; lotti:jubel)
-  - Lotti ruft: „FERTIG!“
+Am siebten Abend zeigte Hermes nach oben. „Der letzte Schlüssel“, sagte er, „liegt auf dem Mond.“
 
-**Seite 118** – Comic (3 Bilder)
-- *Bild 1* (wiese; ohne Figuren)
-  - Erzähler: Das Boot flog nicht. Kein bisschen.
-- *Bild 2* (wiese; knurz:wuetend)
-  - Knurz ruft: „Mehr hämmern! HAU! RUCK!“
-- *Bild 3* (wiese; pupsi:wuetend)
-  - Erzähler: Fips hämmerte. Knurz schob. Pupsi pupste von hinten. PFFRRT! Nichts. Das Boot lag da wie ein schlafender Hund.
+„Auf dem MOND?“, riefen alle. Nur Knurz grinste. „Kein Problem. Wir bauen ein Sternenboot!“
 
-**Seite 119** – Comic (2 Bilder)
-- *Bild 1* (nacht; fips:wuetend, fee:froh)
-  - Fips sagt: „Blödes Boot! Ich hab Blasen an den Fingern!“
-  - Fee sagt: „Ihr habt nur Sonnenkraft benutzt: machen, machen, machen.“
-- *Bild 2* (nacht; lotti:staunt, fee:verschmitzt)
-  - Lotti sagt: „Was denn sonst?“
-  - Fee sagt: „Mondkraft. Ein Boot zum Mond braucht beides. Mondkraft heißt: lauschen, träumen, still werden.“
+**Seite 117** · *Bild: wiese; knurz, fips*
 
-**Seite 120** – Comic (3 Bilder)
-- *Bild 1* (sterne; lotti:schlaeft, fips:schlaeft, pupsi:schlaeft, knurz:schlaeft)
-  - Erzähler: Also wurden alle ganz still. So still, dass man die Sterne flüstern hörte.
-- *Bild 2* (sterne; fips:staunt)
-  - Fips flüstert: „Ich hör was …“
-- *Bild 3* (sterne; ohne Figuren)
-  - Stern flüstert: „Hallo, ihr Kleinen. Wir sind eure Ururur-Großeltern. Ihr seid aus Sternenstaub gemacht.“
+Alle halfen mit. Knurz sägte, Fips hämmerte, Lotti malte Sterne drauf, und Pupsi hielt die Nägel. **KLOPF! KLOPF! RATZ!**
 
-**Seite 121** – Comic (2 Bilder)
-- *Bild 1* (sterne; lotti:staunt)
-  - Lotti sagt: „Wir sind aus Sternenstaub?“
-- *Bild 2* (sterne; ohne Figuren)
-  - Erzähler: Da rieselte Sternenstaub auf das Boot. Es leuchtete. Es summte. Und dann hob es ab! Sonne und Mond. Machen und lauschen. Zusammen.
+Am Abend stand es da: ein wunderschönes Sternenboot. Alle kletterten hinein. „Eins, zwei, drei … LOS!“
 
-**Seite 122** – Comic (1 Bilder)
-- *Bild 1* (sterne; lotti:jubel, fips:jubel, pupsi:jubel)
-  - Geräusch: WUUUUSCH!
-  - Erzähler: Sie flogen vorbei an der Milchstraße, vorbei an der Sternschnuppe Susi, immer höher. Bis zum Mond.
+**Seite 118** · *Bild: wiese; fips, knurz*
 
-**Seite 123** – Comic (3 Bilder)
-- *Bild 1* (farbe:#2b2150; ohne Figuren)
-  - Erzähler: Auf dem Mond war es ganz still.
-- *Bild 2* (farbe:#2b2150; lotti:staunt)
-  - Lotti sagt: „Da! In dem Krater!“
-- *Bild 3* (burst:violett; sinki:jubel)
-  - Erzähler: Der violette Funkelschlüssel! Und Sinkis siebte Speiche leuchtete. Alle sieben!
-  - Geräusch: KLING!
+Nichts passierte. Das Boot rührte sich keinen Millimeter. Knurz hämmerte noch fester. Nichts. Pupsi ließ einen Extra-Pups los. **PFFFT!** Auch nichts.
 
-**Seite 124** – Comic (2 Bilder)
-- *Bild 1* (farbe:#2b2150; lotti:jubel, fips:jubel, pupsi:jubel)
-  - Fips ruft: „Wir haben ALLE SIEBEN!“
-- *Bild 2* (farbe:#2b2150; pupsi:staunt)
-  - Erzähler: Da wurde Pupsi ganz still. Ihre Ohren zuckten.
-  - Pupsi sagt: „Hört ihr das? Da unten weint jemand.“
+„Wir müssen uns MEHR anstrengen!“, rief Fips. „Noch mehr hämmern! Noch mehr schieben!“
 
-**Seite 125** – Comic (2 Bilder)
-- *Bild 1* (sturm; wolke:traurig)
-  - Erzähler: Tief unten, über dem Flüsterwald, saß der Graugrummel. Und er weinte und weinte. Grau.
-- *Bild 2* (sterne; lotti:traurig, sinki:froh)
-  - Lotti sagt: „Warum weint er denn?“
-  - Sinki sagt: „Vielleicht ist das die achte Prüfung. Die schwerste von allen.“
+**Seite 119** · *Bild: nacht; fee, lotti, fips*
 
-**Seite 126** – Comic (2 Bilder)
-- *Bild 1* (burst:violett; sinki:lacht)
-  - Erzähler: Und jetzt du! Spring hoch wie die Sonne und ruf: SONNE! Und jetzt kauer dich ganz klein hin wie der Mond. Pssst. Ganz still.
-- *Bild 2* (sterne; ohne Figuren)
-  - Erzähler: Was hörst du, wenn du ganz still bist? Vielleicht dein Herz. Vielleicht die Sterne. Sie flüstern: Du bist aus Sternenstaub gemacht.
+Da schwebte Fee Flimmerlicht herab. „Ihr habt nur Sonnenkraft benutzt“, sagte sie. „Hämmern, rennen, schieben. Das ist gut. Aber für den Mond braucht ihr auch Mondkraft.“
+
+„Was ist denn Mondkraft?“, fragte Lotti. „Lauschen“, sagte die Fee. „Träumen. Ganz still werden.“
+
+**Seite 120** · *Bild: sterne; lotti, pupsi*
+
+Also wurden alle still. Ganz still. Sogar Fips. Sogar Pupsis Bauch.
+
+Und in der Stille hörten sie etwas. Die Sterne flüsterten: „Ihr seid aus Sternenstaub. Genau wie wir.“
+
+**Seite 121** · *Bild: sterne; ohne Figuren*
+
+Da glitzerte es unter dem Boot. Sternenstaub! Er hob das Boot hoch, ganz sanft, und dann … **WUUUSCH!**
+
+Wir flogen über die Wolken, an der Milchstraße vorbei. Sternschnuppe Susi winkte uns zu. „Gute Reise!“, rief sie.
+
+**Seite 122** · *Bild: sterne; lotti, fips*
+
+Und dann landeten wir auf dem Mond. Ganz weich, wie auf einem Marshmallow. Lotti hüpfte. Bei jedem Schritt flog sie ein kleines bisschen.
+
+„Ich bin so leicht wie eine Feder!“, kicherte sie. Fips machte einen Purzelbaum. Und noch einen. Und noch einen.
+
+**Seite 123** · *Bild: burst:violett; lotti*
+
+In einem kleinen Krater lag er: der violette Funkelschlüssel! **KLING!** Meine siebte Speiche leuchtete.
+
+„Wir haben ALLE SIEBEN!“, jubelte Lotti. Und alle tanzten auf dem Mond.
+
+**Seite 124** · *Bild: sterne; pupsi, wolke*
+
+Aber Pupsi hob ein Ohr. „Hört ihr das?“ Ganz tief unten, auf der Erde, weinte jemand. Grau und nass. Es war der Graugrummel.
+
+„Was ist das?“, fragte Lotti. „Das“, sagte ich leise, „ist die achte Prüfung. Die schwerste von allen.“
+
+**Seite 125** · *Bild: sterne; sinki*
+
+Ein Boot braucht Sonnenkraft und Mondkraft. Und du auch. Machen ist gut. Lauschen ist auch gut.
+
+Hast du gemerkt? Erst als alle still wurden, ging es los. Manchmal ist das Leiseste das Stärkste.
+
+**Seite 126** · *Bild: burst:violett; fee*
+
+Und jetzt du! Spielt Sonne und Mond. Bei „Sonne!“ hüpft und tanzt ihr wild herum. Bei „Mond!“ setzt ihr euch hin und seid mucksmäuschenstill.
+
+Was hörst du, wenn du ganz still bist? Dein Herz? Einen Vogel? Vielleicht sogar die Sterne?
 
 **Seite 127** – Zauberspruch: Der Sonne-und-Mond-Spruch
 
@@ -980,54 +833,47 @@ Ein Samen braucht die Erde. Ein Lied braucht ein Ohr. Eine Idee braucht Hände. 
 ## Finale: Der Regenbogen-Pups
 *Graugrummels großes Geheimnis*
 
-**Seite 132** – Comic (2 Bilder)
-- *Bild 1* (fest; lotti:froh, fips:froh, pupsi:froh, knurz:froh)
-  - Erzähler: Am Morgen des Regenbogenfestes war der ganze Flüsterwald da. Alle Tiere, alle Elfen, der König. Aber alles war grau. Und alle warteten.
-- *Bild 2* (sturm; wolke:wuetend)
-  - Wolke ruft: „Ihr habt alle Schlüssel? Pah! Ich mache euch ALLE nass!“
+**Seite 132** · *Bild: fest; lotti, fips, pupsi, knurz, wolke*
 
-**Seite 133** – Comic (3 Bilder)
-- *Bild 1* (sturm; lotti:stolz, sinki:froh)
-  - Lotti sagt: „Sinki, die Schlüssel!“
-- *Bild 2* (sturm; ohne Figuren)
-  - Erzähler: Lotti hielt alle sieben Schlüssel hoch. Sie funkelten in allen Farben. Doch …
-- *Bild 3* (sturm; wolke:traurig)
-  - Wolke ruft: „Das hilft alles nichts! Ich bleibe trotzdem grau!“
+Am Morgen des Regenbogenfestes war der ganze Flüsterwald gekommen. Alle Tiere, alle Elfen, sogar König Kunibert. Aber alles war grau. Grau wie ein alter Socken.
 
-**Seite 134** – Comic (2 Bilder)
-- *Bild 1* (sturm; lotti:stolz, sinki:staunt)
-  - Erzähler: Da tat Lotti etwas, womit keiner gerechnet hatte. Sie trat unter Sinki hervor. Mitten hinein in den grauen Regen.
-- *Bild 2* (sturm; fips:angst, lotti:froh)
-  - Fips ruft: „Lotti! Du wirst grau!“
-  - Lotti sagt: „Nein. Mein Herz leuchtet.“
+Da donnerte es. „Ihr habt alle Schlüssel? PAH!“, rief der Graugrummel. „Ich mache euch trotzdem ALLE nass!“
 
-**Seite 135** – Comic (3 Bilder)
-- *Bild 1* (sturm; lotti:froh, wolke:traurig)
-  - Lotti sagt: „Graugrummel, warum bist du so traurig?“
-- *Bild 2* (sturm; wolke:traurig)
-  - Wolke sagt: „Jedes Jahr freuen sich alle über den Regenbogen. Aber über MICH freut sich keiner.“
-- *Bild 3* (sturm; wolke:traurig)
-  - Wolke sagt: „Alle rufen nur: „Igitt, Regen!“ Schluchz.“
+**Seite 133** · *Bild: sturm; lotti, sinki*
 
-**Seite 136** – Comic (2 Bilder)
-- *Bild 1* (sturm; lotti:staunt)
-  - Lotti sagt: „Aber … ohne Regen gibt es doch gar keinen Regenbogen! DU bist die eine Hälfte!“
-- *Bild 2* (sturm; wolke:staunt, lotti:lacht)
-  - Erzähler: Und dann umarmte Lotti die Wolke. Das ist gar nicht so leicht. Eine Wolke ist nämlich sehr fluffig. Und ein bisschen nass.
+Lotti hielt die sieben Schlüssel hoch. Rot, Orange, Gelb, Grün, Blau, Indigo, Violett. Sie funkelten, und meine Speichen leuchteten, so hell sie konnten.
 
-**Seite 137** – Comic (1 Bilder)
-- *Bild 1* (burst:#ffd85a; wolkefroh:lacht, pupsi:jubel)
-  - Erzähler: Da weinte der Graugrummel. Aber diesmal vor Freude. Und die Sonne kam heraus. Sonne und Regen. Zusammen. Und das gibt …
-  - Geräusch: PFFRRRT!
-  - Erzähler: … den allergrößten REGENBOGEN-PUPS der Weltgeschichte! Er roch nach Erdbeeren mit Sahne. Und alle Farben kamen zurück.
+Aber der Graugrummel schüttelte sich nur. „Das hilft alles nichts!“, rief er. „Ich bleibe trotzdem grau!“
 
-**Seite 138** – Comic (3 Bilder)
-- *Bild 1* (fest; knurz:lacht, fips:jubel, pupsi:jubel, lotti:jubel, hermes:lacht)
-  - Erzähler: Und dann wurde gefeiert! Papa tanzte mit seinem Pudding. Knurz baute eine Rutsche aus Regenbogen. Und Fips aß keine einzige Bohne.
-- *Bild 2* (fest; wolkefroh:lacht)
-  - Wolkefroh sagt: „Darf ich jetzt Kunterbunti heißen?“
-- *Bild 3* (fest; sinki:lacht)
-  - Sinki sagt: „Und wenn sie nicht gerade pupsen, dann lachen sie noch heute.“
+**Seite 134** · *Bild: sturm; lotti, sinki*
+
+Da tat Lotti etwas, womit keiner gerechnet hatte. Sie trat unter mir hervor. Mitten hinein in den grauen Regen.
+
+„Lotti! Du wirst grau!“, rief Fips erschrocken. Aber Lotti lächelte. „Nein“, sagte sie. „Mein Herz leuchtet.“
+
+**Seite 135** · *Bild: sturm; lotti, wolke*
+
+„Graugrummel“, fragte Lotti leise, „warum bist du eigentlich so traurig?“ Und die große Wolke schniefte.
+
+„Jedes Jahr freuen sich alle über den Regenbogen“, schluchzte sie. „Aber über MICH freut sich keiner. Alle rufen nur: Igitt, Regen!“
+
+**Seite 136** · *Bild: sturm; wolke, lotti*
+
+„Aber ohne Regen gibt es doch gar keinen Regenbogen!“, rief Lotti. „DU bist die eine Hälfte! Ohne dich geht es nicht!“
+
+Und dann umarmte sie die Wolke. Das ist gar nicht so leicht, weißt du. Eine Wolke ist nämlich sehr fluffig. Und ein bisschen nass.
+
+**Seite 137** · *Bild: burst:#ffd85a; wolkefroh, pupsi*
+
+Da weinte der Graugrummel. Aber diesmal vor Freude! Und die Sonne kam heraus. Sonne und Regen, zusammen. Und das gibt …
+
+… einen REGENBOGEN! Pupsi freute sich so sehr, dass ihr der allergrößte Regenbogen-Pups der Weltgeschichte entwischte. Er roch nach Erdbeeren mit Sahne. Und alle Farben kamen zurück.
+
+**Seite 138** · *Bild: fest; knurz, fips, pupsi, lotti, wolkefroh*
+
+Und dann wurde gefeiert! König Kunibert tanzte mit seinem Pudding. Knurz baute eine Rutsche aus Regenbogen. Und Fips aß keine einzige Bohne. Na ja, fast keine.
+
+„Darf ich jetzt Kunterbunti heißen?“, fragte die kleine Wolke. „Na klar!“, riefen alle. Und wenn sie nicht gerade pupsen, dann lachen sie noch heute.
 
 **Seite 139** – Schatzkarte: Die sieben Funkelschlüssel
 

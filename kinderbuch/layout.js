@@ -131,13 +131,14 @@
   }
 
   function fitText(el) {
+    const basis = parseFloat(getComputedStyle(el).fontSize);
     let f = 100;
-    while (el.scrollHeight > el.clientHeight + 1 && f > 62) { f -= 3; el.style.fontSize = f + '%'; }
+    while (el.scrollHeight > el.clientHeight + 1 && f > 62) { f -= 3; el.style.fontSize = (basis * f / 100) + 'px'; }
     if (f < 100) window.__angepasst = (window.__angepasst || 0) + 1;
   }
 
   document.fonts.ready.then(() => {
-    document.querySelectorAll('.panel').forEach(panel => {
+    document.querySelectorAll('.panel, .illu').forEach(panel => {
       let s = 100;
       while (!layoutPanel(panel, s)) {
         s -= 4;

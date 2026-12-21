@@ -6,163 +6,122 @@
 @untertitel Das sechste Geheimnis: Jede Tat hat eine Folge.
 @fig bumerang
 
-@seite comic
-@layout 3a
-== wald
-erz Am sechsten Tag fand Fips im Wald ein kleines Säckchen. Darin: zwölf glitzernde Bohnen.
-fig fips:staunt@40
-prop bohne@64^80*12
-prop bohne@72^86*12
-fx funken 68 78 16 gold
-== wald
-fig hermes:froh@50
-sag hermes: Zauberbohnen! Eine Bohne gibt Kraft. Zwei geben Mut. Und mehr … das weiß niemand.
-== wald
-fig fips:verschmitzt@50
-sag fips: Mjam! Mjam! Mjam! … Ups. Alle zwölf.
+@seite buch
+== wiese sat=0.6
+prop bohne@58^74*10
+prop bohne@66^78*10
+prop bohne@50^80*10
+fig fips:verschmitzt@30*1.2
+fig pupsi:staunt@82*.8
+--
+Am sechsten Tag fand Fips am Wegrand zwölf glänzende Bohnen. „Zauberbohnen!“, flüsterte er. „Die esse ich alle. Ganz allein.“
 
-@seite comic
-@layout 2a
-== wald
-fig fips:staunt@50*1.2
-fx laut 24 40 12 -8 BLUBB!
-fx laut 78 36 12 8 BLOBB!
-fx laut 74 84 12 0 BRUUUM!
-sag pupsi: Oh-oh. Das Geräusch kenne ich.
-== burst:indigo
-fx speed
-fig fips:angst@50^60*1.3
-prop raketenspur@50^100*60
-fx burst 50 20 PFFFRRRUUUMMM!
+„Fips“, sagte Pupsi, „das sind PUPS-Bohnen. Davon darf man höchstens eine …“ – Aber da hatte Fips schon alle zwölf in den Mund gestopft. Mampf, mampf, mampf.
 
-@seite comic
-@layout 3b
-== wald
-fig baer@50*1.1
-fig fips:angst@66^40*.8
-prop honigtopf@50^100*24
-fx burst 24 26 PLATSCH!
-== wald
-fig baer@50*1.2
-ruf baer: MEIN HONIG!
-== wald
-erz Fips war mitten im Honigtopf von Bär Bruno gelandet. Jetzt war er klebrig. Und der Honig war futsch.
-fig fips:traurig@28
-fig hermes:froh@72
-sag fips: Das waren die Bohnen! Nicht ich!
-sag hermes: Wer hat die Bohnen gegessen?
+@seite buch
+== wiese sat=0.6
+fig fips:angst@50*1.3
+fx laut 22 34 12 -8 BLUBB!
+fx laut 74 36 12 8 BRUUUM!
+--
+Zuerst passierte gar nichts. Dann machte es in Fips’ Bauch ganz leise **BLUBB**. Dann lauter: **BLUBB-BLUBB**. Und dann grollte es wie ein Gewitter: **BRUUUM!**
 
-@seite comic
-@layout 4
-== wald
-fig fips:traurig@50
-sag fips: … ich. Entschuldigung, Bruno.
-== wiese
-erz Fips half. Er sammelte Beeren und pflückte Blumen für Bruno.
-fig fips:froh@50
-prop blume@20^100*10
-prop blume@80^100*10
-== wiese
-fig baer@50
-sag baer: Na gut. Du bist ein ehrlicher Elf.
-== wiese
-fig baer@50
-sag baer: Darum verrat ich dir was: Der Schlüssel liegt hinter dem Nachtfluss.
+„Oh-oh“, sagte Fips. „Ich glaube, da will was raus.“
 
-@seite comic
-@layout 2h
-== fluss
-erz Doch der Nachtfluss war über die Ufer getreten. Keine Brücke weit und breit.
+@seite buch
+== wald sat=0.6
+prop raketenspur@30^80*40
+prop honigtopf@62^92*16
+fig fips:angst@60^56*1
+fig baer@84*1.1
+fx burst 26 14 PRRRRRUMMS!
+--
+**PRRRRRUMMS!** Fips schoss in die Luft wie eine Rakete. Über die Wiese, über den Bach, über die Bäume …
+
+… und mitten hinein in den Honigtopf von Bär Bruno. **PLATSCH!** Honig spritzte bis in den Himmel.
+
+@seite buch
+== wald sat=0.6
+fig baer@70*1.2
+fig fips:traurig@34*1.1
+fig hermes:froh@14*.9
+--
+„MEIN HONIG!“, brummte Bär Bruno. Fips klebte von der Mütze bis zu den Zehen. „Das war ich nicht“, piepste er. „Das waren die Bohnen.“
+
+Hermes zog eine Augenbraue hoch. „Und wer hat die Bohnen gegessen, Fips?“ Fips wurde rot bis zu den Ohrenspitzen. „Ich“, flüsterte er.
+
+@seite buch
+== wald sat=0.7
+fig fips:froh@30*1.1
+fig baer@72*1.1
+prop honigtopf@50^86*12
+--
+„Es tut mir leid, Bruno“, sagte Fips. „Ich helfe dir, neuen Honig zu sammeln.“ Und das tat er. Den ganzen Vormittag.
+
+Bär Bruno brummte zufrieden. „Du bist ein guter Elf, Fips. Darum verrate ich euch was: Der indigo Schlüssel liegt hinter dem Nachtfluss.“
+
+@seite buch
+== fluss sat=0.5
+prop bretter@82^64*26
+fig knurz:traurig@20
+fig lotti:staunt@44*.9
 fx regen
-fig knurz:traurig@50
-sag knurz: Ich könnte eine Brücke bauen. Aber meine Bretter sind auf der anderen Seite.
-== fluss
-fx laut 50 66 10 0 hilfe … hilfe …
-fig ameise@40^90*2
-fig ameise@56^92*2
-fig ameise@70^90*2
-sag lotti: Hört ihr das? Da ruft jemand!
+--
+Am Nachtfluss aber war Hochwasser. Das Wasser rauschte und gurgelte. Und Knurz’ Bretter für eine Brücke lagen – ausgerechnet – auf der anderen Seite.
 
-@seite comic
-@layout 3a
-== fluss
-erz Die Ameisen! Ihr Haufen war überschwemmt. Ohne zu überlegen, drehte Lotti Sinki um. Jetzt war er ein Boot.
-fig lotti:froh@24
-fig sinki:lacht@66^96*1.4
-fig ameise@58^76*2
-fig ameise@68^74*2
-== fluss
-fig ameise@50^80*3
-sag ameise: Danke! Danke! Danke! Danke! Danke! Danke! Danke!
-== fluss
-fig fips:wuetend@30
-fig sinki:verschmitzt@74^90*1.4
-sag fips: Toll. Jetzt haben wir Zeit verloren. Und der Fluss ist immer noch da.
-sag sinki: Hast du schon mal einen Bumerang geworfen?
+„Hilfe!“, piepste es da. Am Ufer stand ein Ameisenhügel, und das Wasser stieg und stieg. Die Ameisen hatten keinen Platz mehr!
 
-@seite comic
-@layout 2b
-== fluss
-fig fips:staunt@50*1.1
-sag fips: Einen Bume-was?
-== fluss
-erz Da wimmelte es plötzlich am Ufer. Tausende Ameisen! Und sie fassten sich an den Beinchen, eine an die andere …
-fig ameise@20^90*2
-fig ameise@30^92*2
-fig ameise@40^90*2
-fig ameise@50^92*2
-fig ameise@60^90*2
-fig ameise@70^92*2
-fig ameise@80^90*2
-fx laut 50 50 12 -4 HAU – RUCK!
+@seite buch
+== fluss sat=0.6
+fig sinki:froh@50^72*1.4
+fig lotti:lacht@50^60*.7
+fig ameise@30^80*1.2
+fig ameise@40^84*1.2
+fig ameise@64^84*1.2
+--
+Lotti überlegte nicht lange. „Sinki, darf ich dich umdrehen?“ – „Aber gern!“, sagte ich. Und schwupps, war ich ein Boot.
 
-@seite comic
-@layout 1
-== fluss
-erz … und bauten eine Brücke! Eine lebendige Ameisen-Brücke über den ganzen Nachtfluss.
-prop ameisenbruecke@50^76*100
-fig lotti:staunt@40^60*.6
-fig pupsi:lacht@62^62*.5
-fig fips:jubel@80^60*.6
-sag ameise: Ihr habt uns geholfen. Jetzt helfen wir euch!
-erzu Siehst du? Das Gute, das du losschickst, fliegt zurück. Wie ein Bumerang.
+Wir fuhren hin und her, bis alle Ameisen in Sicherheit waren. „Danke! Danke! Danke! Danke! Danke! Danke! Danke!“, riefen sie. Ameisen sind sehr höflich.
 
-@seite comic
-@layout 3a
-== wald
-erz Drüben wartete schon Bär Bruno. Er zeigte auf einen hohlen Baum.
-fig baer@30
-fig fips:froh@70
-prop baum@88^100*30
-sag baer: Da drin. Ich hab ihn für dich bewacht.
+@seite buch
+== fluss sat=0.6
+fig fips:wuetend@30*1.1
+fig sinki:verschmitzt@70^94*1.8
+--
+„Jetzt haben wir so viel Zeit verloren“, maulte Fips. „Und rüber kommen wir trotzdem nicht.“
+
+Ich lächelte. „Fips, erinnerst du dich an den Bumerang? Was du in die Welt wirfst …“ – „… kommt zu dir zurück“, sagte Fips. „Aber was soll denn jetzt zurückkommen?“
+
+@seite buch
+== fluss sat=0.8
+prop ameisenbruecke@50^66*70
+fig lotti:staunt@14
+fig fips:jubel@86
+fx herzen 50 30 5
+--
+Da kamen sie. Tausend Ameisen. Zehntausend Ameisen! Sie hielten sich an den Beinchen fest und bauten eine lebendige Brücke über den Fluss.
+
+„Ihr habt uns geholfen“, riefen sie. „Jetzt helfen wir euch!“ Und wir liefen hinüber, ganz vorsichtig, auf Zehenspitzen.
+
+@seite buch
 == burst:indigo
-prop schluessel@50^58*50 indigo
-fx funken 50 50 50 gold
-fx burst 50 20 KLING!
-== wald
-fig fips:stolz@50
-sag fips: Erst hab ich Mist gebaut. Dann hab ich es wiedergutgemacht. Und dann kam das Gute zurück!
+prop schluessel@46^58*22 indigo
+fx funken 46 52 30 gold
+fig fips:stolz@80*.9
+fig baer@16*.9
+fx burst 70 16 KLING!
+--
+Drüben wartete Bär Bruno in einem hohlen Baum. Er hielt etwas Dunkelblaues in der Tatze. „Ich habe ihn für euch bewacht“, brummte er. Der indigo Funkelschlüssel! **KLING!** Meine sechste Speiche leuchtete.
 
-@seite comic
-@layout 2h
-== burst:indigo
-erz Sinkis sechste Speiche leuchtete. Nur noch ein einziger Schlüssel!
-fig sinki:jubel@50^90*2
-== sturm sat=0.7
-erz Da hörte Pupsi etwas. Von ganz oben, vom Himmel.
-fig pupsi:staunt@24
-fig wolke:traurig@70^70*.9
-fx laut 72 88 9 0 schluchz …
-sag pupsi: Hört ihr das? Weint da … der Himmel?
+„Erst Mist gebaut, dann wiedergutgemacht“, sagte Fips stolz. „Und das Gute ist zurückgekommen!“
 
-@seite comic
-@layout 2a
+@seite buch
 == burst:indigo
-erz Und jetzt du! Bau eine Reihe aus Bausteinen. Stups den ersten an. Klack-klack-klack! Ein kleiner Stups – und alle fallen um!
-fig sinki:lacht@50^94*1.6
-== wald
-erz So ist es mit allem, was du tust. Was hast du heute Gutes losgeschickt? Ich wette, es fliegt schon zu dir zurück.
-prop bumerang@50^90*30
+fig pupsi:staunt@50*1.4
+--
+Und jetzt du! Stellt Bauklötze oder Dominosteine in eine lange Reihe. Stups den ersten an. Was passiert? Jeder schubst den nächsten!
+
+So ist es auch mit dem, was wir tun. Ein Lächeln macht ein Lächeln. Eine Hilfe macht eine Hilfe. Was hast du heute angestoßen?
 
 @seite spruch
 @titel Der Bumerang-Spruch

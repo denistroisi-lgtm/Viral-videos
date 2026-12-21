@@ -1,0 +1,202 @@
+# ================================================================ KAPITEL 1 – ROT
+@seite kapitel
+@nr 1
+@farbe rot
+@titel Das Dornen-Labyrinth
+@untertitel Das erste Geheimnis: Alles beginnt mit einem Gedanken.
+@fig rose
+
+@seite comic
+@layout 3a
+== garten
+erz Am ersten Tag kamen unsere Freunde zum Gedankengarten. Hier wächst alles, was man denkt. Wirklich ALLES!
+fig lotti:staunt@20
+fig fips:staunt@44
+fig pupsigrau:froh@74
+sag fips: Alles? Auch Schokopudding?
+== garten
+fig fips:verschmitzt@30
+prop pilz@72^98*34
+fx burst 72 34 PLOPP!
+denk fips: Ein Pilz mit Punkten!
+== garten
+fig lotti:lacht@30
+prop tulpe@74^98*16 rot
+fx funken 74 52 26 gold
+denk lotti: Eine Blume für Pupsi!
+
+@seite comic
+@layout 2a
+== garten
+erz Pupsi wollte auch etwas wachsen lassen. Aber sie dachte …
+fig pupsigrau:traurig@36
+prop distel@76^98*22
+fx burst 78 34 ZACK!
+denk pupsigrau: Ich kann das sowieso nicht.
+== garten
+erz Eine Distel! Denn auch traurige Gedanken wachsen hier. Und die wachsen besonders schnell.
+prop distel@14^100*16
+prop distel@50^100*20
+prop distel@84^100*16
+fig fips:angst@32
+sag fips: Mach das weg!
+
+@seite comic
+@layout 3b
+== dornen sat=0.3
+fig fips:angst@50
+ruf fips: Hilfe! Die Dornen kesseln uns ein!
+== dornen sat=0.3
+fig lotti:angst@50
+sag lotti: Und wenn wir hier nie wieder rauskommen?
+== dornen sat=0.3
+erz Und was glaubst du, passierte mit diesem Gedanken? Richtig: RATSCH! Noch mehr Dornen!
+fig lotti:angst@18
+fig fips:angst@38
+fig pupsigrau:angst@76
+fig sinki:staunt@50^50*1.3
+fx burst 80 34 RATSCH!
+
+@seite comic
+@layout 2h
+== dornen sat=0.3
+fig sinki:wuetend@26^90*2
+ruf sinki: Halt! Jeder Angst-Gedanke ist ein Samen. Ihr gießt gerade die Dornen!
+== dornen sat=0.3
+fig fips:wuetend@24
+fig sinki:verschmitzt@76^90*1.8
+sag fips: Wir gießen gar nichts! Wir haben ja nicht mal eine Gießkanne!
+sag sinki: Doch. Eure Gedanken SIND die Gießkanne.
+
+@seite comic
+@layout 3a
+== dornen sat=0.3
+erz Lotti machte die Augen zu. Das war gar nicht leicht, denn die Dornen piksten.
+fig lotti:schlaeft@50
+denk lotti: Wir finden einen Weg. Ganz bestimmt.
+== dornen sat=0.3
+prop rose@50^98*40
+fx glow 50 60 40 #ffd6e0
+fx burst 74 24 PLING! #ff9ec7
+== dornen sat=0.3
+fig fips:staunt@36
+prop rose@78^98*28
+sag fips: Oha! Eine Rose! Mitten im Gepiekse!
+
+@seite comic
+@layout 4
+== dornen sat=0.35
+fig fips:stolz@50
+sag fips: Ich bin klein, aber flink!
+fx funken 80 60 20 gold
+== dornen sat=0.35
+fig lotti:stolz@50
+sag lotti: Ich bin mutig, auch mit Angst!
+fx funken 20 60 20 gold
+== dornen sat=0.35
+fig pupsigrau:traurig@50
+sag pupsigrau: Mir fällt nichts Gutes über mich ein …
+== dornen sat=0.35
+fig lotti:froh@50
+sag lotti: Dann sag ich es dir: Du bist lieb. Und du hast das schönste krumme Horn der Welt!
+
+@seite comic
+@layout 2b
+== dornen sat=0.4
+fig pupsigrau:staunt@50*1.2
+sag pupsigrau: Wirklich? Das schönste?
+== garten sat=0.4
+erz Pupsi lächelte. Nur ein winziges bisschen. Aber das reichte! Rosen sprangen auf, eine nach der anderen. Und die Dornen machten Platz.
+prop rose@10^100*16
+prop rose@90^100*16
+fig lotti:lacht@30
+fig fips:jubel@50
+fig pupsigrau:froh@74
+fx burst 60 28 PLING! PLING! #ff9ec7
+
+@seite comic
+@layout 3a
+== dornen sat=0.4
+erz Doch in der Mitte stand die Riesendistel. Und die konnte sprechen!
+prop distel@50^100*46
+fx laut 50 58 12 -4 Das schafft ihr NIE!
+fx laut 50 80 10 5 NIE! NIE! NIE!
+== dornen sat=0.4
+fig lotti:verschmitzt@50
+sag lotti: Danke, liebe Distel. Du darfst jetzt weiterfliegen!
+== dornen sat=0.4
+fig lotti:lacht@20*.9
+fig fips:lacht@44*.9
+fig pupsigrau:lacht@74*.9
+fx speed
+fx burst 54 28 PUUUSTE!
+
+@seite comic
+@layout 1
+== burst:rot
+erz Die Riesendistel flog davon wie eine Pusteblume. Und wo sie gestanden hatte, wuchs eine leuchtend rote Rose. Mitten darin lag …
+prop rose@44^98*40
+prop schluessel@44^52*30 rot
+fx funken 44 46 44 gold
+fx burst 78 34 KLING!
+fig lotti:jubel@82*.8
+erzu … und eine goldene Speiche von Sinki fing an zu leuchten. Kling!
+
+@seite comic
+@layout 2h
+== garten sat=0.6
+erz Da lachte Pupsi. Endlich! Sie lachte so sehr, dass …
+fig pupsigrau:lacht@38
+fx burst 78 36 PFFRRT!
+fx pups 62 60 14 rosa
+== garten sat=0.6
+fig pupsi:jubel@32
+fig fips:staunt@74
+fx funken 30 30 30 gold
+sag fips: Riecht nach Erdbeeren mit Sahne! Und du … du bist ja wieder ein bisschen BUNT!
+
+@seite comic
+@layout 2a
+== burst:rot
+erz Und jetzt du! Mach mal die Augen zu. Denk einen guten Gedanken über dich. Hast du ihn? Dann sag laut: PLING!
+fig sinki:lacht@50^94*1.8
+fx funken 20 44 16 gold
+fx funken 82 50 12 gold
+== garten
+erz Hast du es gehört? Ich glaube, gerade ist irgendwo eine Rose gewachsen.
+prop rose@20^100*22
+prop rose@50^100*26
+prop rose@80^100*22
+
+@seite spruch
+@titel Der Gedankengarten-Spruch
+Mein Kopf ist ein Garten,
+mein Kopf ist ein Beet.
+Ich schau, was ich säe,
+ich schau, was da steht.
+Die Distel darf gehen,
+die Rose bleibt hier –
+ich gieße das Gute,
+und das Gute wächst in mir!
+
+@seite lehre
+@titel Alles beginnt mit einem Gedanken
+Bevor etwas da ist, ist es ein Gedanke. Erst denkt jemand: „Ein Haus!“ – dann wird es gebaut. Erst denkst du: „Ich male ein Bild!“ – dann malst du es.
+
+Deine Gedanken sind wie Samen. Aus freundlichen Gedanken werden freundliche Worte. Und aus freundlichen Worten werden freundliche Taten.
+
+Angst-Gedanken sind auch Samen. Du musst sie aber nicht gießen.
+
+! Du bist nicht deine Gedanken. Du bist der Gärtner, der sie anschaut. Und du darfst wählen, welche du gießt.
+
+@seite mitmach
+@titel Die Gedanken-Gießkanne
+- Setz dich hin wie eine kleine Blume. Leg eine Hand auf dein Herz.
+- Denk drei gute Gedanken über dich: „Ich bin mutig.“ „Ich bin lieb.“ „Ich bin genau richtig.“
+- Bei jedem Gedanken gießt du mit einer Zauber-Gießkanne und sagst: „PLING!“
+- Kommt ein Distel-Gedanke angeflogen? Sag: „Danke, du darfst weiterfliegen!“ Und dann puste ihn weg!
+@fig pupsi:lacht
+
+@seite malen
+@titel Male deinen Gedankengarten! Welche Blumen wachsen in deinem Kopf?
+@fig fips:verschmitzt

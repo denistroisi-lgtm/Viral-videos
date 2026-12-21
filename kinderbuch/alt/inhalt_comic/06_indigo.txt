@@ -1,0 +1,196 @@
+# ================================================================ KAPITEL 6 – INDIGO
+@seite kapitel
+@nr 6
+@farbe indigo
+@titel Zwölf Zauberbohnen
+@untertitel Das sechste Geheimnis: Jede Tat hat eine Folge.
+@fig bumerang
+
+@seite comic
+@layout 3a
+== wald
+erz Am sechsten Tag fand Fips im Wald ein kleines Säckchen. Darin: zwölf glitzernde Bohnen.
+fig fips:staunt@40
+prop bohne@64^80*12
+prop bohne@72^86*12
+fx funken 68 78 16 gold
+== wald
+fig hermes:froh@50
+sag hermes: Zauberbohnen! Eine Bohne gibt Kraft. Zwei geben Mut. Und mehr … das weiß niemand.
+== wald
+fig fips:verschmitzt@50
+sag fips: Mjam! Mjam! Mjam! … Ups. Alle zwölf.
+
+@seite comic
+@layout 2a
+== wald
+fig fips:staunt@50*1.2
+fx laut 24 40 12 -8 BLUBB!
+fx laut 78 36 12 8 BLOBB!
+fx laut 74 84 12 0 BRUUUM!
+sag pupsi: Oh-oh. Das Geräusch kenne ich.
+== burst:indigo
+fx speed
+fig fips:angst@50^60*1.3
+prop raketenspur@50^100*60
+fx burst 50 20 PFFFRRRUUUMMM!
+
+@seite comic
+@layout 3b
+== wald
+fig baer@50*1.1
+fig fips:angst@66^40*.8
+prop honigtopf@50^100*24
+fx burst 24 26 PLATSCH!
+== wald
+fig baer@50*1.2
+ruf baer: MEIN HONIG!
+== wald
+erz Fips war mitten im Honigtopf von Bär Bruno gelandet. Jetzt war er klebrig. Und der Honig war futsch.
+fig fips:traurig@28
+fig hermes:froh@72
+sag fips: Das waren die Bohnen! Nicht ich!
+sag hermes: Wer hat die Bohnen gegessen?
+
+@seite comic
+@layout 4
+== wald
+fig fips:traurig@50
+sag fips: … ich. Entschuldigung, Bruno.
+== wiese
+erz Fips half. Er sammelte Beeren und pflückte Blumen für Bruno.
+fig fips:froh@50
+prop blume@20^100*10
+prop blume@80^100*10
+== wiese
+fig baer@50
+sag baer: Na gut. Du bist ein ehrlicher Elf.
+== wiese
+fig baer@50
+sag baer: Darum verrat ich dir was: Der Schlüssel liegt hinter dem Nachtfluss.
+
+@seite comic
+@layout 2h
+== fluss
+erz Doch der Nachtfluss war über die Ufer getreten. Keine Brücke weit und breit.
+fx regen
+fig knurz:traurig@50
+sag knurz: Ich könnte eine Brücke bauen. Aber meine Bretter sind auf der anderen Seite.
+== fluss
+fx laut 50 66 10 0 hilfe … hilfe …
+fig ameise@40^90*2
+fig ameise@56^92*2
+fig ameise@70^90*2
+sag lotti: Hört ihr das? Da ruft jemand!
+
+@seite comic
+@layout 3a
+== fluss
+erz Die Ameisen! Ihr Haufen war überschwemmt. Ohne zu überlegen, drehte Lotti Sinki um. Jetzt war er ein Boot.
+fig lotti:froh@24
+fig sinki:lacht@66^96*1.4
+fig ameise@58^76*2
+fig ameise@68^74*2
+== fluss
+fig ameise@50^80*3
+sag ameise: Danke! Danke! Danke! Danke! Danke! Danke! Danke!
+== fluss
+fig fips:wuetend@30
+fig sinki:verschmitzt@74^90*1.4
+sag fips: Toll. Jetzt haben wir Zeit verloren. Und der Fluss ist immer noch da.
+sag sinki: Hast du schon mal einen Bumerang geworfen?
+
+@seite comic
+@layout 2b
+== fluss
+fig fips:staunt@50*1.1
+sag fips: Einen Bume-was?
+== fluss
+erz Da wimmelte es plötzlich am Ufer. Tausende Ameisen! Und sie fassten sich an den Beinchen, eine an die andere …
+fig ameise@20^90*2
+fig ameise@30^92*2
+fig ameise@40^90*2
+fig ameise@50^92*2
+fig ameise@60^90*2
+fig ameise@70^92*2
+fig ameise@80^90*2
+fx laut 50 50 12 -4 HAU – RUCK!
+
+@seite comic
+@layout 1
+== fluss
+erz … und bauten eine Brücke! Eine lebendige Ameisen-Brücke über den ganzen Nachtfluss.
+prop ameisenbruecke@50^76*100
+fig lotti:staunt@40^60*.6
+fig pupsi:lacht@62^62*.5
+fig fips:jubel@80^60*.6
+sag ameise: Ihr habt uns geholfen. Jetzt helfen wir euch!
+erzu Siehst du? Das Gute, das du losschickst, fliegt zurück. Wie ein Bumerang.
+
+@seite comic
+@layout 3a
+== wald
+erz Drüben wartete schon Bär Bruno. Er zeigte auf einen hohlen Baum.
+fig baer@30
+fig fips:froh@70
+prop baum@88^100*30
+sag baer: Da drin. Ich hab ihn für dich bewacht.
+== burst:indigo
+prop schluessel@50^58*50 indigo
+fx funken 50 50 50 gold
+fx burst 50 20 KLING!
+== wald
+fig fips:stolz@50
+sag fips: Erst hab ich Mist gebaut. Dann hab ich es wiedergutgemacht. Und dann kam das Gute zurück!
+
+@seite comic
+@layout 2h
+== burst:indigo
+erz Sinkis sechste Speiche leuchtete. Nur noch ein einziger Schlüssel!
+fig sinki:jubel@50^90*2
+== sturm sat=0.7
+erz Da hörte Pupsi etwas. Von ganz oben, vom Himmel.
+fig pupsi:staunt@24
+fig wolke:traurig@70^70*.9
+fx laut 72 88 9 0 schluchz …
+sag pupsi: Hört ihr das? Weint da … der Himmel?
+
+@seite comic
+@layout 2a
+== burst:indigo
+erz Und jetzt du! Bau eine Reihe aus Bausteinen. Stups den ersten an. Klack-klack-klack! Ein kleiner Stups – und alle fallen um!
+fig sinki:lacht@50^94*1.6
+== wald
+erz So ist es mit allem, was du tust. Was hast du heute Gutes losgeschickt? Ich wette, es fliegt schon zu dir zurück.
+prop bumerang@50^90*30
+
+@seite spruch
+@titel Der Bumerang-Spruch
+Was ich tu,
+das fliegt hinaus
+wie ein Bumerang –
+und kommt nach Haus.
+Schick ich Freundlichkeit
+und Licht,
+kommt sie zurück –
+vergiss das nicht!
+
+@seite lehre
+@titel Jede Tat hat eine Folge
+Nichts passiert einfach so. Wenn du einen Samen pflanzt, wächst eine Pflanze. Wenn du einen Freund tröstest, wird es in euren Herzen warm. Und wenn du zwölf Zauberbohnen isst … na, das weißt du ja jetzt.
+
+Jede Tat ist wie ein Steinchen im Wasser: Sie macht Kreise. Und vieles kommt zu dir zurück wie ein Bumerang.
+
+! Du bist ein kleiner Zauberer. Mit jeder kleinen Tat machst du die Welt ein bisschen anders. Mach sie heller!
+
+@seite mitmach
+@titel Der Freundlichkeits-Bumerang
+- Baue mit Bausteinen eine Domino-Reihe. Stups den ersten an. Ein kleiner Stups – eine große Wirkung!
+- Tu heute drei freundliche Dinge: Tür aufhalten, Danke sagen, jemandem helfen.
+- Mal für jede freundliche Tat einen Stern auf ein Blatt.
+- Schau genau hin: Was kommt zu dir zurück?
+@fig baer
+
+@seite malen
+@titel Male, was du heute Gutes in die Welt schicken möchtest.
+@fig fips:froh

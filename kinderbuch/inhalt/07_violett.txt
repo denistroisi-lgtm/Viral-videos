@@ -6,152 +6,116 @@
 @untertitel Das siebte Geheimnis: Zusammen entsteht Neues.
 @fig sonnemond
 
-@seite comic
-@layout 3a
-== sterne
-erz Am siebten Tag – es war schon Abend – fehlte nur noch ein einziger Schlüssel. Und morgen war das Fest!
-prop mond@80^50*20
+@seite buch
+== nacht sat=0.7
+prop mond@74^24*22
 fig lotti:staunt@20
-fig hermes:froh@44
-sag hermes: Der violette Schlüssel liegt auf dem Mond.
-== sterne
-fig fips:staunt@50*1.2
-ruf fips: Auf dem MOND?!
-== sterne
-fig knurz:verschmitzt@50
-sag knurz: Kein Problem. Wir bauen ein Boot. Ein Sternenboot!
+fig hermes:froh@44*.9
+fig knurz:froh@78
+--
+Am siebten Abend zeigte Hermes nach oben. „Der letzte Schlüssel“, sagte er, „liegt auf dem Mond.“
 
-@seite comic
-@layout 2a
-== wiese
-erz Knurz sägte. Fips hämmerte. Lotti malte den Plan. Und Pupsi hielt die Bretter fest. Mit den Zähnen.
-prop bretter@50^98*40
-fig knurz:froh@18
-fig fips:jubel@40^96
-fig pupsi:froh@80
-fx laut 30 40 11 -8 KLOPF!
-fx laut 60 50 11 6 RATZ-RATZ!
-== wiese
-prop sternenboot@50^96*60
-fig lotti:jubel@86*.8
-ruf lotti: FERTIG!
+„Auf dem MOND?“, riefen alle. Nur Knurz grinste. „Kein Problem. Wir bauen ein Sternenboot!“
 
-@seite comic
-@layout 3b
-== wiese
-prop sternenboot@50^96*80
-erz Das Boot flog nicht. Kein bisschen.
-== wiese
-fig knurz:wuetend@50
-ruf knurz: Mehr hämmern! HAU! RUCK!
-== wiese
-erz Fips hämmerte. Knurz schob. Pupsi pupste von hinten. PFFRRT! Nichts. Das Boot lag da wie ein schlafender Hund.
-prop sternenboot@50^98*44
-fig pupsi:wuetend@86*.8
-fx pups 66 70 12 rosa
+@seite buch
+== wiese sat=0.8
+prop sternenboot@54^80*48
+fig knurz:lacht@14*.85
+fig fips:jubel@88
+fx laut 34 16 11 -8 KLOPF!
+fx laut 72 20 11 8 RATZ!
+--
+Alle halfen mit. Knurz sägte, Fips hämmerte, Lotti malte Sterne drauf, und Pupsi hielt die Nägel. **KLOPF! KLOPF! RATZ!**
 
-@seite comic
-@layout 2h
-== nacht
-fig fips:wuetend@24
-fig fee:froh@74^92*2
-sag fips: Blödes Boot! Ich hab Blasen an den Fingern!
-sag fee: Ihr habt nur Sonnenkraft benutzt: machen, machen, machen.
-== nacht
-fig lotti:staunt@26
-fig fee:verschmitzt@74^92*2
-sag lotti: Was denn sonst?
-sag fee: Mondkraft. Ein Boot zum Mond braucht beides. Mondkraft heißt: lauschen, träumen, still werden.
+Am Abend stand es da: ein wunderschönes Sternenboot. Alle kletterten hinein. „Eins, zwei, drei … LOS!“
 
-@seite comic
-@layout 3a
-== sterne
-erz Also wurden alle ganz still. So still, dass man die Sterne flüstern hörte.
-fig lotti:schlaeft@18
-fig fips:schlaeft@40
-fig pupsi:schlaeft@64
-fig knurz:schlaeft@88*.8
-== sterne
-fig fips:staunt@50
-fluester fips: Ich hör was …
-== sterne
-prop stern@50^96*30
-fx funken 50 80 40 gold
-fluester stern: Hallo, ihr Kleinen. Wir sind eure Ururur-Großeltern. Ihr seid aus Sternenstaub gemacht.
+@seite buch
+== wiese sat=0.8
+prop sternenboot@50^78*56
+fig fips:wuetend@30^62*.9
+fig knurz:traurig@68^64*.6
+fx pups 50 86 16 rosa
+--
+Nichts passierte. Das Boot rührte sich keinen Millimeter. Knurz hämmerte noch fester. Nichts. Pupsi ließ einen Extra-Pups los. **PFFFT!** Auch nichts.
 
-@seite comic
-@layout 2b
-== sterne
-fig lotti:staunt@50*1.1
-sag lotti: Wir sind aus Sternenstaub?
-== sterne
-erz Da rieselte Sternenstaub auf das Boot. Es leuchtete. Es summte. Und dann hob es ab! Sonne und Mond. Machen und lauschen. Zusammen.
-prop sternenboot@50^86*50
-fx funken 30 40 24 gold
-fx funken 70 30 24 gold
-fx glow 50 66 40 #c9a8ff
+„Wir müssen uns MEHR anstrengen!“, rief Fips. „Noch mehr hämmern! Noch mehr schieben!“
 
-@seite comic
-@layout 1
-== sterne
-fx speed
-prop sternenboot@50^84*70
-fig lotti:jubel@40^60*.5
-fig fips:jubel@54^58*.5
-fig pupsi:jubel@66^62*.45
-fx burst 50 22 WUUUUSCH!
-erzu Sie flogen vorbei an der Milchstraße, vorbei an der Sternschnuppe Susi, immer höher. Bis zum Mond.
+@seite buch
+== nacht sat=0.8
+fig fee:froh@50^40*1.4
+fx funken 50 36 30 gold
+fig lotti:staunt@20
+fig fips:staunt@82
+--
+Da schwebte Fee Flimmerlicht herab. „Ihr habt nur Sonnenkraft benutzt“, sagte sie. „Hämmern, rennen, schieben. Das ist gut. Aber für den Mond braucht ihr auch Mondkraft.“
 
-@seite comic
-@layout 3b
-== farbe:#2b2150
-prop mond@50^90*70
-erz Auf dem Mond war es ganz still.
-== farbe:#2b2150
-fig lotti:staunt@40
-prop schluessel@76^70*30 violett
-fx funken 76 64 24 gold
-sag lotti: Da! In dem Krater!
+„Was ist denn Mondkraft?“, fragte Lotti. „Lauschen“, sagte die Fee. „Träumen. Ganz still werden.“
+
+@seite buch
+== sterne
+prop sternenboot@50^80*56
+fig lotti:schlaeft@36^66*.7
+fig pupsi:schlaeft@60^66*.6
+--
+Also wurden alle still. Ganz still. Sogar Fips. Sogar Pupsis Bauch.
+
+Und in der Stille hörten sie etwas. Die Sterne flüsterten: „Ihr seid aus Sternenstaub. Genau wie wir.“
+
+@seite buch
+== sterne
+prop sternenboot@42^62*50
+fx funken 42 76 56 gold
+fx laut 74 24 13 8 WUUUSCH!
+--
+Da glitzerte es unter dem Boot. Sternenstaub! Er hob das Boot hoch, ganz sanft, und dann … **WUUUSCH!**
+
+Wir flogen über die Wolken, an der Milchstraße vorbei. Sternschnuppe Susi winkte uns zu. „Gute Reise!“, rief sie.
+
+@seite buch
+== sterne
+prop mond@50^90*80
+fig lotti:staunt@32^56*.8
+fig fips:jubel@64^56*.8
+--
+Und dann landeten wir auf dem Mond. Ganz weich, wie auf einem Marshmallow. Lotti hüpfte. Bei jedem Schritt flog sie ein kleines bisschen.
+
+„Ich bin so leicht wie eine Feder!“, kicherte sie. Fips machte einen Purzelbaum. Und noch einen. Und noch einen.
+
+@seite buch
 == burst:violett
-erz Der violette Funkelschlüssel! Und Sinkis siebte Speiche leuchtete. Alle sieben!
-fig sinki:jubel@50^94*1.6
-fx burst 80 30 KLING!
+prop schluessel@46^60*22 violett
+fx funken 46 54 30 gold
+fig lotti:jubel@80*.8
+fx burst 26 18 KLING!
+--
+In einem kleinen Krater lag er: der violette Funkelschlüssel! **KLING!** Meine siebte Speiche leuchtete.
 
-@seite comic
-@layout 2h
-== farbe:#2b2150
-fig lotti:jubel@20
-fig fips:jubel@40
-fig pupsi:jubel@74
-ruf fips: Wir haben ALLE SIEBEN!
-== farbe:#2b2150
-erz Da wurde Pupsi ganz still. Ihre Ohren zuckten.
-fig pupsi:staunt@50
-sag pupsi: Hört ihr das? Da unten weint jemand.
+„Wir haben ALLE SIEBEN!“, jubelte Lotti. Und alle tanzten auf dem Mond.
 
-@seite comic
-@layout 2b
-== sturm sat=0.4
-erz Tief unten, über dem Flüsterwald, saß der Graugrummel. Und er weinte und weinte. Grau.
-fig wolke:traurig@50^94*1.3
-fx regen
+@seite buch
 == sterne
-fig lotti:traurig@24
-fig sinki:froh@76^94*2.2
-sag lotti: Warum weint er denn?
-sag sinki: Vielleicht ist das die achte Prüfung. Die schwerste von allen.
+fig pupsi:staunt@32*1.1
+fig wolke:traurig@76^94*.32
+--
+Aber Pupsi hob ein Ohr. „Hört ihr das?“ Ganz tief unten, auf der Erde, weinte jemand. Grau und nass. Es war der Graugrummel.
 
-@seite comic
-@layout 2a
+„Was ist das?“, fragte Lotti. „Das“, sagte ich leise, „ist die achte Prüfung. Die schwerste von allen.“
+
+@seite buch
+== sterne
+fig sinki:froh@50^94*1.8
+--
+Ein Boot braucht Sonnenkraft und Mondkraft. Und du auch. Machen ist gut. Lauschen ist auch gut.
+
+Hast du gemerkt? Erst als alle still wurden, ging es los. Manchmal ist das Leiseste das Stärkste.
+
+@seite buch
 == burst:violett
-erz Und jetzt du! Spring hoch wie die Sonne und ruf: SONNE! Und jetzt kauer dich ganz klein hin wie der Mond. Pssst. Ganz still.
-fig sinki:lacht@50^94*1.6
-prop sonnemond@84^50*26
-== sterne
-erz Was hörst du, wenn du ganz still bist? Vielleicht dein Herz. Vielleicht die Sterne. Sie flüstern: Du bist aus Sternenstaub gemacht.
-prop stern@20^60*10
-prop stern@50^40*12
-prop stern@80^64*10
+fig fee:froh@50^60*1.6
+--
+Und jetzt du! Spielt Sonne und Mond. Bei „Sonne!“ hüpft und tanzt ihr wild herum. Bei „Mond!“ setzt ihr euch hin und seid mucksmäuschenstill.
+
+Was hörst du, wenn du ganz still bist? Dein Herz? Einen Vogel? Vielleicht sogar die Sterne?
 
 @seite spruch
 @titel Der Sonne-und-Mond-Spruch

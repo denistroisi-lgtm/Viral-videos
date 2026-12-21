@@ -20,13 +20,8 @@ const path = require('path');
     document.querySelectorAll('.fit').forEach(el => {
       if (el.scrollHeight > el.clientHeight + 1) zuViel.push(el.closest('section').id);
     });
-    // Text, der in die Deko-Figur ragt
-    const kollision = [];
-    document.querySelectorAll('section.text').forEach(sec => {
-      const f = sec.querySelector('.fliess'), d = sec.querySelector('.deko');
-      const ps = f.querySelectorAll('p'); const last = ps[ps.length - 1];
-      if (last && last.getBoundingClientRect().bottom > d.getBoundingClientRect().top + 4) kollision.push(sec.id);
-    });
+    // Comic-Panels, deren Text nicht ohne starkes Verkleinern passt
+    const kollision = window.__probleme || [];
     return { seiten: document.querySelectorAll('section.page').length, angepasst: window.__angepasst, zuViel, kollision };
   });
   console.log(JSON.stringify(info));

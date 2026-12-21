@@ -1,0 +1,185 @@
+# ================================================================ KAPITEL 4 – GRÜN
+@seite kapitel
+@nr 4
+@farbe gruen
+@titel Die Wackelbrücke von Troll Knurz
+@untertitel Das vierte Geheimnis: Alles hat zwei Seiten.
+@fig knurz:wuetend
+
+@seite comic
+@layout 3a
+== fluss
+erz Am vierten Tag standen sie vor einer tiefen Schlucht. Darüber hing eine alte Brücke. Und mitten in der Brücke war ein Loch.
+prop bretter@26^60*40
+prop bretter@76^60*40
+fx laut 50 80 10 0 tief …
+== fluss
+fig knurz:wuetend@50
+ruf knurz: Hier kommt keiner rüber! Die Brücke ist kaputt. Und ich bin schlecht gelaunt!
+== fluss
+fig hermes:froh@30
+sag hermes: Das ist Troll Knurz. Der grüne Schlüssel liegt drüben, bei seiner Höhle.
+
+@seite comic
+@layout 2a
+== sturm sat=0.5
+erz Und dann kam auch noch Sturm. Der Graugrummel blies, was das Zeug hielt. HUIII!
+fig wolke:wuetend@76^60*.8
+fx speed
+fx laut 30 66 14 -10 HUIIII!
+== fluss sat=0.5
+fig lotti:angst@26
+fig fips:angst@70
+sag lotti: Jemand muss das Seil rüberbringen. Und der Leichteste ist …
+sag fips: … ich?! Aber ich hab Angst vor Höhe!
+
+@seite comic
+@layout 3b
+== fluss sat=0.5
+fig fips:angst@50*1.2
+sag fips: Meine Knie sind wie Wackelpudding!
+== fluss sat=0.5
+fig sinki:froh@50^90*2
+sag sinki: Angst und Mut sind Geschwister. Wie die zwei Enden einer Rutsche.
+== fluss sat=0.5
+fig fips:staunt@26
+fig sinki:verschmitzt@74^90*1.6
+sag fips: Und wie rutsche ich zum Mut-Ende?
+sag sinki: Mit einem ganz kleinen Schritt.
+
+@seite comic
+@layout 4
+== fluss sat=0.5
+fig fips:angst@50^70
+prop bretter@50^78*70
+sag fips: Ein Schritt …
+== fluss sat=0.5
+fig fips:angst@50^70
+prop bretter@50^78*70
+fx speed
+sag fips: Noch einer …
+== fluss sat=0.5
+fig fips:angst@50^70
+fx laut 76 66 11 -8 HUIII!
+sag fips: Nicht nach unten gucken!
+== fluss sat=0.5
+fig fips:staunt@50^70
+prop bretter@50^78*70
+denk fips: Ich bin schon in der Mitte!
+
+@seite comic
+@layout 2h
+== fluss sat=0.6
+erz Plötzlich rutschte Fips aus! Doch wer kam da angebrummt?
+fig fips:angst@40^60
+fig brummel@68^56*1.6
+fx burst 86 30 BRUMMM!
+== fluss sat=0.6
+fig fips:jubel@50*1.2
+fx funken 50 40 40 gold
+ruf fips: ICH HAB’S GESCHAFFT! Ich bin der mutigste Elf der Welt!
+
+@seite comic
+@layout 3a
+== fluss sat=0.6
+erz Alle kletterten am Seil hinüber. Doch drüben wartete schon Knurz.
+fig knurz:wuetend@70
+fig lotti:angst@20
+ruf knurz: Ich brüll euch weg! ROOOAAAR!
+== fluss sat=0.6
+fig pupsi:angst@50
+fx pups 18 60 16 grau
+sag pupsi: Ups – Pups.
+== fluss sat=0.6
+fig lotti:froh@24
+fig knurz:traurig@70
+sag lotti: Warum bist du denn so grummelig?
+sag knurz: Weil mich keiner mag. Alle laufen weg, wenn sie mich sehen.
+
+@seite comic
+@layout 2b
+== fluss sat=0.6
+fig lotti:froh@50*1.1
+sag lotti: Wir laufen nicht weg.
+== fluss sat=0.6
+fig fips:verschmitzt@24
+fig knurz:wuetend@66
+sag fips: Ich wette, du bist kitzelig!
+ruf knurz: Bin ich NICHT!
+fx burst 86 82 KILLE KILLE!
+
+@seite comic
+@layout 3b
+== fluss sat=0.7
+fig knurz:lacht@50
+fx laut 50 22 13 -6 HOHOHO!
+== fluss sat=0.7
+fig knurz:jubel@50
+ruf knurz: Hör auf! Haha! Hör NICHT auf!
+== fluss sat=0.7
+erz Knurz lachte, dass die Berge wackelten. Siehst du? Grummelig und fröhlich sind auch zwei Enden derselben Rutsche.
+fig fips:lacht@24
+fig knurz:lacht@70
+
+@seite comic
+@layout 1
+== burst:gruen
+erz Vor lauter Lachen purzelte etwas Grünes aus Knurz’ Bart.
+prop schluessel@24^56*30 gruen
+fx funken 24 50 36 gold
+fig knurz:staunt@64*.8
+sag knurz: Ach DEN hab ich vor lauter Grummeln ganz vergessen!
+fx burst 22 30 KLING!
+erzu Der grüne Funkelschlüssel! Und Sinkis vierte Speiche leuchtete.
+
+@seite comic
+@layout 2h
+== fluss
+fig knurz:froh@30
+fig lotti:lacht@72
+sag knurz: Darf ich mitkommen? Ich kann gut Brücken bauen.
+sag lotti: Na klar!
+== sturm sat=0.6
+erz Hoch oben schaute der Graugrummel zu. Er war gar nicht mehr so wütend. Eher … traurig.
+fig wolke:traurig@50^84*1.1
+denk wolke: Vier Schlüssel. Und mich mag immer noch keiner.
+
+@seite comic
+@layout 2a
+== burst:gruen
+erz Und jetzt du! Mach dich ganz klein und rund wie ein ängstlicher Igel. Und jetzt wachse, Stück für Stück, bis du ganz groß bist. Arme hoch! ICH BIN MUTIG!
+fig fips:jubel@50*1.4
+== fluss
+erz Wann warst du schon einmal mutig, obwohl du Angst hattest? Erzähl es deinen Großen!
+fig sinki:lacht@50^90*1.6
+
+@seite spruch
+@titel Der Mut-Spruch
+Heiß und kalt
+und groß und klein,
+alles kann
+zwei Seiten sein.
+Hab ich Angst,
+dann mach ich klein
+einen Schritt –
+und Mut ist mein!
+
+@seite lehre
+@titel Alles hat zwei Seiten
+Alles hat zwei Seiten, wie eine Münze. Heiß und kalt sind beide Wärme – nur mehr oder weniger. Hell und dunkel sind beide Licht.
+
+Und Angst und Mut sind Geschwister. Darum kannst du rutschen: von traurig zu froh, von wütend zu ruhig, von ängstlich zu mutig. Stück für Stück. Schritt für Schritt.
+
+! Hinter jeder dunklen Wolke wartet die Sonne. Immer.
+
+@seite mitmach
+@titel Die Gefühls-Rutsche
+- Das Gegenteil-Spiel: Ein Großer sagt ein Wort, du sagst das Gegenteil. Groß – klein. Laut – leise. Nass – trocken.
+- Mach dich ganz klein und rund wie ein ängstlicher Igel.
+- Jetzt wachse langsam, Stück für Stück, bis du ganz groß bist. Arme hoch!
+- Rufe laut: „Ich bin mutig!“ Du bist von Angst zu Mut gerutscht!
+@fig knurz:lacht
+
+@seite malen
+@titel Male Troll Knurz – einmal grummelig und einmal lachend.
+@fig knurz:froh

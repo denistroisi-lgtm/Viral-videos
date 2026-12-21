@@ -1,0 +1,184 @@
+# ================================================================ KAPITEL 5 – BLAU
+@seite kapitel
+@nr 5
+@farbe blau
+@titel Lotti im Nebel
+@untertitel Das fünfte Geheimnis: Alles hat seinen Takt.
+@fig schnecke
+
+@seite comic
+@layout 3a
+== see
+erz Am fünften Tag hatte Lotti es eilig. Sehr eilig. Nur noch drei Tage bis zum Regenbogenfest!
+fig lotti:wuetend@30
+fig knurz:froh@76*.9
+ruf lotti: Schneller! Schneller! Wir haben keine Zeit!
+== see
+fig schnecke@50*1.6
+sag schnecke: Laaaangsam … laaaangsam … Ich bin Schnecke Gemach.
+== see
+fig lotti:wuetend@50
+sag lotti: Langsam? Wir haben aber keine Zeit für langsam!
+
+@seite comic
+@layout 2v
+== see
+fig lotti:wuetend@50
+ruf lotti: Ich hole den blauen Schlüssel eben allein!
+fx speed
+== see
+fig fips:angst@30
+fig pupsi:angst@70
+sag fips: Lotti, warte!
+sag pupsi: Ohne Sinki wirst du nass!
+
+@seite comic
+@layout 2a
+== nebel sat=0.3
+erz Lotti rannte. Und rannte. Bis sie mitten im dicken Nebel stand. Wo war vorne? Wo war hinten? Und dann fing es an zu regnen. Grau.
+fig lotti:angst@50
+fx regen
+== nebel sat=0.2
+fig lotti:traurig@50
+fx regen
+sag lotti: Hallo? Wo seid ihr denn?
+
+@seite comic
+@layout 3b
+== nebel sat=0.2
+fig lotti:traurig@50
+fx regen
+denk lotti: Jetzt ist alles kaputt. Wegen mir.
+== nebel sat=0.2
+erz Da hörte sie etwas. Ganz leise.
+fx laut 50 54 11 -4 laaangsam …
+fx laut 50 76 11 4 laaangsam …
+== nebel sat=0.3
+fig lotti:staunt@26
+fig schnecke@74*1.4
+sag lotti: DU hast mich gefunden? Ausgerechnet du?
+sag schnecke: Wer langsam geht, sieht mehr. Ich habe deine Stiefelspuren gesehen.
+
+@seite comic
+@layout 2h
+== nebel sat=0.3
+fig schnecke@50*1.8
+sag schnecke: Dein Atem ist schnell wie ein Kaninchen. Komm, wir atmen wie die Wellen.
+== see sat=0.4
+fig lotti:schlaeft@36
+fig schnecke@70*1.3
+fx laut 18 40 10 -8 schwaaapp …
+fx laut 86 50 10 8 schhhhh …
+erz Ein – wie eine Welle, die kommt. Aus – wie eine Welle, die geht.
+
+@seite comic
+@layout 3a
+== see sat=0.5
+erz Lottis Herz wurde ruhig. Der Nebel wurde dünner. Und dann hörte sie ihre Freunde rufen.
+fig lotti:froh@50
+fx laut 20 60 11 -6 LOTTI!
+fx laut 82 54 11 6 LOTTIII!
+== see sat=0.6
+fig sinki:froh@50^90*1.8
+sag sinki: Da bist du ja! Schnell, unter mich!
+== see sat=0.6
+fig lotti:lacht@28
+fig fips:jubel@54
+fig pupsi:lacht@80
+fx herzen 50 28 5
+
+@seite comic
+@layout 2b
+== see sat=0.6
+fig lotti:traurig@50*1.1
+sag lotti: Entschuldigung. Ich wollte zu schnell zu viel.
+== see sat=0.6
+fig sinki:froh@30^90*1.6
+fig hermes:froh@74
+sag sinki: Alles hat seinen Takt. Ein und aus. Tag und Nacht. Ebbe und Flut.
+sag hermes: Auch Ausruhen gehört dazu. Hmm-hmm.
+
+@seite comic
+@layout 4
+== see sat=0.6
+fig sinki:lacht@50^90*1.6
+fig schnecke@50^36*1.1
+sag schnecke: Huiii! So schnell war ich noch nie!
+== nacht sat=0.6
+erz Am Abend machten sie ein Lager am See.
+fig pupsi:schlaeft@50
+fx zzz 74 40 8
+== nacht sat=0.6
+fig lotti:froh@50
+denk lotti: Ausruhen ist auch wichtig. Morgen geht’s weiter.
+== nacht sat=0.6
+fig fips:schlaeft@50
+fx zzz 72 40 8
+sag fips: Chrrr … pfüüü …
+
+@seite comic
+@layout 2h
+== see sat=0.8
+erz Am Morgen war der See ganz ruhig. Die Wellen kamen und gingen. Eine, zwei, drei …
+prop welle@50^100*90
+fig lotti:froh@30^80
+fig schnecke@70^80*1.2
+== see sat=0.9
+erz … vier, fünf, sechs … Und mit der siebten Welle kam etwas angeschwommen.
+prop welle@50^100*90
+prop schluessel@60^76*22 blau
+fx funken 60 70 20 gold
+
+@seite comic
+@layout 1
+== burst:blau
+erz Der blaue Funkelschlüssel! Er kam ganz von allein. Genau zur richtigen Zeit.
+prop schluessel@44^40*26 blau
+fx funken 44 36 34 gold
+fig lotti:jubel@78*.8
+fig schnecke@22^96*1.1
+sag schnecke: Siehst du? Alles kommt zu seiner Zeit.
+fx burst 78 66 KLING!
+erzu Sinkis fünfte Speiche leuchtete. Nur noch zwei!
+
+@seite comic
+@layout 2a
+== burst:blau
+erz Und jetzt du! Leg dich hin und setz dein Kuscheltier auf deinen Bauch. Atme ein: Schwaaapp. Das Kuscheltier fährt hoch. Atme aus: Schhhhh. Es fährt runter.
+fig sinki:schlaeft@50^94*1.6
+== see
+erz Weißt du was? Gefühle sind wie Wellen. Wenn eine traurige Welle kommt, geht sie auch wieder. Nach unten kommt immer wieder oben.
+prop welle@50^100*90
+
+@seite spruch
+@titel Das Wellenlied
+Die Welle kommt,
+die Welle geht,
+die Nacht kommt
+und der Tag.
+Der Mond, der Wind,
+die Erde dreht
+sich in ihrem Takt.
+Ich atme ein,
+ich atme aus –
+und bin in mir zu Haus.
+
+@seite lehre
+@titel Alles hat seinen Takt
+Die Erde dreht sich – so gibt es Tag und Nacht. Sie wandert um die Sonne – so gibt es Frühling, Sommer, Herbst und Winter. Dein Herz klopft im Takt.
+
+Auch Gefühle kommen und gehen wie Wellen. Und Ausruhen ist genauso wichtig wie Spielen.
+
+! Wenn du traurig bist, darfst du wissen: Das geht vorbei. Nach unten kommt immer wieder oben.
+
+@seite mitmach
+@titel Das Wellen-Atmen
+- Leg dich auf den Rücken. Setz ein Kuscheltier auf deinen Bauch.
+- Atme ein wie eine Welle, die kommt: Schwaaapp. Das Kuscheltier fährt nach oben.
+- Atme aus wie eine Welle, die geht: Schhhhh. Das Kuscheltier fährt nach unten.
+- Mach das fünfmal. Dann leg die Hand auf dein Herz. Spürst du deinen Takt?
+@fig schnecke
+
+@seite malen
+@titel Male einen Baum in allen vier Jahreszeiten.
+@fig lotti:froh

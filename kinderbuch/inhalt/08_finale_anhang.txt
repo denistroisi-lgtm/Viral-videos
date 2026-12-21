@@ -1,83 +1,111 @@
-# ================================================================ FINALE – REGENBOGEN
+# ================================================================ FINALE
 @seite kapitel
 @nr 8
 @farbe regenbogen
 @titel Der Regenbogen-Pups
 @untertitel Graugrummels großes Geheimnis
-@fig wolke_grau 50 84 56
+@fig wolke:traurig
 
-@seite text
-@deko wolke_grau
-Das Sternenboot landete auf einer Lichtung. Dort saß eine riesige graue Wolke auf dem Boden. Sie schluchzte, und aus ihren Augen tropfte Regen. **Schnief. Plitsch. Schnief.**
+@seite comic
+@layout 2a
+== fest sat=0.15
+erz Am Morgen des Regenbogenfestes war der ganze Flüsterwald da. Alle Tiere, alle Elfen, der König. Aber alles war grau. Und alle warteten.
+fig lotti:froh@20*.9
+fig fips:froh@40*.9
+fig pupsi:froh@62*.8
+fig knurz:froh@86*.8
+== sturm sat=0.5
+fig wolke:wuetend@50^84*1.2
+fx regen
+ruf wolke: Ihr habt alle Schlüssel? Pah! Ich mache euch ALLE nass!
 
-Es war der Graugrummel.
+@seite comic
+@layout 3b
+== sturm sat=0.5
+fig lotti:stolz@40
+fig sinki:froh@44^46*1.3
+fx regen
+sag lotti: Sinki, die Schlüssel!
+== sturm sat=0.5
+erz Lotti hielt alle sieben Schlüssel hoch. Sie funkelten in allen Farben. Doch …
+prop schluessel@30^50*24 rot
+prop schluessel@50^60*24 gelb
+prop schluessel@70^50*24 blau
+fx regen
+== sturm sat=0.5
+fig wolke:traurig@50^88*1.2
+fx regen
+ruf wolke: Das hilft alles nichts! Ich bleibe trotzdem grau!
 
-„Den schnapp ich mir!“, rief Fips und hob einen Tannenzapfen.
+@seite comic
+@layout 2h
+== sturm sat=0.4
+erz Da tat Lotti etwas, womit keiner gerechnet hatte. Sie trat unter Sinki hervor. Mitten hinein in den grauen Regen.
+fig lotti:stolz@36
+fig sinki:staunt@76^90*1.4
+fx regen
+== sturm sat=0.4
+fig fips:angst@20
+fig lotti:froh@70*1.1
+fx regen
+fx glow 70 60 30 #ffe08a
+ruf fips: Lotti! Du wirst grau!
+sag lotti: Nein. Mein Herz leuchtet.
 
-„Warte!“, sagte Lotti. „Wir haben doch die sieben Funkelschlüssel. Lasst sie uns benutzen.“
+@seite comic
+@layout 3a
+== sturm sat=0.4
+fig lotti:froh@20
+fig wolke:traurig@66^80*.9
+fx regen
+fx glow 20 60 18 #ffe08a
+sag lotti: Graugrummel, warum bist du so traurig?
+== sturm sat=0.4
+fig wolke:traurig@50^94*1.1
+sag wolke: Jedes Jahr freuen sich alle über den Regenbogen. Aber über MICH freut sich keiner.
+== sturm sat=0.4
+fig wolke:traurig@50^94*1.1
+sag wolke: Alle rufen nur: „Igitt, Regen!“ Schluchz.
 
-@seite text
-@deko lotti
-Lotti nahm den roten Schlüssel. *Alles beginnt mit einem Gedanken.* Sie dachte: Vielleicht ist er gar nicht böse. Vielleicht ist er nur traurig.
+@seite comic
+@layout 2b
+== sturm sat=0.5
+fig lotti:staunt@50*1.1
+sag lotti: Aber … ohne Regen gibt es doch gar keinen Regenbogen! DU bist die eine Hälfte!
+== sturm sat=0.7
+erz Und dann umarmte Lotti die Wolke. Das ist gar nicht so leicht. Eine Wolke ist nämlich sehr fluffig. Und ein bisschen nass.
+fig wolke:staunt@60^90*1
+fig lotti:lacht@30
+fx herzen 50 30 6
 
-Dann nahm sie den orangen Schlüssel. *Wie innen, so außen.* „Graugrummel“, fragte sie leise, „bist du innen drin auch so grau?“
+@seite comic
+@layout 1
+== burst:#ffd85a
+erz Da weinte der Graugrummel. Aber diesmal vor Freude. Und die Sonne kam heraus. Sonne und Regen. Zusammen. Und das gibt …
+prop regenbogen@50^70*100
+fig wolkefroh:lacht@16^44*.45
+fig pupsi:jubel@60*.75
+fx burst 82 36 PFFRRRT!
+fx pups 30 84 16 rosa
+erzu … den allergrößten REGENBOGEN-PUPS der Weltgeschichte! Er roch nach Erdbeeren mit Sahne. Und alle Farben kamen zurück.
 
-Die Wolke schniefte. „Alle Wolken sind weiß und flauschig. Mit allen wird gespielt. Nur ich bin grau. Niemand mag mich. Da dachte ich: Wenn ich nicht bunt sein darf, dann soll eben keiner bunt sein.“
-
-@seite bild
-@szene wald
-@fig wolke_grau 52 70 60
-@fig lotti 18 94 22
-@fig pupsi 82 95 30 flip
-@fig fips 34 92 10
-@idee Der riesige Graugrummel sitzt weinend auf der Lichtung, Regentropfen kullern. Lotti geht vorsichtig und freundlich auf ihn zu, die anderen schauen mitfühlend.
-„Ich bin so allein.“
-
-@seite text
-@deko pupsi
-Da nahmen die Freunde die anderen Schlüssel.
-
-*Alles schwingt.* Sie summten ganz leise das Danke-Lied.
-
-*Alles hat zwei Seiten.* „Wer ganz doll traurig ist, kann auch ganz doll froh werden“, sagte Pupsi.
-
-*Alles hat seinen Takt.* „Dein Regen darf jetzt aufhören“, sagte Fips. „Nach dem Regen kommt die Sonne.“
-
-*Jede Tat hat eine Folge.* Und Lotti tat das Mutigste von allem: Sie kletterte auf Knurz’ Schultern und umarmte die Wolke. Sie war weich und kühl und nass. Wie ein nasses Kuschelschaf.
-
-@seite text
-@deko sonnemond
-„Aber ich kann doch gar nichts Schönes“, schluchzte der Graugrummel. „Ich kann nur regnen.“
-
-Da nahm Hermes den siebten Schlüssel. „Hmm-hmm. Regen und Sonne“, sagte er. „Zusammen machen sie etwas, das keiner allein kann.“
-
-In diesem Moment ging die Sonne auf. Ihre Strahlen fielen durch die Regentropfen. Und quer über den ganzen Himmel spannte sich – ein riesiger Regenbogen!
-
-Der Graugrummel staunte. „Das … das war ICH?“
-
-@seite bild
-@szene wiese
-@sat 1
-@fig regenbogen 50 70 130
-@fig wolke_froh 26 40 34
-@fig sonne 84 22 20
-@fig lotti 30 94 20
-@fig pupsi 62 95 30
-@fig fips 84 92 10 flip
-@idee Ein riesiger Regenbogen spannt sich über den bunten Flüsterwald. Die Wolke, jetzt weiß mit rosa Bäckchen, lächelt glücklich. Alle jubeln.
-Ein Regenbogen – den kann man nur zusammen machen.
-
-@seite text
-@deko pupsi
-Pupsi war so glücklich, dass sie den größten, lautesten, glitzerndsten Pups aller Zeiten machte:
-
-**PFFFFRRRRRÖÖÖÖÖT – PLING – PLING!**
-
-Ein Regenbogen-Pups! Er roch nach Erdbeeren, Vanille und Sommerregen. Und überall, wo der Glitzer hinfiel, kehrten die Farben zurück.
-
-Am Abend gab es im Schloss Kunterbunt ein großes Fest. König Kunibert tanzte mit Troll Knurz. Und der Graugrummel nannte sich ab jetzt „Kunterbunti“.
-
-Und wenn sie nicht gerade pupsen, dann lachen sie noch heute.
+@seite comic
+@layout 3a
+== fest
+erz Und dann wurde gefeiert! Papa tanzte mit seinem Pudding. Knurz baute eine Rutsche aus Regenbogen. Und Fips aß keine einzige Bohne.
+fig knurz:lacht@14*.9
+fig fips:jubel@34
+fig pupsi:jubel@56*.9
+fig lotti:jubel@76
+fig hermes:lacht@92*.8
+fx noten 46 30 12
+== fest
+fig wolkefroh:lacht@50^84*1.1
+sag wolkefroh: Darf ich jetzt Kunterbunti heißen?
+== fest
+fig sinki:lacht@50^94*1.6
+fx funken 50 40 50 gold
+sag sinki: Und wenn sie nicht gerade pupsen, dann lachen sie noch heute.
 
 # ================================================================ ANHANG
 @seite schatzkarte
@@ -92,7 +120,7 @@ violett | Zusammen entsteht Neues. | Sonne und Mond wohnen in mir.
 
 @seite urkunde
 @titel Urkunde
-hat alle sieben Funkelschlüssel gefunden und ist jetzt ein echter Hüter der Farben!
+hat alle sieben Funkelschlüssel gefunden und ist jetzt eine echte Hüterin oder ein echter Hüter der Farben!
 
 @seite erwachsene
 @titel Für Erwachsene: Was steckt dahinter?
@@ -100,39 +128,39 @@ Die sieben Kapitel folgen den sieben *hermetischen Prinzipien*, wie sie im „Ky
 
 Das Buch will nichts „beibringen“, was man glauben muss. Es lädt Kinder ein, die Welt mit offenen Augen zu sehen: dass Gedanken etwas bewirken, dass Gefühle kommen und gehen, dass alles verbunden ist und dass Freundlichkeit zurückkommt.
 
-Kinder im Vorschulalter lernen vor allem über Bilder, Reime, Bewegung, Humor und Wiederholung. Darum gibt es zu jedem Prinzip einen Zauberspruch, ein Spiel und eine Malseite. Lesen Sie ein Kapitel ruhig mehrmals – Kinder lieben das, und erst durch Wiederholung wird ein Bild zum inneren Begleiter.
+Jedes Kapitel ist ein kleines Abenteuer mit einer echten Prüfung: einer Angst, einem Streit, einem Fehler. Die Figuren lösen sie nicht mit Zauberei, sondern mit dem jeweiligen Prinzip. Am Ende jedes Kapitels spricht Sinki das Kind direkt an. Nehmen Sie sich für diese Seite Zeit.
 
-Die Püpse sind übrigens nicht nur zum Lachen da: Pupsis Püpse riechen nach dem, was sie fühlt. So können Kinder spielerisch über Gefühle sprechen. („Wie würde dein Pups heute riechen?“)
+Der Graugrummel ist kein Bösewicht. Er ist traurig, weil er sich ungeliebt fühlt. Im Finale wird er nicht besiegt, sondern umarmt. Das ist die eigentliche Lehre des Buches.
 
 @seite erwachsene
 @titel Die sieben Prinzipien auf einen Blick
 @tabelle
 Mentalismus | Kap. 1 · Rot | Alles beginnt mit einem Gedanken. | Gute Gedanken „gießen“
 Entsprechung | Kap. 2 · Orange | Wie innen, so außen. Wie oben, so unten. | Spiegel-Spiel, Lächel-Experiment
-Schwingung | Kap. 3 · Gelb | Alles schwingt. Ich wähle mein Lied. | Summen, Danke-Summen
+Schwingung | Kap. 3 · Gelb | Alles schwingt. Danke ist das hellste Lied. | Summen, Danke-Summen
 Polarität | Kap. 4 · Grün | Alles hat zwei Seiten. | Gegenteil-Spiel, Gefühls-Rutsche
 Rhythmus | Kap. 5 · Blau | Alles hat seinen Takt. | Wellen-Atmen mit Kuscheltier
 Ursache & Wirkung | Kap. 6 · Indigo | Jede Tat hat eine Folge. | Domino, drei freundliche Taten
 Geschlecht | Kap. 7 · Violett | Sonnen- und Mondkraft schaffen Neues. | Sonne-Mond-Spiel
 
-Zum siebten Prinzip: Im Kybalion heißt es „Prinzip des Geschlechts“. Gemeint ist kein Unterschied zwischen Jungen und Mädchen, sondern das Zusammenspiel von aktiver, gebender Kraft und empfangender, schöpferischer Kraft – die in *jedem* Menschen wohnen. Im Buch heißen sie Sonnenkraft und Mondkraft.
+Zum siebten Prinzip: Im Kybalion heißt es „Prinzip des Geschlechts“. Gemeint ist kein Unterschied zwischen Jungen und Mädchen, sondern das Zusammenspiel von aktiver, gebender Kraft und empfangender, lauschender Kraft – die in *jedem* Menschen wohnen. Im Buch heißen sie Sonnenkraft und Mondkraft.
 
 @seite erwachsene
 @titel Fragen zum Gespräch
 - Kapitel 1: Welche guten Gedanken hast du heute gegossen? Gibt es einen Distel-Gedanken, den du wegpusten möchtest?
 - Kapitel 2: Wann war die Welt heute wie ein Spiegel für dich? Wer hat zurückgelächelt?
-- Kapitel 3: Wie klingt dein Gefühl gerade? Was hilft dir, ein helleres Lied zu singen?
+- Kapitel 3: Wem möchtest du Danke sagen? Gibt es jemanden, bei dem du dich entschuldigen möchtest?
 - Kapitel 4: Wann warst du schon einmal mutig, obwohl du Angst hattest?
-- Kapitel 5: Was machst du, wenn eine traurige Welle kommt? Wie fühlt sich Ausruhen an?
+- Kapitel 5: Was machst du, wenn eine traurige Welle kommt? Wann hattest du es zu eilig?
 - Kapitel 6: Welche freundliche Tat ist heute zu dir zurückgekommen?
 - Kapitel 7: Wann hast du heute etwas gemacht – und wann hast du gut zugehört?
-- Finale: Warum war der Graugrummel so grau? Was hat ihm geholfen?
+- Finale: Warum war der Graugrummel so grau? Kennst du jemanden, der eine Umarmung braucht?
 
 @seite ende
-@titel Und jetzt du!
-Die sieben Funkelschlüssel gehören jetzt dir. Sie wohnen in deinem Herzen, und du kannst sie immer benutzen.
+@titel Gute Nacht!
+Die sieben Funkelschlüssel gehören jetzt dir. Sie wohnen in deinem Herzen.
 
-Wenn es in dir einmal grau wird, dann denk an Lotti, Pupsi und Fips. Gieß einen guten Gedanken. Sing ein helles Lied. Atme wie die Wellen. Und schick ein bisschen Freundlichkeit in die Welt.
+Wenn es in dir einmal grau wird, dann denk an Lotti, Pupsi und Fips. Gieß einen guten Gedanken. Sing ein helles Lied. Atme wie die Wellen. Und wenn jemand traurig ist wie der Graugrummel – dann weißt du jetzt, was hilft.
 
 Du bist genau richtig, so wie du bist.
 Du bist aus Sternenstaub gemacht.

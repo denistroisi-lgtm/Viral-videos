@@ -1,172 +1,271 @@
+/* Lotti, Pupsi und die sieben Funkelschlüssel – Comic im PurpleSync-Design */
 @font-face { font-family: "Andika"; font-weight: 400; src: url("fonts/andika-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Andika"; font-weight: 700; src: url("fonts/andika-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Fredoka"; font-weight: 500; src: url("fonts/fredoka-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Fredoka"; font-weight: 600; src: url("fonts/fredoka-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bangers"; font-weight: 400; src: url("fonts/bangers-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Comic Neue"; font-weight: 400; src: url("fonts/comic-neue-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Comic Neue"; font-weight: 700; src: url("fonts/comic-neue-latin-700-normal.woff2") format("woff2"); }
 
+:root {
+  --ink: #1d1430; --lila: #7b62ad; --lila-h: #9a85cc; --lila-d: #4f3d82; --lila-erz: #5b4795;
+  --gold: #c9a227; --gold-h: #e8c75a; --nacht: #1c1533; --nacht2: #2b2150; --zart: #f3eefc;
+}
 @page { size: 200mm 200mm; margin: 0; }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: #d9d3e3; }
-body { font-family: "Andika", sans-serif; color: #2e2540; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: #cfc6e0; }
+body { font-family: "Andika", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-.c-grau { --farbe: #7d7d8c; --hell: #ECECF1; }
-.c-rot { --farbe: #E5484D; --hell: #FFE6E4; }
-.c-orange { --farbe: #E8740F; --hell: #FFEBD6; }
-.c-gelb { --farbe: #C99400; --hell: #FFF5C7; }
-.c-gruen { --farbe: #2F9140; --hell: #E1F5DC; }
-.c-blau { --farbe: #2F80ED; --hell: #DDEBFF; }
-.c-indigo { --farbe: #4B3FA8; --hell: #E6E3FA; }
-.c-violett { --farbe: #9B4DCA; --hell: #F3E4FB; }
-.c-regenbogen { --farbe: #D6336C; --hell: #FFF0F5; }
+.c-grau { --farbe: #6f6a85; --hell: #ebe8f2; }
+.c-rot { --farbe: #d93a40; --hell: #ffe4e2; }
+.c-orange { --farbe: #e06d0c; --hell: #ffead3; }
+.c-gelb { --farbe: #b98700; --hell: #fff3c2; }
+.c-gruen { --farbe: #2b8a3b; --hell: #ddf3d8; }
+.c-blau { --farbe: #2a72d6; --hell: #dceaff; }
+.c-indigo { --farbe: #4b3fa8; --hell: #e5e2fa; }
+.c-violett { --farbe: #8e44bd; --hell: #f2e2fb; }
+.c-regenbogen { --farbe: var(--lila); --hell: var(--zart); }
 
 .page {
-  width: 200mm; height: 200mm; position: relative; overflow: hidden; background: #FFFCF7;
+  width: 200mm; height: 200mm; position: relative; overflow: hidden; background: #fffdf9;
   break-after: page; page-break-after: always; margin: 0 auto;
 }
-@media screen { .page { margin: 6mm auto; box-shadow: 0 2px 12px rgba(40, 20, 60, .18); border-radius: 2mm; } }
+@media screen { .page { margin: 6mm auto; box-shadow: 0 2px 12px rgba(40, 20, 60, .18); } }
 
 .pnr {
-  position: absolute; bottom: 6mm; left: 0; right: 0; text-align: center;
-  font-family: "Fredoka"; font-weight: 500; font-size: 10pt; color: var(--farbe); opacity: .8;
+  position: absolute; bottom: 3.4mm; left: 0; right: 0; text-align: center;
+  font-family: "Fredoka"; font-weight: 600; font-size: 11pt; color: var(--lila-d);
 }
-.bild .pnr, .page.ende .pnr { color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.5); bottom: 2.5mm; }
+.pnr::before, .pnr::after { content: "✦"; color: var(--gold); margin: 0 2.2mm; font-size: 8pt; vertical-align: 1px; }
 
-.laut { font-family: "Fredoka"; font-weight: 600; color: var(--farbe); letter-spacing: .02em; font-size: 1.12em; }
-em { font-style: normal; font-weight: 700; color: var(--farbe); }
+.laut { font-family: "Fredoka"; font-weight: 600; color: var(--farbe); letter-spacing: .02em; font-size: 1.1em; }
+em { font-style: normal; font-weight: 700; color: var(--lila-d); }
 .mini { width: 100%; height: 100%; display: block; overflow: visible; }
+.vollbild { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sfx { font-family: "Bangers"; fill: var(--ink); text-anchor: middle; letter-spacing: .04em; }
+.szlaut { font-family: "Bangers"; fill: #fff; stroke: var(--ink); stroke-width: 1.1; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; letter-spacing: .05em; }
 
-/* ---------- Textseiten */
-.text { background: radial-gradient(circle at 100% 0, var(--hell) 0 32mm, transparent 32.2mm), #FFFCF7; }
-.kopf {
-  position: absolute; top: 11mm; left: 18mm; right: 40mm; font-family: "Fredoka"; font-weight: 500;
-  font-size: 9.5pt; letter-spacing: .06em; text-transform: uppercase; color: var(--farbe);
+/* ================================================================ Comicseiten */
+.page.t-comic {
+  background:
+    radial-gradient(circle, rgba(123, 98, 173, .16) .45mm, transparent .5mm) 0 0 / 3mm 3mm,
+    linear-gradient(160deg, #f4effd, #e9e0fa);
 }
-.fliess { position: absolute; top: 22mm; left: 18mm; right: 18mm; bottom: 58mm; font-size: 15.5pt; line-height: 1.5; }
-.fliess p { margin: 0 0 3.2mm; }
-.deko { position: absolute; bottom: 9mm; width: 50mm; height: 50mm; }
-.deko.rechts { right: 12mm; } .deko.links { left: 12mm; }
-.deko.klein { width: 40mm; height: 40mm; }
-
-/* ---------- Bildseiten */
-.szene, .vollbild { position: absolute; inset: 0; width: 100%; height: 100%; }
-.szlaut { font-family: "Fredoka"; font-weight: 600; fill: #fff; stroke-width: 2.4; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; }
-.bildtext {
-  position: absolute; left: 12mm; right: 12mm; bottom: 9mm; background: rgba(255, 252, 247, .93);
-  border-radius: 6mm; padding: 3.5mm 6mm; text-align: center; font-family: "Fredoka"; font-weight: 500;
-  font-size: 14.5pt; line-height: 1.3; box-shadow: 0 1mm 0 var(--farbe); border: .5mm solid var(--farbe);
+.panel {
+  position: absolute; overflow: hidden; border: .85mm solid var(--ink); border-radius: 2.2mm;
+  background: #fff; font-size: 17pt;
+  box-shadow: .9mm .9mm 0 rgba(29, 20, 48, .22);
 }
+.panel svg.pbg, .panel svg.pov, .panel svg.tails { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.panel svg.tails { z-index: 3; }
 
-/* ---------- Kapitelanfang */
-.kapitel { background: linear-gradient(160deg, var(--farbe), color-mix(in srgb, var(--farbe) 70%, #2e2540)); color: #fff; text-align: center; }
-.kapitel.c-regenbogen { background: linear-gradient(160deg, #E5484D, #F07F1A 20%, #E0A800 36%, #36A148 52%, #2F80ED 68%, #4B3FA8 84%, #9B4DCA); }
-.kap-oben { margin-top: 16mm; font-family: "Fredoka"; font-weight: 500; font-size: 13pt; letter-spacing: .3em; text-transform: uppercase; opacity: .9; }
+.erz {
+  position: absolute; z-index: 2; background: var(--lila-erz); color: #fff;
+  font-family: "Andika"; font-weight: 400; font-size: 100%; line-height: 1.3;
+  padding: 1.8mm 3mm 2mm 3mm; width: max-content;
+  border-bottom: .7mm solid var(--gold); border-right: .7mm solid var(--gold);
+  border-bottom-right-radius: 2mm;
+  text-wrap: pretty;
+}
+.erz.unten { border: none; border-top: .7mm solid var(--gold); border-left: .7mm solid var(--gold); border-radius: 2mm 0 0 0; }
+.erz .schirmchen {
+  display: inline-block; width: 1.05em; height: .9em; margin-right: 1.2mm; vertical-align: -1px;
+  background: no-repeat center / contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'><path d='M1 10 Q12 -3 23 10 Q20 8 17.5 10 Q15 8 12 10 Q9 8 6.5 10 Q4 8 1 10Z' fill='%23e8c75a'/><path d='M12 10 V17 Q12 19.5 9.5 19' stroke='%23e8c75a' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>");
+}
+.erz em { color: var(--gold-h); }
+.erz .laut { color: var(--gold-h); }
+
+.blase {
+  position: absolute; z-index: 2; width: max-content; background: #fff; color: var(--ink);
+  font-family: "Comic Neue"; font-weight: 700; font-size: 100%; line-height: 1.22;
+  padding: 1.7mm 3.2mm 1.9mm; border: .55mm solid var(--ink); border-radius: 5mm;
+  text-align: center; text-wrap: balance;
+}
+.blase em { color: #c2366b; }
+.blase.ruf {
+  background: #fff4b8; border-width: .8mm; border-radius: 2.4mm; font-size: 106%;
+  text-transform: none; letter-spacing: .01em;
+}
+.blase.fluester { border-style: dashed; color: #4f3d82; font-weight: 400; font-style: italic; }
+.blase.denk { border-radius: 50% / 46%; padding: 2.6mm 4.4mm; background: #f7f4ff; font-weight: 400; }
+.tail.fill { fill: #fff; stroke: none; }
+.tail.rand { fill: none; stroke: var(--ink); stroke-width: .55; stroke-linejoin: round; }
+.tail.ruf.fill { fill: #fff4b8; }
+.tail.ruf.rand { stroke-width: .8; }
+.tail.fluester.rand { stroke-dasharray: 1 .8; }
+.tail-denk { fill: #f7f4ff; stroke: var(--ink); stroke-width: .5; }
+
+/* ================================================================ Titel */
+.page.t-titel { background: #f7f2ff; }
+.titel-h {
+  position: absolute; top: 9mm; left: 0; right: 0; margin: 0; text-align: center;
+  font-family: "Fredoka"; font-weight: 600; font-size: 40pt; line-height: .98; color: var(--lila-d);
+  -webkit-text-stroke: 1.2mm #fff; paint-order: stroke fill; letter-spacing: .01em;
+}
+.titel-h span { font-size: 23pt; color: var(--gold); }
+.titel-unter {
+  position: absolute; bottom: 21mm; left: 18mm; right: 18mm; text-align: center; font-family: "Fredoka"; font-weight: 500;
+  font-size: 13pt; color: #fff; background: var(--lila-erz); border-radius: 3mm; padding: 1.6mm 3mm;
+  border-bottom: .7mm solid var(--gold);
+}
+.titel-logo { position: absolute; bottom: 4.5mm; left: 0; right: 0; text-align: center; }
+.logo { height: 13mm; }
+.logo-klein { height: 10mm; display: block; margin: 0 auto 2mm; }
+
+/* ================================================================ Kapitelanfang */
+.page.t-kapitel { background: radial-gradient(circle at 50% 38%, var(--nacht2), var(--nacht) 70%); color: #fff; text-align: center; }
+.sternenhimmel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kap-oben {
+  position: absolute; top: 13mm; left: 0; right: 0; font-family: "Fredoka"; font-weight: 500; font-size: 13pt;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--gold-h);
+}
 .kap-zahl {
-  margin: 4mm auto 0; width: 30mm; height: 30mm; border-radius: 50%; background: rgba(255,255,255,.95);
-  color: var(--farbe); font-family: "Fredoka"; font-weight: 600; font-size: 40pt; line-height: 30mm;
-  box-shadow: 0 0 0 2.5mm rgba(255,255,255,.35);
+  position: absolute; top: 23mm; left: 50%; transform: translateX(-50%); width: 22mm; height: 22mm; border-radius: 50%;
+  background: var(--kf); border: 1mm solid var(--gold-h); font-family: "Fredoka"; font-weight: 600; font-size: 28pt;
+  line-height: 20mm; color: #fff; box-shadow: 0 0 10mm color-mix(in srgb, var(--kf) 70%, transparent);
 }
-.kap-titel { font-family: "Fredoka"; font-weight: 600; font-size: 27pt; line-height: 1.12; margin: 7mm 16mm 0; text-shadow: 0 .6mm 0 rgba(0,0,0,.18); }
-.kap-unter { font-size: 14pt; margin: 4mm 22mm 0; opacity: .95; }
-.kap-fig { position: absolute; left: 0; right: 0; bottom: 30mm; height: 60mm; width: 60mm; margin: 0 auto; }
-.schluesselreihe { position: absolute; bottom: 12mm; left: 0; right: 0; display: flex; justify-content: center; gap: 2.5mm; }
-.sk { width: 15mm; height: 15mm; display: inline-block; border-radius: 50%; background: rgba(255,255,255,.9); padding: 1.5mm; }
-.sk.aus { opacity: .5; } .sk.jetzt { box-shadow: 0 0 0 1mm #FFD23F, 0 0 5mm #FFD23F; }
+.kap-titel {
+  position: absolute; top: 50mm; left: 12mm; right: 12mm; margin: 0; font-family: "Fredoka"; font-weight: 600;
+  font-size: 30pt; line-height: 1.08; color: #fff;
+}
+.kap-unter { position: absolute; top: 87mm; left: 20mm; right: 20mm; font-size: 15pt; color: #d9ccf6; font-style: italic; }
+.kap-fig { position: absolute; top: 98mm; left: 50%; width: 66mm; height: 66mm; transform: translateX(-50%); }
+.schluesselreihe { position: absolute; bottom: 12mm; left: 0; right: 0; display: flex; justify-content: center; gap: 2mm; }
+.sk { width: 16mm; height: 16mm; border-radius: 50%; display: inline-block; padding: 1mm; }
+.sk.an { background: rgba(232, 199, 90, .22); }
+.sk.jetzt { background: rgba(255, 255, 255, .16); outline: .6mm dashed var(--gold-h); }
+.sk.aus { opacity: .38; }
+.page.t-kapitel .pnr { display: none; }
 
-/* ---------- Zauberspruch */
-.spruch { background: var(--hell); }
+/* ================================================================ Textseiten allgemein */
+.seitentitel {
+  position: absolute; top: 12mm; left: 16mm; right: 16mm; margin: 0; font-family: "Fredoka"; font-weight: 600;
+  font-size: 25pt; line-height: 1.1; color: var(--lila-d);
+}
+.seitentitel::after { content: ""; display: block; width: 26mm; height: 1.1mm; margin-top: 2.4mm; background: var(--gold); border-radius: 1mm; }
+.fliess { position: absolute; top: 33mm; left: 16mm; right: 16mm; bottom: 20mm; font-size: 18pt; line-height: 1.45; }
+.fliess p { margin: 0 0 3.4mm; }
+.deko-ecke { position: absolute; right: 9mm; bottom: 9mm; width: 46mm; height: 46mm; }
+.page.t-vorwort .fliess { right: 16mm; bottom: 50mm; font-size: 16.5pt; }
+
+/* Widmung */
+.page.t-widmung { background: var(--zart); }
+.widmung-text { position: absolute; top: 46mm; left: 20mm; right: 20mm; text-align: center; font-size: 22pt; line-height: 1.45; color: var(--lila-d); font-family: "Fredoka"; font-weight: 500; }
+.widmung-text .mini { width: 22mm; height: 22mm; margin: 0 auto 6mm; }
+.impressum { position: absolute; bottom: 16mm; left: 20mm; right: 20mm; text-align: center; font-size: 11pt; color: var(--lila); }
+
+/* Gehört */
+.gehoert { position: absolute; top: 14mm; left: 0; right: 0; margin: 0; text-align: center; font-family: "Fredoka"; font-weight: 600; font-size: 28pt; color: var(--lila-d); }
+.namenslinie { position: absolute; top: 36mm; left: 30mm; right: 30mm; border-bottom: .7mm dashed var(--lila); height: 10mm; }
+.malrahmen {
+  position: absolute; top: 34mm; left: 16mm; right: 16mm; bottom: 20mm; border: 1mm dashed var(--lila-h); border-radius: 6mm;
+  background: #fff;
+}
+.malrahmen.klein { top: 56mm; bottom: 20mm; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6mm; color: var(--lila-h); font-size: 15pt; }
+.malen-fig { position: absolute; right: 8mm; bottom: 8mm; width: 36mm; height: 36mm; }
+.malen-kopf { position: absolute; top: 12mm; left: 16mm; right: 16mm; font-family: "Fredoka"; font-weight: 600; font-size: 21pt; line-height: 1.2; color: var(--lila-d); }
+.page.t-malen .malrahmen { top: 36mm; }
+
+/* Inhalt */
+.inhalt-liste { position: absolute; top: 34mm; left: 16mm; right: 16mm; margin: 0; padding: 0; list-style: none; font-size: 15pt; }
+.inhalt-liste li { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 3.2mm; }
+.inhalt-liste .punkt { width: 4mm; height: 4mm; border-radius: 50%; background: var(--farbe); flex: none; align-self: center; border: .4mm solid var(--ink); }
+.inhalt-liste .iname { font-family: "Fredoka"; font-weight: 600; color: var(--lila-d); flex: none; width: 27mm; }
+.inhalt-liste .ititel { flex: none; max-width: 100mm; }
+.inhalt-liste .ilinie { flex: 1; border-bottom: .5mm dotted var(--lila-h); }
+.inhalt-liste .iseite { font-family: "Fredoka"; font-weight: 600; color: var(--lila-d); }
+
+/* Figuren */
+.figuren-liste { position: absolute; top: 33mm; left: 14mm; right: 14mm; bottom: 16mm; display: flex; flex-direction: column; gap: 4mm; }
+.figur-reihe { display: flex; gap: 5mm; align-items: center; flex: 1; }
+.figur-reihe > svg { width: 42mm; height: 42mm; flex: none; }
+.figur-reihe h3 { margin: 0 0 1.4mm; font-family: "Fredoka"; font-weight: 600; font-size: 19pt; color: var(--lila-d); }
+.figur-reihe p { margin: 0; font-size: 15.5pt; line-height: 1.35; }
+
+/* Zauberspruch */
+.page.t-spruch { background: radial-gradient(circle at 50% 40%, var(--nacht2), var(--nacht) 75%); color: #fff; }
 .spruch-karte {
-  position: absolute; inset: 14mm; background: #fff; border-radius: 10mm; border: 1mm dashed var(--farbe);
-  text-align: center; padding: 9mm 10mm; display: flex; flex-direction: column;
+  position: absolute; top: 10mm; left: 14mm; right: 14mm; bottom: 42mm; border: .8mm solid var(--gold-h); border-radius: 6mm;
+  padding: 6mm 8mm; text-align: center; background: rgba(123, 98, 173, .25); display: flex; flex-direction: column;
 }
-.spruch-kopf { font-family: "Fredoka"; font-weight: 500; font-size: 10.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--farbe); }
-.spruch h2 { font-family: "Fredoka"; font-weight: 600; font-size: 20pt; color: var(--farbe); margin: 2mm 0 4mm; }
-.spruch-zeilen { flex: 1; display: flex; flex-direction: column; justify-content: center; font-family: "Fredoka"; font-weight: 500; font-size: 17pt; line-height: 1.42; }
-.spruch-tipp { font-size: 11pt; color: #6b5f7d; margin-top: 3mm; }
+.spruch-kopf { font-family: "Fredoka"; font-weight: 500; font-size: 12pt; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-h); }
+.spruch-karte h2 { margin: 2mm 0 4mm; font-family: "Fredoka"; font-weight: 600; font-size: 24pt; color: #fff; }
+.spruch-zeilen { flex: 1; font-size: 20pt; line-height: 1.36; font-family: "Fredoka"; font-weight: 500; min-height: 0; }
+.spruch-zeilen em, .spruch-zeilen .laut { color: var(--gold-h); }
+.spruch-tipp { margin-top: 3mm; font-size: 12.5pt; color: #d9ccf6; font-style: italic; }
+.spruch-fig { position: absolute; bottom: 7mm; left: 50%; transform: translateX(-50%); width: 33mm; height: 33mm; }
+.page.t-spruch .pnr { color: var(--gold-h); }
 
-/* ---------- Hermes erklärt */
-.lehre { background: linear-gradient(#FFFCF7, var(--hell)); }
-.lehre-kopf { position: absolute; top: 12mm; left: 16mm; right: 16mm; display: flex; align-items: center; gap: 5mm; }
+/* Sinkis Geheimnis */
+.page.t-lehre { background: linear-gradient(180deg, var(--zart), #fff 60%); }
+.lehre-kopf { position: absolute; top: 9mm; left: 14mm; right: 14mm; display: flex; gap: 4mm; align-items: center; }
 .lehre-kopf .mini { width: 30mm; height: 30mm; flex: none; }
-.lehre-kopf .klein { font-family: "Fredoka"; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--farbe); font-size: 10pt; }
-.lehre-kopf h2 { margin: 0; font-family: "Fredoka"; font-weight: 600; font-size: 21pt; }
-.lehre-text { top: 48mm; bottom: 16mm; font-size: 14.5pt; }
-.lehre-text b, .lehre-text .laut { color: var(--farbe); }
-.geheim { margin-top: 4mm; background: #fff; border: .7mm solid var(--farbe); border-radius: 5mm; padding: 3.5mm 5mm; font-weight: 700; }
-.geheim-kopf { font-family: "Fredoka"; font-weight: 600; color: var(--farbe); font-size: 11pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1mm; }
+.lehre-kopf .klein { font-family: "Fredoka"; font-weight: 500; font-size: 12pt; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.lehre-kopf h2 { margin: .5mm 0 0; font-family: "Fredoka"; font-weight: 600; font-size: 23pt; line-height: 1.1; color: var(--lila-d); }
+.lehre-text { top: 44mm; bottom: 16mm; font-size: 19pt; }
+.geheim {
+  margin-top: 3mm; background: var(--lila-erz); color: #fff; border-radius: 4mm; padding: 3.5mm 5mm;
+  border-bottom: .9mm solid var(--gold); font-family: "Fredoka"; font-weight: 500; font-size: 18pt; line-height: 1.35;
+}
+.geheim-kopf { font-size: 11pt; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-h); margin-bottom: 1mm; }
+.geheim em { color: var(--gold-h); }
 
-/* ---------- Mach mit */
-.mitmach { background: radial-gradient(circle at 0 100%, var(--hell) 0 45mm, transparent 45.2mm), #FFFCF7; }
-.mitmach-kopf { position: absolute; top: 12mm; left: 16mm; right: 16mm; }
-.mm { display: inline-block; background: var(--farbe); color: #fff; font-family: "Fredoka"; font-weight: 600; font-size: 13pt; padding: 1.2mm 5mm; border-radius: 10mm; transform: rotate(-3deg); }
-.mitmach-kopf h2 { font-family: "Fredoka"; font-weight: 600; font-size: 21pt; margin: 3mm 0 0; }
-.schritte { position: absolute; top: 40mm; left: 16mm; right: 18mm; bottom: 46mm; list-style: none; padding: 0; margin: 0; font-size: 14.5pt; line-height: 1.42; }
-.schritte li { display: flex; gap: 4mm; margin-bottom: 4mm; }
-.num { flex: none; width: 9mm; height: 9mm; border-radius: 50%; background: var(--farbe); color: #fff; font-family: "Fredoka"; font-weight: 600; text-align: center; line-height: 9mm; font-size: 13pt; margin-top: .3mm; }
+/* Mach mit */
+.mitmach-kopf { position: absolute; top: 11mm; left: 16mm; right: 16mm; }
+.mitmach-kopf .mm {
+  display: inline-block; background: var(--gold-h); color: var(--ink); font-family: "Bangers"; font-size: 17pt; letter-spacing: .06em;
+  padding: .6mm 4mm; border: .6mm solid var(--ink); border-radius: 2mm; transform: rotate(-3deg);
+}
+.mitmach-kopf h2 { margin: 2.5mm 0 0; font-family: "Fredoka"; font-weight: 600; font-size: 24pt; color: var(--lila-d); }
+.schritte { position: absolute; top: 42mm; left: 16mm; right: 16mm; bottom: 52mm; margin: 0; padding: 0; list-style: none; font-size: 19.5pt; line-height: 1.38; }
+.schritte li { display: flex; gap: 3.5mm; margin-bottom: 3.4mm; }
+.schritte .num {
+  flex: none; width: 9mm; height: 9mm; border-radius: 50%; background: var(--lila); color: #fff; text-align: center;
+  font-family: "Fredoka"; font-weight: 600; font-size: 14pt; line-height: 9mm; border: .5mm solid var(--gold);
+}
 
-/* ---------- Malseiten */
-.malen-kopf { position: absolute; top: 12mm; left: 16mm; right: 16mm; font-family: "Fredoka"; font-weight: 600; font-size: 17pt; color: var(--farbe); text-align: center; line-height: 1.25; }
-.malrahmen { position: absolute; top: 34mm; left: 14mm; right: 14mm; bottom: 16mm; border: 1.2mm dashed var(--farbe); border-radius: 8mm; background: #fff; }
-.malen-fig { position: absolute; right: 6mm; bottom: 6mm; width: 34mm; height: 34mm; }
-
-/* ---------- Vorspann */
-.page.titel { background: linear-gradient(#DDF1FF, #FFF7EC 60%); text-align: center; }
-.titel-bogen { position: absolute; top: 6mm; left: 35mm; width: 130mm; height: 65mm; }
-h1.titel-h { position: absolute; top: 72mm; left: 0; right: 0; margin: 0; font-family: "Fredoka"; font-weight: 600; font-size: 34pt; line-height: 1.05; color: #D6336C; text-shadow: 0 1mm 0 #fff, 0 1.6mm 0 rgba(214, 51, 108, .25); }
-h1.titel-h span { font-size: 22pt; color: #4B3FA8; }
-.titel-unter { position: absolute; top: 117mm; left: 20mm; right: 20mm; font-size: 14pt; color: #4B3FA8; }
-.titel-fuss { position: absolute; bottom: 7mm; left: 0; right: 0; font-family: "Fredoka"; font-weight: 500; font-size: 11pt; color: #6b5f7d; }
-
-.widmung-text { position: absolute; top: 58mm; left: 25mm; right: 25mm; text-align: center; font-size: 17pt; line-height: 1.6; font-style: italic; }
-.widmung-text .mini { width: 16mm; height: 16mm; margin: 0 auto 6mm; }
-
-h2.gehoert { position: absolute; top: 16mm; left: 0; right: 0; text-align: center; font-family: "Fredoka"; font-weight: 600; font-size: 24pt; color: var(--farbe); margin: 0; }
-.namenslinie { position: absolute; top: 44mm; left: 30mm; right: 30mm; border-bottom: .6mm solid #2e2540; }
-.malrahmen.klein { top: 56mm; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5mm; color: #b3a9c2; font-size: 12pt; }
-
-.vorwort-titel, .inhalt-titel, .figuren-titel, .schatz-titel, .erw-titel { position: absolute; top: 13mm; left: 18mm; right: 18mm; margin: 0; font-family: "Fredoka"; font-weight: 600; font-size: 22pt; color: var(--farbe); }
-.vorwort-text { top: 30mm; bottom: 40mm; font-size: 15pt; }
-
-.inhalt-liste { position: absolute; top: 34mm; left: 18mm; right: 18mm; list-style: none; padding: 0; margin: 0; }
-.inhalt-liste li { display: flex; align-items: baseline; gap: 2.5mm; margin-bottom: 3.6mm; font-size: 13pt; }
-.punkt { width: 4mm; height: 4mm; border-radius: 50%; background: var(--farbe); flex: none; transform: translateY(.3mm); }
-.inhalt-liste li.c-regenbogen .punkt { background: conic-gradient(#E5484D, #F07F1A, #F6C343, #36A148, #2F80ED, #4B3FA8, #9B4DCA, #E5484D); }
-.iname { font-family: "Fredoka"; font-weight: 500; color: var(--farbe); width: 24mm; flex: none; }
-.ititel { flex: none; max-width: 100mm; }
-.ilinie { flex: 1; border-bottom: .5mm dotted #b3a9c2; }
-.iseite { font-family: "Fredoka"; font-weight: 600; }
-
-.figuren-liste { position: absolute; top: 32mm; left: 16mm; right: 16mm; }
-.figur-reihe { display: flex; gap: 6mm; align-items: center; margin-bottom: 5mm; }
-.figur-reihe .mini { width: 38mm; height: 38mm; flex: none; }
-.figur-reihe h3 { margin: 0 0 1mm; font-family: "Fredoka"; font-weight: 600; font-size: 15pt; color: var(--farbe); }
-.figur-reihe p { margin: 0; font-size: 12.5pt; line-height: 1.38; }
-
-/* ---------- Anhang */
-.schaetze { position: absolute; top: 30mm; left: 16mm; right: 16mm; }
-.schatz { display: flex; align-items: center; gap: 4mm; margin-bottom: 2.6mm; background: var(--hell); border-radius: 4mm; padding: 1.6mm 4mm; }
+/* Schatzkarte */
+.schaetze { position: absolute; top: 33mm; left: 14mm; right: 14mm; bottom: 15mm; display: flex; flex-direction: column; gap: 2mm; }
+.schatz { flex: 1; display: flex; align-items: center; gap: 4mm; background: var(--hell); border-radius: 4mm; padding: 0 4mm; border-left: 2mm solid var(--farbe); }
 .schatz .mini { width: 16mm; height: 16mm; flex: none; }
-.schatz b { display: block; font-family: "Fredoka"; font-weight: 600; font-size: 13pt; color: var(--farbe); }
-.schatz span { font-size: 12pt; }
+.schatz b { display: block; font-family: "Fredoka"; font-weight: 600; font-size: 15pt; color: var(--farbe); }
+.schatz span { font-size: 13.5pt; }
 
-.urkunde-karte { position: absolute; inset: 10mm; border: 2mm double #D6336C; border-radius: 6mm; text-align: center; padding: 10mm 12mm; background: #FFFDF5; }
-.u-kopf { font-family: "Fredoka"; font-weight: 600; font-size: 30pt; color: #D6336C; }
-.u-linie { margin: 14mm 10mm 0; border-bottom: .6mm solid #2e2540; }
-.u-klein { font-size: 10pt; color: #8a7f99; margin-top: 1mm; }
-.urkunde-karte p { font-size: 15pt; margin: 6mm 4mm; }
-.urkunde-karte .schluesselreihe { position: static; margin-top: 2mm; }
-.urkunde-karte .sk { background: var(--hell); }
-.u-unterschrift { display: flex; gap: 10mm; margin-top: 12mm; font-size: 10pt; color: #8a7f99; }
-.u-unterschrift div { flex: 1; } .u-unterschrift span { display: block; border-bottom: .5mm solid #2e2540; height: 8mm; margin-bottom: 1mm; }
-.u-figs { position: absolute; bottom: -2mm; left: 0; right: 0; display: flex; justify-content: center; gap: 4mm; height: 22mm; opacity: .95; }
-.u-figs .mini { width: 22mm; }
+/* Urkunde */
+.page.t-urkunde { background: radial-gradient(circle at 50% 40%, var(--nacht2), var(--nacht) 75%); }
+.urkunde-karte {
+  position: absolute; inset: 9mm; background: #fffaf0; border: 1.6mm double var(--gold); border-radius: 5mm; text-align: center;
+  padding: 8mm 10mm 0;
+}
+.u-kopf { font-family: "Fredoka"; font-weight: 600; font-size: 25pt; color: var(--lila-d); }
+.u-linie { margin: 12mm 14mm 1mm; border-bottom: .6mm solid var(--lila); }
+.u-klein { font-size: 11pt; color: var(--lila); }
+.urkunde-karte p { font-size: 16pt; line-height: 1.4; margin: 5mm 0; }
+.urkunde-karte .schluesselreihe { position: static; margin: 2mm 0; }
+.urkunde-karte .sk { width: 14mm; height: 14mm; }
+.u-unterschrift { display: flex; justify-content: space-around; font-size: 11pt; color: var(--lila); margin-top: 6mm; }
+.u-unterschrift span { display: block; width: 50mm; border-bottom: .5mm solid var(--lila); height: 8mm; margin-bottom: 1mm; }
+.u-figs { position: absolute; bottom: 4mm; left: 0; right: 0; display: flex; justify-content: center; gap: 3mm; }
+.u-figs .mini { width: 24mm; height: 24mm; }
+.page.t-urkunde .pnr { color: var(--gold-h); bottom: 2mm; }
 
-.erw { top: 30mm; bottom: 16mm; font-size: 13.5pt; line-height: 1.45; }
-table.prinzipien { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.3; margin-bottom: 3mm; }
-.prinzipien th { text-align: left; font-family: "Fredoka"; font-weight: 600; color: #fff; background: #D6336C; padding: 1.4mm 2mm; }
-.prinzipien td { padding: 1.4mm 2mm; border-bottom: .3mm solid #eadfe8; vertical-align: top; }
-.prinzipien tr:nth-child(even) td { background: #FFF0F5; }
-ul.fragen { padding-left: 5mm; margin: 0; } ul.fragen li { margin-bottom: 2.4mm; }
+/* Erwachsene */
+.page.t-erwachsene { background: #fbf9ff; }
+.erw { font-size: 13.5pt; line-height: 1.45; top: 32mm; bottom: 15mm; }
+.prinzipien { width: 100%; border-collapse: collapse; font-size: 11pt; line-height: 1.3; margin-bottom: 3mm; }
+.prinzipien th { text-align: left; background: var(--lila-erz); color: #fff; padding: 1.4mm 2mm; font-family: "Fredoka"; font-weight: 500; }
+.prinzipien td { border-bottom: .3mm solid #ddd3f0; padding: 1.4mm 2mm; vertical-align: top; }
+.fragen { margin: 0; padding-left: 6mm; }
+.fragen li { margin-bottom: 2.2mm; }
 
-.ende-text { position: absolute; top: 14mm; left: 14mm; right: 46mm; background: rgba(18, 14, 56, .72); border-radius: 7mm; padding: 6mm 7mm; color: #fff; font-size: 14pt; line-height: 1.5; }
-.ende-text h2 { font-family: "Fredoka"; font-weight: 600; font-size: 26pt; margin: 0 0 4mm; color: #FFD23F; }
-.ende-text p { margin: 0 0 3mm; }
-.affirm { margin-top: 5mm; font-family: "Fredoka"; font-weight: 500; font-size: 15.5pt; color: #FFE9A8; line-height: 1.45; }
+/* Ende */
+.page.t-ende .pnr { color: #fff; }
+.ende-text {
+  position: absolute; top: 10mm; left: 12mm; width: 104mm; background: rgba(28, 21, 51, .78); border: .6mm solid var(--gold-h);
+  border-radius: 5mm; padding: 5mm 6mm; color: #fff; font-size: 14.5pt; line-height: 1.4;
+}
+.ende-text h2 { margin: 0 0 2mm; font-family: "Fredoka"; font-weight: 600; font-size: 22pt; color: var(--gold-h); }
+.ende-text p { margin: 0 0 2.4mm; }
+.affirm { margin-top: 3mm; font-family: "Fredoka"; font-weight: 500; font-size: 15pt; color: var(--gold-h); line-height: 1.45; }
+.ende-logo { position: absolute; bottom: 4mm; left: 10mm; background: rgba(255, 255, 255, .92); border-radius: 3mm; padding: 1.4mm 3mm; }
+.ende-logo .logo { height: 10mm; display: block; }

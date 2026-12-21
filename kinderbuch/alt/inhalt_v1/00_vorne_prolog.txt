@@ -1,0 +1,154 @@
+# Lotti, Pupsi und die sieben Funkelschlüssel
+# Seiten 1–18: Vorspann und Prolog
+#
+# Aufbau einer Seite:
+#   @seite TYP          startet eine neue Seite
+#   @schluessel wert    Eigenschaften (szene, deko, titel …)
+#   @fig name x y breite [flip]   Figur in einer Szene (x/y in %, y = Fußpunkt)
+#   @laut x y größe drehung Text  Geräusch-Wort in einer Szene
+#   danach folgt der Text. **so** = Geräusch-Wort, *so* = betont.
+
+@seite bild
+@szene wiese
+@farbe regenbogen
+@fig regenbogen 50 62 120
+@fig hermes 16 93 22
+@fig lotti 36 94 25
+@fig pupsi 64 94 40
+@fig fips 86 93 13
+@fig fee 84 40 14
+@fig brummel 70 30 11
+@idee Alle Freunde stehen nebeneinander auf einer bunten Wiese und winken, über ihnen ein Regenbogen.
+Hallo! Schön, dass du da bist!
+
+@seite titel
+
+@seite widmung
+Für alle Kinder, die Fragen stellen.
+Und für alle Großen, die zuhören.
+
+@seite gehoert
+@titel Dieses Buch gehört:
+Male hier ein Bild von dir!
+
+@seite vorwort
+@titel Liebe Große,
+dieses Buch erzählt von Lotti, Pupsi und Fips, die sieben Geheimnisse entdecken. Es sind die sieben uralten *hermetischen Prinzipien* – erzählt so, dass sie in ein Kinderherz passen.
+
+Lesen Sie am besten ein Kapitel an einem Abend. Lachen Sie über die Püpse (das gehört dazu!), sprechen Sie die Zaubersprüche gemeinsam laut, und machen Sie die Mitmach-Seiten zusammen. Kinder lernen durch Bilder, Reime und Wiederholung – und durch Spaß.
+
+Am Ende des Buches finden Sie Erklärungen zu jedem Prinzip und Fragen zum Gespräch.
+
+Viel Freude im Flüsterwald!
+
+@seite inhalt
+
+@seite figuren
+@titel Wer wohnt im Flüsterwald?
+> lotti | Prinzessin Lotti Löwenzahn | Sechs Jahre alt. Krone immer schief, Gummistiefel immer an. Fragt am liebsten: „Wieso, weshalb, warum?“
+> pupsi | Pupsi, das kleine Einhorn | Hat ein krummes Horn. Wenn Pupsi pupst, riecht es nach dem, was sie fühlt. Sagt oft: „Ups – Pups!“
+> fips | Fips Funkelohr | Ein Elf, so groß wie ein Daumen. Ganz schön frech und ein bisschen ängstlich. Ruft: „Bei meinen Ohrenspitzen!“
+
+@seite figuren
+@titel Und wer noch?
+> hermes | Hermes, das weise Hermelin | Wohnt unter der uralten Eiche und kennt die sieben Geheimnisse der Welt. Sagt immer: „Hmm-hmm.“
+> fee | Fee Flimmeria | Winzig klein, kichert viel und streut Glitzer, wohin sie fliegt.
+> wolke_grau | Der Graugrummel | Wer ist das? Psst! Das erfährst du später …
+
+# ---------------------------------------------------------------- PROLOG
+
+@seite kapitel
+@nr 0
+@farbe grau
+@titel Als die Farben verschwanden
+@untertitel Der Anfang der Geschichte
+@fig pupsi_grau 50 88 48
+
+@seite text
+@deko lotti
+Am Rande des Flüsterwaldes stand ein Schloss mit sieben schiefen Türmen. Es hieß Schloss Kunterbunt. Dort wohnte Prinzessin Lotti Löwenzahn.
+
+Lotti war sechs Jahre alt. Ihre Krone saß immer ein bisschen schief, und unter ihrem Kleid trug sie gelbe Gummistiefel. „Weil man damit besser in Pfützen springen kann“, sagte Lotti.
+
+Am liebsten stellte sie Fragen: „Wieso, weshalb, warum?“ Und ihr Papa, König Kunibert, schnarchte nachts so laut, dass die Türme wackelten. Darum waren sie auch so schief.
+
+@seite bild
+@szene schloss
+@fig lotti 62 92 22
+@laut 30 22 9 -8 Chrrrr … pfüüü …
+@idee Das Schloss Kunterbunt mit sieben schiefen Türmen am Waldrand. Aus einem Turmfenster kommen Schnarch-Wolken. Lotti steht davor in gelben Gummistiefeln.
+Das ist Lotti. Und das ist ihr wackeliges Schloss.
+
+@seite text
+@deko lotti
+Eines Morgens sprang Lotti aus dem Bett, rannte zum Fenster – und erschrak.
+
+Der Flüsterwald war grau. Das Gras war grau. Die Blumen waren grau. Der Himmel war grau wie ein alter Kochtopf. Sogar der Marienkäfer auf dem Fensterbrett war grau. Mit grauen Punkten!
+
+„Ach du dicke Grießsuppe!“, rief Lotti. „Wo sind denn die Farben hin?“
+
+Sie zog die Gummistiefel an, setzte ihre Krone schief auf und rannte los.
+
+@seite text
+@deko pupsi_grau
+Im Wald war es ganz still. Kein Vogel sang. Da hörte Lotti ein Geräusch:
+
+**Pffffrrt.**
+
+Es klang ein bisschen traurig. Unter einem grauen Farn lag ein kleines Einhorn. Sein Horn war krumm wie eine Brezel.
+
+„Ups – Pups“, schniefte das Einhorn. „Entschuldigung. Ich heiße Pupsi. Wenn ich traurig bin, pupse ich. Und dann riecht es nach alten Socken.“
+
+Lotti schnupperte. Es roch wirklich nach alten Socken. Nach sehr, sehr alten Socken.
+
+@seite bild
+@szene wald
+@fig farn 66 95 50
+@fig pupsi_grau 66 94 42
+@fig lotti 24 94 26
+@fig pupswolke 40 70 14 grau
+@laut 46 52 8 6 Pffffrrt.
+@idee Lotti beugt sich neugierig zu einem kleinen grauen Einhorn mit krummem Horn, das unter einem Farn liegt. Ein kleines graues Wölkchen schwebt hinter dem Einhorn.
+„Ups – Pups!“, sagte das kleine Einhorn.
+
+@seite text
+@deko fips
+„Und wenn du fröhlich bist?“, fragte Lotti.
+
+„Dann riecht es nach Erdbeeren mit Sahne“, sagte Pupsi. „Und es glitzert! Aber ich war schon so lange nicht mehr fröhlich.“
+
+Plötzlich brummte es laut. **BRRRSSSS – PLONK!**
+
+Eine dicke Hummel krachte gegen einen Pilz. Von ihrem Rücken purzelte ein Elf, so klein wie Lottis Daumen.
+
+„Bei meinen Ohrenspitzen!“, rief der Elf. „Ich bin Fips Funkelohr. Und das ist Brummel, meine Hummel. Sie bremst nicht so gut.“
+
+@seite text
+@deko fee
+„Fips, weißt du, wo die Farben sind?“, fragte Lotti.
+
+„Heute Nacht kam eine riesige graue Wolke“, flüsterte Fips. „Der Graugrummel! Er hat alle Farben ausgeschlürft. Wie einen Milchshake! **Schlüüürf!**“
+
+Da klingelte es wie tausend Glöckchen. Eine winzige Fee schwebte herab. „Hihi! Ich bin Fee Flimmeria! Ich kenne einen, der Rat weiß: Hermes, das weise Hermelin. Es wohnt unter der uralten Eiche.“
+
+Also gingen sie los: die Prinzessin, das Einhorn, der Elf, die Hummel und die Fee.
+
+@seite text
+@deko hermes
+Unter der uralten Eiche wohnte Hermes in einer gemütlichen Höhle. Er trug eine runde Brille und las in einem grünen, funkelnden Buch.
+
+„Hmm-hmm“, sagte Hermes. „Die Welt ist gebaut wie ein großes Haus. Und dieses Haus hat sieben Geheimnisse. Ich nenne sie: die sieben Funkelschlüssel.
+
+Wer ein Geheimnis wirklich versteht – mit dem Herzen, nicht nur mit dem Kopf –, der bringt eine Farbe zurück. Sieben Geheimnisse. Sieben Farben. So viele, wie der Regenbogen hat.“
+
+@seite bild
+@szene hoehle
+@fig hermes 50 92 30
+@fig lotti 20 94 22
+@fig pupsi_grau 82 95 32 flip
+@fig fips 37 70 9
+@fig fee 64 36 11
+@laut 18 20 9 -6 JA!
+@laut 80 22 8 6 Pfrrt!
+@idee In der gemütlichen Höhle unter der Eiche: Hermes mit runder Brille hält das grüne Buch hoch, die Freunde sitzen um ihn herum und schauen gespannt.
+„Seid ihr bereit?“ – „JA!“, rief Lotti. „JA!“, rief Fips. „Pfrrt!“, machte Pupsi. Das hieß auch ja.

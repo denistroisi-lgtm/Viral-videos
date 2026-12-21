@@ -3,8 +3,8 @@
 Jede Figur ist ein <symbol> mit eigener viewBox. Szenen setzen sie per <use> ein.
 """
 
-O = "#3b2f4a"  # Umrissfarbe
-SW = 'stroke="#3b2f4a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"'
+O = "#1d1430"  # Umrissfarbe
+SW = 'stroke="#1d1430" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"'
 
 FARBEN = {
     "grau": ("#8E8E9A", "#ECECF1"),

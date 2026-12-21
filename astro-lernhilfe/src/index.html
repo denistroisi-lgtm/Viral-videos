@@ -174,6 +174,17 @@ details.tafd summary{cursor:pointer;color:var(--gold);font-size:.82em;letter-spa
 .ubox .heft{padding:0}.ubox .heft .q{font-weight:600}.ubox .heft .a{color:#d9cfe9;font-size:.92em;margin-top:3px}.ubox .heft .s{font-size:.8em;margin-top:3px}
 .ubox .row{justify-content:center;margin-top:12px}
 .mtafel{width:100%;max-width:440px;margin:8px auto 0}
+.sbody.ir{overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.irhost{width:min(22vw,90px);margin:4px auto 0;opacity:.9}
+.irort{font-size:.78em;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-align:center;margin-top:8px;min-height:1.2em}
+.irtext{max-width:480px;text-align:center;font-style:italic;color:#d9cfe9;margin:6px auto 0;min-height:3em;padding:0 8px}
+.irarea{width:100%;max-width:480px;display:flex;flex-direction:column;align-items:stretch}
+.irbild{margin:12px 4px 0;padding:22px 18px;border-radius:20px;border:1px solid rgba(230,207,143,.6);background:radial-gradient(circle at 50% 30%,rgba(230,207,143,.2),rgba(16,10,26,.94) 72%);text-align:center;font-size:1.22em;font-weight:600;line-height:1.4;animation:irIn 1.8s ease both;box-shadow:0 0 40px rgba(230,207,143,.16)}
+@keyframes irIn{0%{opacity:0;filter:blur(8px);transform:scale(.94)}100%{opacity:1;filter:none;transform:none}}
+.atem{width:64px;height:64px;border-radius:50%;margin:16px auto 4px;border:1px solid rgba(230,207,143,.5);background:radial-gradient(circle,rgba(230,207,143,.4),rgba(230,207,143,0) 70%);animation:atem 8s ease-in-out infinite}
+@keyframes atem{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+.atemt{text-align:center;font-size:.88em;color:#c3b3ea;min-height:1.3em}
+.denk{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px auto;text-align:center;max-width:420px;padding:0 10px}
+.dring{width:64px;height:64px}.dring svg{width:100%;height:100%;transform:rotate(-90deg)}@keyframes denkRing{to{stroke-dashoffset:0}}
 .lin{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;width:100%;max-width:460px}
 .lin button{position:relative;z-index:2;font:inherit;font-size:.92em;min-height:46px;padding:.5em .6em;border-radius:12px;border:1px solid var(--gold);background:rgba(60,42,98,.85);color:var(--txt);cursor:pointer;touch-action:none}
 .lin button.sel{background:rgba(201,169,92,.45);box-shadow:0 0 12px rgba(230,207,143,.5)}.lin button.ok{border-color:var(--ok);background:rgba(40,80,60,.85)}.lin button.no{border-color:var(--bad);background:rgba(154,61,80,.6)}
@@ -1996,6 +2007,7 @@ async function trials(st,n=TRIALS,got0=0){
   let src=st.id;if(prev.length&&Math.random()<.25)src=pick(prev).id;
   let g;for(let k=0;k<8;k++){g=genFor(src,lv);if(g.type!==last)break}last=g.type;
   stage.innerHTML="";bub.className="bubble";bub.textContent=g.prompt;
+  if(DENK_TYPEN.has(g.type)&&Math.random()<.35){await denkPause(stage,me);chk(me)}
   const res=await new Promise(r=>{let done=false;const cl=[];const api={win(){if(done)return;done=true;r(true)},lose(w){if(done)return;done=true;r(w||g.why)}};
    me.cleanup=()=>cl.forEach(f=>f());me.cur={g,api};MINI[g.type](g,api,stage,f=>cl.push(f),12,true)});
   if(me.cleanup){me.cleanup();me.cleanup=null}chk();
@@ -2403,10 +2415,65 @@ function genUeb(sid,lv,last,seen){let g=null;
   g=c;if(c.type!==last&&!seen.has(c.prompt+"|"+(c.text||"")))break}
  return g||pick(G[sid])()}
 function genGleich(sid,lv,type){for(let k=0;k<25;k++){const c=genUeb(sid,lv,null,new Set());if(c&&c.type===type)return c}return genUeb(sid,lv,null,new Set())}
+/* ---------------- Geistestraining: Innere Reise und Denkpause ----------------
+   Die Orte sind nur Erzählgerüst (Merk-Orte im Tempel), die Bilder stammen aus dem Lernstoff. */
+const IR_ORTE=[
+ ["am Tor","Du stehst vor dem Tor des Tempels. Alles ist still. Im Torbogen leuchtet ein Bild auf:"],
+ ["auf der Treppe","Langsam steigst du die Treppe hinauf. Auf der obersten Stufe ruht ein Bild:"],
+ ["an der Quelle","Du hörst Wasser. In der Quelle spiegelt sich ein Bild:"],
+ ["unter dem Bogen","Du gehst unter einem hohen Bogen hindurch. Über dir schwebt ein Bild:"],
+ ["vor dem Portal","Am Ende des Weges glimmt das Portal. Davor wartet das letzte Bild:"]];
+const grossAnf=t=>t[0].toUpperCase()+t.slice(1);
+function reiseBilder(sid){
+ if(sid==="s13"){const ix=sample([...GKURZ.keys()],4);return {t:"Die hermetischen Gesetze",items:ix.map(i=>({bild:GESETZE[i]+"."}))}}
+ for(let k=0;k<6&&PAARE[sid];k++){const s=pick(PAARE[sid])(),ps=paarSample(s,4);if(ps.length>=3)return {t:s.t,h:s.h,rs:[...new Set(s.p.map(x=>x[1]))],items:ps.map(([l,r])=>({bild:satzVon(s,l,r)+".",l,r}))}}
+ return null}
+// Denkpause: erst innerlich antworten, dann erscheinen die Antworten
+function denkPause(box,me,ms=3500,text="Antworte zuerst in Gedanken. Gleich erscheinen die Antworten."){return new Promise(res=>{
+ const C=2*Math.PI*26,ring=h("div",{class:"dring",html:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(236,230,243,.15)" stroke-width="3"/><circle class="p" cx="32" cy="32" r="26" fill="none" stroke="#e6cf8f" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="animation:denkRing ${ms}ms linear forwards"/></svg>`});
+ let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);el.remove();res()};
+ const el=h("div",{class:"denk"},ring,h("div",{class:"muted"},text),h("button",{class:"btn small ghost",onclick:()=>{sfx.tap();fin()}},"Antworten zeigen"));
+ box.append(el);const t=setTimeout(fin,ms)})}
+const DENK_TYPEN=new Set(["tap"]);
+async function innereReise(st){const me=SCN;chk(me);const R=reiseBilder(st.id);if(!R)return;const host=st.host;
+ await talk(host,[{say:S.irIntro?"Bevor wir üben: eine innere Reise. Schließ kurz die Augen und atme ruhig. Ich lege dir unterwegs Bilder ab – halte sie fest.":"Bevor wir üben, machen wir eine innere Reise. Es geht darum, deinen Geist zu schulen: Wer sich ein Bild an einem Ort vorstellt, behält es. Atme ruhig. Wir gehen gleich durch den Tempel, und an jedem Ort lege ich dir ein Bild ab."},
+  ...(S.irIntro?[]:[{say:"Lies jedes Bild, schließ dann kurz die Augen und sieh es an seinem Ort vor dir. Erst wenn es deutlich ist, gehst du weiter."}]),
+  ...(R.h?[{say:HINWEIS_K}]:[])]);S.irIntro=true;save();chk(me);
+ setHost(host);SB.className="sbody ir";SB.innerHTML="";
+ const tag=h("div",{class:"stufe ub"}),ort=h("div",{class:"irort"}),txt=h("div",{class:"irtext"}),area=h("div",{class:"irarea"});
+ SB.append(h("div",{class:"irhost",html:wesen(host)}),tag,ort,txt,area);
+ const orte=IR_ORTE.slice(0,R.items.length);
+ // 1. Hinweg: Bilder ablegen
+ for(const [i,it] of R.items.entries()){chk(me);tag.textContent=`Innere Reise · ${R.t} · Ort ${i+1} von ${R.items.length}`;ort.textContent=grossAnf(orte[i][0]);area.innerHTML="";sfx.page();
+  await typeText(txt,orte[i][1]);chk(me);
+  const atemT=h("div",{class:"atemt"},"Atme ein …");area.append(h("div",{class:"irbild"},it.bild),h("div",{class:"atem"}),atemT);
+  let ph=0;const iv=setInterval(()=>{ph^=1;atemT.textContent=ph?"… halte das Bild an seinem Ort … und atme aus.":"Atme ein …"},4000);
+  await wait(3200);chk(me);const go=h("button",{class:"btn gold"},i<R.items.length-1?"Weiter gehen ▸":"Zurückkehren ▸");area.append(h("div",{class:"row",style:"justify-content:center;margin-top:8px"},go));
+  await tapOnce(go);clearInterval(iv);chk(me);sfx.tap()}
+ // 2. Rückweg: aus dem inneren Bild abrufen
+ area.innerHTML="";ort.textContent="";await typeText(txt,"Öffne die Augen. Jetzt gehen wir den Weg noch einmal – diesmal nur in deinem Kopf.");await wait(1400);chk(me);
+ let gut=0;
+ for(const [i,it] of R.items.entries()){chk(me);tag.textContent=`Innere Reise · Rückweg · ${i+1} von ${R.items.length}`;ort.textContent=grossAnf(orte[i][0]);area.innerHTML="";
+  const inhalt=it.l&&R.rs&&(i%2===1)&&R.rs.filter(x=>x!==it.r).length>=2;
+  const q=inhalt?`${grossAnf(orte[i][0])} sahst du: ${it.l}. Was gehörte dazu?`:`Was sahst du ${orte[i][0]}?`;
+  await typeText(txt,q);chk(me);
+  await denkPause(area,me,3500,"Sieh den Ort vor deinem inneren Auge. Antworte zuerst in Gedanken.");chk(me);
+  const opts=inhalt?optsOf(it.r,sample(R.rs.filter(x=>x!==it.r),2)):optsOf(it.bild,sample(R.items.filter(x=>x!==it).map(x=>x.bild),2));
+  const c=h("div",{class:"dopts"});area.append(c);
+  const ok=await new Promise(res=>opts.forEach(o=>c.append(h("button",{class:"choice",onclick:e=>{if(c.dataset.d)return;c.dataset.d=1;const b=e.currentTarget;
+   c.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add("hit")});if(!o.ok)b.classList.add("miss");res(o.ok)}},o.label))));
+  chk(me);if(ok){gut++;sfx.ok()}else sfx.bad();
+  area.append(h("div",{class:"tfb merk",style:"position:relative;left:auto;right:auto;bottom:auto;margin-top:10px"},h("div",{class:"ml "+(ok?"ok":"bad")},ok?"✓ Wiedergefunden":"✗ "+grossAnf(orte[i][0])+" lag"),h("div",{class:"why"},it.bild)));
+  const go=h("button",{class:"btn gold"},"Weiter ▸");area.append(h("div",{class:"row",style:"justify-content:center;margin-top:8px"},go));await tapOnce(go);chk(me)}
+ area.innerHTML="";ort.textContent="";
+ await typeText(txt,gut===R.items.length?`Alle ${gut} Bilder wiedergefunden. Dein inneres Auge ist klar.`:`${gut} von ${R.items.length} Bildern wiedergefunden. Mit jeder Reise werden die Bilder deutlicher.`);
+ const go=h("button",{class:"btn gold"},"Zur Übung ▸");area.append(h("div",{class:"row",style:"justify-content:center;margin-top:12px"},go));await tapOnce(go);chk(me)}
+
 async function uebung(st,runde0=0){const me=SCN;chk(me);const host=st.host;
  const prev=STATIONEN.filter(s=>playable(s)&&s.nr<st.nr&&FELD(s)===FELD(st));
  S.demo=S.demo||{};let runde=runde0,offen=[];
  for(;;){runde++;if(S.resume&&S.resume.sid===st.id){S.resume.runde=runde-1;save()}
+  await innereReise(st);chk(me);
   setHost(host);SB.className="sbody";SB.innerHTML="";
   const av=h("div",{class:"av",html:wesen(host)}),bub=h("div",{class:"bubble"}),tag=h("div",{class:"stufe ub"}),chip=h("button",{class:"tchip"},"✦ Tafel"),szene=h("div",{class:"szene"}),stage=h("div",{class:"tstage"});
   SB.append(h("div",{class:"trow"},av,bub),h("div",{class:"urow"},tag,chip),szene,stage);
@@ -2424,6 +2491,7 @@ async function uebung(st,runde0=0){const me=SCN;chk(me);const host=st.host;
    szene.textContent=pick(SZENE[g.type]||[""]);
    stage.innerHTML="";bub.className="bubble";bub.textContent=(it.alt?"Aus deinem Fehlerheft: ":it.retry?"Zweite Chance: ":"")+(g.prompt||"");
    if(it.retry){mood(av,"happy",1400)}
+   if(DENK_TYPEN.has(g.type)&&Math.random()<.35){await denkPause(stage,me);chk(me)}
    const res=await new Promise(r=>{let fin=false;const cl=[];const api={win(){if(fin)return;fin=true;r(true)},lose(w){if(fin)return;fin=true;r(w||g.why)}};
     me.cleanup=()=>cl.forEach(f=>f());me.cur={g,api};MINI[g.type](g,api,stage,f=>cl.push(f),12,true)});
    if(me.cleanup){me.cleanup();me.cleanup=null}chk(me);chip.onclick=null;
